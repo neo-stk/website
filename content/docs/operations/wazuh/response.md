@@ -28,7 +28,7 @@ The device panel's **Actions** tab has a **Response** section. Each action asks 
 | **End sessions** | Every incoming session on the device ends: remote control, file transfer, terminal. |
 | **Block new sessions** | The server refuses every new session to the device: through the ID server and relays, CDAP and Mesh, and the console's screen, input, clipboard, terminal and file tools. Running sessions stay open. Service control, ending a process, fleet tasks, scripts and response actions still work, so the device can be repaired. RDP, VNC and SSH connections made by address aren't covered. **Allow new sessions** lifts it. |
 | **Lock screen** | Every signed-in user's session is locked. Running sessions stay open. |
-| **Send message** | A window with your title and text stays on top on the device until its user confirms it. |
+| **Send message** | A window with your IT's name in its title shows your title and text and stays on top on the device until its user confirms it. |
 | **Isolate from the network** | The device reaches only the addresses the confirmation lists, then **Release isolation** opens it again. It can end by itself after 4, 8 or 24 hours. |
 
 Where the device can, it enforces the block itself as well. Where it can't, only the server refuses sessions, and direct connections inside the device's own network still work; the section says so.
@@ -64,7 +64,7 @@ The device writes this to the [device audit file](/docs/operations/device-audit-
 | End sessions | Yes | Yes | Yes |
 | Block new sessions | On the device and the server | On the device and the server | The server only |
 | Lock screen | Yes | Yes | No |
-| Send message | Yes | No | No |
+| Send message | Yes | No | Linux, with zenity or kdialog |
 | Isolate | Yes | Yes, with nftables | No |
 
 The app on the device needs a version that has the response actions. The section names the actions a device can't take.
