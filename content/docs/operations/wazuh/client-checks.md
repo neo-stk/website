@@ -26,18 +26,18 @@ Each policy is made for one system, app and access policy, and holds only the ch
 | Uses no relay of someone else's | 950002 | Every policy. No relay means the ID server's host. |
 | Checks this installation's key | 950003 | Every policy. |
 | Lets nobody in by its permanent password | 950004 | NeoDesk Desktop, when NeoDesk decides that the device has no unattended access: first by the organization's connection mode, then by the device's access policy. Without either, there is no check. |
-| Is the minimum version or newer | 950005 | When a minimum is set. On Linux it asks the device's own package manager (`dpkg-query -W` or `rpm -q` with the package's name), the only commands in the policy. On Windows it reads the value `Version` of `HKEY_LOCAL_MACHINE\SOFTWARE\NeoDesk\<app-name>`. |
+| Is the minimum version or newer | 950005 | When a minimum is set. On Linux it asks the device's own package manager (`dpkg-query -W` or `rpm -q` with the package's name), the only commands in the policy. On Windows, with a server after 4.0.0, it reads the value `Version` of `HKEY_LOCAL_MACHINE\SOFTWARE\NeoDesk\<app-name>`. |
 
 | Device | Policy |
 |---|---|
-| Windows, NeoDesk Desktop | ID server, relay, key, permanent password, version |
-| Windows, NeoDesk Headless | ID server, relay, key, version |
+| Windows, NeoDesk Desktop | ID server, relay, key, permanent password, version (with a server after 4.0.0) |
+| Windows, NeoDesk Headless | ID server, relay, key, version (with a server after 4.0.0) |
 | Windows, the Companion | ID server, relay, key, only for a Companion installed with the MSI and a server; one built by the console's generator gets no policy |
 | Linux, NeoDesk Desktop | ID server, relay, key, permanent password, version |
 | Linux, NeoDesk Headless | ID server, relay, key, version |
 | macOS | none yet |
 
-On Windows, NeoDesk Desktop and NeoDesk Headless write their version to that registry value when they are installed, updated or their service starts, whichever installer was used. Clients released up to 1.6.0 don't write it and fail the version check until they are updated. Wazuh shows that check as failed, not as not applicable. The Companion's version counts on its own, so it gets no version check. A Linux system whose name doesn't say whether it uses deb or rpm packages gets no version check. NeoDesk Headless installed from the tar.gz has no package and fails the version check. On every system a pre-release of the minimum counts as older: with a minimum of 1.5.0, 1.5.0-rc.4 fails and 1.5.1-rc.1 passes.
+On Windows, NeoDesk Desktop and NeoDesk Headless write their version to that registry value when they are installed, updated or their service starts, whichever installer was used. A 4.0.0 server checks the version on Linux only. Clients released up to 1.6.0 don't write it and fail the version check until they are updated. Wazuh shows that check as failed, not as not applicable. The Companion's version counts on its own, so it gets no version check. A Linux system whose name doesn't say whether it uses deb or rpm packages gets no version check. NeoDesk Headless installed from the tar.gz has no package and fails the version check. On every system a pre-release of the minimum counts as older: with a minimum of 1.5.0, 1.5.0-rc.4 fails and 1.5.1-rc.1 passes.
 
 When one of this installation's values doesn't fit a check, for example no public ID server is set, that check is left out and **Checks left out of the policy** names it.
 

@@ -26,18 +26,18 @@ Jede Richtlinie ist für ein System, eine App und eine Zugriffsrichtlinie gemach
 | Nutzt kein fremdes Relay | 950002 | In jeder Richtlinie. Kein Relay heißt: der Host des ID-Servers. |
 | Prüft den Schlüssel dieser Installation | 950003 | In jeder Richtlinie. |
 | Lässt niemanden mit dem permanenten Passwort herein | 950004 | NeoDesk Desktop, wenn NeoDesk für das Gerät entscheidet, dass es keinen unbeaufsichtigten Zugriff hat: zuerst nach dem Verbindungsmodus der Organisation, dann nach der Zugriffsrichtlinie des Geräts. Sagt keins von beiden etwas, gibt es keine Prüfung. |
-| Ist die Mindestversion oder neuer | 950005 | Wenn eine Mindestversion gesetzt ist. Unter Linux fragt sie die eigene Paketverwaltung des Geräts (`dpkg-query -W` oder `rpm -q` mit dem Paketnamen), die einzigen Befehle in der Richtlinie. Unter Windows liest sie den Wert `Version` von `HKEY_LOCAL_MACHINE\SOFTWARE\NeoDesk\<app-name>`. |
+| Ist die Mindestversion oder neuer | 950005 | Wenn eine Mindestversion gesetzt ist. Unter Linux fragt sie die eigene Paketverwaltung des Geräts (`dpkg-query -W` oder `rpm -q` mit dem Paketnamen), die einzigen Befehle in der Richtlinie. Unter Windows liest sie, mit einem Server nach 4.0.0, den Wert `Version` von `HKEY_LOCAL_MACHINE\SOFTWARE\NeoDesk\<app-name>`. |
 
 | Gerät | Richtlinie |
 |---|---|
-| Windows, NeoDesk Desktop | ID-Server, Relay, Schlüssel, permanentes Passwort, Version |
-| Windows, NeoDesk Headless | ID-Server, Relay, Schlüssel, Version |
+| Windows, NeoDesk Desktop | ID-Server, Relay, Schlüssel, permanentes Passwort, Version (mit einem Server nach 4.0.0) |
+| Windows, NeoDesk Headless | ID-Server, Relay, Schlüssel, Version (mit einem Server nach 4.0.0) |
 | Windows, der Companion | ID-Server, Relay, Schlüssel, nur für einen Companion, der mit dem MSI und einem Server installiert wurde; einer aus dem Generator der Konsole bekommt keine Richtlinie |
 | Linux, NeoDesk Desktop | ID-Server, Relay, Schlüssel, permanentes Passwort, Version |
 | Linux, NeoDesk Headless | ID-Server, Relay, Schlüssel, Version |
 | macOS | noch keine |
 
-Unter Windows schreiben NeoDesk Desktop und NeoDesk Headless ihre Version in diesen Registry-Wert, wenn sie installiert oder aktualisiert werden oder ihr Dienst startet, mit welchem Installer auch immer. Clients bis Version 1.6.0 schreiben ihn nicht und fallen bei der Versionsprüfung durch, bis sie aktualisiert sind. Wazuh zeigt diese Prüfung als fehlgeschlagen, nicht als nicht anwendbar. Die Version des Companion zählt für sich, deshalb bekommt er keine Versionsprüfung. Ein Linux-System, dessen Name nicht verrät, ob es deb- oder rpm-Pakete nutzt, bekommt keine Versionsprüfung. NeoDesk Headless aus dem tar.gz hat kein Paket und fällt bei der Versionsprüfung durch. Auf jedem System zählt eine Vorabversion der Mindestversion als älter: Bei einer Mindestversion 1.5.0 fällt 1.5.0-rc.4 durch, 1.5.1-rc.1 besteht.
+Unter Windows schreiben NeoDesk Desktop und NeoDesk Headless ihre Version in diesen Registry-Wert, wenn sie installiert oder aktualisiert werden oder ihr Dienst startet, mit welchem Installer auch immer. Ein Server 4.0.0 prüft die Version nur unter Linux. Clients bis Version 1.6.0 schreiben ihn nicht und fallen bei der Versionsprüfung durch, bis sie aktualisiert sind. Wazuh zeigt diese Prüfung als fehlgeschlagen, nicht als nicht anwendbar. Die Version des Companion zählt für sich, deshalb bekommt er keine Versionsprüfung. Ein Linux-System, dessen Name nicht verrät, ob es deb- oder rpm-Pakete nutzt, bekommt keine Versionsprüfung. NeoDesk Headless aus dem tar.gz hat kein Paket und fällt bei der Versionsprüfung durch. Auf jedem System zählt eine Vorabversion der Mindestversion als älter: Bei einer Mindestversion 1.5.0 fällt 1.5.0-rc.4 durch, 1.5.1-rc.1 besteht.
 
 Passt einer der Werte dieser Installation nicht zu einer Prüfung, etwa weil kein öffentlicher ID-Server gesetzt ist, fehlt diese Prüfung, und **Prüfungen, die in der Richtlinie fehlen** nennt sie.
 
