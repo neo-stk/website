@@ -73,6 +73,12 @@ genau das in PowerShell.
 
 ### Windows: das Installationsskript {#windows-the-install-script}
 
+NeoDesk Desktop legt standardmäßig Regeln für die Windows-Firewall an. Gib
+`FIREWALLRULES=0` bei `msiexec /i neodesk-desktop.msi /qn` oder
+`neodesk-desktop.exe --silent-install` an, um sie wegzulassen. Mit
+`FIREWALLRULES=1` legst du die Regeln an. Lässt du die Option bei einem Update
+weg, bleibt die bisherige Einstellung erhalten.
+
 Öffne auf **Start** unter **Client-Einrichtung** das Menü **Mehr** und
 wähle **Windows-Installationsskript (Intune)**. Ein Seitenpanel zeigt ein
 PowerShell-Skript, `install-rustdesk-config.ps1`, mit den Werten dieses

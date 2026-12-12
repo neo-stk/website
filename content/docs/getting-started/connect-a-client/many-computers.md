@@ -67,6 +67,11 @@ The Windows install script below does exactly this in PowerShell.
 
 ### Windows: the install script
 
+NeoDesk Desktop creates Windows firewall rules by default. To skip them, pass
+`FIREWALLRULES=0` to `msiexec /i neodesk-desktop.msi /qn` or to
+`neodesk-desktop.exe --silent-install`. Pass `FIREWALLRULES=1` to enable the
+rules. Leaving the option out on an update keeps the existing choice.
+
 On **Home**, under **Client setup**, open **More** and choose
 **Windows install script (Intune)**. A side sheet shows a PowerShell script,
 `install-rustdesk-config.ps1`, with this server's values filled in. The code

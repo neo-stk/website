@@ -130,6 +130,12 @@ den ganzen Befehl.
 | `API` | Die API-Adresse. Ohne sie nimmt die App `https://` und den Host von `SERVER`. Ein Port in einer `https://`-Adresse bleibt erhalten, `https://desk.example.com:21114` geht also an 21114. | Nein |
 | `TOKEN` | Ein Rollout-Token oder ein Token für einen Computer | Auf Servern im Modus **Verwaltet** und **Gesperrt** |
 | `GROUP` | Ein Ordner, als ID oder Name. Der eigene Ordner des Tokens hat Vorrang. | Nein |
+| `FIREWALLRULES` | `0` lässt die Regeln für die Windows-Firewall weg. `1` legt sie an. | Nein |
+
+NeoDesk Companion legt standardmäßig Regeln für die Windows-Firewall an.
+Der stille EXE-Installer nimmt `FIREWALLRULES=0` oder `FIREWALLRULES=1` auch
+nach `--silent-install` an. Lässt du die Option bei einem Update weg, bleibt
+die bisherige Einstellung erhalten.
 
 Führe den Befehl dort aus, wo `neodesk-companion.msi` liegt, zum Beispiel als
 Installationsbefehl einer Win32-App in Intune, in einem Skript deines

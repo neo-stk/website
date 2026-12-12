@@ -122,6 +122,12 @@ command.
 | `API` | The API address. Without it the app uses `https://` and the host of `SERVER`. A port in an `https://` address is kept, so `https://desk.example.com:21114` goes to 21114. | No |
 | `TOKEN` | A rollout token or a token for one computer | On **Managed** and **Locked** servers |
 | `GROUP` | A folder, by id or name. The token's own folder wins. | No |
+| `FIREWALLRULES` | `0` skips the Windows firewall rules. `1` enables them. | No |
+
+NeoDesk Companion creates Windows firewall rules by default. The silent exe
+installer also accepts `FIREWALLRULES=0` or `FIREWALLRULES=1` after
+`--silent-install`. Leaving the option out on an update keeps the existing
+choice.
 
 Run the command where `neodesk-companion.msi` is, for example as the install
 command of a Win32 app in Intune, in a script of your RMM tool, or in a
