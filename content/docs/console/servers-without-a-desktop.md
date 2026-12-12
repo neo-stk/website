@@ -66,8 +66,8 @@ computer: the script stops when NeoDesk Desktop is there.
 
 NeoDesk Headless creates no Windows firewall rules by default. Run
 `install.ps1 -FirewallRules 1` to add them or `install.ps1 -FirewallRules 0`
-to leave them off. Leaving the option out on an update keeps the existing
-choice.
+to remove any rules the installer created. Leaving the option out on an
+update keeps the existing choice.
 
 The terminal is PowerShell 7 when it is installed, else Windows PowerShell.
 It runs as the shell user, with that account's profile, also when nobody is

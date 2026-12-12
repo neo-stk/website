@@ -135,7 +135,8 @@ den ganzen Befehl.
 NeoDesk Companion legt standardmäßig Regeln für die Windows-Firewall an.
 Der stille EXE-Installer nimmt `FIREWALLRULES=0` oder `FIREWALLRULES=1` auch
 nach `--silent-install` an. Lässt du die Option bei einem Update weg, bleibt
-die bisherige Einstellung erhalten.
+die bisherige Einstellung erhalten. Das x64-MSI aus dem Release heißt
+`NeoDesk-Companion-1.0.0-x64.msi`.
 
 Führe den Befehl dort aus, wo `neodesk-companion.msi` liegt, zum Beispiel als
 Installationsbefehl einer Win32-App in Intune, in einem Skript deines

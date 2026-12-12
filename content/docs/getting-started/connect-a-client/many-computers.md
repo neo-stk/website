@@ -65,12 +65,14 @@ from the four values as JSON with the keys `host`, `relay`, `api` and `key`.
 Encode that in base64, drop the `=` signs at the end, and reverse the result.
 The Windows install script below does exactly this in PowerShell.
 
-### Windows: the install script
+### Windows: firewall rules for the Desktop installer
 
 NeoDesk Desktop creates Windows firewall rules by default. To skip them, pass
-`FIREWALLRULES=0` to `msiexec /i neodesk-desktop.msi /qn` or to
-`neodesk-desktop.exe --silent-install`. Pass `FIREWALLRULES=1` to enable the
-rules. Leaving the option out on an update keeps the existing choice.
+`FIREWALLRULES=0` to `msiexec /i neodesk-1.6.0-windows-x86_64.msi /qn` or to
+`neodesk-1.6.0-windows-x86_64.exe --silent-install`. Pass `FIREWALLRULES=1` to
+create the rules. Leaving the option out on an update keeps the existing choice.
+
+### Windows: the install script
 
 On **Home**, under **Client setup**, open **More** and choose
 **Windows install script (Intune)**. A side sheet shows a PowerShell script,

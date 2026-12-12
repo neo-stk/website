@@ -1856,7 +1856,8 @@
 		"the-config-string",
 		"windows-the-install-script",
 		"other-systems",
-		"when-the-new-devices-join"
+		"when-the-new-devices-join",
+		"windows-firewall-rules-for-the-desktop-installer"
 	],
 	"getting-started/connect-a-client/marker-font": [
 		"what-the-page-does-with-it",

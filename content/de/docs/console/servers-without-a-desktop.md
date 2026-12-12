@@ -69,8 +69,9 @@ Desktop da ist.
 
 NeoDesk Headless legt standardmäßig keine Regeln für die Windows-Firewall
 an. Mit `install.ps1 -FirewallRules 1` legst du sie an, mit
-`install.ps1 -FirewallRules 0` lässt du sie weg. Lässt du die Option bei
-einem Update weg, bleibt die bisherige Einstellung erhalten.
+`install.ps1 -FirewallRules 0` entfernst du die Regeln, die der Installer
+angelegt hat. Lässt du die Option bei einem Update weg, bleibt die bisherige
+Einstellung erhalten.
 
 Das Terminal ist PowerShell 7, wenn es installiert ist, sonst Windows
 PowerShell. Es läuft als Shell-Benutzer mit dessen Profil, auch wenn niemand
