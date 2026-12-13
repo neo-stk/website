@@ -69,11 +69,13 @@ nächsten Update prüft der installierte Server die Signatur selbst.
 
 ### Einen Download selbst prüfen {#check-a-download}
 
-Das Skript prüft, was es herunterlädt. Um Dateien zu prüfen, die du selbst aus
-einem [Release](https://github.com/neodeskapp/neodesk/releases) lädst, zum
-Beispiel ein Binary für `--binary`, lege `SHA256SUMS` und `SHA256SUMS.sig`
-des Releases in denselben Ordner und führe dort in bash Folgendes aus. Dafür
-brauchst du OpenSSL 3 (`openssl version`) und nichts von NeoDesk:
+Das Skript prüft seine Downloads. Wenn du eine Datei selbst herunterlädst,
+lege sie mit den unten genannten Dateien aus demselben Release in einen
+Ordner. Führe dort den passenden Befehl in Bash mit OpenSSL 3 aus.
+
+**[Server](https://github.com/neodeskapp/neodesk/releases):** Lade `SHA256SUMS`
+und `SHA256SUMS.sig` herunter. Die Signatur umfasst die Zeile
+`neodesk-release-files-v1` und danach die Prüfsummenliste.
 
 ```bash
 cat > neodesk-release.pem <<'EOF'
@@ -81,23 +83,46 @@ cat > neodesk-release.pem <<'EOF'
 MCowBQYDK2VwAyEAiwissiXvSjeFFsG8SdKEZq11uAtRLWCrD7Ky1vfY2n4=
 -----END PUBLIC KEY-----
 EOF
-printf 'neodesk-release-files-v1\n' | cat - SHA256SUMS > SHA256SUMS.signed
-openssl pkeyutl -verify -pubin -inkey neodesk-release.pem -rawin -in SHA256SUMS.signed -sigfile <(base64 -d SHA256SUMS.sig) \
-  && sha256sum -c --ignore-missing SHA256SUMS
+printf 'neodesk-release-files-v1\n' | cat - SHA256SUMS > SHA256SUMS.signed &&
+openssl pkeyutl -verify -pubin -inkey neodesk-release.pem -rawin \
+  -in SHA256SUMS.signed -sigfile <(base64 -d SHA256SUMS.sig) &&
+sha256sum -c --ignore-missing SHA256SUMS
 ```
 
-`openssl` meldet `Signature Verified Successfully`, wenn der Release-Schlüssel
-die Liste signiert hat, und `sha256sum` meldet `OK` für jede Datei des
-Releases im Ordner. Bei allem anderen, etwa `Signature Verification Failure`
-oder `FAILED`: installiere die Datei nicht.
+**[Desktop und Headless](https://github.com/neodeskapp/neodesk-client/releases):**
+Lade `SHA256SUMS` und `SHA256SUMS.sig` aus dem Desktop-Release herunter.
+Derselbe Schlüssel signiert hier nur die Liste, ohne die zusätzliche Zeile.
 
-- Der Schlüssel ist der Release-Schlüssel, den die Installer und der Server
-  mitbringen.
-- Die Signatur deckt die Zeile `neodesk-release-files-v1` und danach
-  `SHA256SUMS` ab. Deshalb scheitert `openssl pkeyutl -verify ... -in SHA256SUMS`
-  auch bei einem einwandfreien Release.
-- Der signierte Text muss eine Datei sein (`SHA256SUMS.signed`): Für diese
-  Art von Signatur (Ed25519) kann OpenSSL ihn nicht aus einer Pipe lesen.
+```bash
+cat > neodesk-release.pem <<'EOF'
+-----BEGIN PUBLIC KEY-----
+MCowBQYDK2VwAyEAiwissiXvSjeFFsG8SdKEZq11uAtRLWCrD7Ky1vfY2n4=
+-----END PUBLIC KEY-----
+EOF
+openssl pkeyutl -verify -pubin -inkey neodesk-release.pem -rawin \
+  -in SHA256SUMS -sigfile <(base64 -d SHA256SUMS.sig) &&
+sha256sum -c --ignore-missing SHA256SUMS
+```
+
+**[Companion](https://github.com/neodeskapp/neodesk-client/releases):** Lade
+`manifest.json` und `manifest.sig` herunter. Companion signiert das Manifest
+mit einem eigenen Schlüssel. Mit `jq` liest du die Prüfsummen direkt aus dem
+signierten Manifest. `SHA256SUMS` brauchst du dafür nicht.
+
+```bash
+cat > companion-release.pem <<'EOF'
+-----BEGIN PUBLIC KEY-----
+MCowBQYDK2VwAyEAq/rt2VD4w5uQuSMp4C02Q+dHKfICxbEvsDPHYFPqV34=
+-----END PUBLIC KEY-----
+EOF
+openssl pkeyutl -verify -pubin -inkey companion-release.pem -rawin \
+  -in manifest.json -sigfile <(base64 -d manifest.sig) &&
+jq -r '.assets[] | "\(.sha256)  \(.name)"' manifest.json | sha256sum -c --ignore-missing
+```
+
+Installiere die Datei nur, wenn OpenSSL `Signature Verified Successfully`
+meldet und `sha256sum` neben ihrem Dateinamen `OK` ausgibt.
+
 - Das `openssl` von macOS ist LibreSSL und kann sie nicht prüfen. Nimm
   OpenSSL 3, zum Beispiel aus `brew install openssl@3`.
 - Unter Windows führst du dasselbe in Git Bash oder WSL aus, siehe

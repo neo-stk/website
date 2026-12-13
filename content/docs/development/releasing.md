@@ -78,7 +78,7 @@ The stable channel installs the newest stable release. In a repository without o
 
 ### Client releases
 
-NeoDesk Desktop and NeoDesk Companion are released from their own repository, [neodeskapp/neodesk-client](https://github.com/neodeskapp/neodesk-client), with tags `desktop-v<version>`. Its `SHA256SUMS.sig` is signed with the same key, and the console checks it before **Add a computer** and **Quick support** hand out a package.
+[neodeskapp/neodesk-client](https://github.com/neodeskapp/neodesk-client) publishes Desktop and Headless together under `desktop-v<version>`. The server release key signs `SHA256SUMS` without the extra line. Companion releases use `companion-v<version>` and a separate key to sign `manifest.json`. The signature is in `manifest.sig`. See [Check a download yourself](/docs/getting-started/linux#check-a-download).
 
 ### Docker images
 
