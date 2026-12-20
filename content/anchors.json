@@ -1967,6 +1967,24 @@
 		"set-the-api-server-on-the-clients",
 		"docker-by-hand"
 	],
+	"getting-started/vm-image": [
+		"download-the-image",
+		"check-the-download",
+		"requirements",
+		"import",
+		"proxmox-ve",
+		"vmware-esxi-and-workstation",
+		"virtualbox",
+		"hyper-v",
+		"raw-image-and-other-hypervisors",
+		"first-start",
+		"operating-the-vm",
+		"one-click-updates",
+		"scheduled-os-security-updates",
+		"health-checks-on-home",
+		"ssh-access",
+		"backups-and-restore-on-the-vm"
+	],
 	"getting-started/windows": [
 		"requirements",
 		"install",
@@ -2195,7 +2213,9 @@
 		"update-a-360-rc4-install",
 		"the-consoles-port-after-the-update",
 		"update-from-360-or-370-rc1",
-		"apps-and-server-versions"
+		"apps-and-server-versions",
+		"browser-updates-on-systemd-hosts",
+		"vm-image"
 	],
 	"operations/wazuh": [
 		"what-you-need",

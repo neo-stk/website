@@ -61,7 +61,7 @@ const config: SiteConfig = {
 		{
 			slug: 'getting-started',
 			label: 'Getting started',
-			intro: 'Start here. What NeoDesk is, installing it with Docker, on Linux or on Windows, signing in for the first time and connecting the first RustDesk client.'
+			intro: 'Start here. What NeoDesk is, installing it with Docker, as a VM image, on Linux or Windows, signing in and connecting the first RustDesk client.'
 		},
 		{
 			slug: 'console',

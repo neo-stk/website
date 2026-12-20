@@ -292,7 +292,7 @@ export const STRINGS: Record<string, Partial<Strings>> = {
 		sections: {
 			'getting-started': {
 				label: 'Erste Schritte',
-				intro: 'Hier fängst du an: was NeoDesk ist, die Installation mit Docker, unter Linux oder Windows, die erste Anmeldung und der erste RustDesk-Client.'
+				intro: 'Hier fängst du an: was NeoDesk ist, Installation mit Docker, als VM-Image, unter Linux oder Windows, die erste Anmeldung und der erste RustDesk-Client.'
 			},
 			console: {
 				label: 'Die Konsole',

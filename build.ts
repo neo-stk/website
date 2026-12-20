@@ -22,6 +22,8 @@ import type { SitePageSlug } from './src/pages.ts';
 import { iconSvg } from './src/icons.ts';
 import { pickRelease, parseSums, toClientRelease } from './src/client-release.ts';
 import type { ClientOffer, GitHubRelease } from './src/client-release.ts';
+import { pickServerRelease, hasVmAssets, toServerVmRelease } from './src/server-release.ts';
+import type { ServerVmRelease } from './src/server-release.ts';
 import { zipFolder } from './src/zip.ts';
 import { HEADING_ATTRS_LINE, buildIndex, indexFiles, checkIndex } from './src/search.ts';
 import { answersOf, answerHtml, answerText, answerMarkdown } from './src/answers.ts';
@@ -187,26 +189,47 @@ function slugger() {
 	};
 }
 
-async function currentVersion(): Promise<string> {
-	if (process.env.ND_VERSION) return process.env.ND_VERSION.trim();
+/**
+ * The newest published server release (pre-releases included) and, when that release
+ * carries VM image files, its VM downloads with hashes from SHA256SUMS.
+ * ND_VERSION chooses the version directly; ND_SERVER_RELEASES=<file> reads the release
+ * list from a local JSON file in GitHub's API shape instead of fetching GitHub.
+ */
+async function serverInfo(): Promise<{ version: string; vm: ServerVmRelease | null }> {
+	const forcedVersion = process.env.ND_VERSION?.trim();
+	const fromFile = process.env.ND_SERVER_RELEASES;
+	if (forcedVersion && !fromFile) return { version: forcedVersion, vm: null };
 	try {
-		// The newest published release, pre-releases included. The VERSION file on
-		// main runs ahead of the releases, so it is not what a visitor can install.
 		const headers: Record<string, string> = { accept: 'application/vnd.github+json' };
 		if (process.env.GITHUB_TOKEN) headers.authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
-		const res = await fetch(config.versionUrl, { headers, signal: AbortSignal.timeout(8000) });
-		if (res.ok) {
-			const releases = (await res.json()) as { tag_name: string; draft: boolean; published_at: string | null }[];
-			const newest = releases
-				.filter((r) => !r.draft && r.published_at && /^v\d+\.\d+\.\d+/.test(r.tag_name))
-				.sort((a, b) => (a.published_at! < b.published_at! ? 1 : -1))[0];
-			if (newest) return newest.tag_name.slice(1);
+		let releases: GitHubRelease[];
+		if (fromFile) releases = JSON.parse(read(path.resolve(fromFile))) as GitHubRelease[];
+		else {
+			const res = await fetch(config.versionUrl, { headers, signal: AbortSignal.timeout(8000) });
+			if (!res.ok) throw new Error(`${res.status}`);
+			releases = (await res.json()) as GitHubRelease[];
 		}
+		const picked = pickServerRelease(releases, forcedVersion || undefined);
+		const version = forcedVersion || (picked ? picked.tag_name.slice(1) : config.version);
+		if (!picked || !hasVmAssets(picked)) return { version, vm: null };
+		const sumsAsset = picked.assets.find((a) => a.name === 'SHA256SUMS');
+		let sums = new Map<string, string>();
+		if (sumsAsset) {
+			try {
+				const res = await fetch(sumsAsset.browser_download_url, { signal: AbortSignal.timeout(15000) });
+				if (!res.ok) throw new Error(`${res.status}`);
+				sums = parseSums(await res.text());
+			} catch (e) {
+				if (!fromFile) throw e;
+			}
+		}
+		return { version, vm: toServerVmRelease(picked, sums, problems) };
 	} catch {
 		/* offline: use the version in the config */
 	}
-	console.warn(`Could not read ${config.versionUrl}; building for version ${config.version} from site.config.ts. Set ND_VERSION to choose one.`);
-	return config.version;
+	const fallback = forcedVersion || config.version;
+	console.warn(`Could not read ${config.versionUrl}; building for version ${fallback} from site.config.ts. Set ND_VERSION to choose one.`);
+	return { version: fallback, vm: null };
 }
 
 /**
@@ -831,7 +854,8 @@ async function build() {
 	const started = Date.now();
 	problems.length = 0;
 	const searchSizes: string[] = [];
-	const version = await currentVersion();
+	const server = await serverInfo();
+	const version = server.version;
 	const client = await clientOffer();
 	config.stars = await repoStars();
 
@@ -1091,14 +1115,20 @@ async function build() {
 				const [page, hash] = p.split('#');
 				return `${url(linkTo(page))}${hash ? `#${hash}` : ''}`;
 			};
-			const main = downloadMain(locale.code, client, {
-				docs: docsLink,
-				server: `${url(`${locale.prefix}/`)}#server`,
-				discord: config.discord,
-				discussions: `${config.repo}/discussions`,
-				releases: `${config.clientRepo}/releases`,
-				abuse: url(`${locale.prefix}/abuse/`)
-			});
+			const main = downloadMain(
+				locale.code,
+				client,
+				{
+					docs: docsLink,
+					server: `${url(`${locale.prefix}/`)}#server`,
+					discord: config.discord,
+					discussions: `${config.repo}/discussions`,
+					releases: `${config.clientRepo}/releases`,
+					serverReleases: `${config.repo}/releases`,
+					abuse: url(`${locale.prefix}/abuse/`)
+				},
+				server.vm
+			);
 			const pageUrl = url(`${locale.prefix}/download/`);
 			write(out('download/index.html'), downloadPage({ ...shared, title: dl.title, fullTitle: dl.pageTitle, description: dl.description, main, jsonLd: clientSoftware(locale.code, client, pageUrl, SITE_URL) }));
 		}
@@ -1344,7 +1374,7 @@ async function build() {
 			[`${site.locale.prefix}/docs/`, newest(site.pages.map((p) => p.updated))],
 			[`${site.locale.prefix}/docs/all/`, newest(site.pages.map((p) => p.updated))],
 			...brandPages(site.locale.code, site.locale.prefix, 0).map((b): [string, string] => [`${site.locale.prefix}${b.path}`, newest(b.sources.map((f) => updatedOf(at(f))))]),
-			[`${site.locale.prefix}/download/`, newest([updatedOf(at('src/download.ts')), ...(client.main ? [client.main.published] : [])])],
+			[`${site.locale.prefix}/download/`, newest([updatedOf(at('src/download.ts')), ...(client.main ? [client.main.published] : []), ...(server.vm?.published ? [server.vm.published] : [])])],
 			[`${site.locale.prefix}/pricing/`, updatedOf(at('src/pricing.ts'))],
 			...SITE_PAGES.map((slug): [string, string] => [`${site.locale.prefix}/${slug}/`, slug === 'releases' ? newest([updatedOf(at('src/pages.ts')), ...(client.main ? [client.main.published] : [])]) : updatedOf(at('src/pages.ts'))]),
 			...site.sections.map((s): [string, string] => [`${site.locale.prefix}/docs/${s.slug}/`, newest(s.items.map((p) => p.updated))]),

@@ -60,6 +60,11 @@ What the script does:
   (`NEODESK_IPV6=true` in `.env`), so the console sees IPv6 visitors' own
   addresses. On an older engine, or where Docker can't make an IPv6 network,
   the network stays IPv4 and the script says why. See [IPv6](#ipv6).
+- On Linux hosts with systemd, it sets up `neodesk-docker-update.path` and
+  `neodesk-docker-update.service` and bind-mounts
+  `${NEODESK_UPDATER_DIR:-./updater}:/app/data/host-updater` into the container
+  so one-click updates and **Go back** work from the browser without mounting
+  `/var/run/docker.sock` into the container.
 - It pulls the image, starts the container and waits up to three minutes until
   the API and the console answer.
 - It prints the console's address, the admin password, the four values for
@@ -227,6 +232,7 @@ docker compose up -d
 | `NEODESK_CONSOLE_HTTPS_PORT` | The host port of the console's HTTPS, 5443 by default. The install checks that it is free, also while HTTPS is off. |
 | `NEODESK_CONSOLE_BIND` | The host address the console is published on, for example `127.0.0.1` (or `[::1]` for IPv6) behind a reverse proxy on the same machine. Without it, the console answers on every IPv4 and IPv6 address. |
 | `NEODESK_IPV6` | `true` gives the containers' network IPv6, so the activity log and sign-in lockouts see IPv6 visitors' own addresses instead of the network's gateway, such as `172.18.0.1`. Needs Docker Engine 27 or newer. The install script sets it for a new install; without it the network is IPv4 only. After a change, run `docker compose down` before `docker compose up -d`, see [IPv6](#ipv6). |
+| `NEODESK_UPDATER_DIR` | Host folder bind-mounted at `/app/data/host-updater` for browser updates on systemd Linux hosts (`./updater` by default). |
 | `ADMIN_PASSWORD` | The admin's password at the first start. |
 | `TRUST_PROXY` | `1` when the console is behind one reverse proxy. |
 
@@ -565,14 +571,25 @@ PostgreSQL in a second container: `--postgres` installs on it, and the script's
 
 ## Updating
 
+Installs set up with `install.sh` or `neodesk-docker.sh` on a systemd Linux host
+can update and use **Go back** in one click from the web console's **Updates**
+page. The container writes update requests to the bind-mounted folder
+`${NEODESK_UPDATER_DIR:-./updater}:/app/data/host-updater`, and the host
+systemd units `neodesk-docker-update.path` and `neodesk-docker-update.service`
+run the update on the host without exposing `/var/run/docker.sock` inside the
+container.
+
+Custom Compose setups, Synology NAS installs and Kubernetes clusters keep
+updating from the host. On a Compose host:
+
 ```bash
 docker compose pull
 docker compose up -d
 ```
 
 This pulls the newest image of your tag and recreates the container; the volumes
-stay. Running the script again does the same with a backup first.
-[Updating](/docs/operations/updating) has the details.
+stay. Running `neodesk-docker.sh update` on the host does the same with a backup
+first. [Updating](/docs/operations/updating) has the details.
 
 ## Build the image from the repository
 

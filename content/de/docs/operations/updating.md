@@ -1,10 +1,10 @@
 ---
 title: Aktualisieren
-description: Eine Installation mit Docker, Linux oder Windows aktualisieren, den Release-Kanal wählen, die Seite Updates nutzen, die Version prüfen und zurückrollen.
+description: Installation mit Docker, Linux, Windows oder VM-Image aktualisieren, den Release-Kanal wählen, die Seite Updates nutzen, Version prüfen und zurückrollen.
 order: 5
 ---
 
-Wie du aktualisierst, hängt davon ab, wie du installiert hast. Eine Docker-Installation zieht ein neueres Image. Die Installer für Linux und Windows ersetzen das Binary des Servers und behalten deine Daten und Einstellungen, und die Seite **Updates** der Konsole kann das Binary ebenfalls ersetzen. Alle beziehen ihre Releases von neodeskapp/neodesk auf GitHub. Jedes Release bringt seine Installer und Compose-Dateien mit, und ein Update nimmt den neuen Installer aus dem Release, das es installiert.
+Wie du aktualisierst, hängt davon ab, wie du installiert hast. Eine Docker-Installation zieht ein neueres Image, und Installationen mit `install.sh` oder `neodesk-docker.sh` auf einem systemd-Linux-Host lassen sich im Browser aktualisieren und über **Zurück** ("Go back") wiederherstellen. Die Installer für Linux und Windows ersetzen das Binary des Servers und behalten deine Daten und Einstellungen, das VM-Image aktualisiert NeoDesk und die Systempakete mit einem Klick in der Konsole, und die Seite **Updates** der Konsole startet Updates für all diese Installationen. Alle beziehen ihre Releases von neodeskapp/neodesk auf GitHub. Jedes Release bringt seine Installer und Compose-Dateien mit, und ein Update nimmt den neuen Installer aus dem Release, das es installiert.
 
 ## Die Releases bisher {#releases-so-far}
 
@@ -210,6 +210,12 @@ Seit 3.6.0-rc.5 ist das Daten-Volume im Container unter `/opt/neodesk/data` eing
 
 `NEODESK_IMAGE_TAG` in `.env` entscheidet, welches Image du bekommst, `latest`, solange du keinen Tag setzt. Ist dort eine Version festgelegt, holt `docker compose pull` nichts Neueres. Ändere dann zuerst den Tag, oder gib dem Skript `--tag latest` mit.
 
+### Browser-Updates auf systemd-Hosts {#browser-updates-on-systemd-hosts}
+
+Docker-Compose-Installationen, die mit `install.sh` oder `neodesk-docker.sh` auf einem Linux-Host mit systemd eingerichtet wurden, unterstützen Ein-Klick-Updates und **Zurück** ("Go back") direkt über die Seite **Updates** der Web-Konsole. Der Container bindet einen Updater-Ordner vom Host ein (`${NEODESK_UPDATER_DIR:-./updater}:/app/data/host-updater`) und mountet kein `/var/run/docker.sock`. Wenn du ein Update oder **Zurück** im Browser startest, schreibt der Container die Anfrage in diesen Ordner, und die systemd-Path-Unit `neodesk-docker-update.path` startet `neodesk-docker-update.service` auf dem Host. Der Dienst sichert die Daten, zieht das neue Image, erstellt den Container neu und rollt automatisch zurück, falls der neue Container nicht gesund wird.
+
+Eigene Compose-Setups, Synology-NAS-Installationen und Kubernetes-Cluster nutzen den Host-systemd-Updater nicht und aktualisieren weiter über Host-Befehle (`docker compose pull` und `docker compose up -d` oder Helm und Manifeste unter Kubernetes).
+
 ### Aus dem Repository gebaut {#built-from-the-repository}
 
 Ein mit `install/docker-compose.single.yml` gebautes Image wird nicht gezogen. Hol den aktuellen Stand des Repositorys und baue im geklonten Ordner neu:
@@ -269,9 +275,20 @@ Es läuft wie das Update unter Linux ab: ein Backup nach `C:\NeoDesk-Backups`, d
 
 Eine Installation von einem älteren Skript hat den Server über NSSM oder als geplante Aufgabe betrieben. Dieses Update macht daraus den Windows-Dienst `NeoDeskServer`, behält ihre Einstellungen und entfernt die Aufgabe. Die Seite **Updates** der Konsole ersetzt nur das Binary, eine solche Installation bleibt also, wie sie ist, bis das Update des Skripts einmal gelaufen ist.
 
+## VM-Image {#vm-image}
+
+Öffne **Server**, **Updates** in der Web-Konsole, um das VM-Image mit einem Klick zu aktualisieren. Das Update bringt NeoDesk zusammen mit den Basis-Systempaketen der VM auf den neuesten Stand, ohne Shell-Zugriff auf den Host.
+
+- **Prüfungen und automatisches Backup.** Bevor etwas geändert wird, prüft die VM, ob genug freier Speicherplatz vorhanden ist, verifiziert die signierte `SHA256SUMS` des Releases und erstellt automatisch ein Backup.
+- **Automatisches Rollback und Zurück.** Kommt der aktualisierte Server nach dem Neustart nicht gesund hoch, rollt die VM automatisch auf die vorherige Version zurück. Willst du ein abgeschlossenes Update von Hand rückgängig machen, klicke auf der Seite **Updates** auf **Zurück** ("Go back").
+- **Offline-Update-Pakete.** In Netzwerken ohne direkten Zugriff auf GitHub lädst du auf derselben Seite ein signiertes Offline-Update-Paket (`.tar`) hoch. Die VM prüft die Signatur des Pakets vor der Installation.
+- **Geplante Betriebssystem-Sicherheitsupdates.** Richte unter **Server**, **Updates** ein wiederkehrendes Wartungsfenster ein, damit unbeaufsichtigte Debian-Sicherheitsupdates automatisch zu den von dir gewählten Zeiten installiert werden.
+
+Siehe [VM-Image](/docs/getting-started/vm-image) für den ersten Import und den Betrieb der VM.
+
 ## Die Seite „Updates“ in der Konsole {#the-updates-page-in-the-console}
 
-**Einstellungen**, **Sicherung und Updates**, **Updates** fragt GitHub nach einem neueren Release und kann es installieren.
+**Einstellungen**, **Sicherung und Updates**, **Updates** (und **Server**, **Updates** auf dem VM-Image) fragt GitHub nach einem neueren Release und kann es installieren.
 
 ![Die Seite Updates mit Jetzt prüfen, dem Update-Kanal und der installierten Version](shot:updates)
 
@@ -279,6 +296,7 @@ Was die Seite tut:
 
 - **Jetzt prüfen** sucht das neueste Release des Update-Kanals in neodeskapp/neodesk oder in dem Repository, das `UPDATE_GITHUB_OWNER` und `UPDATE_GITHUB_REPO` nennen. Die Seitenspalte zeigt den Kanal und das Repository, das die Seite fragt.
 - **Install Update** lädt bei einer Installation unter Linux oder Windows das Binary dieses Releases für diesen Rechner in den Datenordner und prüft seine Größe, seinen SHA-256-Hash und die Release-Signatur. Dann startet es das Binary, um seine Version und seinen Commit mit dem Release zu vergleichen. Ist **Vor dem Update eine Sicherung erstellen** angehakt, speichert es das laufende Binary und ein vollständiges Backup der Daten. Danach setzt es das neue Binary ein und behält das alte als `neodesk-server.prev`, und der Dienst startet das neue. Wird das neue Binary innerhalb von drei Starts nicht bereit, legt der vierte Start das alte zurück, und die Seite zeigt das gescheiterte Update.
+- **Ein-Klick-Updates und Zurück auf dem VM-Image und auf systemd-Docker-Hosts.** Auf dem VM-Image aktualisiert die Seite NeoDesk und Basis-Systempakete, prüft den Speicherplatz, sichert automatisch, nimmt Offline-Pakete (`.tar`) an und plant Betriebssystem-Sicherheitsupdates. Bei Docker-Compose-Installationen über `install.sh` oder `neodesk-docker.sh` auf einem systemd-Linux-Host übergibt sie Update- und **Zurück**-Anfragen über `${NEODESK_UPDATER_DIR:-./updater}:/app/data/host-updater` an `neodesk-docker-update.path` und `neodesk-docker-update.service` auf dem Host, ohne `/var/run/docker.sock` im Container.
 - **Update-Kanal** wählt **Stabil** oder **Entwicklung**. Die Wahl wird als `UPDATE_GITHUB_BRANCH` in der env-Datei gespeichert.
 - **Vor Updates** unter **Einstellungen**, **Sicherung und Updates**, **Sicherungen** listet die Backups auf, die jede Installation angelegt hat, mit **Diese Dateien wiederherstellen**, um das jeweilige Binary zurückzulegen (siehe [Sicherungen vor Updates](/docs/operations/backup#backups-before-updates)). **Update-Sicherungen behalten** auf derselben Seite legt fest, wie viele es behält.
 
@@ -286,7 +304,7 @@ Release-Signaturen: Der Release-Schlüssel ist in den Server eingebaut. Ein Rele
 
 Was die Seite nicht kann:
 
-- Eine Docker-Installation aktualisieren. Unter Docker schaltet sie **Install Update** aus und zeigt `docker compose pull` und `docker compose up -d` mit dem Namen des Images, zum Beispiel `ghcr.io/neodeskapp/neodesk:latest`. Führe diese Befehle auf dem Host aus, wie oben gezeigt. Ein aus dem Repository gebautes Image zeigt dieselben Befehle, aber sie aktualisieren es nicht: Baue es stattdessen neu.
+- Eine eigene Docker-Compose-, Synology-NAS- oder Kubernetes-Installation aktualisieren. Ohne den Host-systemd-Updater (`neodesk-docker-update.path`) schaltet sie **Install Update** aus und zeigt `docker compose pull` und `docker compose up -d` mit dem Namen des Images, zum Beispiel `ghcr.io/neodeskapp/neodesk:latest`. Führe diese Befehle auf dem Host aus, wie oben gezeigt. Ein aus dem Repository gebautes Image zeigt dieselben Befehle, aber sie aktualisieren es nicht: Baue es stattdessen neu.
 - Ein Update für ein Binary anbieten, das ohne seinen Commit gebaut wurde. Die Prüfung meldet dann, dass der Commit unbekannt ist.
 - Ein Release installieren, das älter ist als die laufende Version.
 - Den Dienst oder die Installer-Skripte neu schreiben. Nur das Binary wird ersetzt. Beim ersten Start ergänzt das neue Binary die env-Datei um die Einstellungen, die in diesem Release neu sind, wie es auch das Update des Installers tut. Sagen die Release Notes, dass sich der Dienst geändert hat, führe zusätzlich das Update des Installers aus.
@@ -344,7 +362,7 @@ Stop-Service NeoDeskServer
 Start-Service NeoDeskServer
 ```
 
-Unter Docker legst du in `.env` die Version fest, die vorher lief. Setze sie für `<previous-version>` ein und erstelle den Container danach neu:
+Unter Docker bieten Skript-Installationen auf systemd-Linux-Hosts **Zurück** ("Go back") direkt auf der Seite **Updates** der Konsole an. Bei eigenen Compose-Installationen legst du in `.env` die Version fest, die vorher lief. Setze sie für `<previous-version>` ein und erstelle den Container danach neu:
 
 ```ini
 NEODESK_IMAGE_TAG=<previous-version>
@@ -353,6 +371,8 @@ NEODESK_IMAGE_TAG=<previous-version>
 ```bash
 docker compose up -d
 ```
+
+Auf dem VM-Image rollen fehlgeschlagene Updates automatisch zurück; um ein abgeschlossenes Update von Hand rückgängig zu machen, klicke unter **Server**, **Updates** auf **Zurück** ("Go back").
 
 Bei einem aus dem Repository gebauten Image checkst du den Commit aus, der vorher lief, und baust neu. Check vor dem nächsten Update wieder deinen Branch aus.
 

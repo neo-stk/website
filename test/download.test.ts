@@ -3,6 +3,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { pickRelease, fileOf, parseSums, compareTags, versionOf, toClientRelease } from '../src/client-release.ts';
+import { pickServerRelease, vmFormatOf, isVmPackagesFile, toServerVmRelease } from '../src/server-release.ts';
+import { downloadMain } from '../src/download.ts';
 import { detectSystem, recommendationOf, RECOMMENDATIONS } from '../src/detect.ts';
 import type { Seen } from '../src/detect.ts';
 
@@ -150,6 +152,94 @@ test('SHA256SUMS lines', () => {
 	const sums = parseSums('ef03b3f019ba579a7f3eff4a608c90ae3e6e00b46abbea737e5055b412ebe72a  neodesk-1.5.0-rc.7-windows-x86_64.exe\r\nnot a line\n');
 	assert.equal(sums.get('neodesk-1.5.0-rc.7-windows-x86_64.exe'), 'ef03b3f019ba579a7f3eff4a608c90ae3e6e00b46abbea737e5055b412ebe72a');
 	assert.equal(sums.size, 1);
+});
+
+/* ---------- Server VM image ---------- */
+
+test('server VM image asset names and order', () => {
+	assert.equal(vmFormatOf('neodesk-4.1.0-amd64.qcow2'), 'qcow2');
+	assert.equal(vmFormatOf('neodesk-4.1.0-amd64.ova'), 'ova');
+	assert.equal(vmFormatOf('neodesk-4.1.0-amd64.vhdx.zip'), 'vhdx.zip');
+	assert.equal(vmFormatOf('neodesk-4.1.0-amd64.raw.xz'), 'raw.xz');
+	assert.equal(vmFormatOf('neodesk-4.1.0-amd64.packages.txt'), null);
+	assert.equal(vmFormatOf('neodesk-server-linux-amd64'), null);
+	assert.equal(isVmPackagesFile('neodesk-4.1.0-amd64.packages.txt'), true);
+	assert.equal(isVmPackagesFile('SHA256SUMS'), false);
+});
+
+test('server release without VM assets returns null; with VM assets returns all formats, packages and sums', () => {
+	const asset = (name: string, size = 1_500_000_000, digest?: string) => ({ name, size, browser_download_url: `https://example.invalid/${name}`, digest });
+	const withoutVm = {
+		tag_name: 'v4.1.0',
+		draft: false,
+		prerelease: false,
+		published_at: '2026-12-19T00:00:00Z',
+		html_url: 'https://github.com/neodeskapp/neodesk/releases/tag/v4.1.0',
+		assets: [asset('neodesk-server-linux-amd64', 42_000_000), asset('SHA256SUMS', 512)]
+	};
+	assert.equal(pickServerRelease([withoutVm])?.tag_name, 'v4.1.0');
+	assert.equal(toServerVmRelease(withoutVm, new Map(), []), null);
+
+	const hash = 'b'.repeat(64);
+	const withVm = {
+		...withoutVm,
+		assets: [
+			asset('neodesk-4.1.0-amd64.raw.xz', 610_000_000),
+			asset('neodesk-4.1.0-amd64.qcow2', 780_000_000, `sha256:${hash}`),
+			asset('neodesk-4.1.0-amd64.vhdx.zip', 720_000_000),
+			asset('neodesk-4.1.0-amd64.ova', 690_000_000),
+			asset('neodesk-4.1.0-amd64.packages.txt', 18_400),
+			asset('SHA256SUMS', 1024),
+			asset('SHA256SUMS.sig', 128)
+		]
+	};
+	const problems: string[] = [];
+	const vm = toServerVmRelease(withVm, new Map([['neodesk-4.1.0-amd64.qcow2', hash], ['neodesk-4.1.0-amd64.ova', 'c'.repeat(64)]]), problems);
+	assert.deepEqual(problems, []);
+	assert.ok(vm);
+	assert.deepEqual(vm.files.map((f) => f.format), ['qcow2', 'ova', 'vhdx.zip', 'raw.xz']);
+	assert.equal(vm.files[0].sha256, hash);
+	assert.equal(vm.files[1].sha256, 'c'.repeat(64));
+	assert.equal(vm.packages?.name, 'neodesk-4.1.0-amd64.packages.txt');
+	assert.equal(vm.sums, 'https://example.invalid/SHA256SUMS');
+	assert.equal(vm.sumsSig, 'https://example.invalid/SHA256SUMS.sig');
+
+	const mismatch: string[] = [];
+	toServerVmRelease(withVm, new Map([['neodesk-4.1.0-amd64.qcow2', 'd'.repeat(64)]]), mismatch);
+	assert.equal(mismatch.length, 1);
+
+	const links = {
+		docs: (p: string) => p,
+		server: '/#server',
+		discord: '',
+		discussions: '',
+		releases: 'https://github.com/neodeskapp/neodesk-client/releases',
+		serverReleases: 'https://github.com/neodeskapp/neodesk/releases',
+		abuse: '/abuse/'
+	};
+	const enFallback = downloadMain('en', { main: null, preview: null }, links, null);
+	assert.match(enFallback, /id="vm-image"/);
+	assert.match(enFallback, /\/docs\/getting-started\/vm-image/);
+	assert.match(enFallback, /https:\/\/github\.com\/neodeskapp\/neodesk\/releases/);
+	assert.doesNotMatch(enFallback, /id="vm-formats"/);
+
+	const deFallback = downloadMain('de', { main: null, preview: null }, links, null);
+	assert.match(deFallback, /Server-VM-Image/);
+	assert.match(deFallback, /Anleitung zum VM-Image/);
+
+	const enLive = downloadMain('en', { main: null, preview: null }, links, vm);
+	assert.match(enLive, /id="vm-formats"/);
+	assert.match(enLive, /neodesk-4\.1\.0-amd64\.qcow2/);
+	assert.match(enLive, /neodesk-4\.1\.0-amd64\.ova/);
+	assert.match(enLive, /neodesk-4\.1\.0-amd64\.vhdx\.zip/);
+	assert.match(enLive, /neodesk-4\.1\.0-amd64\.raw\.xz/);
+	assert.match(enLive, /neodesk-4\.1\.0-amd64\.packages\.txt/);
+	assert.match(enLive, /SHA256SUMS\.sig/);
+	assert.match(enLive, /\/docs\/getting-started\/vm-image#check-the-download/);
+
+	const deLive = downloadMain('de', { main: null, preview: null }, links, vm);
+	assert.match(deLive, /Paketliste/);
+	assert.match(deLive, /So prüfst du die Signatur/);
 });
 
 /* ---------- which file ---------- */

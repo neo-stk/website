@@ -1,13 +1,13 @@
 ---
 title: Updating
-description: Update a Docker, Linux or Windows install, choose the release channel, use the console's Updates page, check the version and roll back.
+description: Update Docker, Linux, Windows or VM image installs, choose a release channel, use the Updates page, check the version and roll back.
 order: 5
 related: /docs/operations/backup, /docs/operations/troubleshooting
-howto: before-you-update, docker, linux, windows, check-the-version
+howto: before-you-update, docker, linux, windows, vm-image, check-the-version
 icon: update
 ---
 
-How you update depends on how you installed. A Docker install pulls a newer image. The Linux and Windows installers replace the server binary and keep your data and settings, and the console's **Updates** page can replace the binary too. All of them take their releases from neodeskapp/neodesk on GitHub. Each release carries its installers and compose files, and an update takes the new installer from the release it installs.
+How you update depends on how you installed. A Docker install pulls a newer image, and installs set up with `install.sh` or `neodesk-docker.sh` on a systemd Linux host can update and use **Go back** from the browser. The Linux and Windows installers replace the server binary and keep your data and settings, the VM image updates NeoDesk and its base OS packages in one click from the console, and the console's **Updates** page can run updates on all of those installs. All of them take their releases from neodeskapp/neodesk on GitHub. Each release carries its installers and compose files, and an update takes the new installer from the release it installs.
 
 ## Releases so far
 
@@ -205,6 +205,12 @@ Since 3.6.0-rc.5 the data volume is mounted at `/opt/neodesk/data` in the contai
 
 `NEODESK_IMAGE_TAG` in `.env` decides which image you get, `latest` unless you set one. With a version pinned there, `docker compose pull` gets nothing newer: change the tag first, or give the script `--tag latest`.
 
+### Browser updates on systemd hosts
+
+Docker Compose installs set up with `install.sh` or `neodesk-docker.sh` on a systemd Linux host support one-click updates and **Go back** directly from the web console's **Updates** page. The container mounts a host updater folder (`${NEODESK_UPDATER_DIR:-./updater}:/app/data/host-updater`) and does not mount `/var/run/docker.sock`. When you trigger an update or **Go back** in the browser, the container writes the request to that folder, and the host systemd path unit `neodesk-docker-update.path` starts `neodesk-docker-update.service` on the host to back up the data, pull the image, recreate the container and roll back automatically if the new container does not become healthy.
+
+Custom Compose setups, Synology NAS installs and Kubernetes clusters do not use the host systemd updater and keep updating with host commands (`docker compose pull` and `docker compose up -d`, or Helm and manifests on Kubernetes).
+
 ### Built from the repository
 
 An image built with `install/docker-compose.single.yml` is not pulled. Pull the repository and build again in the folder you cloned:
@@ -264,9 +270,20 @@ It works like the Linux update: a backup to `C:\NeoDesk-Backups`, the new binary
 
 An install made by an older script ran the server through NSSM or as a scheduled task. This update makes it the Windows service `NeoDeskServer`, keeping its settings, and removes the task. The console's **Updates** page replaces only the binary, so such an install stays as it was until the script's update has run once.
 
+## VM image
+
+Open **Server**, **Updates** in the web console to update the VM image in one click. The update refreshes NeoDesk together with the VM's base OS packages, without needing shell access to the host.
+
+- **Checks and automatic backup.** Before changing anything, the VM checks that enough free disk space is available, verifies the release's signed `SHA256SUMS` and creates an automatic backup.
+- **Automatic rollback and Go back.** If the updated server does not become healthy after restarting, the VM automatically rolls back to the previous version. To revert a completed update manually, click **Go back** on the **Updates** page.
+- **Offline update bundles.** On networks without direct access to GitHub, upload a signed offline update bundle (`.tar`) on the same page. The VM checks the bundle's signature before installing it.
+- **Scheduled OS security updates.** Configure a recurring maintenance window on **Server**, **Updates** so unattended Debian security patches install automatically at the times you choose.
+
+See [VM image](/docs/getting-started/vm-image) for first-time import and VM operations.
+
 ## The Updates page in the console
 
-**Settings**, **Backup and updates**, **Updates** checks GitHub for a newer release and can install it.
+**Settings**, **Backup and updates**, **Updates** (and **Server**, **Updates** on the VM image) checks GitHub for a newer release and can install it.
 
 ![The Updates page with Check for updates, the update channel and the installed version](shot:updates)
 
@@ -274,6 +291,7 @@ What it does:
 
 - **Check for updates** looks up the newest release of the update channel in neodeskapp/neodesk, or in the repository that `UPDATE_GITHUB_OWNER` and `UPDATE_GITHUB_REPO` name. The side column shows the channel and the repository it asks.
 - **Install**, on a Linux or Windows install, downloads that release's binary for this machine into the data folder and checks its size, its SHA-256 and the release signature. It runs the binary to compare its version and commit with the release. With **Create backup before updating** ticked, it saves the running binary and a full backup of the data. Then it puts the new binary in place, keeps the old one as `neodesk-server.prev`, and the service starts the new one. If the new binary does not get ready within three starts, the fourth start puts the old one back and the page shows the failed update.
+- **One-click updates and Go back on the VM image and systemd Docker hosts.** On the VM image, the page updates NeoDesk and base OS packages, runs disk-space checks and automatic backups, supports offline `.tar` bundles and schedules OS security updates. On Docker Compose installs created with `install.sh` or `neodesk-docker.sh` on a systemd Linux host, it hands update and **Go back** requests through `${NEODESK_UPDATER_DIR:-./updater}:/app/data/host-updater` to the host systemd units `neodesk-docker-update.path` and `neodesk-docker-update.service`, with no `/var/run/docker.sock` inside the container.
 - **Update channel** picks **Stable** or **Development**. The choice is saved as `UPDATE_GITHUB_BRANCH` in the env file.
 - **Before updates**, under **Settings**, **Backup and updates**, **Backups**, lists the backups each install made, with **Restore these files** to put that binary back (see [Backups before updates](/docs/operations/backup#backups-before-updates)). **Keep update backups** on the same page sets how many it keeps.
 
@@ -281,7 +299,7 @@ Release signatures: the release key is built into the server. A release without 
 
 What it cannot do:
 
-- Update a Docker install. In Docker it turns **Install** off and shows `docker compose pull` and `docker compose up -d` with the image name, for example `ghcr.io/neodeskapp/neodesk:latest`; run them on the host as shown above. An image built from the repository shows the same commands, but they don't update it: build again instead.
+- Update a custom Docker Compose, Synology NAS or Kubernetes install. Without the host systemd updater (`neodesk-docker-update.path`), it turns **Install** off and shows `docker compose pull` and `docker compose up -d` with the image name, for example `ghcr.io/neodeskapp/neodesk:latest`; run them on the host as shown above. An image built from the repository shows the same commands, but they don't update it: build again instead.
 - Offer an update for a binary built without its commit. The check then says that the commit is unknown.
 - Install a release older than the running version.
 - Rewrite the service or the installer scripts. Only the binary is replaced. At its first start the new binary adds the settings that are new in this release to the env file, as the installer's update does. When a release's notes say that the service changed, run the installer's update as well.
@@ -339,7 +357,7 @@ Stop-Service NeoDeskServer
 Start-Service NeoDeskServer
 ```
 
-In Docker, pin the version you ran before in `.env`, in place of `<previous-version>`, and recreate the container:
+In Docker, script installs on systemd Linux hosts offer **Go back** directly on the console's **Updates** page. On custom Compose installs, pin the version you ran before in `.env`, in place of `<previous-version>`, and recreate the container:
 
 ```ini
 NEODESK_IMAGE_TAG=<previous-version>
@@ -348,6 +366,8 @@ NEODESK_IMAGE_TAG=<previous-version>
 ```bash
 docker compose up -d
 ```
+
+On the VM image, failed updates roll back automatically; to revert a completed update manually, click **Go back** under **Server**, **Updates**.
 
 For an image built from the repository, check out the commit you ran before and build again, and check out your branch again before the next update.
 

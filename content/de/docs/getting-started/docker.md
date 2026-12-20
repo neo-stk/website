@@ -64,6 +64,11 @@ Was das Skript macht:
   IPv6-Besuchern sieht. Mit einer älteren Engine, oder wo Docker kein
   IPv6-Netzwerk anlegen kann, bleibt das Netzwerk bei IPv4, und das Skript sagt,
   warum. Siehe [IPv6](#ipv6).
+- Auf Linux-Hosts mit systemd richtet es `neodesk-docker-update.path` und
+  `neodesk-docker-update.service` ein und bindet
+  `${NEODESK_UPDATER_DIR:-./updater}:/app/data/host-updater` in den Container
+  ein, damit Ein-Klick-Updates und **Zurück** ("Go back") im Browser
+  funktionieren, ohne `/var/run/docker.sock` in den Container zu mounten.
 - Es lädt das Image, startet den Container und wartet bis zu drei Minuten,
   bis API und Konsole antworten.
 - Es gibt die Adresse der Konsole aus, das Admin-Passwort, die vier Werte für
@@ -240,6 +245,7 @@ docker compose up -d
 | `NEODESK_CONSOLE_HTTPS_PORT` | Der Host-Port für HTTPS der Konsole, standardmäßig 5443. Die Installation prüft, ob er frei ist, auch solange HTTPS ausgeschaltet ist. |
 | `NEODESK_CONSOLE_BIND` | Die Host-Adresse, auf der die Konsole veröffentlicht wird, zum Beispiel `127.0.0.1` (oder `[::1]` für IPv6) hinter einem Reverse Proxy auf demselben Rechner. Ohne sie antwortet die Konsole auf jeder IPv4- und IPv6-Adresse. |
 | `NEODESK_IPV6` | `true` gibt dem Netzwerk der Container IPv6, damit das Aktivitätsprotokoll und die Anmeldesperren die eigene Adresse von IPv6-Besuchern sehen statt des Gateways des Netzwerks, etwa `172.18.0.1`. Braucht Docker Engine 27 oder neuer. Das Installationsskript setzt sie für eine neue Installation; ohne sie ist das Netzwerk nur IPv4. Nach einer Änderung führst du `docker compose down` vor `docker compose up -d` aus, siehe [IPv6](#ipv6). |
+| `NEODESK_UPDATER_DIR` | Ordner auf dem Host, der für Browser-Updates auf systemd-Linux-Hosts unter `/app/data/host-updater` eingebunden wird (standardmäßig `./updater`). |
 | `ADMIN_PASSWORD` | Das Passwort des Admins beim ersten Start. |
 | `TRUST_PROXY` | `1`, wenn die Konsole hinter genau einem Reverse Proxy steht. |
 
@@ -594,13 +600,25 @@ bestehende Installation um. Wie du das von Hand machst, steht unter
 
 ## Aktualisieren {#updating}
 
+Installationen, die mit `install.sh` oder `neodesk-docker.sh` auf einem
+Linux-Host mit systemd eingerichtet wurden, kannst du mit einem Klick über die
+Seite **Updates** der Web-Konsole aktualisieren und dort auch **Zurück**
+("Go back") nutzen. Der Container schreibt Update-Anfragen in den
+eingebundenen Ordner `${NEODESK_UPDATER_DIR:-./updater}:/app/data/host-updater`,
+und die systemd-Units `neodesk-docker-update.path` und
+`neodesk-docker-update.service` auf dem Host führen das Update aus, ohne
+`/var/run/docker.sock` im Container freizugeben.
+
+Eigene Compose-Setups, Synology-NAS-Installationen und Kubernetes-Cluster
+aktualisierst du weiter über Befehle auf dem Host. Auf einem Compose-Host:
+
 ```bash
 docker compose pull
 docker compose up -d
 ```
 
 Das lädt das neueste Image deines Tags und erstellt den Container neu; die
-Volumes bleiben. Führst du das Skript noch einmal aus, macht es dasselbe, mit
+Volumes bleiben. `neodesk-docker.sh update` auf dem Host macht dasselbe mit
 einem Backup vorher. [Aktualisieren](/docs/operations/updating) hat die
 Details.
 
