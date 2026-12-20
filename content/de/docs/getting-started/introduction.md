@@ -38,7 +38,7 @@ Datei für deinen Computer und nennt jede Datei mit ihrer Prüfsumme.
 
 ## Woraus es besteht {#what-it-is-made-of}
 
-Ein einziges Programm, `neodesk-server`, erledigt alles. Alle drei
+Ein einziges Programm, `neodesk-server`, erledigt alles. Alle vier
 Installationswege starten es im selben Modus, in dem ein Prozess Folgendes
 betreibt:
 
@@ -53,7 +53,8 @@ Jeder Teil lauscht auf seinem eigenen Port. ID-Server und Relay nutzen 21115
 bis 21117, dazu 21118 und 21119 für Clients, die sich über WebSocket
 verbinden. Die API für Clients nutzt 21121. Die Konsole nutzt 3375; die
 Installer für Linux und Windows geben ihr HTTPS auf 5443, und 3375 leitet
-Browser dorthin weiter. Die eigene API des Servers lauscht auf 21114, das auch
+Browser dorthin weiter, während das VM-Image die Konsole ausschließlich über
+HTTPS ausliefert. Die eigene API des Servers lauscht auf 21114, das auch
 RustDesk-Clients antwortet, die den API-Server leer lassen; unter Linux und
 Windows bekommen andere Hosts dort nur die Client-API, die ganze API antwortet
 diesem Rechner und den Adressen in `API_ALLOW_FROM`. CDAP-Geräte-Agents
@@ -99,18 +100,20 @@ NeoDesk steht unter der [AGPL-3.0](/docs/project/license).
 
 ## Was du brauchst {#what-you-need}
 
-Es gibt drei Wege, NeoDesk zu installieren. Jeder installiert denselben Server.
+Es gibt vier Wege, NeoDesk zu installieren. Jeder installiert denselben Server.
 
 | Weg | Was der Rechner braucht |
 |-----|-------------------------|
 | [Docker](/docs/getting-started/docker) | Docker mit Compose 2.24 oder neuer und Zugriff auf `ghcr.io`, wo das Image veröffentlicht ist. Das Installationsskript installiert Docker, wenn es fehlt. |
+| [VM-Image](/docs/getting-started/vm-image) | Ein Hypervisor (Proxmox VE, VMware, Hyper-V, VirtualBox oder KVM/libvirt) mit 2 CPUs, 4 GB Arbeitsspeicher und 32 GB dünn bereitgestellter Festplatte. Fertig zum Importieren auf Debian 13 und über die Web-Konsole verwaltet. |
 | [Linux](/docs/getting-started/linux) | Root-Zugriff, systemd und apt-get, dnf, yum oder pacman. Einen 64-Bit-x86-, arm64- oder armv7-Prozessor und Zugriff auf github.com, wo die Releases liegen. |
 | [Windows](/docs/getting-started/windows) | 64-Bit-Windows, PowerShell als Administrator und Zugriff auf github.com. Der Server läuft als Windows-Dienst `NeoDeskServer`. Die Unterstützung für Windows ist experimentell. |
 
 Keiner davon braucht Go oder Node.js auf dem Rechner: Docker startet das
-veröffentlichte Image, und die Skripte für Linux und Windows laden ein Release
-herunter. Nur wer mit dem Linux- oder Windows-Skript aus dem Repository baut,
-braucht sie; wie das geht, steht auf den Installationsseiten.
+veröffentlichte Image, das VM-Image bringt den Server vorinstalliert mit, und
+die Skripte für Linux und Windows laden ein Release herunter. Nur wer mit dem
+Linux- oder Windows-Skript aus dem Repository baut, braucht sie; wie das geht,
+steht auf den Installationsseiten.
 
 ### Welcher Weg passt {#which-one-to-pick}
 
@@ -120,6 +123,10 @@ braucht sie; wie das geht, steht auf den Installationsseiten.
   Die Konsole spricht auf Port 3375 einfaches HTTP. Mit `--domain` richtet das
   Skript HTTPS mit einem Zertifikat von Let's Encrypt ein. Auf einem
   Synology-NAS folgst du [Docker auf einem Synology-NAS](/docs/getting-started/docker/synology).
+- **VM-Image**, wenn du einen Hypervisor wie Proxmox VE, VMware, Hyper-V oder
+  VirtualBox betreibst und eine fertige Appliance möchtest. Du importierst das
+  Image, öffnest die HTTPS-Adresse von der VM-Konsole und verwaltest Updates,
+  Betriebssystem-Sicherheitsupdates, Backups und SSH über die Web-Konsole.
 - **Linux**, auf einem Linux-Server oder einer VM, auf der du kein Docker
   willst. Der Server läuft als systemd-Dienst. Die Konsole bekommt HTTPS auf
   Port 5443 mit einem selbstsignierten Zertifikat, vor dem der Browser warnt,
@@ -129,7 +136,7 @@ braucht sie; wie das geht, steht auf den Installationsseiten.
   aber die Unterstützung für Windows ist experimentell: Das Skript sagt das beim
   Start, und Linux ist die Hauptplattform.
 
-Alle drei installieren denselben Server mit derselben Konsole. Remote Desktop im
+Alle vier installieren denselben Server mit derselben Konsole. Remote Desktop im
 Browser zeigt jedes Gerät nur über HTTPS, siehe
 [Remote Desktop im Browser](/docs/console/remote-in-browser#https-for-every-device).
 
@@ -140,7 +147,8 @@ erreichen, etwa eine öffentliche IP-Adresse oder einen Domainnamen.
 
 ## Wie es weitergeht {#where-to-go-next}
 
-1. Installiere NeoDesk mit [Docker](/docs/getting-started/docker), unter
+1. Installiere NeoDesk mit [Docker](/docs/getting-started/docker), als
+   [VM-Image](/docs/getting-started/vm-image), unter
    [Linux](/docs/getting-started/linux) oder unter
    [Windows](/docs/getting-started/windows).
 2. [Melde dich zum ersten Mal an](/docs/getting-started/first-sign-in), ändere

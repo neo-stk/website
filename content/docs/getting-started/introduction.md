@@ -35,7 +35,7 @@ file of NeoDesk Desktop for your computer and lists every file with its checksum
 
 ## What it is made of
 
-One program, `neodesk-server`, does all of it. All three install methods start
+One program, `neodesk-server`, does all of it. All four install methods start
 it in the same mode, where one process runs:
 
 - the ID server, which does hbbs's job: clients register here and find each other
@@ -47,7 +47,8 @@ it in the same mode, where one process runs:
 Each part listens on its own port. The ID server and the relay use 21115 to
 21117, and 21118 and 21119 for clients that connect over WebSocket. The API for
 clients uses 21121. The console uses 3375; the Linux and Windows installers
-give it HTTPS on 5443, and 3375 sends browsers there. The server's own API
+give it HTTPS on 5443, and 3375 sends browsers there, while the VM image serves
+the console over HTTPS only. The server's own API
 listens on 21114, which also answers RustDesk clients that leave the API server
 empty; on Linux and Windows other hosts get only the client API there, and the
 whole API answers this machine and the addresses in `API_ALLOW_FROM`. CDAP
@@ -87,18 +88,19 @@ and is licensed under the [AGPL-3.0](/docs/project/license).
 
 ## What you need
 
-There are three ways to install it. Each installs the same server.
+There are four ways to install it. Each installs the same server.
 
 | Method | What the machine needs |
 |--------|------------------------|
 | [Docker](/docs/getting-started/docker) | Docker with Compose 2.24 or newer, and access to `ghcr.io`, where the image is published. The install script installs Docker when it is missing. |
+| [VM image](/docs/getting-started/vm-image) | A hypervisor (Proxmox VE, VMware, Hyper-V, VirtualBox or KVM/libvirt) with 2 CPUs, 4 GB memory and a 32 GB thin disk. Ready to import on Debian 13 and managed from the web console. |
 | [Linux](/docs/getting-started/linux) | Root access, systemd, and apt-get, dnf, yum or pacman. A 64-bit x86, arm64 or armv7 processor, and access to github.com, where the releases are. |
 | [Windows](/docs/getting-started/windows) | 64-bit Windows, PowerShell run as Administrator, and access to github.com. The server runs as the Windows service `NeoDeskServer`. Windows support is experimental. |
 
 None of them needs Go or Node.js on the machine: Docker runs the published
-image, and the Linux and Windows scripts download a release. Only a build from
-the repository with the Linux or Windows script needs them; the install pages
-say how.
+image, the VM image brings the server preinstalled, and the Linux and Windows
+scripts download a release. Only a build from the repository with the Linux or
+Windows script needs them; the install pages say how.
 
 ### Which one to pick {#which-one-to-pick}
 
@@ -108,6 +110,10 @@ say how.
   The console speaks plain HTTP on port 3375. Give `--domain` and the script
   adds HTTPS with a Let's Encrypt certificate. On a Synology NAS, follow
   [Docker on a Synology NAS](/docs/getting-started/docker/synology).
+- **VM image**, when you run a hypervisor such as Proxmox VE, VMware, Hyper-V
+  or VirtualBox and want a ready appliance. Import the image, open the HTTPS
+  address shown on the VM console and manage updates, OS security patches,
+  backups and SSH from the web console.
 - **Linux**, on a Linux server or VM where you don't want Docker. The server
   runs as a systemd service. The console gets HTTPS on port 5443 with a
   self-signed certificate, which the browser warns about until you replace it.
@@ -116,7 +122,7 @@ say how.
   experimental: the script says so when it starts, and Linux is the main
   platform.
 
-All three install the same server with the same console. Remote desktop in the
+All four install the same server with the same console. Remote desktop in the
 browser shows every device only over HTTPS, see
 [Remote desktop in the browser](/docs/console/remote-in-browser#https-for-every-device).
 
@@ -127,8 +133,10 @@ there, such as a public IP address or a domain name.
 
 ## Where to go next
 
-1. Install NeoDesk with [Docker](/docs/getting-started/docker), on
-   [Linux](/docs/getting-started/linux) or on [Windows](/docs/getting-started/windows).
+1. Install NeoDesk with [Docker](/docs/getting-started/docker), as a
+   [VM image](/docs/getting-started/vm-image), on
+   [Linux](/docs/getting-started/linux) or on
+   [Windows](/docs/getting-started/windows).
 2. [Sign in for the first time](/docs/getting-started/first-sign-in), change the
    admin password and set the address clients use.
 3. Add your computers: with NeoDesk Desktop through

@@ -11,6 +11,7 @@
 // download opens a window with the steps that follow; where the browser has no
 // <dialog>, the steps stay under the button.
 import type { ClientFile, ClientOffer, ClientRelease, ClientOs, ClientArch, FileKind } from './client-release.ts';
+import type { ServerVmRelease, VmFormat } from './server-release.ts';
 
 type Kinds = Record<FileKind | 'linuxPortable' | 'macPortable', { title: string; text: string }>;
 import { detectSystem, recommendationOf, RECOMMENDATIONS } from './detect.ts';
@@ -94,6 +95,21 @@ export interface DownloadStrings {
 	headlessHow: string;
 	/** What each of its files is: deb, rpm, linuxPortable (tar.gz) and portable (the Windows zip) */
 	headlessKinds: Pick<Kinds, 'deb' | 'rpm' | 'linuxPortable' | 'portable'>;
+	/** Server VM image section */
+	vmTitle: string;
+	vmLead: string;
+	/** HTML; {docs} is the VM image guide */
+	vmHow: string;
+	/** Fallback when the latest server release has no VM image assets; HTML with {docs} and {releases} */
+	vmPending: string;
+	vmFormatsTitle: string;
+	vmArch: string;
+	vmFormats: Record<VmFormat, { title: string; text: string }>;
+	vmPackages: { title: string; text: string; action: string };
+	/** HTML; {sums}, {sig} and {verify} */
+	vmCheck: string;
+	/** HTML; {sums} and {verify} */
+	vmCheckNoSig: string;
 
 	repoTitle: string;
 	repoText: string;
@@ -209,6 +225,21 @@ export const DOWNLOAD: Record<string, DownloadStrings> = {
 			linuxPortable: { title: 'Archive', text: 'For any other Linux with systemd: unpack it and run its install.sh as root.' },
 			portable: { title: 'Zip', text: 'For Windows Server 2019 and later, Server Core included: unpack it and run its install.ps1 as an administrator.' }
 		},
+		vmTitle: 'Server VM image',
+		vmLead: 'A ready-to-import virtual machine running NeoDesk on Debian 13, managed from the web console.',
+		vmHow: 'Requirements, hypervisor import steps and first start: <a href="{docs}">VM image</a>.',
+		vmPending: 'The current server release does not include VM image files yet. See the <a href="{docs}">VM image guide</a> for setup details and check <a href="{releases}" rel="noopener">server releases on GitHub</a> for new releases.',
+		vmFormatsTitle: 'Virtual machine',
+		vmArch: 'amd64',
+		vmFormats: {
+			qcow2: { title: 'Proxmox VE and KVM', text: 'QCOW2 disk image for Proxmox VE, KVM, libvirt and OpenStack.' },
+			ova: { title: 'VMware and VirtualBox', text: 'OVA appliance for VMware ESXi, VMware Workstation and VirtualBox.' },
+			'vhdx.zip': { title: 'Hyper-V', text: 'Generation 2 VHDX image inside a zip archive. Unpack the VHDX first.' },
+			'raw.xz': { title: 'Raw disk image', text: 'Compressed raw disk image for other hypervisors and clouds. Unpack with xz -d.' }
+		},
+		vmPackages: { title: 'Package list', text: 'Every Debian package installed in this image.', action: 'Text' },
+		vmCheck: 'Verify the download before importing: <a href="{sums}" rel="noopener">SHA256SUMS</a> and <a href="{sig}" rel="noopener">SHA256SUMS.sig</a>. <a href="{verify}">How to verify the signature</a>.',
+		vmCheckNoSig: 'Each file\'s SHA-256 is under its row and in <a href="{sums}" rel="noopener">SHA256SUMS</a>. <a href="{verify}">How to verify the download</a>.',
 		repoTitle: 'Package repository',
 		repoText: 'On Linux, the signed repository at pkg.neode.sk keeps NeoDesk up to date with your system\'s updates, for x64 and ARM64.',
 		repoTesting: 'Its stable suite stays empty until the client\'s first final release. Until then the commands below use the testing suite, which has the release candidates.',
@@ -327,6 +358,21 @@ export const DOWNLOAD: Record<string, DownloadStrings> = {
 			linuxPortable: { title: 'Archiv', text: 'Für jedes andere Linux mit systemd: entpacken und das install.sh darin als root ausführen.' },
 			portable: { title: 'Zip', text: 'Für Windows Server 2019 und neuer, auch Server Core: entpacken und das install.ps1 darin als Administrator ausführen.' }
 		},
+		vmTitle: 'Server-VM-Image',
+		vmLead: 'Eine fertige virtuelle Maschine mit NeoDesk auf Debian 13, verwaltet über die Web-Konsole.',
+		vmHow: 'Voraussetzungen, Import im Hypervisor und erster Start: <a href="{docs}">VM-Image</a>.',
+		vmPending: 'Das aktuelle Server-Release enthält noch keine VM-Image-Dateien. Die Einrichtung beschreibt die <a href="{docs}">Anleitung zum VM-Image</a>; neue Releases findest du unter <a href="{releases}" rel="noopener">Server-Releases auf GitHub</a>.',
+		vmFormatsTitle: 'Virtuelle Maschine',
+		vmArch: 'amd64',
+		vmFormats: {
+			qcow2: { title: 'Proxmox VE und KVM', text: 'QCOW2-Festplattenimage für Proxmox VE, KVM, libvirt und OpenStack.' },
+			ova: { title: 'VMware und VirtualBox', text: 'OVA-Appliance für VMware ESXi, VMware Workstation und VirtualBox.' },
+			'vhdx.zip': { title: 'Hyper-V', text: 'VHDX-Image für Generation 2 in einem Zip-Archiv. Entpacke die VHDX zuerst.' },
+			'raw.xz': { title: 'Rohes Festplattenimage', text: 'Komprimiertes rohes Image für andere Hypervisoren und Clouds. Mit xz -d entpacken.' }
+		},
+		vmPackages: { title: 'Paketliste', text: 'Alle Debian-Pakete, die in diesem Image installiert sind.', action: 'Text' },
+		vmCheck: 'Prüfe den Download vor dem Import: <a href="{sums}" rel="noopener">SHA256SUMS</a> und <a href="{sig}" rel="noopener">SHA256SUMS.sig</a>. <a href="{verify}">So prüfst du die Signatur</a>.',
+		vmCheckNoSig: 'Die SHA-256 jeder Datei steht unter ihrer Zeile und in <a href="{sums}" rel="noopener">SHA256SUMS</a>. <a href="{verify}">So prüfst du einen Download</a>.',
 		repoTitle: 'Paket-Repository',
 		repoText: 'Unter Linux hält das signierte Repository auf pkg.neode.sk NeoDesk mit den normalen Updates deines Systems aktuell, für x64 und ARM64.',
 		repoTesting: 'Seine Suite stable bleibt bis zum ersten finalen Release des Clients leer. Bis dahin nehmen die Befehle unten die Suite testing, die die Release Candidates hat.',
@@ -370,6 +416,8 @@ export interface DownloadLinks {
 	discussions: string;
 	/** The client's releases on GitHub, for when the build has no release to show */
 	releases: string;
+	/** The server's releases on GitHub, for the Server VM image section */
+	serverReleases?: string;
 	/** The abuse page, in the page's language */
 	abuse: string;
 }
@@ -472,7 +520,7 @@ win.addEventListener('click', function (e) { if (e.target === win) win.close(); 
 }
 
 /** The main content of the download page in one language. */
-export function downloadMain(code: string, offer: ClientOffer, links: DownloadLinks) {
+export function downloadMain(code: string, offer: ClientOffer, links: DownloadLinks, serverVm: ServerVmRelease | null = null) {
 	const d = DOWNLOAD[code] ?? DOWNLOAD.en;
 	const r = offer.main;
 	const archOf = (f: ClientFile) => (f.os === 'macos' ? d.macArch : d.arch)[f.arch];
@@ -619,7 +667,7 @@ ${(['deb', 'rpm', 'suse'] as const).map((fam) => `        <details class="dl-cmd
         <div>
           <h2 id="all-title">${esc(d.allTitle)}</h2>
           <p class="dl-lead">${esc(fill(d.allLead, { version: r.version }))}</p>
-          <nav class="dl-jump" aria-label="${esc(d.jump)}">${(['windows', 'macos', 'linux'] as const).map((os) => `<a href="#${os}">${esc(d.os[os])}</a>`).join('')}<a href="#repository">${esc(d.repoTitle)}</a>${check ? `<a href="#check">${esc(d.checkTitle)}</a>` : ''}${r.headless?.length ? `<a href="#headless">${esc(d.headlessTitle)}</a>` : ''}<a href="#companion">${esc(d.companionTitle)}</a></nav>
+          <nav class="dl-jump" aria-label="${esc(d.jump)}">${(['windows', 'macos', 'linux'] as const).map((os) => `<a href="#${os}">${esc(d.os[os])}</a>`).join('')}<a href="#repository">${esc(d.repoTitle)}</a>${check ? `<a href="#check">${esc(d.checkTitle)}</a>` : ''}${r.headless?.length ? `<a href="#headless">${esc(d.headlessTitle)}</a>` : ''}<a href="#companion">${esc(d.companionTitle)}</a><a href="#vm-image">${esc(d.vmTitle)}</a></nav>
         </div>
       </div>
 ${fileList(r, '')}
@@ -682,6 +730,53 @@ ${fileList(cp, 'companion-preview-', companionKinds, {}, `${d.companionTitle} ${
 }
     </section>`;
 
+	/* ---- Server VM image: the four disk formats, package list and SHA256SUMS ---- */
+	const vmGuide = links.docs('/docs/getting-started/vm-image');
+	const vmVerify = links.docs('/docs/getting-started/vm-image#check-the-download');
+	const serverReleasesUrl = links.serverReleases ?? 'https://github.com/neodeskapp/neodesk/releases';
+	const vmRow = (title: string, ext: string, text: string, action: string, file: { name: string; size: number; url: string; sha256: string }) =>
+		`          <li class="dl-row">
+            <div class="dl-row-text"><h4>${esc(title)} <span class="dl-ext">${esc(ext)}</span></h4><p>${esc(text)}</p></div>
+            <div class="dl-row-get"><a class="dl-get" href="${esc(file.url)}">${esc(action)} <span>${formatBytes(file.size, code)}</span><span class="dl-vh">, ${esc(file.name)}</span></a></div>
+${file.sha256 ? `            <details class="dl-sha"><summary>${esc(d.sha)}</summary><p><span>${esc(action)}</span><code>${esc(file.sha256)}</code></p></details>\n` : ''}          </li>`;
+	const vmRows = serverVm
+		? [
+				...serverVm.files.map((f) => vmRow(d.vmFormats[f.format].title, `.${f.format}`, d.vmFormats[f.format].text, d.vmArch, f)),
+				...(serverVm.packages ? [vmRow(d.vmPackages.title, '.packages.txt', d.vmPackages.text, d.vmPackages.action, serverVm.packages)] : [])
+			].join('\n')
+		: '';
+	const vmReleaseLine = serverVm
+		? `          <p class="dl-release">${serverVm.prerelease ? `<span class="dl-badge">${esc(d.candidate)}</span> ` : ''}${esc(fill(d.releaseLine, { version: serverVm.version, date: formatDate(serverVm.published, code) }))} <a href="${esc(serverVm.page)}" rel="noopener">${esc(d.releaseNotes)}</a></p>`
+		: '';
+	const vmCheck = serverVm?.sums
+		? `      <p class="dl-vm-check">${fill(serverVm.sumsSig ? d.vmCheck : d.vmCheckNoSig, { sums: esc(serverVm.sums), sig: esc(serverVm.sumsSig), verify: vmVerify })}</p>`
+		: '';
+	const vmImage = `  <section class="dl-all dl-vm" id="vm-image" aria-labelledby="vm-image-title">
+      <div class="dl-all-head">
+        <div>
+          <h2 id="vm-image-title">${esc(d.vmTitle)}</h2>
+          <p class="dl-lead">${esc(d.vmLead)}</p>
+${
+	serverVm
+		? `          <p>${fill(d.vmHow, { docs: vmGuide })}</p>
+${vmReleaseLine}`
+		: `          <p>${fill(d.vmPending, { docs: vmGuide, releases: esc(serverReleasesUrl) })}</p>`
+}
+        </div>
+      </div>
+${
+	serverVm
+		? `      <section class="dl-os" id="vm-formats" aria-labelledby="vm-formats-title">
+        <h3 id="vm-formats-title">${esc(d.vmFormatsTitle)}</h3>
+        <ul class="dl-rows">
+${vmRows}
+        </ul>
+      </section>
+${vmCheck}`
+		: ''
+}
+    </section>`;
+
 	/* ---- what the apps need, for administrators, help ---- */
 	const vars = {
 		server: links.server,
@@ -727,6 +822,7 @@ ${all}
 ${preview}
 ${headless}
 ${companion}
+${vmImage}
 ${info}
     </div>`;
 }
