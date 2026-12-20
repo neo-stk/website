@@ -60,8 +60,9 @@ und `sha256sum` neben dem Dateinamen `OK` ausgibt.
 Gib der virtuellen Maschine mindestens 2 CPUs, 4 GB Arbeitsspeicher und eine
 Netzwerkkarte. Die virtuelle Festplatte hat 32 GB und ist dünn bereitgestellt:
 Auf dem Host belegt sie anfangs etwa 2 GB und wächst, wenn NeoDesk Daten,
-Backups und Aufzeichnungen speichert. Das Image startet mit UEFI oder BIOS, je
-nachdem, was dein Hypervisor anbietet.
+Backups und Aufzeichnungen speichert. Vergrößerst du die virtuelle Festplatte
+im Hypervisor, erweitert die VM ihr Root-Dateisystem beim Start automatisch.
+Das Image startet mit UEFI oder BIOS, je nachdem, was dein Hypervisor anbietet.
 
 Clients brauchen die TCP-Ports 21115 bis 21117 und 21121 sowie UDP-Port 21116,
 dazu HTTPS für die Web-Konsole. Die vollständige Liste mit WebSocket-,
@@ -129,15 +130,15 @@ und `id_ed25519.pub`) und ein selbstsigniertes TLS-Zertifikat erzeugt. Sobald
 alles bereit ist, zeigt die VM-Konsole die HTTPS-Adresse der Web-Konsole und
 einen einmaligen Einrichtungscode.
 
-Auf der VM-Konsole findest du ein Netzwerkmenü, über das du die aktuelle
-Netzwerkkonfiguration ansiehst oder eine statische IP-Adresse, ein Gateway und
-DNS einträgst, ohne eine Shell zu öffnen. Es gibt kein Standardpasswort und
-keine lokale Shell-Anmeldung.
+Mit Enter öffnest du auf der VM-Konsole ein Menü (ohne Shell) für **Netzwerk**
+(DHCP oder feste IP-Adresse, Gateway und DNS), **Zeitzone**, **Neues Passwort
+für ein Konto**, **SSH ausschalten**, **Neu starten** und **Herunterfahren**.
+Es gibt kein Standardpasswort und keine lokale Shell-Anmeldung.
 
-Öffne die HTTPS-Adresse von der VM-Konsole im Browser. Die VM liefert die
-Web-Konsole ausschließlich über HTTPS aus. Dein Browser warnt einmal wegen des
-selbstsignierten Zertifikats, bis du einen Hostnamen und ein vertrauenswürdiges
-Zertifikat einrichtest (siehe
+Öffne die HTTPS-Adresse von der VM-Konsole im Browser. Die Web-Konsole lauscht
+auf HTTPS-Port `443`; Port `80` leitet auf HTTPS weiter, und Port `3375` ist
+geschlossen. Dein Browser warnt einmal wegen des selbstsignierten Zertifikats,
+bis du einen Hostnamen und ein vertrauenswürdiges Zertifikat einrichtest (siehe
 [Reverse Proxy und TLS](/docs/operations/reverse-proxy-tls)). Gib auf der
 Einrichtungsseite den Einrichtungscode von der VM-Konsole ein und lege das
 Admin-Konto an. Danach geht es mit
@@ -151,24 +152,32 @@ Linux-Host anzumelden.
 
 ### Ein-Klick-Updates {#one-click-updates}
 
-Öffne **Server**, **Updates** in der Web-Konsole, um NeoDesk und die
-Systempakete der VM mit einem Klick zu aktualisieren. Bevor ein Update startet,
-prüft die VM den freien Speicherplatz, verifiziert Signatur und Prüfsummen des
-Releases und legt automatisch ein Backup an. Kommt der aktualisierte Server
-nach dem Neustart nicht gesund hoch, rollt die VM automatisch auf die vorherige
-Version zurück.
+Öffne **Einstellungen**, **Sicherung und Updates**, **Updates** in der
+Web-Konsole, um NeoDesk zusammen mit seinen Appliance-Skripten und der
+Konfiguration mit einem Klick aus dem signierten Update-Paket
+(`neodesk-appliance-{{VERSION}}-linux-amd64.tar`) zu aktualisieren.
+Debian-Sicherheitsupdates des Betriebssystems laufen getrennt davon unter
+**Geplante Betriebssystem-Sicherheitsupdates** weiter unten. Bevor ein Update
+startet, prüft die VM den freien Speicherplatz, verifiziert Signatur und
+Prüfsummen des Pakets und legt automatisch ein Backup an. Kommt der
+aktualisierte Server nach dem Neustart nicht gesund hoch, rollt die VM
+automatisch auf die vorherige Version zurück.
 
 Willst du nach einem abgeschlossenen Update von Hand zurückkehren, klicke auf
 der Seite **Updates** auf **Zurück** ("Go back"). In Netzwerken ohne direkten
-Zugriff auf GitHub kannst du auf derselben Seite ein signiertes
-Offline-Update-Paket (`.tar`) hochladen. Details stehen unter
-[Aktualisieren](/docs/operations/updating#vm-image).
+Zugriff auf GitHub lädst du auf derselben Seite das signierte
+Offline-Update-Paket (`neodesk-appliance-{{VERSION}}-linux-amd64.tar`) hoch.
+Details stehen unter [Aktualisieren](/docs/operations/updating#vm-image).
 
 ### Geplante Betriebssystem-Sicherheitsupdates {#scheduled-os-security-updates}
 
-Unter **Server**, **Updates** richtest du ein Wartungsfenster für
-unbeaufsichtigte Debian-Sicherheitsupdates ein. Die VM spielt
-Sicherheitsupdates des Betriebssystems in diesem Fenster automatisch ein.
+Debian-Sicherheitsupdates für das Betriebssystem werden getrennt von
+NeoDesk-Appliance-Updates über `unattended-upgrades` eingespielt. Unter
+**Einstellungen**, **Sicherung und Updates**, **Updates** legst du dafür ein
+nächtliches Wartungsfenster mit Startstunde (`0` bis `23`) und Dauer (`1` bis
+`8` Stunden) in der Zeitzone der VM fest. Dort kannst du auch den automatischen
+Neustart im Fenster einschalten, wenn ein Sicherheitsupdate einen Neustart
+verlangt, oder die VM mit **Jetzt neu starten** sofort neu starten.
 
 ### Zustandsprüfungen auf der Startseite {#health-checks-on-home}
 
@@ -180,9 +189,13 @@ Anmeldung.
 ### SSH-Zugang {#ssh-access}
 
 SSH ist standardmäßig ausgeschaltet, und die Anmeldung per Passwort bleibt
-deaktiviert. Brauchst du für Fehlersuche oder Wartung Zugriff per Shell,
-schaltest du SSH in der Web-Konsole ein und hinterlegst einen oder mehrere
-öffentliche SSH-Schlüssel. Danach schaltest du SSH in der Konsole wieder aus.
+deaktiviert. Brauchst du für Fehlersuche oder Wartung Zugriff per Shell, öffne
+**Einstellungen**, **Sicherung und Updates**, **Updates** in der Web-Konsole,
+hinterlege einen oder mehrere öffentliche SSH-Schlüssel und schalte SSH ein.
+SSH erlaubt ausschließlich die Anmeldung per Schlüssel für das Konto `admin`
+mit passwortlosem `sudo`. Bist du fertig, schalte SSH auf derselben Seite
+wieder aus oder wähle **SSH ausschalten** im Menü der VM-Konsole, ohne eine
+Shell zu öffnen.
 
 ### Backup und Wiederherstellung auf der VM {#backups-and-restore-on-the-vm}
 

@@ -60,8 +60,10 @@ Import the image only if OpenSSL prints `Signature Verified Successfully` and
 
 Give the virtual machine at least 2 CPUs, 4 GB of memory and one network card.
 The virtual disk is 32 GB and thin-provisioned: it uses about 2 GB on the host
-at first and grows as NeoDesk stores data, backups and recordings. The image
-boots with UEFI or BIOS, whichever your hypervisor provides.
+at first and grows as NeoDesk stores data, backups and recordings. If you
+enlarge the virtual disk in your hypervisor, the VM grows its root filesystem
+automatically at boot. The image boots with UEFI or BIOS, whichever your
+hypervisor provides.
 
 Clients need TCP ports 21115 to 21117 and 21121 and UDP port 21116, plus HTTPS
 for the web console. See [Ports](/docs/operations/ports) for the full list,
@@ -126,13 +128,15 @@ longer than later boots while the VM generates its own server keys
 the VM console screen displays the web console's HTTPS address and a one-time
 setup code.
 
-The VM console offers a network menu to view the current network state or set a
-static IP address, gateway and DNS without opening a shell. There is no default
-password and no local shell login.
+Pressing Enter on the VM console opens a menu (without a shell) for **Network**
+(DHCP or static IP address, gateway and DNS), **Time zone**, **New password for
+an account**, **Switch SSH off**, **Restart** and **Shut down**. There is no
+default password and no local shell login.
 
-Open the HTTPS address shown on the VM console in a browser. The VM serves the
-web console over HTTPS only. Your browser warns once about the self-signed
-certificate until you set a host name and a trusted certificate (see
+Open the HTTPS address shown on the VM console in a browser. The web console
+listens on HTTPS port `443`; port `80` redirects to HTTPS, and port `3375` is
+closed. Your browser warns once about the self-signed certificate until you set
+a host name and a trusted certificate (see
 [Reverse proxy and TLS](/docs/operations/reverse-proxy-tls)). On the setup
 page, enter the setup code from the VM console screen and create the admin
 account. Continue with [First sign-in](/docs/getting-started/first-sign-in) to
@@ -145,22 +149,28 @@ the Linux host.
 
 ### One-click updates
 
-Open **Server**, **Updates** in the web console to update NeoDesk and the VM's
-system packages in one click. Before applying an update, the VM checks that
-enough disk space is free, verifies the release's signature and checksums and
-creates an automatic backup. If the updated server does not become healthy
-after restarting, the VM automatically rolls back to the previous version.
+Open **Settings**, **Backup and updates**, **Updates** in the web console to
+update NeoDesk and its appliance scripts and configuration in one click from
+the signed update bundle (`neodesk-appliance-{{VERSION}}-linux-amd64.tar`).
+Debian OS security packages are handled separately under **Scheduled OS
+security updates** below. Before applying an update, the VM checks that enough
+disk space is free, verifies the bundle's signature and checksums and creates
+an automatic backup. If the updated server does not become healthy after
+restarting, the VM automatically rolls back to the previous version.
 
 To revert a completed update manually, choose **Go back** on the **Updates**
-page. On networks without direct access to GitHub, upload a signed offline
-update bundle (`.tar`) on the same page. See
-[Updating](/docs/operations/updating#vm-image) for details.
+page. On networks without direct access to GitHub, upload the signed offline
+update bundle (`neodesk-appliance-{{VERSION}}-linux-amd64.tar`) on the same
+page. See [Updating](/docs/operations/updating#vm-image) for details.
 
 ### Scheduled OS security updates
 
-On **Server**, **Updates**, configure a maintenance window for unattended
-Debian security updates. The VM applies OS security patches during that window
-without manual intervention.
+Debian OS security packages are updated separately from NeoDesk appliance
+updates via `unattended-upgrades`. On **Settings**, **Backup and updates**,
+**Updates**, configure a nightly maintenance window with a start hour (`0` to
+`23`) and duration (`1` to `8` hours) in the VM's time zone. You can also turn
+on automatic restarts during the window when a security update requires a
+reboot, or click **Restart now** to reboot the VM immediately.
 
 ### Health checks on Home
 
@@ -171,9 +181,12 @@ space, pending updates or required reboots directly after sign-in.
 ### SSH access
 
 SSH is disabled by default, and password authentication stays off. When you
-need shell access for troubleshooting or maintenance, turn SSH on from the web
-console and add one or more SSH public keys. Turn SSH off again in the console
-once you finish.
+need shell access for troubleshooting or maintenance, open **Settings**,
+**Backup and updates**, **Updates** in the web console, add one or more SSH
+public keys and switch SSH on. SSH grants key-only access to the `admin`
+account with passwordless `sudo`. Once you finish, switch SSH off again on the
+same page, or choose **Switch SSH off** in the VM console menu without opening
+a shell.
 
 ### Backups and restore on the VM
 

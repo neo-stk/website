@@ -167,6 +167,7 @@ curl -fsSL https://neode.sk/install.sh | sudo bash -s -- --help
 | Command | What it does |
 |---------|--------------|
 | `update` | Backs up the data, pulls the image and starts it. When the new container does not get healthy, it goes back to the old image. |
+| `rollback` | Goes back to the previous image and pre-update backup; pass `--yes` (`sudo bash neodesk-docker.sh rollback --yes`) to run without prompting. |
 | `status` | Shows the container, its health, the version and the values for clients. |
 | `logs` | Follows the container's log. |
 | `backup` | Stops the container, saves the data volumes as a `.tar.gz` in `backups` in the install folder, and starts it again. It keeps the last five. |
@@ -577,7 +578,9 @@ page. The container writes update requests to the bind-mounted folder
 `${NEODESK_UPDATER_DIR:-./updater}:/app/data/host-updater`, and the host
 systemd units `neodesk-docker-update.path` and `neodesk-docker-update.service`
 run the update on the host without exposing `/var/run/docker.sock` inside the
-container.
+container. From the command line on a script-installed host,
+`sudo bash neodesk-docker.sh rollback --yes` runs the same rollback to the
+previous image and pre-update backup.
 
 Custom Compose setups, Synology NAS installs and Kubernetes clusters keep
 updating from the host. On a Compose host:

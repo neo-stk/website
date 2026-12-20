@@ -4,7 +4,7 @@ description: Installation mit Docker, Linux, Windows oder VM-Image aktualisieren
 order: 5
 ---
 
-Wie du aktualisierst, hängt davon ab, wie du installiert hast. Eine Docker-Installation zieht ein neueres Image, und Installationen mit `install.sh` oder `neodesk-docker.sh` auf einem systemd-Linux-Host lassen sich im Browser aktualisieren und über **Zurück** ("Go back") wiederherstellen. Die Installer für Linux und Windows ersetzen das Binary des Servers und behalten deine Daten und Einstellungen, das VM-Image aktualisiert NeoDesk und die Systempakete mit einem Klick in der Konsole, und die Seite **Updates** der Konsole startet Updates für all diese Installationen. Alle beziehen ihre Releases von neodeskapp/neodesk auf GitHub. Jedes Release bringt seine Installer und Compose-Dateien mit, und ein Update nimmt den neuen Installer aus dem Release, das es installiert.
+Wie du aktualisierst, hängt davon ab, wie du installiert hast. Eine Docker-Installation zieht ein neueres Image, und Installationen mit `install.sh` oder `neodesk-docker.sh` auf einem systemd-Linux-Host lassen sich im Browser aktualisieren und über **Zurück** ("Go back") wiederherstellen. Die Installer für Linux und Windows ersetzen das Binary des Servers und behalten deine Daten und Einstellungen, das VM-Image aktualisiert NeoDesk zusammen mit seinen Appliance-Skripten und der Konfiguration mit einem Klick in der Konsole (während Debian-Sicherheitsupdates des Betriebssystems getrennt nach Zeitplan laufen), und die Seite **Updates** der Konsole startet Updates für all diese Installationen. Alle beziehen ihre Releases von neodeskapp/neodesk auf GitHub. Jedes Release bringt seine Installer und Compose-Dateien mit, und ein Update nimmt den neuen Installer aus dem Release, das es installiert.
 
 ## Die Releases bisher {#releases-so-far}
 
@@ -212,7 +212,7 @@ Seit 3.6.0-rc.5 ist das Daten-Volume im Container unter `/opt/neodesk/data` eing
 
 ### Browser-Updates auf systemd-Hosts {#browser-updates-on-systemd-hosts}
 
-Docker-Compose-Installationen, die mit `install.sh` oder `neodesk-docker.sh` auf einem Linux-Host mit systemd eingerichtet wurden, unterstützen Ein-Klick-Updates und **Zurück** ("Go back") direkt über die Seite **Updates** der Web-Konsole. Der Container bindet einen Updater-Ordner vom Host ein (`${NEODESK_UPDATER_DIR:-./updater}:/app/data/host-updater`) und mountet kein `/var/run/docker.sock`. Wenn du ein Update oder **Zurück** im Browser startest, schreibt der Container die Anfrage in diesen Ordner, und die systemd-Path-Unit `neodesk-docker-update.path` startet `neodesk-docker-update.service` auf dem Host. Der Dienst sichert die Daten, zieht das neue Image, erstellt den Container neu und rollt automatisch zurück, falls der neue Container nicht gesund wird.
+Docker-Compose-Installationen, die mit `install.sh` oder `neodesk-docker.sh` auf einem Linux-Host mit systemd eingerichtet wurden, unterstützen Ein-Klick-Updates und **Zurück** ("Go back") direkt über die Seite **Updates** der Web-Konsole. Der Container bindet einen Updater-Ordner vom Host ein (`${NEODESK_UPDATER_DIR:-./updater}:/app/data/host-updater`) und mountet kein `/var/run/docker.sock`. Wenn du ein Update oder **Zurück** im Browser startest, schreibt der Container die Anfrage in diesen Ordner, und die systemd-Path-Unit `neodesk-docker-update.path` startet `neodesk-docker-update.service` auf dem Host. Der Dienst sichert die Daten, zieht das neue Image, erstellt den Container neu und rollt automatisch zurück, falls der neue Container nicht gesund wird. Auf der Kommandozeile einer per Skript installierten Umgebung führt `sudo bash neodesk-docker.sh rollback --yes` dasselbe Rollback aus.
 
 Eigene Compose-Setups, Synology-NAS-Installationen und Kubernetes-Cluster nutzen den Host-systemd-Updater nicht und aktualisieren weiter über Host-Befehle (`docker compose pull` und `docker compose up -d` oder Helm und Manifeste unter Kubernetes).
 
@@ -277,18 +277,18 @@ Eine Installation von einem älteren Skript hat den Server über NSSM oder als g
 
 ## VM-Image {#vm-image}
 
-Öffne **Server**, **Updates** in der Web-Konsole, um das VM-Image mit einem Klick zu aktualisieren. Das Update bringt NeoDesk zusammen mit den Basis-Systempaketen der VM auf den neuesten Stand, ohne Shell-Zugriff auf den Host.
+Öffne **Einstellungen**, **Sicherung und Updates**, **Updates** in der Web-Konsole, um das VM-Image mit einem Klick zu aktualisieren. Das Update spielt NeoDesk zusammen mit den Appliance-Skripten und der Konfiguration aus dem signierten Update-Paket (`neodesk-appliance-{{VERSION}}-linux-amd64.tar`) ein, ohne Shell-Zugriff auf den Host. Debian-Sicherheitsupdates des Betriebssystems laufen getrennt davon über **Geplante Betriebssystem-Sicherheitsupdates** (`unattended-upgrades`).
 
-- **Prüfungen und automatisches Backup.** Bevor etwas geändert wird, prüft die VM, ob genug freier Speicherplatz vorhanden ist, verifiziert die signierte `SHA256SUMS` des Releases und erstellt automatisch ein Backup.
+- **Prüfungen und automatisches Backup.** Bevor etwas geändert wird, prüft die VM, ob genug freier Speicherplatz vorhanden ist, verifiziert Signatur und Prüfsummen des Pakets und erstellt automatisch ein Backup.
 - **Automatisches Rollback und Zurück.** Kommt der aktualisierte Server nach dem Neustart nicht gesund hoch, rollt die VM automatisch auf die vorherige Version zurück. Willst du ein abgeschlossenes Update von Hand rückgängig machen, klicke auf der Seite **Updates** auf **Zurück** ("Go back").
-- **Offline-Update-Pakete.** In Netzwerken ohne direkten Zugriff auf GitHub lädst du auf derselben Seite ein signiertes Offline-Update-Paket (`.tar`) hoch. Die VM prüft die Signatur des Pakets vor der Installation.
-- **Geplante Betriebssystem-Sicherheitsupdates.** Richte unter **Server**, **Updates** ein wiederkehrendes Wartungsfenster ein, damit unbeaufsichtigte Debian-Sicherheitsupdates automatisch zu den von dir gewählten Zeiten installiert werden.
+- **Offline-Update-Pakete.** In Netzwerken ohne direkten Zugriff auf GitHub lädst du auf derselben Seite das signierte Offline-Update-Paket (`neodesk-appliance-{{VERSION}}-linux-amd64.tar`) hoch. Die VM prüft die Signatur des Pakets vor der Installation.
+- **Geplante Betriebssystem-Sicherheitsupdates.** Konfiguriere `unattended-upgrades` unter **Einstellungen**, **Sicherung und Updates**, **Updates** mit einer nächtlichen Startstunde (`0` bis `23`), einer Dauer (`1` bis `8` Stunden), einem optionalen automatischen Neustart im Fenster bei Bedarf und **Jetzt neu starten** für einen sofortigen Neustart.
 
 Siehe [VM-Image](/docs/getting-started/vm-image) für den ersten Import und den Betrieb der VM.
 
 ## Die Seite „Updates“ in der Konsole {#the-updates-page-in-the-console}
 
-**Einstellungen**, **Sicherung und Updates**, **Updates** (und **Server**, **Updates** auf dem VM-Image) fragt GitHub nach einem neueren Release und kann es installieren.
+**Einstellungen**, **Sicherung und Updates**, **Updates** fragt GitHub nach einem neueren Release und kann es installieren.
 
 ![Die Seite Updates mit Jetzt prüfen, dem Update-Kanal und der installierten Version](shot:updates)
 
@@ -296,7 +296,7 @@ Was die Seite tut:
 
 - **Jetzt prüfen** sucht das neueste Release des Update-Kanals in neodeskapp/neodesk oder in dem Repository, das `UPDATE_GITHUB_OWNER` und `UPDATE_GITHUB_REPO` nennen. Die Seitenspalte zeigt den Kanal und das Repository, das die Seite fragt.
 - **Install Update** lädt bei einer Installation unter Linux oder Windows das Binary dieses Releases für diesen Rechner in den Datenordner und prüft seine Größe, seinen SHA-256-Hash und die Release-Signatur. Dann startet es das Binary, um seine Version und seinen Commit mit dem Release zu vergleichen. Ist **Vor dem Update eine Sicherung erstellen** angehakt, speichert es das laufende Binary und ein vollständiges Backup der Daten. Danach setzt es das neue Binary ein und behält das alte als `neodesk-server.prev`, und der Dienst startet das neue. Wird das neue Binary innerhalb von drei Starts nicht bereit, legt der vierte Start das alte zurück, und die Seite zeigt das gescheiterte Update.
-- **Ein-Klick-Updates und Zurück auf dem VM-Image und auf systemd-Docker-Hosts.** Auf dem VM-Image aktualisiert die Seite NeoDesk und Basis-Systempakete, prüft den Speicherplatz, sichert automatisch, nimmt Offline-Pakete (`.tar`) an und plant Betriebssystem-Sicherheitsupdates. Bei Docker-Compose-Installationen über `install.sh` oder `neodesk-docker.sh` auf einem systemd-Linux-Host übergibt sie Update- und **Zurück**-Anfragen über `${NEODESK_UPDATER_DIR:-./updater}:/app/data/host-updater` an `neodesk-docker-update.path` und `neodesk-docker-update.service` auf dem Host, ohne `/var/run/docker.sock` im Container.
+- **Ein-Klick-Updates und Zurück auf dem VM-Image und auf systemd-Docker-Hosts.** Auf dem VM-Image aktualisiert die Seite NeoDesk zusammen mit seinen Appliance-Skripten und der Konfiguration aus dem signierten Update-Paket (`neodesk-appliance-{{VERSION}}-linux-amd64.tar`), prüft den Speicherplatz, sichert automatisch, nimmt dasselbe `.tar`-Paket auch offline an und steuert **Geplante Betriebssystem-Sicherheitsupdates** (`unattended-upgrades` mit Startstunde `0` bis `23`, Dauer `1` bis `8` Stunden, optionalem automatischem Neustart und **Jetzt neu starten**). Bei Docker-Compose-Installationen über `install.sh` oder `neodesk-docker.sh` auf einem systemd-Linux-Host übergibt sie Update- und **Zurück**-Anfragen über `${NEODESK_UPDATER_DIR:-./updater}:/app/data/host-updater` an `neodesk-docker-update.path` und `neodesk-docker-update.service` auf dem Host, ohne `/var/run/docker.sock` im Container.
 - **Update-Kanal** wählt **Stabil** oder **Entwicklung**. Die Wahl wird als `UPDATE_GITHUB_BRANCH` in der env-Datei gespeichert.
 - **Vor Updates** unter **Einstellungen**, **Sicherung und Updates**, **Sicherungen** listet die Backups auf, die jede Installation angelegt hat, mit **Diese Dateien wiederherstellen**, um das jeweilige Binary zurückzulegen (siehe [Sicherungen vor Updates](/docs/operations/backup#backups-before-updates)). **Update-Sicherungen behalten** auf derselben Seite legt fest, wie viele es behält.
 
@@ -362,7 +362,13 @@ Stop-Service NeoDeskServer
 Start-Service NeoDeskServer
 ```
 
-Unter Docker bieten Skript-Installationen auf systemd-Linux-Hosts **Zurück** ("Go back") direkt auf der Seite **Updates** der Konsole an. Bei eigenen Compose-Installationen legst du in `.env` die Version fest, die vorher lief. Setze sie für `<previous-version>` ein und erstelle den Container danach neu:
+Unter Docker bieten Skript-Installationen auf systemd-Linux-Hosts **Zurück** ("Go back") direkt auf der Seite **Updates** der Konsole an, oder du rollst über die Kommandozeile auf dem Host zurück:
+
+```bash
+sudo bash neodesk-docker.sh rollback --yes
+```
+
+Bei eigenen Compose-Installationen legst du in `.env` die Version fest, die vorher lief. Setze sie für `<previous-version>` ein und erstelle den Container danach neu:
 
 ```ini
 NEODESK_IMAGE_TAG=<previous-version>
@@ -372,7 +378,7 @@ NEODESK_IMAGE_TAG=<previous-version>
 docker compose up -d
 ```
 
-Auf dem VM-Image rollen fehlgeschlagene Updates automatisch zurück; um ein abgeschlossenes Update von Hand rückgängig zu machen, klicke unter **Server**, **Updates** auf **Zurück** ("Go back").
+Auf dem VM-Image rollen fehlgeschlagene Updates automatisch zurück; um ein abgeschlossenes Update von Hand rückgängig zu machen, klicke unter **Einstellungen**, **Sicherung und Updates**, **Updates** auf **Zurück** ("Go back").
 
 Bei einem aus dem Repository gebauten Image checkst du den Commit aus, der vorher lief, und baust neu. Check vor dem nächsten Update wieder deinen Branch aus.
 
