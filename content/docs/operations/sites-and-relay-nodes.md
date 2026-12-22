@@ -168,7 +168,7 @@ The release the installer downloads must have the relay node mode. An older one 
 
 ### With Docker
 
-The compose file runs the image `ghcr.io/neodeskapp/neodesk-server` in node mode. In an empty folder, download it:
+The compose file runs the image `ghcr.io/neo-stk/neodesk-server` in node mode. In an empty folder, download it:
 
 ```bash
 curl -fsSLO https://neode.sk/install/docker-compose.relay-node.yml

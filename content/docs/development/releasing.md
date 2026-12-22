@@ -84,8 +84,8 @@ The stable channel installs the newest stable release. In a repository without o
 
 **Build & Publish Docker Images** builds two images for amd64 and arm64:
 
-- `ghcr.io/neodeskapp/neodesk`: the server with its web console, the image the Docker install runs;
-- `ghcr.io/neodeskapp/neodesk-server`: the server with the console turned off.
+- `ghcr.io/neo-stk/neodesk`: the server with its web console, the image the Docker install runs;
+- `ghcr.io/neo-stk/neodesk-server`: the server with the console turned off.
 
 For `main` it builds only for the bump commits, so an image always carries the version of `main`. A build of `main` gets the tags `dev` and `sha-<commit>`. A `v*` tag gets the version (`3.6.0-rc.1`) and the tag (`v3.6.0-rc.1`), and a stable release also `X.Y`.
 

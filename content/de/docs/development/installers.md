@@ -13,7 +13,7 @@ Das Repository hat vier Installationsskripte, in seinem Ordner `install/` neben 
 | `install.sh` | Linux | Der Einzeiler-Installer. Standardmäßig holt er `neodesk-docker.sh` und installiert mit Docker; mit `--native` holt er `neodesk.sh` und führt es mit `--auto` aus. |
 | `neodesk.sh` | Linux | Installiert `neodesk-server` als systemd-Dienst `neodesk-server`, und aktualisiert, repariert, sichert, diagnostiziert und entfernt ihn. |
 | `neodesk.ps1` | Windows | Dasselbe unter Windows, mit dem Windows-Dienst `NeoDeskServer`, der `neodesk-server.exe` selbst ist. |
-| `neodesk-docker.sh` | Linux mit Docker | Betreibt das veröffentlichte Image `ghcr.io/neodeskapp/neodesk` in einem Container, mit `docker-compose.yml` und `.env` in `/opt/neodesk/docker`. |
+| `neodesk-docker.sh` | Linux mit Docker | Betreibt das veröffentlichte Image `ghcr.io/neo-stk/neodesk` in einem Container, mit `docker-compose.yml` und `.env` in `/opt/neodesk/docker`. |
 
 Jedes Release hat die vier Skripte und die drei Compose-Dateien als eigene Dateien dabei, aufgeführt in seiner `SHA256SUMS`, die `SHA256SUMS.sig` mit dem Release-Schlüssel signiert. Die Signatur deckt die Zeile `neodesk-release-files-v1` und danach `SHA256SUMS` ab; [Einen Download selbst prüfen](/docs/getting-started/linux#check-a-download) prüft sie mit openssl. Die öffentlichen Installationsbefehle holen sie von neode.sk, das zum neuesten Release führt, das sie hat. Kein Skript nimmt seine Dateien mehr vom Branch `main`.
 

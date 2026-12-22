@@ -10,7 +10,7 @@ icon: deployed_code
 
 The Docker setup runs `neodesk-server` in one container: the ID server, the
 relay, the API for RustDesk clients and the web console. The image is published
-as `ghcr.io/neodeskapp/neodesk`, so nothing is built on your machine. You
+as `ghcr.io/neo-stk/neodesk`, so nothing is built on your machine. You
 can install it with the script `neodesk-docker.sh` or with the compose file by
 hand. Building the image from the repository is covered at the end.
 
@@ -638,5 +638,5 @@ This file works like the published one, with these differences:
   ```
 
 `sudo bash install/neodesk-docker.sh --build`, run from the checkout, builds the same
-image as `ghcr.io/neodeskapp/neodesk:local` and installs it like the
+image as `ghcr.io/neo-stk/neodesk:local` and installs it like the
 published one.

@@ -299,7 +299,7 @@ Release signatures: the release key is built into the server. A release without 
 
 What it cannot do:
 
-- Update a custom Docker Compose, Synology NAS or Kubernetes install. Without the host systemd updater (`neodesk-docker-update.path`), it turns **Install** off and shows `docker compose pull` and `docker compose up -d` with the image name, for example `ghcr.io/neodeskapp/neodesk:latest`; run them on the host as shown above. An image built from the repository shows the same commands, but they don't update it: build again instead.
+- Update a custom Docker Compose, Synology NAS or Kubernetes install. Without the host systemd updater (`neodesk-docker-update.path`), it turns **Install** off and shows `docker compose pull` and `docker compose up -d` with the image name, for example `ghcr.io/neo-stk/neodesk:latest`; run them on the host as shown above. An image built from the repository shows the same commands, but they don't update it: build again instead.
 - Offer an update for a binary built without its commit. The check then says that the commit is unknown.
 - Install a release older than the running version.
 - Rewrite the service or the installer scripts. Only the binary is replaced. At its first start the new binary adds the settings that are new in this release to the env file, as the installer's update does. When a release's notes say that the service changed, run the installer's update as well.

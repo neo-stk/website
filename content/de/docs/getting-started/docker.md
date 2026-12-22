@@ -7,7 +7,7 @@ seoTitle: NeoDesk mit Docker installieren, RustDesk-kompatibel
 
 Das Docker-Setup betreibt `neodesk-server` in einem Container: den ID-Server,
 den Relay-Server, die API für RustDesk-Clients und die Web-Konsole. Das Image
-ist als `ghcr.io/neodeskapp/neodesk` veröffentlicht, auf deinem Rechner wird
+ist als `ghcr.io/neo-stk/neodesk` veröffentlicht, auf deinem Rechner wird
 also nichts gebaut. Du kannst es mit dem Skript `neodesk-docker.sh`
 installieren oder von Hand mit der Compose-Datei. Wie du das Image aus dem
 Repository baust, steht am Ende.
@@ -671,5 +671,5 @@ Diese Datei funktioniert wie die veröffentlichte, mit diesen Unterschieden:
   ```
 
 `sudo bash install/neodesk-docker.sh --build`, im Checkout ausgeführt, baut dasselbe
-Image als `ghcr.io/neodeskapp/neodesk:local` und installiert es wie das
+Image als `ghcr.io/neo-stk/neodesk:local` und installiert es wie das
 veröffentlichte.
