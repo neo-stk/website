@@ -1,16 +1,16 @@
 ---
 title: Computer hinzufügen
-description: Ein Einladungslink installiert NeoDesk auf einem Computer und verbindet ihn mit deinem Server, im gewählten Ordner. Beim Beitritt richtest du ihn ein.
+description: Lade NeoDesk Companion für einen Computer herunter oder schick den Einladungslink. Der Computer tritt genehmigt bei, und du richtest ihn dabei ein.
 order: 3
 ---
 
-Ein Einladungslink richtet NeoDesk Desktop auf einem Computer ein und
-verbindet ihn mit deinem Server. Die Person am Computer öffnet den Link und
-installiert den Client. Danach erscheint der Computer unter **Geräte**, schon
-genehmigt, mit dem Namen und dem Ordner, die du gewählt hast. Niemand tippt eine
-Serveradresse oder einen Schlüssel ein. Während du wartest, bleibt die Einladung
-in der Konsole offen und führt dich durch die ersten Schritte des Computers,
-sobald er beitritt.
+**Computer hinzufügen** öffnet sich mit einem Download, der deinen Server schon
+kennt, und einem Einladungslink für denselben Download. Installiere NeoDesk
+Companion auf dem Computer vor dir oder schick den Link an die Person an einem
+anderen. Der Computer erscheint unter **Geräte**, schon genehmigt, mit seinem
+eigenen Namen und in dem Ordner, den du gewählt hast. Niemand tippt eine
+Serveradresse oder einen Schlüssel ein. Solange der Seitenbereich offen ist,
+führt er dich durch die ersten Schritte des Computers, sobald er beitritt.
 
 Du brauchst die Berechtigung **Beitrittsanfragen genehmigen**. Für einen normalen
 RustDesk-Client nimmst du stattdessen die Werte unter **Verwalten**,
@@ -41,30 +41,56 @@ und **Beitrittsregeln**.
 am Computer, still auf vielen Windows-Computern; siehe
 [NeoDesk Companion](/docs/console/companion).
 
-Jedes Feld der Einladung ist optional:
+Der Seitenbereich erstellt seine Einladung, sobald er sich öffnet. Sie gilt
+7 Tage für beliebig viele Computer, und sie treten genehmigt bei. Der
+Seitenbereich zeigt:
+
+- **NeoDesk Companion herunterladen**, für das System, an dem du sitzt, mit dem
+  Dateinamen darunter. Unter Linux bekommst du stattdessen den
+  Installationsbefehl.
+- **Einladungslink**, mit **Kopieren**, für einen Computer an einem anderen Ort.
+- **Ordner**, wenn du Ordner hast: der Ordner, in den die Computer kommen.
+  **Nicht zugeordnet** legt sie in keinen.
+
+Um den Computer hinzuzufügen, an dem du sitzt, lade die Datei herunter und öffne
+sie. Lass den Dateinamen, wie er ist, denn in ihm steckt die Einladung.
+
+Hat dein Server noch kein Release von NeoDesk Companion, sagt der Seitenbereich
+das und verlinkt den Tab **Companion**, wo du
+[eins importierst](/docs/console/companion).
+
+Darunter sind diese Abschnitte eingeklappt:
+
+| Abschnitt | Was darin steht |
+|---|---|
+| Andere Systeme | Die Downloads für die anderen Systeme. |
+| Installationsbefehl (eine Zeile) | Ein Befehl zum Einfügen, für **Windows (PowerShell)** oder für **macOS und Linux**. |
+| Optionen | Wie lange und wie oft die Einladung gilt, und **Per E-Mail senden**. |
+| Offene Einladungen | Die Einladungen, die noch gültig sind, mit **Widerrufen**; siehe [Offene Einladungen](#open-invites). |
+
+Unter **Optionen** kannst du ändern:
 
 | Feld | Was es bewirkt |
 |---|---|
-| Name | Der Name, den der Computer unter Geräte bekommt. Bleibt das Feld leer, gilt der eigene Name des Computers. |
-| Ordner | Der Ordner, in den er kommt. **Nicht zugeordnet** legt ihn in keinen. |
-| Senden an | Eine E-Mail-Adresse, die den Link bekommt. Erscheint nur, wenn E-Mail unter **Einstellungen**, **E-Mail und Benachrichtigungen**, **E-Mail** eingerichtet ist (siehe [E-Mail-Einstellungen](/docs/console/settings/email)). |
 | Gilt für | 1 Tag, 7 Tage (Standard) oder 30 Tage. |
-| Kann benutzt werden | **Einmal** (Standard), **5-mal**, **25-mal** oder **Bis zum Ablauf**. Mit mehreren Nutzungen richtest du mehrere Computer mit einem Link ein; lass **Name** dann leer. |
+| Kann benutzt werden | **Einmal**, **5-mal**, **25-mal** oder **Bis zum Ablauf** (Standard). |
+| Per E-Mail senden | Eine E-Mail-Adresse, die den Link bekommt. Erscheint nur, wenn E-Mail unter **Einstellungen**, **E-Mail und Benachrichtigungen**, **E-Mail** eingerichtet ist (siehe [E-Mail-Einstellungen](/docs/console/settings/email)). |
 
-Klicke auf **Einladung erstellen**.
+Änderst du **Ordner**, **Gilt für** oder **Kann benutzt werden**, entsteht eine
+neue Einladung mit neuem Download und neuem Link. Die alte wird widerrufen, wenn
+noch kein Computer mit ihr beigetreten ist. Wähle also zuerst aus und schick den
+Link danach.
+
+Öffnest du den Seitenbereich im selben Browser-Tab erneut, zeigt er dieselbe
+Einladung, solange sie noch gilt.
 
 ## Den Link senden {#send-the-link}
 
-![Die Einladung mit Link, Code und QR-Code](shot:add-computer)
+![Der Seitenbereich Computer hinzufügen mit dem Einladungslink](shot:add-computer)
 
-Die Einladung zeigt:
-
-- **Einladungslink**, mit **Kopieren**. Schicke ihn an die Person am Computer.
-- **Code**, etwa `BWC8-AY6F`, für einen Computer, auf dem NeoDesk schon
-  läuft: im Client unter **Einstellungen**, **Server**, **Server beitreten**.
-- Einen QR-Code des Links, um ihn auf einem Handy zu öffnen und von dort
-  weiterzuschicken.
-- **Per E-Mail senden**, wenn E-Mail eingerichtet ist.
+Kopiere den **Einladungslink** und schick ihn an die Person am Computer. Oder
+gib ihre Adresse unter **Optionen**, **Per E-Mail senden** ein und klicke auf
+**Senden**.
 
 Der Link nutzt die öffentliche Adresse der Konsole (`PANEL_PUBLIC_URL` oder
 `PANEL_PUBLIC_HOST`, siehe [Konfiguration](/docs/operations/configuration))
@@ -74,15 +100,14 @@ mit deinem Server spricht. Nutze einen solchen Link nur in einem Netzwerk, dem
 du vertraust, oder setze die Konsole hinter
 [einen Reverse Proxy mit TLS](/docs/operations/reverse-proxy-tls).
 
-Unter dem Link sagt der Seitenbereich, dass er wartet, etwa „Wartet noch auf
-Annas Laptop. Der Link funktioniert bis …“. Lass den Seitenbereich offen, um den
-Computer beim Beitritt einzurichten, oder schließe ihn mit **Fertig**.
-**Weiteren Computer hinzufügen** erstellt die nächste Einladung.
+Der Seitenbereich sagt, dass er wartet, etwa „Wartet noch auf den Computer. Der
+Link funktioniert bis …“. Lass den Seitenbereich offen, um den Computer beim
+Beitritt einzurichten, oder schließe ihn mit **Fertig**. Ist die letzte Nutzung
+der Einladung verbraucht, erstellt **Weiteren Computer hinzufügen** die nächste.
 
 ## Die Willkommensmail {#the-welcome-mail}
 
-Mit **Senden an** oder **Per E-Mail senden** verschickt der Server den Link per
-Mail. Die Mail sagt, wer die Person zu welchem Server eingeladen hat, etwa „Sam
+Mit **Per E-Mail senden** verschickt der Server den Link per Mail. Die Mail sagt, wer die Person zu welchem Server eingeladen hat, etwa „Sam
 hat dich zu Acme IT eingeladen“, und enthält:
 
 - Oben das Logo des Servers, in der Akzentfarbe des Servers. Das Logo erscheint,
@@ -125,30 +150,34 @@ Seite die Schritte für den Mac: NeoDesk Desktop in Programme ziehen, öffnen,
 zurückkommen und **NeoDesk Desktop öffnen** klicken, und Bildschirmaufnahme und
 Bedienungshilfen erlauben.
 
-Die Downloads sind die offiziellen Releases von NeoDesk Desktop. Dein Server
-holt sie von GitHub, prüft ihre Signatur und liefert sie selbst aus. Hat er
-noch kein Release, sagt die Seite, dass es gerade keinen Download gibt.
+Die Downloads sind die offiziellen Releases von NeoDesk Companion. Unter
+**Andere Systeme** stellt **Techniker-App benötigt? NeoDesk Desktop herunterladen** die
+Seite auf NeoDesk Desktop um. Dein Server holt die Releases von GitHub, prüft
+ihre Signatur und liefert sie selbst aus. Hat er noch kein Release, sagt die
+Seite, dass es gerade keinen Download gibt.
 
-Unter Linux installiert der Befehl das Paket von NeoDesk Desktop mit der Paketverwaltung
-des Systems (apt-get, dnf, zypper oder yum) und lässt den Computer dann deinem
-Server beitreten. NeoDesk Desktop installiert sich neben einem normalen
-RustDesk und lässt es, wo es ist: Er läuft als eigener Dienst,
-`neodesk.service`, und sein Programm ist `/usr/bin/neodesk`. Der Befehl
-installiert den Build, den dein Server anbietet, auch dann, wenn die
-Paketverwaltung das als Downgrade sieht, etwa nach einem Release Candidate, und
-installiert ihn erneut, wenn dieselbe Version schon da ist.
+Unter Linux installiert der Befehl NeoDesk Companion und lässt den Computer dann
+deinem Server beitreten. Gibt es für das System keinen Companion, installiert er
+das Paket von NeoDesk Desktop mit der Paketverwaltung des Systems (apt-get, dnf,
+zypper oder yum). Beide installieren sich neben einem normalen RustDesk und
+lassen es, wo es ist. NeoDesk Desktop läuft als eigener Dienst,
+`neodesk.service`, und sein Programm ist `/usr/bin/neodesk`. Die
+Paketverwaltung installiert den Build, den dein Server anbietet, auch dann, wenn
+sie das als Downgrade sieht, etwa nach einem Release Candidate, und installiert
+ihn erneut, wenn dieselbe Version schon da ist.
 
 Ist der Computer nach der Installation nicht aufgetaucht, lass die Person in
 NeoDesk Desktop **Einstellungen**, **Server**, **Server beitreten** öffnen und den Code
-eingeben.
+von der Seite eingeben.
 
 ## Den Computer beim Beitritt einrichten {#set-up-the-computer-as-it-joins}
 
-Solange der Seitenbereich der Einladung offen ist, prüft er alle paar Sekunden,
+Solange der Seitenbereich offen ist, prüft er alle paar Sekunden,
 ob ein Computer beigetreten ist. Tritt einer bei, wird daraus „Annas Laptop ist
 beigetreten“ mit vier kurzen Schritten:
 
-1. **Name**: der Name, den er unter Geräte und in NeoDesk Viewer zeigt, dem Remote Desktop im Browser.
+1. **Name**: Vorgegeben ist der eigene Name des Computers. Diesen Namen zeigt er
+   unter Geräte und in NeoDesk Viewer, dem Remote Desktop im Browser.
 2. **Ordner**: Wer den Computer sehen und erreichen kann, richtet sich nach
    seinem Ordner.
 3. **So erreichst du ihn**: die zwei Wege, sich zu verbinden. Ohne Passwort
@@ -177,7 +206,7 @@ Rollout-Token. Siehe
 
 ## Offene Einladungen {#open-invites}
 
-**Offene Einladungen** unten im Seitenbereich listet die Einladungen, die noch
+**Offene Einladungen**, eingeklappt unten im Seitenbereich, listet die Einladungen, die noch
 gültig sind, mit der Zahl der übrigen Nutzungen und dem Ablaufdatum. **Widerrufen**
 beendet eine Einladung sofort. Eine Einladung endet von selbst, wenn ihre Zeit
 abgelaufen oder ihre letzte Nutzung verbraucht ist.

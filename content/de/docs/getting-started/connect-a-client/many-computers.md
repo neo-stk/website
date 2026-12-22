@@ -5,8 +5,8 @@ order: 1
 ---
 
 Es gibt zwei Wege, viele Computer einzurichten. Eine Einladung aus
-**Computer hinzufügen**, die mehrmals gilt, installiert NeoDesk Desktop und
-nimmt jeden Computer genehmigt auf. Für den normalen RustDesk-Client gibt dir
+**Computer hinzufügen** installiert NeoDesk Companion auf beliebig vielen
+Computern und nimmt jeden genehmigt auf. Für den normalen RustDesk-Client gibt dir
 die Konsole die vier Werte als eine Konfigurationszeichenfolge, dazu ein
 PowerShell-Skript, das sie unter Windows anwendet. Diese Seite beschreibt
 beides und was passiert, wenn viele neue Geräte auf einmal beitreten.
@@ -19,17 +19,19 @@ bringen, nimm sein MSI mit einem Rollout-Token; siehe
 ## Mit einer Einladung {#with-one-invite}
 
 1. Öffne **Geräte**, dann **Alle Geräte**, und wähle **Computer hinzufügen**.
-2. Wähle einen **Ordner** für die Computer und lass **Name** leer, damit jeder
-   Computer seinen eigenen Namen behält.
-3. Wähle unter **Kann benutzt werden** eine der Optionen **5-mal**, **25-mal**
-   oder **Bis zum Ablauf**, und unter **Gilt für**, wie lange der Link gilt:
-   1, 7 oder 30 Tage. Auch **Bis zum Ablauf** endet nach 1000 Computern.
-4. Wähle **Einladung erstellen** und schick den Link an die Leute an den
-   Computern.
+2. Wähle einen **Ordner** für die Computer.
+3. Die Einladung gilt 7 Tage für beliebig viele Computer, höchstens 1000. Um das
+   zu ändern, öffne **Optionen**: **Gilt für** bietet 1, 7 oder 30 Tage,
+   **Kann benutzt werden** bietet **Einmal**, **5-mal**, **25-mal** oder
+   **Bis zum Ablauf**.
+4. Kopiere den **Einladungslink** und schick ihn an die Leute an den Computern.
+   Mach das zuletzt, denn jede Änderung oben erzeugt einen neuen Link.
 
-Jeder Computer, der den Link öffnet, bekommt NeoDesk Desktop: unter Windows
-und macOS als Download, unter Linux als ein Befehl zum Einfügen. Er wird
-genehmigt aufgenommen, in dem Ordner, den du gewählt hast, ohne Zwischenstopp
+Jeder Computer, der den Link öffnet, bekommt NeoDesk Companion: unter Windows
+und macOS als Download, unter Linux als ein Befehl zum Einfügen. Einen Befehl
+für Windows und macOS findest du im Seitenbereich unter
+**Installationsbefehl (eine Zeile)**. Jeder Computer wird
+genehmigt aufgenommen, mit seinem eigenen Namen und in dem Ordner, den du gewählt hast, ohne Zwischenstopp
 unter **Warten auf Beitritt**. **Offene Einladungen** im selben Seitenbereich
 zeigt, wie viele Verwendungen noch übrig sind, und **Widerrufen** beendet eine
 Einladung vorzeitig. [Computer hinzufügen](/docs/console/add-a-computer)
