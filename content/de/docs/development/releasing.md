@@ -83,8 +83,8 @@ In [neodeskapp/neodesk-client](https://github.com/neodeskapp/neodesk-client) ers
 
 **Build & Publish Docker Images** baut zwei Images für amd64 und arm64:
 
-- `ghcr.io/neodeskapp/neodesk`: der Server mit seiner Web-Konsole, das Image, das die Docker-Installation betreibt;
-- `ghcr.io/neodeskapp/neodesk-server`: der Server mit ausgeschalteter Konsole.
+- `ghcr.io/neo-stk/neodesk`: der Server mit seiner Web-Konsole, das Image, das die Docker-Installation betreibt;
+- `ghcr.io/neo-stk/neodesk-server`: der Server mit ausgeschalteter Konsole.
 
 Für `main` baut er nur bei den Bump-Commits, damit ein Image immer die Version von `main` trägt. Ein Build von `main` bekommt die Tags `dev` und `sha-<commit>`. Ein `v*`-Tag bekommt die Version (`3.6.0-rc.1`) und den Tag (`v3.6.0-rc.1`), ein stabiles Release außerdem `X.Y`.
 

@@ -304,7 +304,7 @@ Release-Signaturen: Der Release-Schlüssel ist in den Server eingebaut. Ein Rele
 
 Was die Seite nicht kann:
 
-- Eine eigene Docker-Compose-, Synology-NAS- oder Kubernetes-Installation aktualisieren. Ohne den Host-systemd-Updater (`neodesk-docker-update.path`) schaltet sie **Install Update** aus und zeigt `docker compose pull` und `docker compose up -d` mit dem Namen des Images, zum Beispiel `ghcr.io/neodeskapp/neodesk:latest`. Führe diese Befehle auf dem Host aus, wie oben gezeigt. Ein aus dem Repository gebautes Image zeigt dieselben Befehle, aber sie aktualisieren es nicht: Baue es stattdessen neu.
+- Eine eigene Docker-Compose-, Synology-NAS- oder Kubernetes-Installation aktualisieren. Ohne den Host-systemd-Updater (`neodesk-docker-update.path`) schaltet sie **Install Update** aus und zeigt `docker compose pull` und `docker compose up -d` mit dem Namen des Images, zum Beispiel `ghcr.io/neo-stk/neodesk:latest`. Führe diese Befehle auf dem Host aus, wie oben gezeigt. Ein aus dem Repository gebautes Image zeigt dieselben Befehle, aber sie aktualisieren es nicht: Baue es stattdessen neu.
 - Ein Update für ein Binary anbieten, das ohne seinen Commit gebaut wurde. Die Prüfung meldet dann, dass der Commit unbekannt ist.
 - Ein Release installieren, das älter ist als die laufende Version.
 - Den Dienst oder die Installer-Skripte neu schreiben. Nur das Binary wird ersetzt. Beim ersten Start ergänzt das neue Binary die env-Datei um die Einstellungen, die in diesem Release neu sind, wie es auch das Update des Installers tut. Sagen die Release Notes, dass sich der Dienst geändert hat, führe zusätzlich das Update des Installers aus.

@@ -166,7 +166,7 @@ Das Release, das der Installer herunterlädt, muss den Knotenmodus haben. Ein ä
 
 ### Mit Docker {#with-docker}
 
-Die Compose-Datei startet das Image `ghcr.io/neodeskapp/neodesk-server` im Knotenmodus. Lade sie in einen leeren Ordner:
+Die Compose-Datei startet das Image `ghcr.io/neo-stk/neodesk-server` im Knotenmodus. Lade sie in einen leeren Ordner:
 
 ```bash
 curl -fsSLO https://neode.sk/install/docker-compose.relay-node.yml
