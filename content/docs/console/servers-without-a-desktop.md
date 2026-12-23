@@ -60,9 +60,12 @@ powershell -ExecutionPolicy Bypass -File (Get-Item .\neodesk-headless\*\install.
 The script copies `neodesk.exe` to `C:\Program Files\NeoDesk Headless` and
 sets it up as the **NeoDesk Headless** service, which runs as SYSTEM and
 starts at every boot. Run it again from a newer zip to update: the ID and
-the join stay. `install.ps1 -Uninstall` removes the service and the
-program. NeoDesk Desktop and NeoDesk Headless can't be installed on the same
-computer: the script stops when NeoDesk Desktop is there.
+the join stay. `install.ps1 -Uninstall` removes the service, the program
+and `C:\ProgramData\NeoDesk Headless` with the ID, the join and the logs,
+so a reinstall joins as a new device. `install.ps1 -Uninstall -KeepData`
+keeps that folder, and a reinstall comes back with the same ID. NeoDesk
+Desktop and NeoDesk Headless can't be installed on the same computer: the
+script stops when NeoDesk Desktop is there.
 
 The terminal is PowerShell 7 when it is installed, else Windows PowerShell.
 It runs as the shell user, with that account's profile, also when nobody is
