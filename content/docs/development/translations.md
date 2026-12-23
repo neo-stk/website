@@ -75,7 +75,7 @@ The check fails when:
 
 It reports, without failing, keys a file has that the baseline doesn't, and values in another language that are still the English text. `--verbose` lists those, and `--json` prints the whole result as JSON. The check never changes a file; there is no option that fills gaps with English.
 
-Go Server CI and the [local gate](/docs/development/tests-and-checks#the-local-gate) run it, and Secret Scan checks the pairing texts separately with `check-pairing-i18n`.
+CI and the [local gate](/docs/development/tests-and-checks#the-local-gate) run it, and CI's repo checks look at the pairing texts separately with `check-pairing-i18n`.
 
 ## See it in the console
 

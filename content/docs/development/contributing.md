@@ -58,7 +58,7 @@ feat: move a database between SQLite and PostgreSQL with neodesk-server migrate
 - After the colon: lower case, imperative, no full stop at the end. Say what changes for the user, not which file you touched.
 - Put the issue number at the end of the subject when there is one: `... #1039`.
 - Most commits need a subject only. A large change gets a body in plain prose that explains why.
-- Never write `[version-bump]` in a commit message, and don't start a subject with `chore: bump version` or `chore: release version`. Those belong to the Version Bump workflow: Go Server CI, Web UI CI and CDAP SDK CI skip a push whose last commit carries the marker, and Version Bump does not run for those subjects.
+- Never write `[version-bump]` in a commit message, and don't start a subject with `chore: bump version` or `chore: release version`. Those belong to the Version Bump workflow, which does not run for them.
 
 A user-facing change can get a line under `## [Unreleased]` in `CHANGELOG.md`. The version bump after the merge files that section under the new version number.
 

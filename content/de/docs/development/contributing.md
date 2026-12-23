@@ -57,7 +57,7 @@ feat: move a database between SQLite and PostgreSQL with neodesk-server migrate
 - Nach dem Doppelpunkt: kleingeschrieben, im Imperativ, ohne Punkt am Ende. Schreib, was sich für den Benutzer ändert, nicht welche Datei du angefasst hast.
 - Setze die Nummer des Issues ans Ende des Betreffs, wenn es eins gibt: `... #1039`.
 - Die meisten Commits brauchen nur einen Betreff. Eine große Änderung bekommt einen Nachrichtentext in normaler Prosa, der erklärt, warum.
-- Schreibe nie `[version-bump]` in eine Commit-Nachricht, und beginne keinen Betreff mit `chore: bump version` oder `chore: release version`. Das gehört dem Workflow Version Bump: Go Server CI, Web UI CI und CDAP SDK CI überspringen einen Push, dessen letzter Commit die Markierung trägt, und Version Bump läuft bei diesen Betreffzeilen nicht.
+- Schreibe nie `[version-bump]` in eine Commit-Nachricht, und beginne keinen Betreff mit `chore: bump version` oder `chore: release version`. Das gehört dem Workflow Version Bump, der dabei nicht läuft.
 
 Eine Änderung, die Benutzer bemerken, kann eine Zeile unter `## [Unreleased]` in `CHANGELOG.md` bekommen. Der Versions-Bump nach dem Merge legt diesen Abschnitt unter der neuen Versionsnummer ab.
 
