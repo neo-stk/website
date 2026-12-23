@@ -37,9 +37,9 @@ On the same page, **Wazuh agents** lists every agent with its link, and **Device
 
 ## Device fields the connection keeps
 
-Under **Device fields kept by this connection**, tick what the connection writes as [device fields](/docs/console/device-fields) and select **Save**. **Wazuh agent status and version** makes the fields **Wazuh agent** (with **No agent** as a value) and **Wazuh agent version**. **Critical vulnerabilities**, **High vulnerabilities**, **Configuration check score** and **Serial number** come from the [device data](/docs/operations/wazuh/device-data). Before it saves them, the console asks, because everyone who can see a device then sees these values on it.
+Under **Device fields kept by this connection**, tick what the connection writes as [device fields](/docs/console/device-fields) and select **Save**. **Wazuh agent status and version** makes the fields **Wazuh agent** (with **No agent** as a value), **Wazuh agent version** and **Wazuh agent outdated**, which is on when the agent is older than the manager. **Critical vulnerabilities**, **High vulnerabilities**, **Configuration check score** and **Serial number** come from the [device data](/docs/operations/wazuh/device-data). Before it saves them, the console asks, because everyone who can see a device then sees these values on it.
 
-Nobody can edit or delete a kept field while the connection keeps it. Device groups, list columns, alert rules and webhook payloads use them like any field, and the devices list gets the presets **No Wazuh agent**, **Wazuh agent disconnected** and **Critical vulnerabilities**. Switching the agent sync off clears the values and keeps the fields. Unticking a field and saving, or deleting the connection, clears its values and turns it into an ordinary field.
+Nobody can edit or delete a kept field while the connection keeps it. Device groups, list columns, alert rules and webhook payloads use them like any field, and the devices list gets the presets **No Wazuh agent**, **Wazuh agent disconnected**, **Wazuh agent outdated** and **Critical vulnerabilities**. Switching the agent sync off clears the values and keeps the fields. Unticking a field and saving, or deleting the connection, clears its values and turns it into an ordinary field. Device groups and alert rules that use it stay and see an empty field from then on.
 
 ## Install the agent on a device
 
@@ -66,17 +66,17 @@ The **Agent rollout** block on the connection page keeps an agent on every devic
 | **Wazuh groups** | Groups new agents join, separated by commas. Each must exist in Wazuh. |
 | Put each agent into **neodesk-<organization ID>** | Makes that group in Wazuh when it is missing. |
 | **Remove a device's agent from Wazuh when the device is deleted in NeoDesk** | Off by default. See [Devices that are deleted](#devices-that-are-deleted). |
-| **Manager address for agents**, **Manager port for agents** | Where the agents connect. Empty: the host of the API address and port 1514. |
+| **Manager address for agents**, **Manager port for agents** | Where the agents connect. Empty: the host of the API address and port 1514. On a cluster, enter the address of the worker or load balancer the agents should use. |
 
 Every 15 minutes a run compares each device in scope with its link, its last task and its last report, and sends a task to the devices that differ: an install, a repair or an upgrade. It sends tasks only to devices that are online, at most 50 of the connection's tasks at a time. A device whose install failed waits 1, 4, 12 and then 24 hours before the next try. A device that can't take the agent (no package for its system, an app too old, no fleet tasks, outside the device scope of the account the rollout runs as) is listed with the reason and gets no task.
 
 The rollout runs as the account that last changed it. That account needs **Manage organization devices**, and each run checks it first: an account that is gone, disabled or no longer allowed stops the rollout. Changing the rollout needs **Change server settings** and **Manage organization devices**.
 
-**Dry run** shows what the next run would do: how many devices get a task, how many wait and why, and which are out of scope. Switching the rollout on, widening its devices, changing its version and switching on removal with the device each ask first with the numbers of a dry run of that change.
+**Dry run** shows what the next run would do: how many devices get a task, how many wait and why, and which are out of scope. Switching the rollout on, widening its devices, changing its version and switching on removal with the device each ask first with the numbers of a dry run of that change. When Wazuh doesn't answer, the console says that it has no numbers and asks all the same.
 
 ### When the rollout stops
 
-The rollout stops by itself when more than a tenth of the last 50 devices' first results failed, once ten devices have a result (or every device in scope, when there are fewer). Each device counts once, by its first finished task since the rollout was switched on, resumed or changed in its devices, version or groups. Retries of a device that was already failing don't count. A stop names how many failed and the commonest reason, raises a NeoDesk alert and sends no task until someone fixes the cause and selects **Resume**.
+The rollout stops by itself when more than a tenth of the last 50 devices' first results failed, once ten devices have a result (or every device in scope, when there are fewer). Each device counts once, by its first finished task since the rollout was switched on, resumed or changed in its devices, version or groups. Retries of a device that was already failing don't count, and neither does a device that went to sleep before it picked its task up: that one gets a new task when it is back online. A stop names how many failed and the commonest reason, raises a NeoDesk alert and sends no task until someone fixes the cause and selects **Resume**.
 
 The `agents_sync_off` reason means the connection's agent sync is off: NeoDesk refuses every install, takeover and upgrade then, by hand and in the rollout, and the **Security** tab links to the switch. `registration_pending` is no failure: NeoDesk was still removing its own earlier registration of the device in Wazuh, and the next run tries again. The same goes for `busy`, another agent task of the device that was still open.
 
@@ -105,5 +105,6 @@ Deleting a device in NeoDesk ends its links, its suggestions and the agent's dat
 
 ## Limits
 
+- NeoDesk doesn't offer Wazuh 4.10.5's agent for Linux devices with rpm packages: the package on Wazuh's site doesn't match the checksum Wazuh publishes for it. Pin another version for those devices.
 - macOS devices get no agent from NeoDesk yet. Install the agent there yourself and link it, or let a suggestion link it.
 - An agent that a device installs but Wazuh never shows connected stays **Installed, waiting for Wazuh to see it connected** for up to an hour, then counts as missing again.

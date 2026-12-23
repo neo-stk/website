@@ -144,7 +144,7 @@ NeoDesk prüft die Konfiguration und testet die Regeln mit Wazuh logtest. Ab Waz
 sudo systemctl restart wazuh-manager
 ```
 
-Bei einem Wazuh-Cluster führst du [das Skript auf dem Master aus](#install-with-the-script) und befolgst die [Schritte für die Worker](#lists-and-clusters). Der NeoDesk-Installer bricht bei einem Cluster ab, bevor er Dateien schreibt, weil die Wazuh-API keine Auskunft darüber gibt, welche Regeln ein Worker gerade verwendet.
+Bei einem Wazuh-Cluster schreibt NeoDesk die Dateien auf den Master, wartet, bis jeder verbundene Worker sie hat, und listet die Knoten auf. Lade jeden Knoten selbst neu oder starte ihn neu. Einen Neustart erkennt NeoDesk von selbst. Ob ein Worker fertig neu geladen hat, sagt die Wazuh-API nicht. Wähle deshalb **Alle Knoten haben sie geladen**, sobald du sie neu geladen hast. Jeder Knoten hat eine eigene `ossec.conf`: Fehlt einem Worker eine `<list>`-Zeile, die das Paket braucht, nennt die Konsole den Worker und zeigt die Zeilen, die du dort einfügst.
 
 Vor dem Ändern der Regeln oder Decoder speichert NeoDesk deren vorherigen Stand verschlüsselt. Bei einem Fehler versucht es, die Dateien wiederherzustellen, und prüft die vorherige Konfiguration. Falls NeoDesk schon versucht hatte, die neuen Regeln zu laden, lädt es die wiederhergestellten Regeln erneut. Die Konsole zeigt, was NeoDesk wiederhergestellt hat und was du noch auf dem Manager tun kannst. Solange die Wiederherstellung aussteht, behält NeoDesk die Sicherung und versucht es jede Minute erneut. Erst nach der Wiederherstellung kannst du einen neuen Vorgang mit dem Paket starten. Beim Vorgang neu angelegte Listen bleiben auf dem Manager.
 
@@ -154,6 +154,8 @@ Vor dem Ändern der Regeln oder Decoder speichert NeoDesk deren vorherigen Stand
 neodesk wazuh pack-install <connection>
 neodesk wazuh pack-uninstall <connection>
 ```
+
+`neodesk wazuh pack-loaded <verbindung>` bestätigt, dass du jeden Knoten eines Clusters neu geladen hast.
 
 ### Mit dem Skript installieren {#install-with-the-script}
 
@@ -460,6 +462,7 @@ NeoDesk stellt diese Metriken zusammen mit den anderen [Prometheus-Metriken](/do
 | `neodesk_wazuh_alerts_collapsed_total`, `neodesk_wazuh_alerts_late_total`, `neodesk_wazuh_alerts_about_neodesk_total` | Alarme, die in die Zeile eines wiederholten Alarms kamen, die das erneute Lesen spät fand, und die NeoDesks eigene Ereignisse betreffen. |
 | `neodesk_wazuh_alerts_skipped_total` | Übergangene Alarme nach Grund: unlesbar, von einem Agenten, den die Verbindung einer Organisation nicht hat, oder mit einem Zeitstempel in der Zukunft. |
 | `neodesk_wazuh_alert_lag_seconds`, `neodesk_wazuh_alert_reread_lag_seconds` | Zeit, seit der Alarm-Import zuletzt alles gelesen hat, und wie lange das laufende erneute Lesen schon dauert. |
+| `neodesk_wazuh_alert_reader_state` | 1 beim Zustand, in dem der Alarmleser einer Verbindung ist, etwa aktuell, im Rückstand oder angehalten, sonst 0. |
 | `neodesk_wazuh_alert_poll_errors_total` | Lesevorgänge für Alarme, die mit einem Fehler endeten. |
 | `neodesk_wazuh_state_devices`, `neodesk_wazuh_state_lag_seconds`, `neodesk_wazuh_state_sync_errors_total` | Geräte mit Gerätedaten, das Alter der ältesten und die fehlgeschlagenen Lesevorgänge, nach Verbindung und Art. |
 | `neodesk_wazuh_vulnerability_findings` | Schwachstellenfunde nach Verbindung und Schweregrad. |

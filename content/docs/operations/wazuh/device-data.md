@@ -20,13 +20,15 @@ For each linked agent the tab shows:
 - **Configuration checks**: the score, which is the lowest score of the agent's policies, the last scan, and each policy's checks with their result, rationale and remediation. The [NeoDesk client check](/docs/operations/wazuh/client-checks) shows here as one of these policies.
 - **Inventory**: the serial number, network cards with their MAC addresses and installed packages, and Windows hotfixes, from Wazuh 4.13. Users, services and browser extensions need Wazuh 4.14.
 
+An alert's details have **Open in Wazuh**, which opens that alert in the dashboard's Discover when the connection has a dashboard address.
+
 The lists load when you open them and are never polled. NeoDesk reads only the agent's own manager's data, also when several managers share an indexer.
 
 ### Where the data comes from
 
 The **Device data from Wazuh** block on the connection page has a switch each for vulnerabilities, configuration checks and inventory. They are on, and read only while the agent sync is on. Vulnerabilities and inventory come from the indexer every 30 minutes. Configuration checks come from the API once a day per agent. An agent Wazuh has no scan result for yet is asked again after an hour, then less often up to once a day. **Read now** in that block reads the waiting agents at once, within the connection's request budget.
 
-The widgets **Most vulnerable devices**, **Wazuh alerts by level** and **Wazuh coverage** put the same data on the dashboard.
+The widgets **Most vulnerable devices**, **Wazuh alerts by level** and **Wazuh coverage** put the same data on the dashboard. **Wazuh coverage** counts the devices of the connection picked in the widget's settings. For accounts with **See security data of devices** but without **Change server settings** it counts the devices they may see over all connections, each device once.
 
 ## Import alerts
 
@@ -49,6 +51,8 @@ A connection of one organization imports only its own agents' alerts. It needs t
 
 When NeoDesk also [sends its events to Wazuh](/docs/operations/wazuh#send-events), some Wazuh alerts are about them. NeoDesk keeps those and marks them **About NeoDesk events**. An alert about an event of this server never raises a NeoDesk alert, whatever a rule says, so nothing can loop through Wazuh. Everything NeoDesk raises from a Wazuh alert, and what follows from it (the ticket, its audit entries), isn't sent to Wazuh.
 
+That covers the events of a Wazuh connection. A [syslog target](/docs/operations/siem-forwarding) you point at a Wazuh manager yourself is an ordinary target: it gets these alerts too, so leave **Alert raised** out of its events.
+
 ## NeoDesk alerts from Wazuh alerts
 
 Under **Alerts and automation**, **Alert rules**, create a rule with the condition **Wazuh alert**. It matches the imported alerts by:
@@ -63,7 +67,7 @@ Three switches widen it:
 - **Also alerts about other NeoDesk servers' events**: off by default.
 - **Open a ticket**: each alert the rule sends opens a ticket on its device, once per alert and rule. An alert without a device opens none.
 
-A matching alert goes through the rule's recipients like any alert: mail, and [notification channels](/docs/console/settings/notification-channels) within the alert's organization. After an alert the rule raises nothing for the same device (or agent) and the same Wazuh rule until its cooldown ends; an alert of another Wazuh rule still raises one. A row the cooldown held back says so.
+A matching alert goes through the rule's recipients like any alert: mail, and [notification channels](/docs/console/settings/notification-channels) within the alert's organization. After an alert the rule raises nothing for the same device (or agent) and the same Wazuh rule until its cooldown ends; an alert of another Wazuh rule still raises one. A row the cooldown held back says so. For an alert the reread found late, the cooldown counts from when the alert happened, so it doesn't hold back one that has just arrived.
 
 **Most alerts an hour** is the rule's brake, 60 by default: a rule that raises more within an hour pauses itself and raises one alert about it. It stays paused until someone resumes it.
 

@@ -145,7 +145,7 @@ NeoDesk validates the configuration and checks the rules with Wazuh logtest. Fro
 sudo systemctl restart wazuh-manager
 ```
 
-For a Wazuh cluster, [run the script on the master](#install-with-the-script) and follow the [steps for the workers](#lists-and-clusters). The NeoDesk installer refuses a cluster before writing any files because Wazuh's API cannot tell which rules a worker is running.
+On a Wazuh cluster NeoDesk writes the files to the master, waits until every connected worker has them and lists the nodes. Reload or restart each node yourself. NeoDesk notices a restart by itself. Wazuh's API doesn't tell when a worker finished a reload, so select **Every node has loaded it** once you reloaded them. Each node has its own `ossec.conf`: if a worker lacks a `<list>` line the pack needs, the console names the worker and shows the lines to add there.
 
 Before changing rules or decoders, NeoDesk saves their earlier state in an encrypted snapshot. On failure it tries to restore those files and validates the previous configuration. If it had already attempted to reload the new rules, it also reloads the restored rules. The console shows what was restored and any steps still needed on the manager. NeoDesk keeps the snapshot and tries again every minute while recovery is pending. You can start a new pack operation only after recovery finishes. List files created during the run stay on the manager.
 
@@ -155,6 +155,8 @@ The command line can start and follow the same operations. Replace `<connection>
 neodesk wazuh pack-install <connection>
 neodesk wazuh pack-uninstall <connection>
 ```
+
+`neodesk wazuh pack-loaded <connection>` confirms that you reloaded every node of a cluster.
 
 ### Install with the script
 
@@ -461,6 +463,7 @@ NeoDesk exposes these metrics alongside the other [Prometheus metrics](/docs/ope
 | `neodesk_wazuh_alerts_collapsed_total`, `neodesk_wazuh_alerts_late_total`, `neodesk_wazuh_alerts_about_neodesk_total` | Alerts that joined a repeated alert's row, that the reread found late, and that are about NeoDesk's own events. |
 | `neodesk_wazuh_alerts_skipped_total` | Alerts passed by, by reason: unreadable, of an agent an organization's connection doesn't have, or timestamped in the future. |
 | `neodesk_wazuh_alert_lag_seconds`, `neodesk_wazuh_alert_reread_lag_seconds` | Time since the alert import last read everything, and how long the current reread has run. |
+| `neodesk_wazuh_alert_reader_state` | 1 for the state each connection's alert reader is in, such as up to date, behind or stopped, and 0 for the others. |
 | `neodesk_wazuh_alert_poll_errors_total` | Alert reads that ended with an error. |
 | `neodesk_wazuh_state_devices`, `neodesk_wazuh_state_lag_seconds`, `neodesk_wazuh_state_sync_errors_total` | Devices with device data, the age of the oldest, and the failed reads, by connection and kind. |
 | `neodesk_wazuh_vulnerability_findings` | Vulnerability findings by connection and severity. |
