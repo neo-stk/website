@@ -339,6 +339,9 @@ A device group scope also needs a device, so workflow alerts and messages,
 which belong to an organization but to no single device, don't reach it.
 Audit entries and sign-ins go only to webhooks with **All devices**.
 
+A device can be in several organizations. Its events then reach the webhooks of
+each, and `event.organization_id` names the webhook's own organization.
+
 ## Custom headers
 
 **Add a header** adds a name and a value that go with every delivery, for a

@@ -353,6 +353,10 @@ erreichen Workflow-Alarme und -Nachrichten, die zu einer Organisation, aber zu
 keinem einzelnen Gerät gehören, sie nicht. Audit-Einträge und Anmeldungen
 gehen nur an Webhooks mit **Alle Geräte**.
 
+Ein Gerät kann in mehreren Organisationen sein. Seine Ereignisse erreichen dann
+die Webhooks jeder davon, und `event.organization_id` nennt die eigene
+Organisation des Webhooks.
+
 ## Eigene Header {#custom-headers}
 
 **Header hinzufügen** fügt einen Namen und einen Wert hinzu, die mit jeder
