@@ -28,8 +28,9 @@ dazu:
 Deine Geräte können weiter den normalen RustDesk-Client nutzen, auf Computern
 wie auf Handys: Du trägst deinen Server ein, sonst ändert sich auf der
 Client-Seite nichts. NeoDesk hat außerdem eigene Apps für Windows,
-macOS und Linux: NeoDesk Desktop, das sich über einen Einladungslink mit deinem
-Server verbindet, und NeoDesk Companion für die Computer, die du betreust.
+macOS und Linux: NeoDesk Companion für die Computer, die du betreust, der
+sich über einen Einladungslink mit deinem Server verbindet, und NeoDesk Desktop
+für alle, die sich mit ihnen verbinden.
 Ihre Releases liegen auf
 [github.com/neodeskapp/neodesk-client](https://github.com/neodeskapp/neodesk-client/releases):
 `.exe` und `.msi` für Windows, `.dmg` für macOS sowie `.deb`, `.rpm` und ein
@@ -89,8 +90,8 @@ von RustDesk. Du baust keinen eigenen Client. Die Startseite der
 Konsole zeigt die vier Werte, die ein Client braucht: ID-Server, Relay-Server,
 API-Server und Schlüssel.
 
-Bei NeoDesk Desktop musst du keinen davon eintippen. **Computer hinzufügen**
-auf der Seite **Geräte** erzeugt einen Einladungslink, der den Client
+Bei NeoDesk Companion musst du keinen davon eintippen. **Computer hinzufügen**
+auf der Seite **Geräte** erzeugt einen Einladungslink, der die App
 installiert und den Computer mit deinem Server verbindet, siehe
 [Computer hinzufügen](/docs/console/add-a-computer).
 
@@ -153,7 +154,7 @@ erreichen, etwa eine öffentliche IP-Adresse oder einen Domainnamen.
    [Windows](/docs/getting-started/windows).
 2. [Melde dich zum ersten Mal an](/docs/getting-started/first-sign-in), ändere
    das Admin-Passwort und trage die Adresse ein, die die Clients nutzen.
-3. Füge deine Computer hinzu: mit NeoDesk Desktop über
+3. Füge deine Computer hinzu: mit NeoDesk Companion über
    [Computer hinzufügen](/docs/console/add-a-computer) oder
    [indem du einen RustDesk-Client verbindest](/docs/getting-started/connect-a-client).
 4. Lerne die Konsole kennen, am besten mit der

@@ -121,7 +121,7 @@ Du kannst RDP behalten und es über NeoDesk erreichen:
 3. Wo du den Bildschirm der Person vor Ort sehen willst oder der PC nicht im
    Netz des Servers steht, rollst du einen Client aus.
    [Viele Computer auf einmal einrichten](/docs/getting-started/connect-a-client/many-computers)
-   beschreibt einen Einladungslink, der NeoDesk Desktop auf vielen Computern
+   beschreibt einen Einladungslink, der NeoDesk Companion auf vielen Computern
    installiert, und ein Windows-Skript, das den normalen RustDesk-Client
    einrichtet.
 4. Für den Zugriff, wenn niemand am Computer sitzt, setzt du dort ein

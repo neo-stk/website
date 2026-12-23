@@ -120,7 +120,7 @@ NeoDesk übernimmt nichts aus TeamViewer, du richtest die Geräte also neu ein:
    [Linux](/docs/getting-started/linux) oder unter [Windows](/docs/getting-started/windows),
    und stelle die Konsole hinter [TLS](/docs/operations/reverse-proxy-tls).
 2. Rolle einen Client aus. [Viele Computer auf einmal einrichten](/docs/getting-started/connect-a-client/many-computers)
-   beschreibt einen Einladungslink, der NeoDesk Desktop auf vielen Computern
+   beschreibt einen Einladungslink, der NeoDesk Companion auf vielen Computern
    installiert, und ein Windows-Skript, das den normalen RustDesk-Client
    einrichtet.
 3. Für den Zugriff, wenn niemand am Computer sitzt, setzt du dort ein

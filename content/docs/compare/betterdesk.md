@@ -46,7 +46,7 @@ give anyone a shell or write access to files on the server.
 | Release signatures | The server's updater and the Linux installer refuse a release without a valid signature | The console's updater requires a signed manifest only when a key is set or `UPDATE_REQUIRE_SIGNED_MANIFEST=true` |
 | Database | SQLite or PostgreSQL | SQLite by default, or PostgreSQL |
 | Sign-in | Password with authenticator codes, LDAP or Active Directory, OIDC. Directory and OIDC accounts also sign in to the stock RustDesk client | Password with authenticator codes, an optional code by e-mail, LDAP or Active Directory, OIDC. LDAP and OIDC also work in the stock RustDesk client |
-| Own desktop client | NeoDesk Desktop for Windows, macOS and Linux, a fork of the RustDesk client. It joins your server from an invite link | BetterDesk Client 1.5.0 for Windows, macOS and Linux, a fork of the RustDesk client. Its Tauri management and agent apps are alpha |
+| Own desktop client | NeoDesk Desktop for Windows, macOS and Linux, a fork of the RustDesk client. NeoDesk Companion for the computers you support joins your server from an invite link | BetterDesk Client 1.5.0 for Windows, macOS and Linux, a fork of the RustDesk client. Its Tauri management and agent apps are alpha |
 | Help without setup | Quick support: a link that works once for one hour. The person runs NeoDesk Companion and clicks **Allow**; nothing gets installed | The Support Agent, an incoming-only app the person runs, which an operator pairs with a one-time code |
 | What connects | The stock RustDesk client, NeoDesk Desktop and NeoDesk Companion, the unmodified MeshAgent, RDP and VNC hosts, CDAP devices | The stock RustDesk client, BetterDesk's client and Support Agent, MeshAgent, RDP and VNC hosts, CDAP devices |
 | Remote desktop in the browser | Yes, with file transfer both ways and recording to a WebM file | Yes, with recording to a WebM file. Its changelog lists file transfer in the browser |
@@ -92,7 +92,7 @@ give anyone a shell or write access to files on the server.
   and the server's files can only be read. A stolen admin session can't open a
   shell or change files on the server through the console.
 - **Its own apps and joining by link.** [Add a computer](/docs/console/add-a-computer)
-  makes an invite link that installs NeoDesk Desktop and joins the computer,
+  makes an invite link that installs NeoDesk Companion and joins the computer,
   already approved. [Quick support](/docs/console/quick-support) makes a link
   that works once for one hour: the person downloads NeoDesk Companion, clicks
   **Allow**, and nothing gets installed. The stock RustDesk client keeps
@@ -149,7 +149,7 @@ Plan for a fresh install and keep these points in mind:
   back; see [Let the clients back in](/docs/getting-started/migrate-from-rustdesk#let-the-clients-back-in).
 - **BetterDesk's own apps.** NeoDesk's docs describe the stock RustDesk client
   and NeoDesk's apps, not BetterDesk's client or Support Agent. Give those
-  computers NeoDesk Desktop with [Add a computer](/docs/console/add-a-computer),
+  computers NeoDesk Companion with [Add a computer](/docs/console/add-a-computer),
   or the stock RustDesk client.
 
 BetterDesk is a project of UNITRONIX. NeoDesk is a separate project and is not run or

@@ -73,9 +73,9 @@ takes over their key, so your clients keep working.
   and [quick support links](/docs/console/quick-support).
 - **A client without a public server.** RustDesk's client docs say the stock
   client connects to RustDesk's public servers once it is installed; you point
-  it at your server in its network settings. NeoDesk Desktop has no public
-  server built in, and [Add a computer](/docs/console/add-a-computer) joins it
-  to your server from an invite link.
+  it at your server in its network settings. NeoDesk's apps have no public
+  server built in, and [Add a computer](/docs/console/add-a-computer) joins
+  NeoDesk Companion to your server from an invite link.
 
 ## License and cost
 

@@ -86,7 +86,7 @@ already, see [Reverse proxy and TLS](/docs/operations/reverse-proxy-tls).
 ## Bring the computers in
 
 For a computer you help often, open **Devices**, choose **Add a computer**
-and send the invite link. The person installs NeoDesk Desktop from the link,
+and send the invite link. The person installs NeoDesk Companion from the link,
 and the computer shows up in your device list, already approved; see
 [Add a computer](/docs/console/add-a-computer).
 

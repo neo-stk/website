@@ -11,10 +11,10 @@ Servers. Die Konsole zeigt alle vier auf **Start**. Diese Seite
 erklärt, wo die Werte im Client hingehören und was passiert, wenn der Client
 verbunden ist.
 
-Bei NeoDesk Desktop musst du nichts davon eintippen: Ein Einladungslink aus
-**Computer hinzufügen** installiert ihn und verbindet den Computer mit deinem
+Bei NeoDesk Companion musst du nichts davon eintippen: Ein Einladungslink aus
+**Computer hinzufügen** installiert die App und verbindet den Computer mit deinem
 Server, siehe [Computer hinzufügen](/docs/console/add-a-computer). Ohne
-Einladung nimmst du die Datei für dein System von der
+Einladung nimmst du die Datei des Companions oder von NeoDesk Desktop für dein System von der
 [Download-Seite](/de/download/). Unter Windows brauchen NeoDesk Desktop ab
 1.6.0 und NeoDesk Companion ab 0.0.18 Windows 10 oder 11 oder Windows
 Server 2016 und neuer. Für Windows 7 und 8 ist

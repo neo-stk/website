@@ -62,7 +62,7 @@ For the stock RustDesk client on Windows, roll out RustDesk's MSI as you
 usually do, for example through Intune. Then run the script from **Home**,
 **Client setup**, **More**, **Windows install script (Intune)**: it gives
 RustDesk your server's four values, and can also set a permanent password for
-unattended access. For NeoDesk Desktop, make one
+unattended access. For NeoDesk Companion, make one
 invite link under **Manage**, **Install**, **Add a computer** that works several times.
 See [Set up many computers at once](/docs/getting-started/connect-a-client/many-computers).
 

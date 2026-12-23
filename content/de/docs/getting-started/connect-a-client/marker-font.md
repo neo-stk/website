@@ -17,7 +17,7 @@ NeoDesk Desktop legt die Schrift ab Version 1.5.0 auf den Computer.
 
 Findet die Seite die Schrift, stellt sie die App nach vorn:
 
-- Eine Einladung zeigt **NeoDesk Desktop öffnen** als Hauptknopf.
+- Eine Einladung zeigt **NeoDesk Companion öffnen** als Hauptknopf.
 - Ein Schnellhilfe-Link zeigt **In NeoDesk Companion öffnen**.
 - **Erneut herunterladen** steht daneben, für einen Computer, auf dem die
   App kaputt oder veraltet ist.

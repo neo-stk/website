@@ -43,7 +43,7 @@ and RDP or VNC hosts into the same device list.
 | Remote desktop in the browser | NeoDesk Viewer, which runs in the browser, on every install | The self-hosted web client, only on plans where users × 10 + devices comes to 400 or more |
 | Relay servers | One relay, built into the server | Distributed relay servers on every paid plan. With a GeoLite2 database, the server picks the closest relay on its own |
 | Support | Free help on Discord and GitHub; paid support on request at support@neode.sk | RustDesk's customer support on every paid plan |
-| Client with your server preset | No custom build. NeoDesk Desktop joins your server from an invite link | Custom client generator, from the Basic plan |
+| Client with your server preset | No custom build. NeoDesk Companion joins your server from an invite link | Custom client generator, from the Basic plan |
 | What connects | The stock RustDesk client, NeoDesk Desktop and NeoDesk Companion, the unmodified MeshAgent, and RDP and VNC hosts | The RustDesk client |
 
 ## What Server Pro does better
@@ -53,7 +53,7 @@ and RDP or VNC hosts into the same device list.
 - **Clients with your server built in.** The custom client generator, from the
   Basic plan, builds a client that already points at your server. NeoDesk
   builds no custom client: you enter four values in the stock client, or
-  import them as one string, and only NeoDesk Desktop sets itself up from
+  import them as one string, and only NeoDesk's own apps set themselves up from
   an invite link.
 - **Several relays.** Every paid plan has distributed relay servers, and the
   server can send each connection to the closest one. NeoDesk gives every
@@ -83,7 +83,7 @@ and RDP or VNC hosts into the same device list.
 - **Help without setup.** [Quick support](/docs/console/quick-support) makes a
   link that works once for one hour: the person downloads a small app, clicks
   **Allow**, and nothing gets installed. [Add a computer](/docs/console/add-a-computer)
-  makes an invite link that installs NeoDesk Desktop and joins the computer,
+  makes an invite link that installs NeoDesk Companion and joins the computer,
   already approved.
 - **Other kinds of device.** Computers with the unmodified
   [MeshAgent](/docs/console/meshagent), and [RDP and VNC hosts](/docs/console/remote-targets)
