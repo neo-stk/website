@@ -78,9 +78,9 @@ arbeiten weiter.
 - **Ein Client ohne öffentlichen Server.** Laut Client-Doku von RustDesk
   verbindet sich der normale Client nach der Installation mit den öffentlichen
   Servern von RustDesk; deinen eigenen Server trägst du in seinen
-  Netzwerkeinstellungen ein. In NeoDesk Desktop ist kein öffentlicher Server
-  eingebaut, und [Computer hinzufügen](/docs/console/add-a-computer) verbindet
-  ihn über einen Einladungslink mit deinem Server.
+  Netzwerkeinstellungen ein. In den Apps von NeoDesk ist kein öffentlicher
+  Server eingebaut, und [Computer hinzufügen](/docs/console/add-a-computer)
+  verbindet NeoDesk Companion über einen Einladungslink mit deinem Server.
 
 ## Lizenz und Kosten {#license-and-cost}
 

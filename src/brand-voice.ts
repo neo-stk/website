@@ -127,7 +127,7 @@ const S: Record<string, VoiceStrings> = {
 			'Write <b>NeoDesk</b>: one word, capital N and capital D. Not Neo Desk, not Neodesk, not NEODESK.',
 			'The command is <code>neodesk</code>, in lower case, as people type it.',
 			'The lower-case <span class="mono">neodesk</span> of the wordmark belongs to the logo only. In text, write NeoDesk.',
-			'The website is neode.sk, in lower case. The GitHub organization is neodeskapp.'
+			'The website is neode.sk, in lower case. The GitHub organization is neo-stk.'
 		],
 		rustdeskTitle: 'NeoDesk and RustDesk',
 		rustdesk: [
@@ -220,7 +220,7 @@ const S: Record<string, VoiceStrings> = {
 			'Schreib <b>NeoDesk</b>: ein Wort, großes N und großes D. Nicht Neo Desk, nicht Neodesk, nicht NEODESK.',
 			'Der Befehl heißt <code>neodesk</code>, klein geschrieben, so wie man ihn tippt.',
 			'Das kleine <span class="mono">neodesk</span> der Wortmarke gehört nur zum Logo. Im Text schreibst du NeoDesk.',
-			'Die Website ist neode.sk, klein geschrieben. Die GitHub-Organisation heißt neodeskapp.'
+			'Die Website ist neode.sk, klein geschrieben. Die GitHub-Organisation heißt neo-stk.'
 		],
 		rustdeskTitle: 'NeoDesk und RustDesk',
 		rustdesk: [

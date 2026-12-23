@@ -86,7 +86,7 @@ already, see [Reverse proxy and TLS](/docs/operations/reverse-proxy-tls).
 ## Bring the computers in
 
 For a computer you help often, open **Devices**, choose **Add a computer**
-and send the invite link. The person installs NeoDesk Desktop from the link,
+and send the invite link. The person installs NeoDesk Companion from the link,
 and the computer shows up in your device list, already approved; see
 [Add a computer](/docs/console/add-a-computer).
 
@@ -129,6 +129,6 @@ NeoDesk is free and open source under the AGPL-3.0. It sends no analytics,
 crash reports or usage data; [Privacy](/docs/project/privacy) lists the hosts
 the server contacts, such as GitHub for the client downloads. Help is free on
 the [NeoDesk Discord](https://discord.gg/nwERSawufr) and in the
-[discussions on GitHub](https://github.com/neodeskapp/neodesk/discussions); paid
+[discussions on GitHub](https://github.com/neo-stk/neodesk/discussions); paid
 help with a setup is available on request at
 [support@neode.sk](mailto:support@neode.sk).

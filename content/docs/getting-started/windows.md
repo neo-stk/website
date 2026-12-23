@@ -18,7 +18,7 @@ This page covers the first install.
 Windows support is experimental, and the script says so when it starts. Linux
 is the main platform: if you have the choice, install with
 [Docker](/docs/getting-started/docker) or on [Linux](/docs/getting-started/linux).
-Report problems on [GitHub](https://github.com/neodeskapp/neodesk/issues).
+Report problems on [GitHub](https://github.com/neo-stk/neodesk/issues).
 :::
 
 ## Requirements
@@ -82,7 +82,7 @@ The script opens its menu. Move with the arrow keys and choose
 ### Where the server comes from
 
 By default the script installs the newest stable release of
-neodeskapp/neodesk.
+neo-stk/neodesk.
 
 The script checks the download's SHA-256 against the release's `SHA256SUMS`.
 Windows has no tool to check the release signature before `neodesk-server` is
@@ -345,7 +345,7 @@ lists what it kept. Updates are covered in [Updating](/docs/operations/updating)
 To run your own changes, build the server from a checkout:
 
 ```powershell
-git clone --recurse-submodules https://github.com/neodeskapp/neodesk.git
+git clone --recurse-submodules https://github.com/neo-stk/neodesk.git
 cd neodesk
 .\install\neodesk.ps1 -FromSource
 ```

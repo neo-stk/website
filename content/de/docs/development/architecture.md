@@ -24,7 +24,7 @@ Diese Seite ist für alle, die den Code von NeoDesk ändern. Sie erklärt, wo wa
 | `VERSION`, `CHANGELOG.md` | Die Produktversion und das Änderungsprotokoll. |
 | `release-notes/` | Die Notizen jedes Release, siehe [Releases](/docs/development/releasing). |
 
-Einige Ordner haben eine eigene kurze README, die beim Code bleibt: [web-ui](https://github.com/neodeskapp/neodesk/blob/main/web-ui/README.md), [sdks](https://github.com/neodeskapp/neodesk/blob/main/sdks/README.md), [bridges](https://github.com/neodeskapp/neodesk/blob/main/bridges/README.md), [remote-gateway](https://github.com/neodeskapp/neodesk/blob/main/remote-gateway/README.md) und die [Contract-Suite der Konsole](https://github.com/neodeskapp/neodesk/blob/main/neodesk-server/console/contract/README.md).
+Einige Ordner haben eine eigene kurze README, die beim Code bleibt: [web-ui](https://github.com/neo-stk/neodesk/blob/main/web-ui/README.md), [sdks](https://github.com/neo-stk/neodesk/blob/main/sdks/README.md), [bridges](https://github.com/neo-stk/neodesk/blob/main/bridges/README.md), [remote-gateway](https://github.com/neo-stk/neodesk/blob/main/remote-gateway/README.md) und die [Contract-Suite der Konsole](https://github.com/neo-stk/neodesk/blob/main/neodesk-server/console/contract/README.md).
 
 ## Ein Binary {#one-binary}
 
@@ -129,7 +129,7 @@ Der Server arbeitet mit einer Datenbank. `DATABASE_URL` nennt sie: Eine Adresse,
 Zwei Stores teilen sich diese Datenbank:
 
 - **Der Store des Servers**, Paket `db`. Eine Schnittstelle (`db/database.go`) mit einer Implementierung für SQLite und einer für PostgreSQL. Er enthält Geräte, Konten, API-Schlüssel, Gerätetokens, die Server-Ereignisse, Gerätegruppen und Ordner, Organisationen, Abrechnung, Telemetrie und `server_config`. Das ist eine Tabelle mit Schlüsseln und Werten für Einstellungen, Geheimnisse, die der Server erzeugt, die Hashes von Beitritts-, Support- und Kopplungscodes und Einträge in Warteschlangen wie `pending_device_<id>`.
-- **Der Store der Konsole**, Paket `console/store`. Seine Abfragen sind einmal geschrieben, mit `?` als Platzhalter, und laufen auf beiden Datenbanken. Er legt 55 Tabellen an (Tickets, Aktivität, Warnungen, Berichte, Agent-Pakete und mehr), und das Sitzungspaket fügt `panel_sessions` hinzu. [schema.md](https://github.com/neodeskapp/neodesk/blob/main/neodesk-server/console/store/schema.md) listet jeden Schritt seiner Migration auf.
+- **Der Store der Konsole**, Paket `console/store`. Seine Abfragen sind einmal geschrieben, mit `?` als Platzhalter, und laufen auf beiden Datenbanken. Er legt 55 Tabellen an (Tickets, Aktivität, Warnungen, Berichte, Agent-Pakete und mehr), und das Sitzungspaket fügt `panel_sessions` hinzu. [schema.md](https://github.com/neo-stk/neodesk/blob/main/neodesk-server/console/store/schema.md) listet jeden Schritt seiner Migration auf.
 
 Auf PostgreSQL nutzt die Konsole den Verbindungspool des Servers. Bei SQLite öffnet sie dieselbe Datei selbst, mit einer Verbindung für Schreibzugriffe und vier Verbindungen nur zum Lesen, im WAL-Modus, und wartet bis zu fünf Sekunden, wenn die Datei gesperrt ist.
 

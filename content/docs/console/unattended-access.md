@@ -15,7 +15,7 @@ The console sets the permanent password of a current NeoDesk Desktop or NeoDesk 
 
 ### In NeoDesk Desktop {alias=in-the-neodesk-client}
 
-Desktop has to be installed: a Desktop that isn't installed takes connections only while its window is open. The download of an invite installs it on Windows and Linux.
+Desktop has to be installed: a Desktop that isn't installed takes connections only while its window is open. An invite installs it when the page is switched to NeoDesk Desktop.
 
 1. In NeoDesk Desktop, open **Settings**, then **Security**. On an installed Desktop the page is locked at first: click **Unlock** and confirm with administrator rights, or with your PIN when one is set.
 2. In the **Password** section, pick how a session gets accepted. **Accept sessions via both**, the default, takes the password or a click on **Allow** at the computer. **Accept sessions via password** takes only the password. **Accept sessions via click** takes no password at all, so someone has to be at the computer.

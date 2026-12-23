@@ -47,7 +47,7 @@ Der Server lädt nur die Sprachen aus seiner Tabelle, `knownLanguages` in `neode
 
 1. Füge der Tabelle eine Zeile hinzu: den Code, den englischen Namen, den Namen in der Sprache selbst, die Flagge und ob die Sprache von rechts nach links geschrieben wird. Der Code besteht aus zwei bis acht Kleinbuchstaben, optional mit einer Region wie `-TW`.
 2. Kopiere `en.json` nach `<code>.json`, setze den Abschnitt `meta` und übersetze jeden Wert.
-3. Für eine Flagge im Sprachmenü füge `web-ui/static/img/flags/<code>.svg` hinzu und trage den Code in die Liste in `LangFlag.svelte` von [neodeskapp/ui](https://github.com/neodeskapp/ui) ein (`web-ui/kit/src/lib/ui/`), dann zieh das Submodul nach. Eine Sprache ohne Flagge zeigt nur ihren Namen.
+3. Für eine Flagge im Sprachmenü füge `web-ui/static/img/flags/<code>.svg` hinzu und trage den Code in die Liste in `LangFlag.svelte` von [neo-stk/ui](https://github.com/neo-stk/ui) ein (`web-ui/kit/src/lib/ui/`), dann zieh das Submodul nach. Eine Sprache ohne Flagge zeigt nur ihren Namen.
 
 Hebräisch (`he`) steht in der Tabelle, hat aber noch keine Datei.
 
@@ -55,7 +55,7 @@ Hebräisch (`he`) steht in der Tabelle, hat aber noch keine Datei.
 
 Für Entwickler. Ein Text, den die Web-App zeigt, kommt aus einem Schlüssel: `t('devices.title')`, oder `tf('devices.title', 'Devices')` mit einem englischen Fallback. Der Fallback erscheint nur, wenn den geladenen Sprachdateien der Schlüssel fehlt; halte ihn deshalb gleich mit dem Text in `en.json`. Lint lehnt Text ab, der direkt ins Markup geschrieben ist.
 
-Ein neuer Schlüssel gehört in jede Sprachdatei, nicht nur in `en.json`: Die Prüfung schlägt fehl, wenn einer Datei ein Schlüssel der Basis fehlt. Gib jeder Sprache eine echte Übersetzung. [web-ui/README.md](https://github.com/neodeskapp/neodesk/blob/main/web-ui/README.md) enthält die Regeln der Web-App für Texte.
+Ein neuer Schlüssel gehört in jede Sprachdatei, nicht nur in `en.json`: Die Prüfung schlägt fehl, wenn einer Datei ein Schlüssel der Basis fehlt. Gib jeder Sprache eine echte Übersetzung. [web-ui/README.md](https://github.com/neo-stk/neodesk/blob/main/web-ui/README.md) enthält die Regeln der Web-App für Texte.
 
 ## Deine Arbeit prüfen {#check-your-work}
 

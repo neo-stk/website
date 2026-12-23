@@ -733,7 +733,7 @@ ${fileList(cp, 'companion-preview-', companionKinds, {}, `${d.companionTitle} ${
 	/* ---- Server VM image: the four disk formats, package list and SHA256SUMS ---- */
 	const vmGuide = links.docs('/docs/getting-started/vm-image');
 	const vmVerify = links.docs('/docs/getting-started/vm-image#check-the-download');
-	const serverReleasesUrl = links.serverReleases ?? 'https://github.com/neodeskapp/neodesk/releases';
+	const serverReleasesUrl = links.serverReleases ?? 'https://github.com/neo-stk/neodesk/releases';
 	const vmRow = (title: string, ext: string, text: string, action: string, file: { name: string; size: number; url: string; sha256: string }) =>
 		`          <li class="dl-row">
             <div class="dl-row-text"><h4>${esc(title)} <span class="dl-ext">${esc(ext)}</span></h4><p>${esc(text)}</p></div>
@@ -787,7 +787,7 @@ ${vmCheck}`
 		update: links.docs('/docs/getting-started/connect-a-client#update-the-apps'),
 		discord: links.discord,
 		discussions: links.discussions,
-		windows7: 'https://github.com/neodeskapp/neodesk-client/releases/tag/desktop-v1.5.0'
+		windows7: 'https://github.com/neo-stk/neodesk-client/releases/tag/desktop-v1.5.0'
 	};
 	const infoList = (items: { title: string; text: string }[]) => `<ul class="dl-info-list">${items.map((x) => `<li><b>${esc(x.title)}</b><p>${fill(x.text, vars)}</p></li>`).join('')}</ul>`;
 	const info = `    <div class="dl-info">
@@ -845,6 +845,6 @@ export function clientSoftware(code: string, offer: ClientOffer, pageUrl: string
 		isAccessibleForFree: true,
 		offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
 		publisher: { '@id': `${siteUrl}/#organization` },
-		sameAs: ['https://github.com/neodeskapp/neodesk-client']
+		sameAs: ['https://github.com/neo-stk/neodesk-client']
 	};
 }

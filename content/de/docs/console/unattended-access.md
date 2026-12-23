@@ -13,7 +13,7 @@ Die Konsole setzt das permanente Passwort eines aktuellen NeoDesk Desktop oder N
 
 ### In NeoDesk Desktop {#in-neodesk-desktop alias=in-the-neodesk-client}
 
-Desktop muss installiert sein: Ein nicht installiertes NeoDesk Desktop nimmt Verbindungen nur an, solange sein Fenster offen ist. Der Download einer Einladung installiert es unter Windows und Linux.
+Desktop muss installiert sein: Ein nicht installiertes NeoDesk Desktop nimmt Verbindungen nur an, solange sein Fenster offen ist. Eine Einladung installiert es, wenn die Seite auf NeoDesk Desktop umgestellt ist.
 
 1. Öffne in NeoDesk Desktop **Einstellungen**, dann **Sicherheit**. In einem installierten Desktop ist die Seite zuerst gesperrt: Klicke auf **Entsperren** und bestätige mit Administratorrechten oder, wenn eine gesetzt ist, mit deiner PIN.
 2. Wähle im Abschnitt **Passwort**, wie eine Sitzung angenommen wird. **Sitzung mit Klick und Passwort bestätigen**, der Standard, nimmt das Passwort oder einen Klick auf **Erlauben** am Computer. **Sitzung mit Passwort bestätigen** nimmt nur das Passwort. **Sitzung mit einem Klick bestätigen** nimmt gar kein Passwort, dann muss jemand am Computer sein.

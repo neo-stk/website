@@ -1254,7 +1254,7 @@ async function build() {
 			url: `${SITE_URL}/`,
 			logo: `${SITE_URL}/img/neodesk-app-icon-512.png`,
 			email: 'support@neode.sk',
-			sameAs: [config.discord, 'https://github.com/neodeskapp']
+			sameAs: [config.discord, 'https://github.com/neo-stk']
 		};
 		const software = {
 			'@context': 'https://schema.org',

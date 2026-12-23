@@ -8,7 +8,7 @@ import { LOCALES, STRINGS, type Strings } from '../src/i18n.ts';
 import { parse, findAll, find, textOf, byTag } from '../src/html.ts';
 import config from '../site.config.ts';
 
-const links = { install: '/docs/getting-started/', download: '/download/', license: '/docs/project/license/', support: '/support/#paid-support', sponsor: 'https://github.com/sponsors/neodeskapp' };
+const links = { install: '/docs/getting-started/', download: '/download/', license: '/docs/project/license/', support: '/support/#paid-support', sponsor: 'https://github.com/sponsors/neo-stk' };
 const squash = (s: string) => s.replace(/\s+/g, ' ').trim();
 
 test('the plans cost 0, 0.00 and 0.0000 euros, with a comma in German', () => {

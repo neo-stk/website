@@ -10,7 +10,7 @@ Um einen eigenen Build auf einem Server zu installieren, brauchst du diese Schri
 
 ## Was du brauchst {#what-you-need}
 
-- Git und einen Klon des Repositorys mit seinem Submodul `web-ui/kit`, der Oberfläche, die NeoDesk und NeoPBX teilen ([neodeskapp/ui](https://github.com/neodeskapp/ui)). In einem Klon ohne es holt der Build der Web-App es selbst; klappt das nicht, nennt der Fehler den Befehl dafür.
+- Git und einen Klon des Repositorys mit seinem Submodul `web-ui/kit`, der Oberfläche, die NeoDesk und NeoPBX teilen ([neo-stk/ui](https://github.com/neo-stk/ui)). In einem Klon ohne es holt der Build der Web-App es selbst; klappt das nicht, nennt der Fehler den Befehl dafür.
 - Go in der Version aus der Zeile `toolchain` in `neodesk-server/go.mod`.
 - Node.js 22.17 oder neuer für die Web-App. Installiere ihre Pakete mit npm 11: npm 10, das mit Node.js 22 kommt, kann den Abhängigkeitsbaum der Web-App nicht auflösen. `npx -y npm@11.6.2` startet npm 11, ohne es zu installieren.
 - Docker, nur für die Images.
@@ -20,7 +20,7 @@ Um einen eigenen Build auf einem Server zu installieren, brauchst du diese Schri
 Mit dem Submodul klonen und bauen:
 
 ```bash
-git clone --recurse-submodules https://github.com/neodeskapp/neodesk
+git clone --recurse-submodules https://github.com/neo-stk/neodesk
 cd neodesk/web-ui
 npx -y npm@11.6.2 ci
 npm run build
@@ -84,7 +84,7 @@ Der Server hat Einstellungen für die Entwicklung, die Dateien von der Festplatt
 | `CONSOLE_STATIC_DIR` | Liest die eigenen Dateien der Konsole (`lang`, `public`, `protos`, `themes`, `config`) aus einem Ordner, der wie `neodesk-server/console/static/files` aufgebaut ist. |
 | `CONSOLE_LANG_DIR` | Liest nur die Sprachdateien aus diesem Ordner. |
 
-[web-ui/README.md](https://github.com/neodeskapp/neodesk/blob/main/web-ui/README.md) beschreibt die Skripte, den Aufbau und die Regeln der Web-App und wie du sie mit den Paketen in einem Docker-Volume statt auf dem Host ausführst.
+[web-ui/README.md](https://github.com/neo-stk/neodesk/blob/main/web-ui/README.md) beschreibt die Skripte, den Aufbau und die Regeln der Web-App und wie du sie mit den Paketen in einem Docker-Volume statt auf dem Host ausführst.
 
 `neodesk-server/cmd/devseed` füllt eine Testkonsole mit erfundenen Geräten, Benutzern, Tickets und mehr, damit die Seiten etwas zu zeigen haben. Es schreibt nur in eine Datenbank, die seine Testmarkierung enthält, die Zeile `('devseed_test_stack', '1')` in der Tabelle `server_config`. So berührt es nie eine echte Installation. Seine Befehle stehen oben in `cmd/devseed/main.go`.
 

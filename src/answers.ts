@@ -52,11 +52,11 @@ export const ANSWERS: Record<string, Answer[]> = {
 		},
 		{
 			q: 'Is there paid support?',
-			a: 'Yes, on request: paid support and help with a setup are available at support@neode.sk. Help with questions and bugs is free on the [NeoDesk Discord](https://discord.gg/nwERSawufr) and in the [discussions on GitHub](https://github.com/neodeskapp/neodesk/discussions).'
+			a: 'Yes, on request: paid support and help with a setup are available at support@neode.sk. Help with questions and bugs is free on the [NeoDesk Discord](https://discord.gg/nwERSawufr) and in the [discussions on GitHub](https://github.com/neo-stk/neodesk/discussions).'
 		},
 		{
 			q: 'Where do I download NeoDesk Desktop?',
-			a: 'On [the download page](/download). It recommends the file for your computer and lists every file of the newest release with its SHA-256: `.exe` and `.msi` for Windows, `.dmg` for macOS, and `.deb`, `.rpm` and a portable archive for Linux. The files are also on [the client\'s releases page](https://github.com/neodeskapp/neodesk-client/releases). On Linux it also comes from the package repository at pkg.neode.sk: its `stable` suite has the releases, and its `testing` suite the release candidates as well. An invite from Add a computer downloads and installs it for you. See [Install from the package repository](/docs/getting-started/connect-a-client#install-from-the-package-repository).'
+			a: 'On [the download page](/download). It recommends the file for your computer and lists every file of the newest release with its SHA-256: `.exe` and `.msi` for Windows, `.dmg` for macOS, and `.deb`, `.rpm` and a portable archive for Linux. The files are also on [the client\'s releases page](https://github.com/neo-stk/neodesk-client/releases). On Linux it also comes from the package repository at pkg.neode.sk: its `stable` suite has the releases, and its `testing` suite the release candidates as well. An invite from Add a computer downloads and installs it for you. See [Install from the package repository](/docs/getting-started/connect-a-client#install-from-the-package-repository).'
 		},
 		{
 			q: 'Which version is current, and is it final?',
@@ -106,11 +106,11 @@ export const ANSWERS: Record<string, Answer[]> = {
 		},
 		{
 			q: 'Gibt es bezahlten Support?',
-			a: 'Ja, auf Anfrage: Bezahlten Support und Hilfe bei der Einrichtung gibt es über support@neode.sk. Hilfe bei Fragen und Fehlern ist kostenlos auf dem [NeoDesk-Discord](https://discord.gg/nwERSawufr) und in den [Diskussionen auf GitHub](https://github.com/neodeskapp/neodesk/discussions).'
+			a: 'Ja, auf Anfrage: Bezahlten Support und Hilfe bei der Einrichtung gibt es über support@neode.sk. Hilfe bei Fragen und Fehlern ist kostenlos auf dem [NeoDesk-Discord](https://discord.gg/nwERSawufr) und in den [Diskussionen auf GitHub](https://github.com/neo-stk/neodesk/discussions).'
 		},
 		{
 			q: 'Wo lade ich NeoDesk Desktop herunter?',
-			a: 'Auf [der Download-Seite](/download). Sie empfiehlt die Datei für deinen Computer und nennt jede Datei des neuesten Releases mit ihrer SHA-256: `.exe` und `.msi` für Windows, `.dmg` für macOS sowie `.deb`, `.rpm` und ein portables Archiv für Linux. Die Dateien liegen auch auf [der Release-Seite des Clients](https://github.com/neodeskapp/neodesk-client/releases). Unter Linux gibt es ihn auch im Paket-Repository auf pkg.neode.sk: Die Suite `stable` hat die Releases, die Suite `testing` zusätzlich die Release Candidates. Eine Einladung aus „Computer hinzufügen“ lädt ihn herunter und installiert ihn. Mehr unter [Aus dem Paket-Repository installieren](/docs/getting-started/connect-a-client#install-from-the-package-repository).'
+			a: 'Auf [der Download-Seite](/download). Sie empfiehlt die Datei für deinen Computer und nennt jede Datei des neuesten Releases mit ihrer SHA-256: `.exe` und `.msi` für Windows, `.dmg` für macOS sowie `.deb`, `.rpm` und ein portables Archiv für Linux. Die Dateien liegen auch auf [der Release-Seite des Clients](https://github.com/neo-stk/neodesk-client/releases). Unter Linux gibt es ihn auch im Paket-Repository auf pkg.neode.sk: Die Suite `stable` hat die Releases, die Suite `testing` zusätzlich die Release Candidates. Eine Einladung aus „Computer hinzufügen“ lädt ihn herunter und installiert ihn. Mehr unter [Aus dem Paket-Repository installieren](/docs/getting-started/connect-a-client#install-from-the-package-repository).'
 		},
 		{
 			q: 'Welche Version ist aktuell, und ist sie final?',

@@ -109,7 +109,7 @@ NeoDesk kostet nichts. Du darfst es nutzen, ändern und betreiben, auch
 gewerblich. Änderst du es und bietest es als Netzwerkdienst an, gibst du deine
 Änderungen an die Leute weiter, die den Dienst nutzen. Eine bezahlte Version gibt es nicht. Hilfe gibt es kostenlos auf dem
 [NeoDesk-Discord](https://discord.gg/nwERSawufr) und in den
-[Diskussionen auf GitHub](https://github.com/neodeskapp/neodesk/discussions);
+[Diskussionen auf GitHub](https://github.com/neo-stk/neodesk/discussions);
 bezahlten Support und Hilfe bei der Einrichtung gibt es auf Anfrage über
 [support@neode.sk](mailto:support@neode.sk). Siehe
 [Preis und Support](/docs/project/license#price-and-support).
@@ -122,7 +122,7 @@ NeoDesk übernimmt nichts aus AnyDesk, du richtest die Geräte also neu ein:
    [Linux](/docs/getting-started/linux) oder unter [Windows](/docs/getting-started/windows),
    und stelle die Konsole hinter [TLS](/docs/operations/reverse-proxy-tls).
 2. Rolle einen Client aus. [Viele Computer auf einmal einrichten](/docs/getting-started/connect-a-client/many-computers)
-   beschreibt einen Einladungslink, der NeoDesk Desktop auf vielen Computern
+   beschreibt einen Einladungslink, der NeoDesk Companion auf vielen Computern
    installiert, und ein Windows-Skript, das den normalen RustDesk-Client
    einrichtet.
 3. Für den Zugriff, wenn niemand am Computer sitzt, setzt du dort ein

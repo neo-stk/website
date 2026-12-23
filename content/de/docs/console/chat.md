@@ -102,7 +102,7 @@ Zeiten als RFC-3339-Text und Größen in Bytes. Ältere Apps fragen nach Version
 fragen nach einer Stunde wieder. Mit einer älteren App und mit einem
 RustDesk-Client kann die Person nur in einer Fernsitzung lesen und antworten.
 Eigene Apps, die den Chat-Socket nutzen, fragen nach `?v=3`, wie in der
-[PROTOCOL.md](https://github.com/neodeskapp/neodesk/blob/main/neodesk-server/console/routes/chat/PROTOCOL.md)
+[PROTOCOL.md](https://github.com/neo-stk/neodesk/blob/main/neodesk-server/console/routes/chat/PROTOCOL.md)
 des Servers beschrieben.
 
 [NeoDesk Companion](/docs/console/companion) hält den Chat offen, solange

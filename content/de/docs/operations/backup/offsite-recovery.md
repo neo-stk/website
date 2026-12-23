@@ -132,7 +132,7 @@ Installers, die als Konto `neodesk` läuft. Führe sie als root aus.
    v={{VERSION}}
    for f in neodesk-offsite-backup.service neodesk-offsite-backup.timer; do
      sudo curl -fsSL -o /etc/systemd/system/$f \
-       https://raw.githubusercontent.com/neodeskapp/neodesk/v$v/deploy/systemd/$f
+       https://raw.githubusercontent.com/neo-stk/neodesk/v$v/deploy/systemd/$f
    done
    ```
 

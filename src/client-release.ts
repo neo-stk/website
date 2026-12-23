@@ -1,6 +1,6 @@
 // The apps' downloads for the download page (/download/): which release of NeoDesk Desktop
 // and of NeoDesk Companion the page offers, and what each of their files is. The build
-// reads the published releases of neodeskapp/neodesk-client from GitHub, as it reads the
+// reads the published releases of neo-stk/neodesk-client from GitHub, as it reads the
 // server's version; when it can't, it uses the releases recorded in
 // src/client-release.json by the last build that could.
 //

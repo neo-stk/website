@@ -275,7 +275,7 @@ lead to the new pages, so bookmarks and links in mails keep working.
 
 ## Next steps
 
-- [Add a computer](/docs/console/add-a-computer) with NeoDesk Desktop, or
+- [Add a computer](/docs/console/add-a-computer) with NeoDesk Companion, or
   [connect a RustDesk client](/docs/getting-started/connect-a-client)
 - [The home page](/docs/console/overview) and [the device list](/docs/console/devices)
 - [Waiting to join](/docs/console/enrollment), if new devices should wait for approval

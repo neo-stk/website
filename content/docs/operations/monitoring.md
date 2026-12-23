@@ -232,7 +232,7 @@ docker compose up -d
 
 A Prometheus container on the NeoDesk network scrapes `neodesk:21121` for the server and `neodesk:3375` for the console. From another host it uses the published ports, 21121 and 3375. With `METRICS_LISTEN`, also add the port to the `ports:` of the `neodesk` service in the compose file, such as `- "21130:21130"`.
 
-The repository has a [compose example](https://github.com/neodeskapp/neodesk/tree/main/contrib/monitoring) that runs Prometheus and Grafana next to the NeoDesk stack, joins its network and loads the dashboards and alert rules. Put the same `METRICS_TOKEN` and a Grafana password in its `.env`, and check `NEODESK_NETWORK` (the install script's stack uses `docker_neodesk-net`). Then start it, in that folder:
+The repository has a [compose example](https://github.com/neo-stk/neodesk/tree/main/contrib/monitoring) that runs Prometheus and Grafana next to the NeoDesk stack, joins its network and loads the dashboards and alert rules. Put the same `METRICS_TOKEN` and a Grafana password in its `.env`, and check `NEODESK_NETWORK` (the install script's stack uses `docker_neodesk-net`). Then start it, in that folder:
 
 ```bash
 docker compose up -d
@@ -306,7 +306,7 @@ scrape_configs:
       - targets: ["<relay-node-address>:21130"]
 ```
 
-In Docker the server's target is port 21121 and the console's is 3375 with `scheme: http`, unless `HTTPS_ENABLED` is on. With `METRICS_LISTEN`, the server's target is that port. Keep the job names starting with `neodesk-`, because the alert rules pick their targets by them. [prometheus.yml](https://github.com/neodeskapp/neodesk/blob/main/contrib/monitoring/prometheus/prometheus.yml) in the repository is a full example.
+In Docker the server's target is port 21121 and the console's is 3375 with `scheme: http`, unless `HTTPS_ENABLED` is on. With `METRICS_LISTEN`, the server's target is that port. Keep the job names starting with `neodesk-`, because the alert rules pick their targets by them. [prometheus.yml](https://github.com/neo-stk/neodesk/blob/main/contrib/monitoring/prometheus/prometheus.yml) in the repository is a full example.
 
 Without a token, put the Prometheus server's address in `METRICS_IP_ALLOWLIST` and leave out the `authorization` blocks.
 
@@ -355,7 +355,7 @@ With the Prometheus Operator, `kubectl -n neodesk apply -f monitoring.yaml` adds
 
 ## Grafana dashboards
 
-The repository has four dashboards in [contrib/monitoring/grafana/dashboards](https://github.com/neodeskapp/neodesk/tree/main/contrib/monitoring/grafana/dashboards):
+The repository has four dashboards in [contrib/monitoring/grafana/dashboards](https://github.com/neo-stk/neodesk/tree/main/contrib/monitoring/grafana/dashboards):
 
 | Dashboard | What it shows |
 |---|---|
@@ -370,11 +370,11 @@ Each dashboard has two variables at the top, the Prometheus data source and the 
 
 To import them in Grafana, open **Dashboards**, **New**, **Import**, upload a JSON file from the folder, pick a folder and click **Import**. Repeat for each file.
 
-To provision them from files, copy [neodesk.yml](https://github.com/neodeskapp/neodesk/blob/main/contrib/monitoring/grafana/provisioning/dashboards/neodesk.yml) into Grafana's `provisioning/dashboards` folder, set its `path` to a folder with the JSON files, and restart Grafana. The dashboards then appear in a NeoDesk folder. The compose example does this for you.
+To provision them from files, copy [neodesk.yml](https://github.com/neo-stk/neodesk/blob/main/contrib/monitoring/grafana/provisioning/dashboards/neodesk.yml) into Grafana's `provisioning/dashboards` folder, set its `path` to a folder with the JSON files, and restart Grafana. The dashboards then appear in a NeoDesk folder. The compose example does this for you.
 
 ## Alert rules
 
-[neodesk-alerts.yml](https://github.com/neodeskapp/neodesk/blob/main/contrib/monitoring/prometheus/neodesk-alerts.yml) has these alerts:
+[neodesk-alerts.yml](https://github.com/neo-stk/neodesk/blob/main/contrib/monitoring/prometheus/neodesk-alerts.yml) has these alerts:
 
 | Alert | Fires when | Severity |
 |---|---|---|

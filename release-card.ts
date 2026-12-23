@@ -13,7 +13,7 @@
 //   --width <px>       default 1600
 //
 // It prints the numbers it counted. Commit the PNG, push, and put it first in the notes as
-// https://raw.githubusercontent.com/neodeskapp/website/<commit>/public/img/releases/<tag>/card.png
+// https://raw.githubusercontent.com/neo-stk/website/<commit>/public/img/releases/<tag>/card.png
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';

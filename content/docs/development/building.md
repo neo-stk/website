@@ -11,7 +11,7 @@ To install a build of your own on a server, you don't need these steps: the inst
 
 ## What you need
 
-- Git, and a clone of the repository with its submodule `web-ui/kit`, the UI that NeoDesk and NeoPBX share ([neodeskapp/ui](https://github.com/neodeskapp/ui)). In a clone without it, the web app's build fetches it; if that fails, the error names the command that does.
+- Git, and a clone of the repository with its submodule `web-ui/kit`, the UI that NeoDesk and NeoPBX share ([neo-stk/ui](https://github.com/neo-stk/ui)). In a clone without it, the web app's build fetches it; if that fails, the error names the command that does.
 - Go, the version in the `toolchain` line of `neodesk-server/go.mod`.
 - Node.js 22.17 or newer, for the web app. Install its packages with npm 11: npm 10, which comes with Node.js 22, can't resolve the web app's dependency tree. `npx -y npm@11.6.2` runs npm 11 without installing it.
 - Docker, only to build the images.
@@ -21,7 +21,7 @@ To install a build of your own on a server, you don't need these steps: the inst
 Clone it with the submodule and build:
 
 ```bash
-git clone --recurse-submodules https://github.com/neodeskapp/neodesk
+git clone --recurse-submodules https://github.com/neo-stk/neodesk
 cd neodesk/web-ui
 npx -y npm@11.6.2 ci
 npm run build
@@ -85,7 +85,7 @@ The server has settings for development that read files from disk instead of the
 | `CONSOLE_STATIC_DIR` | Reads the console's own files (`lang`, `public`, `protos`, `themes`, `config`) from a folder shaped like `neodesk-server/console/static/files`. |
 | `CONSOLE_LANG_DIR` | Reads only the language files from this folder. |
 
-[web-ui/README.md](https://github.com/neodeskapp/neodesk/blob/main/web-ui/README.md) has the web app's scripts, its layout and its rules, and how to run them with the packages in a Docker volume instead of on the host.
+[web-ui/README.md](https://github.com/neo-stk/neodesk/blob/main/web-ui/README.md) has the web app's scripts, its layout and its rules, and how to run them with the packages in a Docker volume instead of on the host.
 
 `neodesk-server/cmd/devseed` fills a test console with fake devices, users, tickets and more, so the pages have something to show. It writes only into a database that holds its test marker, the row `('devseed_test_stack', '1')` in the `server_config` table, so it never touches a real install. Its commands are described at the top of `cmd/devseed/main.go`.
 

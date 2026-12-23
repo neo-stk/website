@@ -27,7 +27,7 @@ export const SPONSORS: Sponsor[] = [
 ];
 
 /** Where the "Become a sponsor" box after the logos leads */
-export const SPONSOR_URL = 'https://github.com/sponsors/neodeskapp';
+export const SPONSOR_URL = 'https://github.com/sponsors/neo-stk';
 
 /** How high the bar shows a logo, in px. src/home.html has the same number in .sponsors-list img. */
 const HEIGHT = 32;

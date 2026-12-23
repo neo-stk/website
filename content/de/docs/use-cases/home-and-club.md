@@ -91,7 +91,7 @@ Reverse Proxy, siehe [Reverse Proxy und TLS](/docs/operations/reverse-proxy-tls)
 
 Für einen Computer, dem du öfter hilfst, öffnest du **Geräte**, wählst
 **Computer hinzufügen** und schickst den Einladungslink. Die Person installiert
-über den Link NeoDesk Desktop, und der Computer erscheint in deiner
+über den Link NeoDesk Companion, und der Computer erscheint in deiner
 Geräteliste, schon genehmigt; siehe
 [Computer hinzufügen](/docs/console/add-a-computer).
 
@@ -136,6 +136,6 @@ Analysedaten, Absturzberichte oder Nutzungsdaten;
 [Datenschutz](/docs/project/privacy) listet die Hosts, die der Server
 kontaktiert, etwa GitHub für die Client-Downloads. Hilfe gibt es kostenlos auf
 dem [NeoDesk-Discord](https://discord.gg/nwERSawufr) und in den
-[Diskussionen auf GitHub](https://github.com/neodeskapp/neodesk/discussions);
+[Diskussionen auf GitHub](https://github.com/neo-stk/neodesk/discussions);
 bezahlte Hilfe bei der Einrichtung gibt es auf Anfrage über
 [support@neode.sk](mailto:support@neode.sk).

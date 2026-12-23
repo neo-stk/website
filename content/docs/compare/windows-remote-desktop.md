@@ -94,7 +94,7 @@ NeoDesk costs nothing. You may use, change and run it, for commercial work
 too. If you change it and offer it as a network service, you share your
 changes with the people who use it. There is no paid version. Help is free on the
 [NeoDesk Discord](https://discord.gg/nwERSawufr) and in the
-[discussions on GitHub](https://github.com/neodeskapp/neodesk/discussions);
+[discussions on GitHub](https://github.com/neo-stk/neodesk/discussions);
 paid support and help with a setup are available on request at
 [support@neode.sk](mailto:support@neode.sk). See
 [Price and support](/docs/project/license#price-and-support).
@@ -112,7 +112,7 @@ You can keep RDP and reach it through NeoDesk:
 3. Where you want the screen the person there sees, or the PC isn't on the
    server's network, roll out a client.
    [Set up many computers at once](/docs/getting-started/connect-a-client/many-computers)
-   covers an invite link that installs NeoDesk Desktop on many computers, and
+   covers an invite link that installs NeoDesk Companion on many computers, and
    a Windows script that sets up the stock RustDesk client.
 4. For access when nobody is at a computer, set a permanent password on it;
    see [Unattended access](/docs/console/unattended-access).

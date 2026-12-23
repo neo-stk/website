@@ -37,7 +37,7 @@ docker compose exec neodesk neodesk --help
 ```
 
 On your own computer, download the server binary for its system from the
-[releases on GitHub](https://github.com/neodeskapp/neodesk/releases): Linux on
+[releases on GitHub](https://github.com/neo-stk/neodesk/releases): Linux on
 amd64, arm64 and armv7, or Windows on amd64. Save it as `neodesk`, or
 `neodesk.exe` on Windows, and on Linux make it executable. There is no build
 for macOS.

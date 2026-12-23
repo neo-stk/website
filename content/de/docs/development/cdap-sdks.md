@@ -17,7 +17,7 @@ Beide SDKs haben dasselbe Beispiel: ein simuliertes Gewächshaus mit Temperatur,
 
 ## Python-SDK {#python-sdk}
 
-Das Paket `neodesk_cdap` liegt in [`sdks/python`](https://github.com/neodeskapp/neodesk/tree/main/sdks/python). Es braucht Python 3.9 oder neuer und `websockets` 12 oder neuer. Installiere es aus einem Checkout des Repositorys und starte das Beispiel. Setze für `<server-address>` die Adresse deines Servers und für `<api-key>` einen CDAP-API-Schlüssel ein:
+Das Paket `neodesk_cdap` liegt in [`sdks/python`](https://github.com/neo-stk/neodesk/tree/main/sdks/python). Es braucht Python 3.9 oder neuer und `websockets` 12 oder neuer. Installiere es aus einem Checkout des Repositorys und starte das Beispiel. Setze für `<server-address>` die Adresse deines Servers und für `<api-key>` einen CDAP-API-Schlüssel ein:
 
 ```bash
 pip install ./sdks/python
@@ -74,11 +74,11 @@ Was das SDK macht:
 - **Logs**: `send_log(level, message, context)` schickt eine Nachricht `log`, mit `level` `debug`, `info`, `warning`, `error` oder `critical`.
 - **Widgets**: `gauge`, `toggle`, `button`, `text_widget`, `led`, `slider`, `select`, `chart` und `table` bauen die gleichnamigen Widget-Typen, jeweils mit einem Standardeintrag für `permissions`. `Widget(...)` nimmt jedes Feld aus [Widgets](/docs/development/cdap-protocol#widgets).
 
-Die [README des Pakets](https://github.com/neodeskapp/neodesk/blob/main/sdks/python/README.md) listet die Methoden auf.
+Die [README des Pakets](https://github.com/neo-stk/neodesk/blob/main/sdks/python/README.md) listet die Methoden auf.
 
 ## Node.js-SDK {#nodejs-sdk}
 
-Das Paket `neodesk-cdap` in [`sdks/nodejs`](https://github.com/neodeskapp/neodesk/tree/main/sdks/nodejs) ist in TypeScript geschrieben und braucht Node.js 22 oder neuer (22.18 oder neuer für das Beispiel, das Node als TypeScript ausführt). Baue es und starte das Beispiel. Setze für `<server-address>` die Adresse deines Servers und für `<api-key>` einen CDAP-API-Schlüssel ein:
+Das Paket `neodesk-cdap` in [`sdks/nodejs`](https://github.com/neo-stk/neodesk/tree/main/sdks/nodejs) ist in TypeScript geschrieben und braucht Node.js 22 oder neuer (22.18 oder neuer für das Beispiel, das Node als TypeScript ausführt). Baue es und starte das Beispiel. Setze für `<server-address>` die Adresse deines Servers und für `<api-key>` einen CDAP-API-Schlüssel ein:
 
 ```bash
 cd sdks/nodejs
@@ -128,11 +128,11 @@ Es funktioniert wie das Python-SDK, mit diesen Unterschieden:
 - **Befehle**: Der Handler bekommt den Befehl (`command_id`, `widget_id`, `action`, `value`, `operator`, `reason`) und darf einen Wert oder ein Promise zurückgeben. Was er zurückgibt, geht als Ergebnis zurück und wird sofort zum Wert des Widgets.
 - **Ereignisse**: `connected`, `registered`, `command`, `disconnected`, `error`, `message` und der Typ jeder anderen Nachricht, die der Server schickt. Registriere einen Listener für `error`: Wie bei jedem Event-Emitter in Node.js wirft ein `error`-Ereignis ohne Listener eine Exception.
 
-Die [README des Pakets](https://github.com/neodeskapp/neodesk/blob/main/sdks/nodejs/README.md) enthält die Details.
+Die [README des Pakets](https://github.com/neo-stk/neodesk/blob/main/sdks/nodejs/README.md) enthält die Details.
 
 ## Referenz-Bridges {#reference-bridges}
 
-Die Bridges in [`bridges`](https://github.com/neodeskapp/neodesk/tree/main/bridges) sind Python-Skripte auf Basis des Python-SDK. Jede liest eine JSON-Konfigurationsdatei: einen Block `cdap` für die Verbindung (`server`, `api_key`, `device_id`, `device_name`, `device_type`, `bridge_name`, `heartbeat_seconds`) und einen Block für die andere Seite. `device_id` ist Pflicht, und zwei Bridges auf einem Server brauchen verschiedene IDs. Eine Konfiguration mit einem Schlüssel auf `_sec` hält die Bridge beim Start mit einer Meldung an, die den Schlüssel auf `_seconds` nennt. Ohne `device_type` registriert sich die Modbus-Bridge als `scada`, die SNMP-Bridge als `network` und die REST-Bridge als `iot`.
+Die Bridges in [`bridges`](https://github.com/neo-stk/neodesk/tree/main/bridges) sind Python-Skripte auf Basis des Python-SDK. Jede liest eine JSON-Konfigurationsdatei: einen Block `cdap` für die Verbindung (`server`, `api_key`, `device_id`, `device_name`, `device_type`, `bridge_name`, `heartbeat_seconds`) und einen Block für die andere Seite. `device_id` ist Pflicht, und zwei Bridges auf einem Server brauchen verschiedene IDs. Eine Konfiguration mit einem Schlüssel auf `_sec` hält die Bridge beim Start mit einer Meldung an, die den Schlüssel auf `_seconds` nennt. Ohne `device_type` registriert sich die Modbus-Bridge als `scada`, die SNMP-Bridge als `network` und die REST-Bridge als `iot`.
 
 | Bridge | Skript | Spricht mit | Was sie macht |
 |---|---|---|---|
@@ -154,7 +154,7 @@ cp config.example.json config.json
 python bridge_modbus.py --config config.json --log-level INFO
 ```
 
-Die [README der Bridges](https://github.com/neodeskapp/neodesk/blob/main/bridges/README.md) beschreibt den Aufbau der Konfiguration.
+Die [README der Bridges](https://github.com/neo-stk/neodesk/blob/main/bridges/README.md) beschreibt den Aufbau der Konfiguration.
 
 ## Der Ablauf-Editor {#the-flow-builder}
 

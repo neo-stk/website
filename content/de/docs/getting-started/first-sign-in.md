@@ -292,7 +292,7 @@ funktionieren also weiter.
 
 ## Nächste Schritte {#next-steps}
 
-- [Computer hinzufügen](/docs/console/add-a-computer) mit NeoDesk Desktop
+- [Computer hinzufügen](/docs/console/add-a-computer) mit NeoDesk Companion
   oder [einen RustDesk-Client verbinden](/docs/getting-started/connect-a-client)
 - [Die Startseite](/docs/console/overview) und
   [die Geräteliste](/docs/console/devices)

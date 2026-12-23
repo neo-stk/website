@@ -108,10 +108,10 @@ you to Acme IT", and has:
   when **Settings**, **Look and brand**, **Branding** ([Branding settings](/docs/console/settings/branding#name-and-logo)) has an image logo that is a PNG, JPEG or GIF
   and the mail can load it over HTTPS. Otherwise the mail shows the server's
   name.
-- One button, **Set up NeoDesk**, in the accent colour.
-- Three steps: download and open NeoDesk, click Install, done.
+- One button, **Set up NeoDesk Companion**, in the accent colour.
+- Three steps: download NeoDesk Companion, open it and click Install, done.
 - The link written out for when the button doesn't work, until when it works,
-  and the code for a NeoDesk that is installed already.
+  and the code for a Companion that is installed already.
 
 The mail has a plain text part with the same content, and the link is the only
 thing in it that opens anything. It is written in the language the console
@@ -129,21 +129,22 @@ without JavaScript too: the browser then gets the steps, the download for its
 system, the other systems and the code.
 
 When NeoDesk is installed on the computer already, the page offers
-**Open NeoDesk Desktop** first, with **Download again** next to it. It finds
+**Open NeoDesk Companion** first, with **Download again** next to it. It finds
 the app by a small font that NeoDesk puts on the computer; see
 [The marker font](/docs/getting-started/connect-a-client/marker-font).
 
 On Windows the page says what Windows asks before the setup installs. For the
 installer (`.exe`), the prompt names Windows Command Processor, by Microsoft
-Windows, and the page says that this is the NeoDesk Desktop setup installing itself.
-For the MSI, the prompt names NeoDesk Desktop, and the page asks the person to check
+Windows, and the page says that this is the NeoDesk Companion setup installing itself.
+For the MSI, the prompt names NeoDesk Companion, and the page asks the person to check
 the publisher it names. On a Mac the page adds the Mac's own steps: drag
-NeoDesk Desktop into Applications, open it, come back and click **Open NeoDesk
-Desktop**, and allow Screen Recording and Accessibility.
+NeoDesk Companion into Applications, open it, come back and click **Open NeoDesk
+Companion**, and allow Screen Recording and Accessibility.
 
 The downloads are the official releases of NeoDesk Companion. Under **Other
 systems**, **Need the technician app? Download NeoDesk Desktop** switches the
-page to NeoDesk Desktop. Your server fetches the releases from GitHub, checks
+page and its texts to NeoDesk Desktop. A system without a Companion package gets
+NeoDesk Desktop too, and the button and the list name it. Your server fetches the releases from GitHub, checks
 their signature, and serves them itself. When it has no release yet, the page
 says there is no download right now.
 
@@ -157,8 +158,8 @@ even when it counts as a downgrade, for example after a release candidate, and
 installs it again when the same version is there already.
 
 If the computer has not shown up after the install, have the person open
-**Settings**, **Server**, **Join a server** in NeoDesk Desktop and type the code
-from the page.
+NeoDesk Companion and type the code and the server address from the page. In
+NeoDesk Desktop, that is under **Settings**, **Server**, **Join a server**.
 
 ## Set up the computer as it joins
 

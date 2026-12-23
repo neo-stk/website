@@ -8,24 +8,24 @@ const config: SiteConfig = {
 	// Where the docs are on production. A build for another host keeps them under /docs
 	// there (beta.neode.sk/docs/...); DOCS_URL overrides it.
 	docsUrl: 'https://docs.neode.sk',
-	repo: 'https://github.com/neodeskapp/neodesk',
+	repo: 'https://github.com/neo-stk/neodesk',
 	// The community server: questions, help, announcements
 	discord: 'https://discord.gg/nwERSawufr',
 	// For the home page's structured data: the license text and where releases are
 	license: 'https://www.gnu.org/licenses/agpl-3.0.html',
-	downloadUrl: 'https://github.com/neodeskapp/neodesk/releases',
+	downloadUrl: 'https://github.com/neo-stk/neodesk/releases',
 	// The current NeoDesk version is the newest published release, read at build
 	// time (ND_VERSION overrides it). This one is used, with a warning, when it cannot be fetched.
-	versionUrl: 'https://api.github.com/repos/neodeskapp/neodesk/releases?per_page=30',
+	versionUrl: 'https://api.github.com/repos/neo-stk/neodesk/releases?per_page=30',
 	version: '3.6.0-rc.4',
 	// The releases of NeoDesk Desktop and NeoDesk Companion, for the download page. Without them the build uses the
 	// release src/client-release.json recorded the last time it could read them.
-	clientRepo: 'https://github.com/neodeskapp/neodesk-client',
-	clientReleasesUrl: 'https://api.github.com/repos/neodeskapp/neodesk-client/releases?per_page=30',
+	clientRepo: 'https://github.com/neo-stk/neodesk-client',
+	clientReleasesUrl: 'https://api.github.com/repos/neo-stk/neodesk-client/releases?per_page=30',
 	// "Edit on GitHub" appears on docs pages once this points at the folder that holds
 	// content/docs in a repository, for example
-	// https://github.com/neodeskapp/website/edit/main/content/docs
-	editBase: 'https://github.com/neodeskapp/website/edit/main/content/docs',
+	// https://github.com/neo-stk/website/edit/main/content/docs
+	editBase: 'https://github.com/neo-stk/website/edit/main/content/docs',
 	// AI crawlers that robots.txt on neode.sk names as allowed, next to the allow-all,
 	// as each vendor's own crawler page spells them. Other hosts, such as the beta,
 	// get the allow-all only, and every page there says noindex.

@@ -48,7 +48,7 @@ The server loads only the languages in its table, `knownLanguages` in `neodesk-s
 
 1. Add a row to the table: the code, the English name, the native name, the flag and whether it is written right to left. The code is two to eight lower-case letters, with an optional region such as `-TW`.
 2. Copy `en.json` to `<code>.json`, set its `meta` section, and translate every value.
-3. For a flag in the language menu, add `web-ui/static/img/flags/<code>.svg` and the code to the list in `LangFlag.svelte` of [neodeskapp/ui](https://github.com/neodeskapp/ui) (`web-ui/kit/src/lib/ui/`), then move the submodule. A language without a flag shows its name only.
+3. For a flag in the language menu, add `web-ui/static/img/flags/<code>.svg` and the code to the list in `LangFlag.svelte` of [neo-stk/ui](https://github.com/neo-stk/ui) (`web-ui/kit/src/lib/ui/`), then move the submodule. A language without a flag shows its name only.
 
 Hebrew (`he`) is in the table but has no file yet.
 
@@ -56,7 +56,7 @@ Hebrew (`he`) is in the table but has no file yet.
 
 For developers. A text the web app shows comes from a key: `t('devices.title')`, or `tf('devices.title', 'Devices')` with an English fallback. The fallback shows only when the loaded language files lack the key, so keep it the same as the text in `en.json`. Lint rejects text written directly into the markup.
 
-A new key goes into every language file, not only `en.json`: the check fails when any file misses a baseline key. Give each language a real translation. [web-ui/README.md](https://github.com/neodeskapp/neodesk/blob/main/web-ui/README.md) has the web app's text rules.
+A new key goes into every language file, not only `en.json`: the check fails when any file misses a baseline key. Give each language a real translation. [web-ui/README.md](https://github.com/neo-stk/neodesk/blob/main/web-ui/README.md) has the web app's text rules.
 
 ## Check your work
 

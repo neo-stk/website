@@ -45,7 +45,7 @@ VNC-Hosts in derselben Geräteliste.
 | Remote Desktop im Browser | NeoDesk Viewer, der im Browser läuft, in jeder Installation | Der selbst gehostete Web-Client, nur in Tarifen mit Benutzer × 10 + Geräte von mindestens 400 |
 | Relay-Server | Ein Relay, eingebaut in den Server | Verteilte Relay-Server in jedem Bezahltarif. Mit einer GeoLite2-Datenbank wählt der Server selbst das nächstgelegene Relay |
 | Support | Kostenlose Hilfe auf Discord und GitHub; bezahlter Support auf Anfrage über support@neode.sk | Kundensupport von RustDesk in jedem Bezahltarif |
-| Client mit eingetragenem Server | Kein eigener Build. NeoDesk Desktop tritt deinem Server über einen Einladungslink bei | Custom Client Generator, ab dem Tarif Basic |
+| Client mit eingetragenem Server | Kein eigener Build. NeoDesk Companion tritt deinem Server über einen Einladungslink bei | Custom Client Generator, ab dem Tarif Basic |
 | Was sich verbindet | Der normale RustDesk-Client, NeoDesk Desktop und NeoDesk Companion, der unveränderte MeshAgent sowie RDP- und VNC-Hosts | Der RustDesk-Client |
 
 ## Was Server Pro besser kann {#what-server-pro-does-better}
@@ -55,8 +55,8 @@ VNC-Hosts in derselben Geräteliste.
 - **Clients mit eingebautem Server.** Der Custom Client Generator baut ab dem
   Tarif Basic einen Client, der schon auf deinen Server zeigt. NeoDesk baut
   keine eigenen Clients: Im normalen Client trägst du vier Werte ein oder
-  importierst sie als eine Zeichenkette, und nur NeoDesk Desktop richtet
-  sich über einen Einladungslink selbst ein.
+  importierst sie als eine Zeichenkette, und nur die Apps von NeoDesk
+  richten sich über einen Einladungslink selbst ein.
 - **Mehrere Relays.** Jeder Bezahltarif hat verteilte Relay-Server, und der
   Server kann jede Verbindung zum nächstgelegenen schicken. NeoDesk gibt
   jedem Gerät eine Relay-Adresse.
@@ -89,7 +89,7 @@ VNC-Hosts in derselben Geräteliste.
   erstellt einen Link, der einmal für eine Stunde gilt: Die Person lädt eine
   kleine App, klickt auf **Erlauben**, und installiert wird nichts.
   [Computer hinzufügen](/docs/console/add-a-computer) erstellt einen
-  Einladungslink, der NeoDesk Desktop installiert und den Computer gleich
+  Einladungslink, der NeoDesk Companion installiert und den Computer gleich
   genehmigt aufnimmt.
 - **Andere Gerätearten.** Computer mit dem unveränderten
   [MeshAgent](/docs/console/meshagent) und [RDP- und VNC-Hosts](/docs/console/remote-targets)
@@ -124,7 +124,7 @@ NeoDesk kostet nichts. Die AGPL-3.0 erlaubt dir, es zu nutzen, zu ändern und
 zu betreiben, auch gewerblich. Änderst du es und bietest es als Netzwerkdienst
 an, gibst du deine Änderungen an die Leute weiter, die den Dienst nutzen. Eine bezahlte Version gibt es nicht. Hilfe gibt es kostenlos auf dem
 [NeoDesk-Discord](https://discord.gg/nwERSawufr) und in den
-[Diskussionen auf GitHub](https://github.com/neodeskapp/neodesk/discussions);
+[Diskussionen auf GitHub](https://github.com/neo-stk/neodesk/discussions);
 bezahlten Support und Hilfe bei der Einrichtung gibt es auf Anfrage über
 [support@neode.sk](mailto:support@neode.sk). Siehe
 [Preis und Support](/docs/project/license#price-and-support). Ein

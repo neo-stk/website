@@ -4,7 +4,7 @@ description: Was NeoDesk auf deinem Server speichert und welche Hosts der Server
 order: 2
 ---
 
-NeoDesk läuft auf einem Rechner, den du kontrollierst. Das Projekt betreibt keinen Dienst, der deine Geräte, Konten oder Sitzungen empfängt, und der Code schickt keine Analysedaten, Absturzberichte oder Nutzungsdaten an irgendwen. Diese Seite listet, was der Server speichert, und jeden Host, den er kontaktiert. Sie beschreibt den Code von NeoDesk {{VERSION}} aus [neodeskapp/neodesk](https://github.com/neodeskapp/neodesk); andere Builds können abweichen.
+NeoDesk läuft auf einem Rechner, den du kontrollierst. Das Projekt betreibt keinen Dienst, der deine Geräte, Konten oder Sitzungen empfängt, und der Code schickt keine Analysedaten, Absturzberichte oder Nutzungsdaten an irgendwen. Diese Seite listet, was der Server speichert, und jeden Host, den er kontaktiert. Sie beschreibt den Code von NeoDesk {{VERSION}} aus [neo-stk/neodesk](https://github.com/neo-stk/neodesk); andere Builds können abweichen.
 
 ## Was auf deinem Server bleibt {#what-stays-on-your-server}
 
@@ -44,17 +44,17 @@ Ist `PANEL_MDNS` eingeschaltet, kündigt sich die Konsole außerdem per mDNS (UD
 
 ### Updates {#updates}
 
-Wenn jemand **Einstellungen**, **Sicherung und Updates**, **Updates** öffnet und wenn jemand auf **Jetzt prüfen** klickt, fragt die Konsole die API von GitHub (api.github.com) nach den Releases von neodeskapp/neodesk oder des Repositorys, das `UPDATE_GITHUB_OWNER` und `UPDATE_GITHUB_REPO` nennen. Sie behält die Antworten zwei Minuten lang. **Install Update** lädt das Release von github.com und den Datei-Hosts von GitHub herunter.
+Wenn jemand **Einstellungen**, **Sicherung und Updates**, **Updates** öffnet und wenn jemand auf **Jetzt prüfen** klickt, fragt die Konsole die API von GitHub (api.github.com) nach den Releases von neo-stk/neodesk oder des Repositorys, das `UPDATE_GITHUB_OWNER` und `UPDATE_GITHUB_REPO` nennen. Sie behält die Antworten zwei Minuten lang. **Install Update** lädt das Release von github.com und den Datei-Hosts von GitHub herunter.
 
 Die Anfragen tragen den User-Agent `NeoDesk-Console/<version>` und keine Kennung deiner Installation. GitHub sieht die IP-Adresse des Servers, wie bei jedem Download. Ein Token in `UPDATE_GITHUB_TOKEN` oder `GITHUB_TOKEN` geht nur an api.github.com. Siehe [Aktualisieren](/docs/operations/updating#the-updates-page-in-the-console).
 
 ### Client-Downloads für Einladungen {#client-downloads-for-invites}
 
-Ein Einladungslink aus **Computer hinzufügen** oder **Schnellhilfe** öffnet eine Seite, auf der die App zum Download bereitsteht: NeoDesk Desktop bei einer Einladung, NeoDesk Companion bei der Schnellhilfe. Um sie zu füllen, sucht der Server höchstens alle sechs Stunden das neueste Release von neodeskapp/neodesk-client auf GitHub. Ein Paket lädt er herunter, wenn es zum ersten Mal jemand anfordert, prüft es gegen die signierten Prüfsummen des Releases und legt es in seinem Datenordner ab. `NEODESK_CLIENT_REPO` nennt ein anderes Repository. Mit `NEODESK_CLIENT_RELEASE_DIR` nimmt der Server die Pakete aus diesem Ordner und fragt GitHub nicht.
+Ein Einladungslink aus **Computer hinzufügen** oder **Schnellhilfe** öffnet eine Seite, auf der die App zum Download bereitsteht, NeoDesk Companion. Ein System ohne Paket des Companions bekommt NeoDesk Desktop, und die Seite einer Einladung lässt sich darauf umstellen. Um sie zu füllen, sucht der Server höchstens alle sechs Stunden das neueste Release von neo-stk/neodesk-client auf GitHub. Ein Paket lädt er herunter, wenn es zum ersten Mal jemand anfordert, prüft es gegen die signierten Prüfsummen des Releases und legt es in seinem Datenordner ab. `NEODESK_CLIENT_REPO` nennt ein anderes Repository. Mit `NEODESK_CLIENT_RELEASE_DIR` nimmt der Server die Pakete aus diesem Ordner und fragt GitHub nicht.
 
 ### Releases von NeoDesk Companion {#neodesk-companion-releases alias=support-agents}
 
-Der Server sucht alle sechs Stunden auf GitHub nach einem neuen signierten Release des Companions bei neodeskapp/neodesk-client, oder im Repository, das `NEODESK_COMPANION_RELEASE_REPO` nennt, und importiert es. Ein Admin kann das mit **Neue Versionen automatisch importieren** auf dem Tab **Companion** unter **Verwalten**, **Installieren** ausschalten; **Neueste Version importieren** dort importiert sofort, auch dann. Installierte Companions laden ihre Updates nur von deinem Server, nie von GitHub, und teilen ihm mit, welche Version sie haben.
+Der Server sucht alle sechs Stunden auf GitHub nach einem neuen signierten Release des Companions bei neo-stk/neodesk-client, oder im Repository, das `NEODESK_COMPANION_RELEASE_REPO` nennt, und importiert es. Ein Admin kann das mit **Neue Versionen automatisch importieren** auf dem Tab **Companion** unter **Verwalten**, **Installieren** ausschalten; **Neueste Version importieren** dort importiert sofort, auch dann. Installierte Companions laden ihre Updates nur von deinem Server, nie von GitHub, und teilen ihm mit, welche Version sie haben.
 
 ### E-Mail {#mail}
 
@@ -99,7 +99,7 @@ Auch die Installer fragen nach der öffentlichen IP-Adresse des Servers:
 
 ## Eine Verbindung melden, die hier fehlt {#report-a-connection-this-page-misses}
 
-Stellst du fest, dass NeoDesk einen Host kontaktiert, den diese Seite nicht nennt, melde das so, wie es [SECURITY.md](https://github.com/neodeskapp/.github/blob/main/SECURITY.md) beschreibt, und nicht in einem öffentlichen Issue.
+Stellst du fest, dass NeoDesk einen Host kontaktiert, den diese Seite nicht nennt, melde das so, wie es [SECURITY.md](https://github.com/neo-stk/.github/blob/main/SECURITY.md) beschreibt, und nicht in einem öffentlichen Issue.
 
 ## Diese Website {#this-website}
 

@@ -3,7 +3,7 @@
 The console screenshots of the docs (`content/screenshots/`, described in
 `../shots.json`) and of the home page (`public/img/hero-console-*`,
 `devices-*`, `detail-*`, `overview-*`) come from a NeoDesk server built from
-a checkout of neodeskapp/neodesk, filled with made-up data of the sample
+a checkout of neo-stk/neodesk, filled with made-up data of the sample
 company Fernhill IT. To take them all again:
 
 ```sh
@@ -68,7 +68,7 @@ each new picture before you commit it.
 
 - App screens (`client-*`, `companion-*`, `quick-support-*-app`) and the
   home page's `hero-client-*`, `hero-companion-*` and `companion-*` are the
-  screens neodeskapp/neodesk-client's widget tests render: run
+  screens neo-stk/neodesk-client's widget tests render: run
   `ND_SHOTS_DIR=<folder> flutter test test/nd/` there and copy them
   (`client-home-default` scaled to 1100 px for `hero-client`,
   `client-cm-bar` for `client-bar`, `client-quick-support-keep` for

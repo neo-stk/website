@@ -174,7 +174,7 @@ test('server release without VM assets returns null; with VM assets returns all 
 		draft: false,
 		prerelease: false,
 		published_at: '2026-12-19T00:00:00Z',
-		html_url: 'https://github.com/neodeskapp/neodesk/releases/tag/v4.1.0',
+		html_url: 'https://github.com/neo-stk/neodesk/releases/tag/v4.1.0',
 		assets: [asset('neodesk-server-linux-amd64', 42_000_000), asset('SHA256SUMS', 512)]
 	};
 	assert.equal(pickServerRelease([withoutVm])?.tag_name, 'v4.1.0');
@@ -213,14 +213,14 @@ test('server release without VM assets returns null; with VM assets returns all 
 		server: '/#server',
 		discord: '',
 		discussions: '',
-		releases: 'https://github.com/neodeskapp/neodesk-client/releases',
-		serverReleases: 'https://github.com/neodeskapp/neodesk/releases',
+		releases: 'https://github.com/neo-stk/neodesk-client/releases',
+		serverReleases: 'https://github.com/neo-stk/neodesk/releases',
 		abuse: '/abuse/'
 	};
 	const enFallback = downloadMain('en', { main: null, preview: null }, links, null);
 	assert.match(enFallback, /id="vm-image"/);
 	assert.match(enFallback, /\/docs\/getting-started\/vm-image/);
-	assert.match(enFallback, /https:\/\/github\.com\/neodeskapp\/neodesk\/releases/);
+	assert.match(enFallback, /https:\/\/github\.com\/neo-stk\/neodesk\/releases/);
 	assert.doesNotMatch(enFallback, /id="vm-formats"/);
 
 	const deFallback = downloadMain('de', { main: null, preview: null }, links, null);

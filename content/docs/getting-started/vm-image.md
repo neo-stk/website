@@ -19,7 +19,7 @@ the web console.
 Each server release publishes the VM image in four formats built from the same
 disk, together with a list of installed Debian packages. Download the format
 your hypervisor reads from the [download page](/download/) or from
-[releases on GitHub](https://github.com/neodeskapp/neodesk/releases).
+[releases on GitHub](https://github.com/neo-stk/neodesk/releases).
 
 | File | For |
 |------|-----|

@@ -1,5 +1,5 @@
 // The server's VM image assets for the download page (/download/ and /de/download/):
-// picked from the newest published release of neodeskapp/neodesk (v<version>). When the
+// picked from the newest published release of neo-stk/neodesk (v<version>). When the
 // newest release has no VM image assets yet, toServerVmRelease returns null and the
 // download page shows a fallback note until a release ships with them.
 import type { GitHubRelease } from './client-release.ts';

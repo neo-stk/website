@@ -23,7 +23,7 @@ Mehrere Replikate brauchen ein Server-Image, das sie unterstützt. Solange das i
 Ein Replikat:
 
 ```bash
-git clone https://github.com/neodeskapp/neodesk.git
+git clone https://github.com/neo-stk/neodesk.git
 helm install neodesk neodesk/deploy/helm/neodesk -n neodesk --create-namespace \
   --set publicHost=<server-address>
 ```

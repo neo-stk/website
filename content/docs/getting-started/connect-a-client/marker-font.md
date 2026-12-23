@@ -18,7 +18,7 @@ NeoDesk Desktop puts the font on the computer from version 1.5.0 on.
 
 When the page finds the font, it puts the app first:
 
-- An invite shows **Open NeoDesk Desktop** as the main button.
+- An invite shows **Open NeoDesk Companion** as the main button.
 - A quick support link shows **Open in NeoDesk Companion**.
 - **Download again** sits next to it, for a computer where the app is
   broken or out of date.

@@ -19,7 +19,7 @@ if (!server) {
 }
 const from = path.join(server, 'neodesk-server', 'openapi', 'openapi.json');
 if (!fs.existsSync(from)) {
-	console.error(`${from} does not exist: give the folder of a checkout of neodeskapp/neodesk`);
+	console.error(`${from} does not exist: give the folder of a checkout of neo-stk/neodesk`);
 	process.exit(2);
 }
 const data = fs.readFileSync(from);

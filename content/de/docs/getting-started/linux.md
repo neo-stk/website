@@ -51,7 +51,7 @@ Das Skript öffnet sein Menü. Bewege dich mit den Pfeiltasten und wähle
 ### Woher der Server kommt {#where-the-server-comes-from}
 
 Standardmäßig installiert das Skript das neueste stabile Release von
-neodeskapp/neodesk für diesen Prozessor.
+neo-stk/neodesk für diesen Prozessor.
 
 Bevor es einen Download installiert, prüft das Skript dessen SHA-256 gegen die
 `SHA256SUMS` des Releases und das signierte Manifest des Releases gegen den
@@ -73,7 +73,7 @@ Das Skript prüft seine Downloads. Wenn du eine Datei selbst herunterlädst,
 lege sie mit den unten genannten Dateien aus demselben Release in einen
 Ordner. Führe dort den passenden Befehl in Bash mit OpenSSL 3 aus.
 
-**[Server](https://github.com/neodeskapp/neodesk/releases):** Lade `SHA256SUMS`
+**[Server](https://github.com/neo-stk/neodesk/releases):** Lade `SHA256SUMS`
 und `SHA256SUMS.sig` herunter. Die Signatur umfasst die Zeile
 `neodesk-release-files-v1` und danach die Prüfsummenliste.
 
@@ -89,7 +89,7 @@ openssl pkeyutl -verify -pubin -inkey neodesk-release.pem -rawin \
 sha256sum -c --ignore-missing SHA256SUMS
 ```
 
-**[Desktop und Headless](https://github.com/neodeskapp/neodesk-client/releases):**
+**[Desktop und Headless](https://github.com/neo-stk/neodesk-client/releases):**
 Lade `SHA256SUMS` und `SHA256SUMS.sig` aus dem Desktop-Release herunter.
 Derselbe Schlüssel signiert hier nur die Liste, ohne die zusätzliche Zeile.
 
@@ -104,7 +104,7 @@ openssl pkeyutl -verify -pubin -inkey neodesk-release.pem -rawin \
 sha256sum -c --ignore-missing SHA256SUMS
 ```
 
-**[Companion](https://github.com/neodeskapp/neodesk-client/releases):** Lade
+**[Companion](https://github.com/neo-stk/neodesk-client/releases):** Lade
 `manifest.json` und `manifest.sig` herunter. Companion signiert das Manifest
 mit einem eigenen Schlüssel. Mit `jq` liest du die Prüfsummen direkt aus dem
 signierten Manifest. `SHA256SUMS` brauchst du dafür nicht.
@@ -363,7 +363,7 @@ sudo -u postgres dropuser neodesk
 Willst du eigene Änderungen betreiben, baue den Server aus einem Checkout:
 
 ```bash
-git clone --recurse-submodules https://github.com/neodeskapp/neodesk.git
+git clone --recurse-submodules https://github.com/neo-stk/neodesk.git
 cd neodesk
 sudo ./install/neodesk.sh --from-source
 ```

@@ -86,7 +86,7 @@ cd neodesk-server/console/contract
 ND_URL=http://localhost:3375 go test -tags contract -count=1 -run '^TestCases$/^devices$'
 ```
 
-The suite signs in as `e2e_<role>` accounts, with the password in the file `ND_PASSWORD_FILE` names. The matrix writes to every route it reaches, so use a fresh, throwaway console. Writing cases, recording goldens and the other variables are in [the suite's README](https://github.com/neodeskapp/neodesk/blob/main/neodesk-server/console/contract/README.md).
+The suite signs in as `e2e_<role>` accounts, with the password in the file `ND_PASSWORD_FILE` names. The matrix writes to every route it reaches, so use a fresh, throwaway console. Writing cases, recording goldens and the other variables are in [the suite's README](https://github.com/neo-stk/neodesk/blob/main/neodesk-server/console/contract/README.md).
 
 ## The local gate
 

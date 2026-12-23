@@ -8,7 +8,7 @@ Diese Seiten sind für alle, die an der Web-Konsole oder an NeoDesk Desktop
 arbeiten. Sie beschreiben das Design-System der Konsole so, wie es im Code
 steht: in `web-ui/kit/src/lib/styles/tokens.css` und den Komponenten in
 `web-ui/kit/src/lib/ui/`. Beides liegt in
-[neodeskapp/ui](https://github.com/neodeskapp/ui), der Oberfläche, die NeoDesk
+[neo-stk/ui](https://github.com/neo-stk/ui), der Oberfläche, die NeoDesk
 und NeoPBX teilen und die das Server-Repository als Git-Submodul `web-ui/kit`
 lädt. Eine Änderung an einer Komponente oder einem Token kommt zuerst dorthin.
 Das Logo, seine Farben und der Ton stehen auf der Seite

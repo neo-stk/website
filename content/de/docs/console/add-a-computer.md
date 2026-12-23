@@ -114,11 +114,11 @@ hat dich zu Acme IT eingeladen“, und enthält:
   wenn unter **Einstellungen**, **Erscheinungsbild und Marke**, **Branding** ([Branding-Einstellungen](/docs/console/settings/branding#name-and-logo)) ein Bild-Logo als PNG, JPEG oder
   GIF eingestellt ist und die Mail es über HTTPS laden kann. Sonst zeigt die
   Mail den Namen des Servers.
-- Eine Schaltfläche, **NeoDesk einrichten**, in der Akzentfarbe.
-- Drei Schritte: NeoDesk herunterladen und öffnen, auf Installieren klicken,
-  fertig.
+- Eine Schaltfläche, **NeoDesk Companion einrichten**, in der Akzentfarbe.
+- Drei Schritte: NeoDesk Companion herunterladen, öffnen und auf Installieren
+  klicken, fertig.
 - Den ausgeschriebenen Link für den Fall, dass die Schaltfläche nicht geht, bis
-  wann er gilt, und den Code für ein NeoDesk, das schon installiert ist.
+  wann er gilt, und den Code für einen Companion, der schon installiert ist.
 
 Die Mail hat einen reinen Textteil mit demselben Inhalt, und der Link ist das
 Einzige darin, das etwas öffnet. Sie ist in der Sprache geschrieben, in der die
@@ -137,22 +137,24 @@ JavaScript: Der Browser bekommt dann die Schritte, den Download für sein
 System, die anderen Systeme und den Code.
 
 Ist NeoDesk auf dem Computer schon installiert, bietet die Seite zuerst
-**NeoDesk Desktop öffnen** an, mit **Erneut herunterladen** daneben. Sie
+**NeoDesk Companion öffnen** an, mit **Erneut herunterladen** daneben. Sie
 erkennt die App an einer kleinen Schrift, die NeoDesk auf den Computer legt;
 siehe [Die Marker-Schrift](/docs/getting-started/connect-a-client/marker-font).
 
 Unter Windows sagt die Seite, was Windows fragt, bevor sich die Einrichtung
 installiert. Beim Installationsprogramm (`.exe`) nennt die Abfrage den
 Windows-Befehlsprozessor von Microsoft Windows, und die Seite sagt, dass das die
-Einrichtung von NeoDesk Desktop ist. Beim MSI nennt die Abfrage NeoDesk Desktop, und die Seite
+Einrichtung von NeoDesk Companion ist. Beim MSI nennt die Abfrage NeoDesk Companion, und die Seite
 bittet die Person, den genannten Herausgeber zu prüfen. Auf dem Mac ergänzt die
-Seite die Schritte für den Mac: NeoDesk Desktop in Programme ziehen, öffnen,
-zurückkommen und **NeoDesk Desktop öffnen** klicken, und Bildschirmaufnahme und
+Seite die Schritte für den Mac: NeoDesk Companion in Programme ziehen, öffnen,
+zurückkommen und **NeoDesk Companion öffnen** klicken, und Bildschirmaufnahme und
 Bedienungshilfen erlauben.
 
 Die Downloads sind die offiziellen Releases von NeoDesk Companion. Unter
 **Andere Systeme** stellt **Techniker-App benötigt? NeoDesk Desktop herunterladen** die
-Seite auf NeoDesk Desktop um. Dein Server holt die Releases von GitHub, prüft
+Seite und ihre Texte auf NeoDesk Desktop um. Auch ein System ohne Paket des
+Companions bekommt NeoDesk Desktop; die Schaltfläche und die Liste nennen es
+dann. Dein Server holt die Releases von GitHub, prüft
 ihre Signatur und liefert sie selbst aus. Hat er noch kein Release, sagt die
 Seite, dass es gerade keinen Download gibt.
 
@@ -166,9 +168,10 @@ Paketverwaltung installiert den Build, den dein Server anbietet, auch dann, wenn
 sie das als Downgrade sieht, etwa nach einem Release Candidate, und installiert
 ihn erneut, wenn dieselbe Version schon da ist.
 
-Ist der Computer nach der Installation nicht aufgetaucht, lass die Person in
-NeoDesk Desktop **Einstellungen**, **Server**, **Server beitreten** öffnen und den Code
-von der Seite eingeben.
+Ist der Computer nach der Installation nicht aufgetaucht, lass die Person
+NeoDesk Companion öffnen und den Code und die Serveradresse von der Seite
+eingeben. In NeoDesk Desktop geht das unter **Einstellungen**, **Server**,
+**Server beitreten**.
 
 ## Den Computer beim Beitritt einrichten {#set-up-the-computer-as-it-joins}
 
