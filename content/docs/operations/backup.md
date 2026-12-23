@@ -212,4 +212,4 @@ sudo systemctl start neodesk-server
 
 Install NeoDesk the same way as before ([Docker](/docs/getting-started/docker), [Linux](/docs/getting-started/linux) or [Windows](/docs/getting-started/windows)), stop it, restore the files or volumes as above, put `.device_vault_key` and `.integrations_key` next to the key pair if your backup doesn't hold them, and start it. Point the server's public address at the new machine, or give clients the new address; with the old key file in place they need nothing else.
 
-After a restore the server makes a new key for the encrypted heartbeats of NeoDesk's apps, since no backup holds that key. The apps ask for it within an hour. Until then a computer can show as offline, and its telemetry and commands wait.
+After a restore the server makes a new key for the encrypted heartbeats of NeoDesk's apps, since the console's backup and those of the Linux and Windows installers don't hold that key. The Docker manager's copy of the volumes does on SQLite. The apps ask for it within an hour. Until then a computer can show as offline, and its telemetry and commands wait.
