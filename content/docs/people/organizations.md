@@ -25,9 +25,12 @@ The page is under **Manage**, **People**, **Organizations** for roles with **Cre
 | See the members | View users and Manage organization users |
 | Create an organization | Create organizations |
 | Change name, slug, logo and address book | Edit organizations |
-| Add and remove members, create and revoke invitations | Manage organization users |
+| Add and remove members, make a member an organization admin, create and revoke invitations | Manage organization users |
 | Assign and remove devices | Manage organization devices |
 | Delete an organization | Delete organizations |
+| Define its device fields | Edit device fields, with a server-level role, **Change server settings**, or as an [organization admin](#organization-admins) |
+
+An organization admin with **Edit device fields** but without **View users** sees only their own organization here, with its [device fields](/docs/console/device-fields) and details.
 
 ## Create an organization
 
@@ -37,7 +40,7 @@ The page is under **Manage**, **People**, **Organizations** for roles with **Cre
 4. Optionally enter a **Logo URL**, the web address of an image.
 5. Click **Create organization**.
 
-The list shows each organization's name and slug, its number of users and devices, and when it was made. Click a row to open the organization. Its page has the tabs **Users**, **Devices**, **Address book** and **Settings**, and a **Details** column with the slug, the date, the logo address and the ID.
+The list shows each organization's name and slug, its number of users and devices, and when it was made. Click a row to open the organization. Its page has the tabs **Users**, **Devices**, **Address book**, **Device fields** and **Settings**, and a **Details** column with the slug, the date, the logo address and the ID.
 
 ## Add people
 
@@ -49,6 +52,14 @@ Open the organization, go to the **Users** tab and click **Add user**. The dialo
 You can also add a console account from the **People** page: choose **Organizations…** in its row menu, pick the **Organization** and click **Add to organization**. The same sheet lists where the person is a member and takes them out with **Remove**. The **Organizations** column of the People page shows where each person is a member.
 
 **Remove from organization** in a member's row menu deletes an account that was made only for this organization. A server account stays and only leaves the organization.
+
+## Organization admins {#organization-admins}
+
+An organization admin defines the organization's [device fields](/docs/console/device-fields), with the permission **Edit device fields**, and can read its invitations through the server API. The role gives no other rights: members, devices, settings and policies stay with the permissions in the table above.
+
+On the **Users** tab, choose **Make organization admin** in the member's row menu. The member then has the tag **Organization admin**. **Remove as admin** in the same menu takes the role back. Both take effect at once and are in the [audit log](/docs/console/activity).
+
+Only a console account can be an organization admin, not a [client sign-in](#client-sign-ins).
 
 ## Client sign-ins
 

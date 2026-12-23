@@ -24,17 +24,17 @@ Two permissions decide what an account can do with fields:
 
 | Permission | What it allows | Roles that have it by default |
 |---|---|---|
-| **Edit device fields** | Set and clear values, on one device or many. With a server-level role or **Change server settings**, also define fields, for the server and for organizations. | Super admin, Administrator, Global admin, Remote operator |
+| **Edit device fields** | Set and clear values, on one device or many. With a server-level role or **Change server settings**, also define fields, for the server and for organizations. As an [organization admin](/docs/people/organizations#organization-admins), define that organization's fields. | Super admin, Administrator, Global admin, Remote operator |
 | **See restricted device fields** | See the fields marked restricted and their values | Super admin, Administrator, Global admin |
 
 Everyone who may see a device sees its values of the fields they may see.
 Fields, of the server and of organizations, are defined by accounts with
 **Edit device fields** and either a server-level role (Super admin,
 Administrator, Server admin and Global admin) or **Change server settings**;
-with the default permissions that leaves out Server admin. Owners and admins of
-an organization without such a role define no fields. So a Remote operator
-sets values but defines no fields. You change the permissions of a role on the
-[Permissions](/docs/people/permissions) page.
+with the default permissions that leaves out Server admin. An
+[organization admin](/docs/people/organizations#organization-admins) needs
+only **Edit device fields** to define that organization's fields. Any other Remote operator sets values but defines no fields. You change
+the permissions of a role on the [Permissions](/docs/people/permissions) page.
 
 ## Server fields and organization fields
 
@@ -43,6 +43,10 @@ an organization**, pick an **Organization** and **Add its fields** to define
 fields only that organization's devices have. Only the organization's members
 and the server-level roles see them. A server field and an organization field
 can't have the same key.
+
+An organization's fields are also on its own page: **Manage**, **People**,
+**Organizations**, the organization, **Device fields**. Its admins define
+them there.
 
 A server can have 50 server fields, and each organization 50 fields of its
 own. The section says how many there are, for example "7 of at most 50
@@ -94,8 +98,9 @@ a contract price. Only accounts with **See restricted device fields** see the
 field and its values. For everyone else the field doesn't exist: it is left
 out of the device page, the list, CSV files and reports, and a filter by it is
 refused as if no field had that key. An account that may define fields but
-can't see restricted ones still sees the field in **Settings**, so it can
-manage it, but never its values. The audit log says only that a value changed,
+can't see restricted ones still sees the field where it defines them, so it
+can manage it, but never its values. It can't change the type or the list of
+such a field, or take **Restricted** off. The audit log says only that a value changed,
 never the value. Webhooks and syslog targets never get restricted values.
 
 ## Personal data
