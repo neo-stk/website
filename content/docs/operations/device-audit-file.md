@@ -24,18 +24,24 @@ From the console there are two ways to switch them, both off by default:
 - An access rule (**Access rules** under the device list) has **Device audit file for the Wazuh agent** and **File names in the device audit file**. Devices that match the rule get the settings from the server. Changing **File names in the device audit file** also needs the permission **Change server settings**, because it decides which personal data the devices write.
 - A Wazuh connection (**Settings**, **Mail and notifications**, **Notification channels**, section **Wazuh**) has **Device audit file on devices with an agent NeoDesk manages**. It switches the file on for every device whose Wazuh agent NeoDesk [installed](/docs/operations/wazuh/agents#install-the-agent-on-a-device) through that connection, or [took over](/docs/operations/wazuh/agents#take-over-an-agent-someone-else-installed) with **Let NeoDesk manage it**. It never switches on file names. When NeoDesk installs or takes over the agent, it adds the file to the agent's configuration itself.
 
-An access rule wins over the connection's switch: a rule that switches the file off keeps it off on its devices. While the server sends neither, the device keeps its own setting. macOS devices and Linux devices other than NeoDesk Headless don't get the two settings from the server yet; the console says so next to both switches.
+An access rule wins over the connection's switch: a rule that switches the file off keeps it off on its devices. While the server sends neither, the device keeps its own setting.
 
-On a Windows device or NeoDesk Headless, an administrator can also set them on the device. On Windows, in PowerShell as Administrator, with Desktop in its default folder:
+An administrator can also set them on the device. On Windows, in PowerShell as Administrator, with Desktop in its default folder:
 
 ```powershell
 Start-Process -FilePath "$env:ProgramFiles\NeoDesk Desktop\neodesk.exe" -ArgumentList @('--option', 'nd-audit-file', 'Y') -Wait -NoNewWindow
 ```
 
-On NeoDesk Headless:
+On Linux, with Desktop or NeoDesk Headless:
 
 ```sh
 sudo neodesk --option nd-audit-file Y
+```
+
+On macOS, with Desktop:
+
+```sh
+sudo "/Applications/NeoDesk Desktop.app/Contents/MacOS/NeoDesk Desktop" --option nd-audit-file Y
 ```
 
 A change applies to the next event; nothing restarts. Switching the file on is its first line, switching it off its last.

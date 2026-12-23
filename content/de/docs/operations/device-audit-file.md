@@ -23,18 +23,24 @@ In der Konsole gibt es zwei Wege, sie zu schalten, beide standardmäßig aus:
 - Eine Zugriffsregel (**Zugriffsregeln** unter der Geräteliste) hat **Audit-Datei des Geräts für den Wazuh-Agenten** und **Dateinamen in der Audit-Datei des Geräts**. Geräte, auf die die Regel passt, bekommen die Einstellungen vom Server. **Dateinamen in der Audit-Datei des Geräts** zu ändern braucht zusätzlich die Berechtigung **Servereinstellungen ändern**, weil es entscheidet, welche personenbezogenen Daten die Geräte schreiben.
 - Eine Wazuh-Verbindung (**Einstellungen**, **E-Mail und Benachrichtigungen**, **Benachrichtigungskanäle**, Abschnitt **Wazuh**) hat **Audit-Datei auf Geräten mit einem Agenten, den NeoDesk verwaltet**. Das schaltet die Datei auf jedem Gerät ein, dessen Wazuh-Agenten NeoDesk über diese Verbindung [installiert](/docs/operations/wazuh/agents#install-the-agent-on-a-device) oder mit **Von NeoDesk verwalten lassen** [übernommen](/docs/operations/wazuh/agents#take-over-an-agent-someone-else-installed) hat. Dateinamen schaltet er nie ein. Installiert oder übernimmt NeoDesk den Agenten, trägt es die Datei selbst in dessen Konfiguration ein.
 
-Eine Zugriffsregel geht dem Schalter der Verbindung vor: Eine Regel, die die Datei ausschaltet, hält sie auf ihren Geräten aus. Solange der Server keins von beiden sendet, behält das Gerät seine eigene Einstellung. macOS-Geräte und Linux-Geräte außer NeoDesk Headless bekommen die beiden Einstellungen noch nicht vom Server; die Konsole sagt das neben beiden Schaltern.
+Eine Zugriffsregel geht dem Schalter der Verbindung vor: Eine Regel, die die Datei ausschaltet, hält sie auf ihren Geräten aus. Solange der Server keins von beiden sendet, behält das Gerät seine eigene Einstellung.
 
-Auf einem Windows-Gerät oder auf NeoDesk Headless kann ein Administrator sie auch auf dem Gerät setzen. Unter Windows in PowerShell als Administrator, mit Desktop im Standardordner:
+Ein Administrator kann sie auch auf dem Gerät setzen. Unter Windows in PowerShell als Administrator, mit Desktop im Standardordner:
 
 ```powershell
 Start-Process -FilePath "$env:ProgramFiles\NeoDesk Desktop\neodesk.exe" -ArgumentList @('--option', 'nd-audit-file', 'Y') -Wait -NoNewWindow
 ```
 
-Auf NeoDesk Headless:
+Unter Linux, mit Desktop oder NeoDesk Headless:
 
 ```sh
 sudo neodesk --option nd-audit-file Y
+```
+
+Unter macOS, mit Desktop:
+
+```sh
+sudo "/Applications/NeoDesk Desktop.app/Contents/MacOS/NeoDesk Desktop" --option nd-audit-file Y
 ```
 
 Eine Änderung gilt ab dem nächsten Ereignis; nichts startet neu. Das Einschalten ist die erste Zeile der Datei, das Ausschalten ihre letzte.
