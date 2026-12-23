@@ -63,6 +63,19 @@ To stop someone from signing in and keep their account, choose **Disable account
 
 Someone whose account is disabled sees "This account is disabled. Ask an administrator." on the sign-in page once the password is right.
 
+### Accounts nobody uses
+
+**Disable accounts that don't sign in** under **Settings**, **Sign-in**, disables an account after the number of **Days without a sign-in** you set, from 14 to 3650. The rule is off at first. The days count from the last sign-in. For an account that never signed in they count from when it was made, and after **Enable account** from that moment.
+
+The person gets an email 7 days before. An account without an email address, or on a server that can't send mail, gets no notice.
+
+The rule leaves these accounts alone:
+
+- accounts with **Keep this account even when it isn't used** (see [Change a user](#change-a-user))
+- accounts whose invite is still open
+- Pro license accounts, which sign in through NeoDesk Desktop only
+- the last Super admin who can sign in
+
 ## Delete a user
 
 Choose **Delete…** in the row menu and confirm. The deletion cannot be undone. A password account can no longer sign in. For a directory or single sign-on account, the next sign-in makes a new account while **Auto-create users** is on, so disable such an account instead. You cannot delete your own account or the last account with the Super admin or Administrator role. That last account also cannot be given another role.

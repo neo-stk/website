@@ -62,6 +62,19 @@ Mit **Konto aktivieren** im selben Menü kann sich die Person wieder anmelden. Z
 
 Wer ein deaktiviertes Konto hat, sieht nach dem richtigen Passwort auf der Anmeldeseite „Dieses Konto ist deaktiviert. Wende dich an einen Administrator.“
 
+### Konten, die niemand nutzt {#accounts-nobody-uses}
+
+**Konten deaktivieren, die sich nicht anmelden** unter **Einstellungen**, **Anmeldung**, deaktiviert ein Konto nach so vielen **Tagen ohne Anmeldung**, wie du einstellst, von 14 bis 3650. Am Anfang ist die Regel aus. Die Tage zählen ab der letzten Anmeldung. Bei einem Konto, das sich nie angemeldet hat, zählen sie ab dem Anlegen, und nach **Konto aktivieren** ab diesem Moment.
+
+Die Person bekommt 7 Tage vorher eine E-Mail. Ohne E-Mail-Adresse, oder wenn der Server keine E-Mails senden kann, gibt es keinen Hinweis.
+
+Diese Konten lässt die Regel in Ruhe:
+
+- Konten mit **Dieses Konto behalten, auch wenn es nicht benutzt wird** (siehe [Benutzer ändern](#change-a-user))
+- Konten, deren Einladung noch offen ist
+- Pro-Lizenz-Konten, die sich nur über NeoDesk Desktop anmelden
+- das Konto des letzten Super-Admins, der sich anmelden kann
+
 ## Benutzer löschen {#delete-a-user}
 
 Wähle **Löschen…** im Menü der Zeile und bestätige. Das Löschen lässt sich nicht rückgängig machen. Ein Passwortkonto kann sich danach nicht mehr anmelden. Bei einem Verzeichnis- oder Single-Sign-on-Konto legt die nächste Anmeldung ein neues Konto an, solange **Benutzer automatisch anlegen** bzw. **Benutzer automatisch erstellen** eingeschaltet ist. Deaktiviere ein solches Konto deshalb, statt es zu löschen. Dein eigenes Konto kannst du nicht löschen, ebenso wenig das letzte Konto mit der Rolle Super-Admin oder Administrator. Dieses letzte Konto kann auch keine andere Rolle bekommen.

@@ -2394,7 +2394,8 @@
 		"the-row-menu",
 		"export-or-erase-a-persons-data",
 		"what-the-export-holds",
-		"what-erasing-does"
+		"what-erasing-does",
+		"accounts-nobody-uses"
 	],
 	"people/your-account": [
 		"signed-in-devices",
