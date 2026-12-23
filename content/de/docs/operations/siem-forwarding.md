@@ -36,7 +36,14 @@ jeder andere Eintrag zu einem `audit.entry`:
 | `signin.second_factor_required` | Das Passwort war richtig, und der zweite Faktor wird verlangt |
 | `signin.second_factor_failed` | Der zweite Faktor war falsch oder ließ sich nicht prüfen |
 
-Das sind die Anmeldungen an der Konsole mit Passwort, LDAP, OIDC, SAML oder
+Der ID-Server, das Relay und der API-Server protokollieren selbst, was sie tun
+und ablehnen, etwa `connection_allowed`. Auch diese Ereignisse gehen als
+`audit.entry` hinaus, mit `server_events` in `data.audit.log`. Sie gehören nicht
+zum Audit-Protokoll der Konsole und haben deshalb weder Kettennummer noch Hash.
+Was jemand in der Konsole tut, kann doppelt ankommen, einmal aus jedem
+Protokoll und unter zwei Aktionsnamen.
+
+Die Anmeldungen sind die an der Konsole mit Passwort, LDAP, OIDC, SAML oder
 Passkey, die Kontoanmeldung im RustDesk-Client und in NeoDesk Desktop und die
 Operator-Anmeldung von NeoDesk Desktop.
 
@@ -154,10 +161,11 @@ abgelaufen ist:
 
 | Feld | Inhalt |
 |---|---|
-| `data.audit.id` | Die ID des Eintrags im Audit-Protokoll |
-| `data.audit.seq` | Seine Kettennummer |
-| `data.audit.hash` | Sein Hash |
-| `data.audit.prev_hash` | Der Hash des Eintrags davor |
+| `data.audit.id` | Die ID des Eintrags in seinem Protokoll |
+| `data.audit.log` | `server_events` bei einem Ereignis des ID-Servers, des Relays oder des API-Servers; fehlt bei einem Eintrag des Audit-Protokolls |
+| `data.audit.seq` | Seine Kettennummer, nur bei Einträgen des Audit-Protokolls |
+| `data.audit.hash` | Sein Hash, nur bei Einträgen des Audit-Protokolls |
+| `data.audit.prev_hash` | Der Hash des Eintrags davor, leer bei einem Ereignis des ID-Servers, des Relays oder des API-Servers |
 | `data.audit.action` | Die Aktion, etwa `login_failed` oder `user_created` |
 | `data.audit.details` | Die Details, maskiert wie gespeichert |
 | `data.audit.ip_address` | Die Adresse, von der die Anfrage kam |

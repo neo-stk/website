@@ -35,6 +35,12 @@ steps become `signin.*` events, every other entry an `audit.entry`:
 | `signin.second_factor_required` | The password was right and the second factor is asked for |
 | `signin.second_factor_failed` | The second factor was wrong or couldn't be checked |
 
+The ID server, the relay and the API server log what they do and refuse
+themselves, such as `connection_allowed`. These events go out as `audit.entry`
+too, with `data.audit.log` set to `server_events`. They aren't part of the
+console's audit log, so they have no chain number and no hash. Something done
+in the console can show up twice, once from each log, under two action names.
+
 The sign-ins are those in the console with a password, LDAP, OIDC, SAML or a
 passkey, the account sign-in of the RustDesk client and NeoDesk Desktop, and
 NeoDesk Desktop's operator sign-in.
@@ -146,10 +152,11 @@ the entry; for sign-ins, `data.signin` says how it happened:
 
 | Field | What it holds |
 |---|---|
-| `data.audit.id` | The entry's ID in the audit log |
-| `data.audit.seq` | Its chain number |
-| `data.audit.hash` | Its hash |
-| `data.audit.prev_hash` | The hash of the entry before it |
+| `data.audit.id` | The entry's ID in its log |
+| `data.audit.log` | `server_events` for an event of the ID, relay or API server; missing for an entry of the audit log |
+| `data.audit.seq` | Its chain number, only for an entry of the audit log |
+| `data.audit.hash` | Its hash, only for an entry of the audit log |
+| `data.audit.prev_hash` | The hash of the entry before it, empty for an event of the ID, relay or API server |
 | `data.audit.action` | The action, such as `login_failed` or `user_created` |
 | `data.audit.details` | The details, masked as stored |
 | `data.audit.ip_address` | The address the request came from |
