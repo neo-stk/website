@@ -156,7 +156,7 @@ Browsers and the NeoDesk apps offer the hybrid key exchange X25519MLKEM768 when 
 
 TLS 1.3 has to be on, which it is by default in all three. With an older proxy everything keeps working, with X25519 alone.
 
-To see what your proxy picks, run this on a machine with OpenSSL 3.5 or newer:
+To see what your proxy picks, run this on a machine with OpenSSL 3.5 or newer, with the console's host name in place of `<server-address>`:
 
 ```bash
 openssl s_client -connect <server-address>:443 -servername <server-address> </dev/null 2>&1 | grep -E 'Negotiated|Temp Key'

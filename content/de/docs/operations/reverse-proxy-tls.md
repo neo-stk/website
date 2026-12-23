@@ -154,7 +154,7 @@ Browser und die NeoDesk-Apps bieten bei HTTPS den hybriden Schlüsselaustausch X
 
 TLS 1.3 muss an sein, das ist bei allen dreien der Standard. Mit einem älteren Proxy funktioniert alles weiter, nur mit X25519 allein.
 
-Was dein Proxy wählt, zeigt dieser Befehl auf einem Rechner mit OpenSSL 3.5 oder neuer:
+Was dein Proxy wählt, zeigt dieser Befehl auf einem Rechner mit OpenSSL 3.5 oder neuer. Setze für `<server-address>` den Hostnamen der Konsole ein:
 
 ```bash
 openssl s_client -connect <server-address>:443 -servername <server-address> </dev/null 2>&1 | grep -E 'Negotiated|Temp Key'
