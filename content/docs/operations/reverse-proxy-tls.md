@@ -146,6 +146,24 @@ The `header` line makes browsers use HTTPS for this name from then on; Caddy doe
 sudo systemctl reload caddy
 ```
 
+## Quantum-safe key exchange {#quantum-safe-key-exchange}
+
+Browsers and the NeoDesk apps offer the hybrid key exchange X25519MLKEM768 when they connect over HTTPS. A recorded connection that uses it stays closed even if someone can break X25519 one day. The console's own HTTPS supports it without any setting. With a proxy in front, the proxy decides:
+
+- nginx needs OpenSSL 3.5 or newer. Debian 13 has it; Debian 12 and Ubuntu 24.04 have an older one. `nginx -V` shows the version. Leave `ssl_ecdh_curve` out of the configuration, or put `X25519MLKEM768` first in it.
+- Caddy needs 2.10 or newer.
+- Traefik needs 3.5 or newer. The Docker install with `--domain` brings a newer one; an older install gets it with its next update.
+
+TLS 1.3 has to be on, which it is by default in all three. With an older proxy everything keeps working, with X25519 alone.
+
+To see what your proxy picks, run this on a machine with OpenSSL 3.5 or newer, with the console's host name in place of `<server-address>`:
+
+```bash
+openssl s_client -connect <server-address>:443 -servername <server-address> </dev/null 2>&1 | grep -E 'Negotiated|Temp Key'
+```
+
+`Negotiated TLS1.3 group: X25519MLKEM768` is the hybrid key exchange. `Peer Temp Key: X25519` is the classical one.
+
 ## Trusting the proxy
 
 Behind a proxy, every request reaches NeoDesk from the proxy's address. `TRUST_PROXY` tells NeoDesk to take the client's address, the scheme and the host from the proxy's headers instead.
