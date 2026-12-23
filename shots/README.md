@@ -10,13 +10,19 @@ company Fernhill IT. To take them all again:
 shots/console.sh up ../neodesk            # build and start the console
 export ND_ADMIN_PASSWORD_FILE=~/.cache/neodesk-shots/admin_password
 ND_DEVICE_TOKENS=~/.cache/neodesk-shots/devices node shots/data.ts
-late="settings-email-tickets mailbox mailbox-log ticket-by-mail ticket-comment-menu cdap-devices cdap-device"
+late="settings-email-tickets mailbox mailbox-log ticket-by-mail ticket-comment-menu cdap-devices cdap-device sites sites-node-session sites-connection-sessions sites-site-to-site sites-forwarded sites-connects-through saml-test-result"
 node shots.ts $(node -e 'const m=process.argv[1].split(" ");console.log(require("./shots.json").shots.map(s=>s.name).filter(n=>!m.includes(n)).join(" "))' "$late")
 # After the others: the mail's ticket would show in their lists, the IoT devices in Home's count
 node shots/data.ts 'tickets by mail'
 docker exec -d ndshots sh -c 'node /nd/cdap.cjs /stack/secrets/admin_password >/stack/logs/cdap.log 2>&1'
-node shots.ts $late
+node shots.ts settings-email-tickets mailbox mailbox-log ticket-by-mail ticket-comment-menu cdap-devices cdap-device
 node shots/home.ts
+# The relay nodes last and in this order: each step adds to what the picture before it shows
+node shots/data.ts 'relay nodes of the main office' && node shots.ts sites
+node shots/data.ts 'relay nodes of the other sites' && node shots/data.ts 'computers at the sites'
+node shots.ts sites-connection-sessions sites-site-to-site sites-forwarded sites-connects-through
+node shots/data.ts 'running session' && node shots.ts sites-node-session
+node shots/data.ts 'identity provider' && node shots.ts saml-test-result
 shots/console.sh down
 ```
 
@@ -57,6 +63,12 @@ list, and some pictures of the docs are not in it (see below).
   `node shots/data.ts <step> ...` runs only the named steps. The step
   `tickets by mail` (the mailbox Support, a ticket opened by mail with
   answers both ways) runs only when named, after the other shots.
+- The relay node steps start four relay nodes and five test computers
+  (`sites-e2e-peer` of the server's repository) in containers of their own, in
+  one Docker network per site with the addresses the docs use (10.0.1.0/24,
+  10.0.4.0/24 and 10.0.5.0/24), and relay sessions through them. The step
+  `identity provider` runs Keycloak and sets the console's SAML up with it.
+  `console.sh down` removes all of it.
 - `cdap.cjs` runs in the console's container and keeps two IoT devices of
   Kestrel Freight on its IoT gateway, for the IoT device shots.
 - `home.ts` takes the console pictures of the home page.
@@ -82,8 +94,6 @@ each new picture before you commit it.
   account named Sam Keller connects from the browser viewer, and the
   notification is cut out of a screen capture along its edge, once with
   Windows in light mode and once in dark mode.
-- The Sites shots other than `sites-list` and `sites-add-relay-node` need
-  relay nodes, which `data.ts` doesn't start yet.
 
 ## Wazuh screenshots
 

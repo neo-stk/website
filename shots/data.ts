@@ -12,6 +12,7 @@
 // shots/instance.sh writes; without it the tickets from computers are left
 // out. Run it once on a fresh instance: it does not look for what is
 // already there.
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import net from 'node:net';
 import path from 'node:path';
@@ -510,6 +511,147 @@ step('saml', async () => {
 		attr_username: 'uid', attr_email: 'email', attr_name: 'displayName', attr_groups: 'groups', default_role: 'viewer', allow_signup: true
 	});
 });
+
+// Relay nodes for the Sites shots, each in a container of its own with the address it reports:
+// a Docker network per site, which the console's container joins too. The nodes of the main
+// office and the branch share a VPN group and reach each other; the warehouse has only a
+// public address nobody reaches. The depot has no internet access, so its node forwards.
+// The computers are test peers (sites-e2e-peer) that register and relay like real ones.
+// shots/console.sh down removes it all (the label ndshots).
+const BIN = process.env.ND_SHOTS_BIN || path.join(process.env.HOME ?? '', '.cache/neodesk-shots');
+const docker = (...args: string[]) => execFileSync('docker', args, { encoding: 'utf8' }).trim();
+const NETS: Record<string, string> = { main: '10.0.1', branch: '10.0.4', warehouse: '10.0.5' };
+const inSite = (net: string, ip: string, name: string, env: string[], ...cmd: string[]) =>
+	docker('run', '-d', '--name', `ndshots-${name}`, '--label', 'ndshots', '--network', `ndshots-${net}`, '--ip', ip,
+		'--add-host', `desk.fernhill-it.de:${NETS[net]}.250`, '-v', `${BIN}:/ndbin:ro`, '-v', 'ndshots-peers:/keys', '--tmpfs', '/data',
+		...env.flatMap((e) => ['-e', e]), 'node:22-bookworm-slim', ...cmd);
+async function until<T>(what: string, look: () => Promise<T | undefined | false>): Promise<T> {
+	for (let i = 0; i < 60; i++) {
+		const got = await look();
+		if (got) return got;
+		await new Promise((r) => setTimeout(r, 1000));
+	}
+	throw new Error(`${what}: not after a minute`);
+}
+const siteList = async () => unwrap(await api('GET', '/api/sites')).sites as any[];
+const siteNamed = async (name: string) => (await siteList()).find((s) => s.name === name);
+
+async function relayNode(site: string, name: string, net: string, ip: string, env: string[] = []) {
+	const at = await siteNamed(site);
+	const known = new Set(at.nodes.map((n: any) => n.id));
+	const { join } = unwrap(await api('POST', `/api/sites/${at.id}/enrollment-tokens`, {}));
+	inSite(net, ip, name, [`NODE_LAN_ADDR=${ip}:21117`, 'NODE_DATA_DIR=/data', ...env], '/ndbin/neodesk-server', 'node', '--join', join);
+	const node = await until(`relay node ${name}`, async () => (await siteNamed(site)).nodes.find((n: any) => !known.has(n.id) && n.online));
+	await api('PATCH', `/api/relay-nodes/${node.id}`, { name });
+}
+
+step('relay nodes of the main office', async () => {
+	docker('volume', 'create', '--label', 'ndshots', 'ndshots-peers');
+	for (const [net, ip] of Object.entries(NETS)) {
+		docker('network', 'create', '--label', 'ndshots', '--subnet', `${ip}.0/24`, '--gateway', `${ip}.254`, `ndshots-${net}`);
+		docker('network', 'connect', '--ip', `${ip}.250`, `ndshots-${net}`, 'ndshots');
+	}
+	await relayNode('Main office', 'main-rack', 'main', '10.0.1.5', ['NODE_PUBLIC_ADDR=198.51.100.20:21117']);
+	await relayNode('Main office', 'main-backup', 'main', '10.0.1.6');
+	docker('rm', '-f', 'ndshots-main-backup');
+	await until('main-backup offline', async () => (await siteNamed('Main office')).nodes.some((n: any) => n.name === 'main-backup' && !n.online));
+}, true);
+
+step('relay nodes of the other sites', async () => {
+	const main = await siteNamed('Main office');
+	const branch = await siteNamed('Branch');
+	await api('PATCH', `/api/sites/${branch.id}`, { name: 'Branch', vpn_group: main.vpn_group, org_id: main.org_id });
+	const warehouse = unwrap(await api('POST', '/api/sites', { name: 'Warehouse', vpn_group: '', org_id: main.org_id }));
+	await api('PUT', `/api/sites/${warehouse.id}/networks`, { networks: [{ cidr: '10.0.5.0/24', kind: 'private' }] });
+	await relayNode('Branch', 'branch-rack', 'branch', '10.0.4.5');
+	docker('network', 'connect', '--ip', '10.0.1.204', 'ndshots-main', 'ndshots-branch-rack');
+	docker('network', 'connect', '--ip', '10.0.4.201', 'ndshots-branch', 'ndshots-main-rack');
+	await relayNode('Warehouse', 'warehouse-rack', 'warehouse', '10.0.5.5', ['NODE_PUBLIC_ADDR=203.0.113.30:21117']);
+	await relayNode('Kestrel Freight depot', 'depot-rack', 'main', '10.0.1.8', ['NODE_FORWARD=Y', 'NODE_FORWARD_LISTEN=10.0.1.8']);
+}, true);
+
+// [ID, name, organization, network, address, the ID server it uses]
+const PEERS: [string, string, string, string, string, string][] = [
+	['900300001', 'Treatment room 1', 'Pineapple Dental Clinic', 'main', '10.0.1.31', '10.0.1.250:21116'],
+	['900300002', 'Front desk', 'Pineapple Dental Clinic', 'main', '10.0.1.32', '10.0.1.250:21116'],
+	['900300003', 'Branch front desk', 'Pineapple Dental Clinic', 'branch', '10.0.4.31', '10.0.4.250:21116'],
+	['900300004', 'Depot scanner', 'Kestrel Freight', 'main', '10.0.1.41', '10.0.1.8:21116'],
+	['900300005', 'Depot label printer', 'Kestrel Freight', 'main', '10.0.1.42', '10.0.1.8:21116']
+];
+const serverKey = () => docker('exec', 'ndshots', 'cat', '/opt/rustdesk/id_ed25519.pub');
+const connect = (from: string, to: string, bytes: number, ...how: string[]) => {
+	const [id, , , , , server] = PEERS.find((p) => p[0] === from)!;
+	return docker('exec', ...how, `ndshots-pc-${id}`, '/ndbin/sites-e2e-peer', 'connect', '-server', server, '-id', id, '-target', to, '-key', serverKey(), '-bytes', String(bytes));
+};
+
+step('computers at the sites', async () => {
+	const orgs = unwrap(await api('GET', '/api/panel/org'));
+	// The demo policy allows this organization one relay server only, which rules its own nodes out
+	const clinic = (orgs.organizations ?? orgs).find((o: any) => o.name === 'Pineapple Dental Clinic');
+	await api('PUT', `/api/panel/policies/${clinic.id}/network`, { block_direct_p2p: false, allowed_relay_servers: [], ip_allowlist: [] });
+	for (const [id, name, orgName, net, ip, server] of PEERS) {
+		inSite(net, ip, `pc-${id}`, ['PEER_KEY_DIR=/keys'], '/ndbin/sites-e2e-peer', 'target', '-server', server, '-id', id, '-key', serverKey());
+		// New computers wait for approval; the server then asks the running peer for its key
+		const there = () => api('GET', `/api/devices/${id}`).catch(() => undefined);
+		await until(`computer ${id}`, async () => (await there()) ?? (await api('POST', `/api/enrollment/approve/${id}`).catch(() => undefined), undefined));
+		const org = (orgs.organizations ?? orgs).find((o: any) => o.name === orgName);
+		await api('POST', `/api/panel/org/${org.id}/devices`, { device_id: id });
+		await api('PATCH', `/api/devices/${id}`, { display_name: name });
+	}
+	const relayOf = (from: string, to: string, bytes: number) => JSON.parse(connect(from, to, bytes).split('\n').pop()!).relay as string;
+	// The server takes a moment to see the new members at their sites; this pair is in no picture
+	await until('sessions over the relay nodes', async () => !relayOf('900300003', '900300002', 1000).startsWith('desk.'));
+	for (const [from, mb] of [['900300002', 150], ['900300003', 200], ['900300002', 180], ['900300003', 250]] as const) relayOf(from, '900300001', mb * 1_000_000);
+}, true);
+
+// A session for the row of a node that relays one. The test peer gives up after 20 seconds,
+// so take sites-node-session right after this step.
+step('running session', async () => {
+	connect('900300002', '900300001', 1_000_000_000, '-d');
+	await until('the session', async () => (await siteNamed('Main office')).nodes.some((n: any) => n.active_sessions > 0));
+}, true);
+
+// A real identity provider for the SAML test's picture: Keycloak in the console's network,
+// with one person in the group helpdesk. It takes the place of the made-up provider above.
+step('identity provider', async () => {
+	const idp = 'http://id.fernhill-it.de:8080';
+	const near = 'http://127.0.0.1:25808';
+	docker('run', '-d', '--name', 'ndshots-idp', '--label', 'ndshots', '--network', 'ndshots', '--network-alias', 'id.fernhill-it.de', '-p', '127.0.0.1:25808:8080',
+		'-e', 'KC_BOOTSTRAP_ADMIN_USERNAME=admin', '-e', 'KC_BOOTSTRAP_ADMIN_PASSWORD=admin', 'quay.io/keycloak/keycloak:26.4', 'start-dev', `--hostname=${idp}`);
+	await until('Keycloak', () => fetch(`${near}/realms/master`).then((r) => r.ok, () => false));
+	const sent = await fetch(`${near}/realms/master/protocol/openid-connect/token`, {
+		method: 'POST', body: new URLSearchParams({ grant_type: 'password', client_id: 'admin-cli', username: 'admin', password: 'admin' })
+	});
+	const { access_token: token } = (await sent.json()) as { access_token: string };
+	const admin = async (p: string, body: unknown) => {
+		const xml = typeof body === 'string';
+		const res = await fetch(`${near}/admin/realms${p}`, {
+			method: 'POST', headers: { Authorization: `Bearer ${token}`, 'Content-Type': xml ? 'application/xml' : 'application/json' }, body: xml ? body : JSON.stringify(body)
+		});
+		if (!res.ok) throw new Error(`Keycloak ${p}: ${res.status} ${(await res.text()).slice(0, 200)}`);
+		return res;
+	};
+	await admin('', { realm: 'fernhill', enabled: true });
+	await admin('/fernhill/groups', { name: 'helpdesk' });
+	await admin('/fernhill/users', {
+		username: 'grace', email: 'grace@fernhill-it.de', firstName: 'Grace', lastName: 'Hopper', enabled: true, emailVerified: true, groups: ['/helpdesk'],
+		credentials: [{ type: 'password', value: 'grace', temporary: false }]
+	});
+	// Keycloak reads the console's own metadata, for its public address
+	const metadata = docker('exec', 'ndshots', 'node', '-e',
+		`fetch('http://127.0.0.1:5000/api/auth/saml/metadata',{headers:{'X-Forwarded-Proto':'https','X-Forwarded-Host':'desk.fernhill-it.de'}}).then(r=>r.text()).then(t=>console.log(t))`);
+	const client = (await (await admin('/fernhill/client-description-converter', metadata)).json()) as any;
+	client.attributes = { ...client.attributes, 'saml.assertion.signature': 'true', 'saml.server.signature': 'true', saml_force_name_id_format: 'true', saml_name_id_format: 'username' };
+	client.protocolMappers = [
+		{ name: 'email', protocol: 'saml', protocolMapper: 'saml-user-property-mapper', config: { 'user.attribute': 'email', 'attribute.name': 'email', 'attribute.nameformat': 'Basic' } },
+		{ name: 'groups', protocol: 'saml', protocolMapper: 'saml-group-membership-mapper', config: { 'attribute.name': 'groups', 'full.path': 'false', single: 'false', 'attribute.nameformat': 'Basic' } }
+	];
+	await admin('/fernhill/clients', client);
+	await api('PUT', '/api/settings/saml', {
+		enabled: false, display_name: 'Keycloak', metadata_url: `${idp}/realms/fernhill/protocol/saml/descriptor`, metadata_xml: '',
+		attr_username: '', attr_email: 'email', attr_name: '', attr_groups: 'groups', default_role: 'viewer', group_role_map: 'helpdesk=operator', allow_signup: true
+	});
+}, true);
 
 step('address books', async () => {
 	const accounts = (await api('GET', '/api/address-books/accounts')).data as { id: number; username: string }[];

@@ -26,6 +26,10 @@ bin="${ND_SHOTS_BIN:-$HOME/.cache/neodesk-shots}"
 name=ndshots
 remove() {
 	docker rm -f "$name-https" "$name" "$name-mail" "$name-smtp" >/dev/null 2>&1 || true
+	# The relay nodes and computers of the Sites shots (shots/data.ts)
+	docker ps -aq --filter label="$name" | xargs -r docker rm -f >/dev/null 2>&1 || true
+	docker network ls -q --filter label="$name" | xargs -r docker network rm >/dev/null 2>&1 || true
+	docker volume ls -q --filter label="$name" | xargs -r docker volume rm >/dev/null 2>&1 || true
 	docker network rm "$name" >/dev/null 2>&1 || true
 }
 case "${1:-}" in
@@ -35,7 +39,8 @@ case "${1:-}" in
 		(cd "$src/web-ui" && npm run build)
 		(cd "$src/neodesk-server" && go run ./cmd/embed-webui -from ../web-ui/build \
 			&& CGO_ENABLED=0 go build -o "$bin/neodesk-server" . \
-			&& CGO_ENABLED=0 go build -o "$bin/devseed" ./cmd/devseed)
+			&& CGO_ENABLED=0 go build -o "$bin/devseed" ./cmd/devseed \
+			&& CGO_ENABLED=0 go build -o "$bin/sites-e2e-peer" ./cmd/sites-e2e-peer)
 		# The SMTP server's certificate, and the system's CAs with its CA for the console
 		mkdir -p "$bin/tls" "$bin/certs"
 		openssl req -x509 -newkey rsa:2048 -nodes -days 30 -subj "/CN=Shots test CA" \
