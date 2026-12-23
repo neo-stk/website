@@ -192,7 +192,7 @@ Die Konsole markiert ihre Sitzungs- und Formular-Cookies als Secure, wenn die An
 
 Der Port der Konsole liefert die Client-API auch unter `/client-api` aus, dieselbe API wie Port 21121. Ein Proxy, der jeden Pfad an die Konsole schickt, wie in den Beispielen oben, trägt sie schon. Trage `https://<server-address>/client-api` als **Öffentliche API-URL** unter **Einstellungen**, **Server**, **Allgemein** ein, dann bekommen neue Clients diese Adresse. Die Einstellung **External reverse proxy** des Installers setzt sie für dich, wenn vorher keine API-Adresse gesetzt war.
 
-Dafür muss die Client-API an sein (`API_ENABLED`, standardmäßig an). Clients, die mit `http://<server-address>:21121` eingerichtet sind, laufen auf Port 21121 weiter.
+Dafür muss die Client-API an sein (`API_ENABLED`, unter Linux und Windows standardmäßig an). Unter Docker ist sie aus, und `/client-api` antwortet mit 404: Gib der API dort einen eigenen Hostnamen, wie unten gezeigt. Clients, die mit `http://<server-address>:21121` eingerichtet sind, laufen auf Port 21121 weiter.
 
 Willst du der API lieber einen eigenen Hostnamen geben, leite einen zweiten Hostnamen über den Proxy an den Port der Client-API, 21121 bei jeder Installationsart. Für nginx fügst du diesen Server-Block neben dem oben ein und setzt für `<api-address>` den Hostnamen der API ein:
 
@@ -229,6 +229,44 @@ Für Caddy setzt du für `<api-address>` ebenfalls den Hostnamen der API ein:
 Trage dann `https://<api-address>` als **Öffentliche API-URL** unter **Einstellungen**, **Server**, **Allgemein** ein, und setze `TRUSTED_PROXIES` wie oben beschrieben, weil der Proxy diese Anfragen an den eigenen Port des Servers schickt.
 
 Der Server kann TLS auf seinem API-Port auch selbst ausliefern, mit `TLS_API=Y`, `TLS_CERT` und `TLS_KEY`. Der Port nimmt dann nur noch HTTPS an, und Clients, die mit einer `http://`-Adresse eingerichtet sind, scheitern. `TLS_SIGNAL=Y` und `TLS_RELAY=Y` funktionieren anders: Sie fügen den Ports von ID-Server und Relay TLS hinzu und nehmen dort weiterhin unverschlüsselte Verbindungen an.
+
+## Clients, die sich über WebSocket verbinden {#clients-that-connect-over-websocket}
+
+**Über WebSocket verbinden** in NeoDesk Desktop (**Use WebSocket** in RustDesk) ist für Netze gedacht, die nur HTTPS nach außen lassen. Mit einem DNS-Namen als ID-Server und einer API-Adresse, die mit `https://` beginnt, öffnet die App `wss://<id-server-address>/ws/id` und `/ws/relay` auf Port 443. Die Konsole kann diese beiden nicht beantworten, weil sie `/ws/relay` selbst nutzt. Der ID-Server braucht deshalb einen eigenen Hostnamen, der nicht der der Konsole ist. Für nginx:
+
+```nginx
+server {
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    server_name <id-server-address>;
+
+    ssl_certificate     /etc/letsencrypt/live/<id-server-address>/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/<id-server-address>/privkey.pem;
+
+    proxy_http_version 1.1;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $remote_addr;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection "upgrade";
+    proxy_read_timeout 1h;
+    proxy_send_timeout 1h;
+
+    location = /ws/id {
+        proxy_pass http://127.0.0.1:21118;
+    }
+    location = /ws/relay {
+        proxy_pass http://127.0.0.1:21119;
+    }
+}
+```
+
+Danach:
+
+- Trage diesen Namen als **Öffentlicher ID-Server** unter **Einstellungen**, **Server**, **Allgemein** ein, damit ID-Server und Relay der Clients ihn tragen.
+- Setze `TRUST_PROXY` und `TRUSTED_PROXIES`, siehe [Dem Proxy vertrauen](#trusting-the-proxy). Ohne sie scheinen alle diese Clients von der Adresse des Proxys zu kommen, und der Server lehnt ihre Sitzungen mit „ID existiert nicht“ ab.
+- Lass `TLS_SIGNAL` und `TLS_RELAY` aus, oder nimm `https://` in den beiden Zeilen mit `proxy_pass`: Solange sie an sind, nehmen die WebSocket-Ports nur TLS an.
+
+Mit einer IP-Adresse als ID-Server nutzen die Apps die Ports 21118 und 21119 direkt und brauchen keinen Proxy.
 
 ## Mesh-Agents hinter einem Proxy {#mesh-agents-behind-a-proxy}
 

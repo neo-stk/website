@@ -194,7 +194,7 @@ The console marks its session and form cookies Secure when the request came over
 
 The console's port serves the client API under `/client-api` as well, the same API as port 21121. A proxy that sends every path to the console, as in the examples above, carries it already. Enter `https://<server-address>/client-api` as **Public API URL** under **Settings**, **Server**, **General**, and new clients get that address. The installer's **External reverse proxy** setting sets it for you, unless an API address was set before.
 
-This needs the client API turned on (`API_ENABLED`, on by default). Clients set up with `http://<server-address>:21121` keep working on port 21121.
+This needs the client API turned on (`API_ENABLED`, on by default on Linux and Windows). On Docker it is off, and `/client-api` answers 404: give the API a host name of its own there, as below. Clients set up with `http://<server-address>:21121` keep working on port 21121.
 
 If you'd rather give the API a host name of its own, route a second host name through the proxy to the client API port, 21121 on every install type. For nginx, add this server block next to the one above, with the API's host name in place of `<api-address>`:
 
@@ -231,6 +231,44 @@ For Caddy, with the API's host name in place of `<api-address>`:
 Then enter `https://<api-address>` as **Public API URL** under **Settings**, **Server**, **General**, and set `TRUSTED_PROXIES` as described above, because the proxy sends these requests to the server's own port.
 
 The server can also serve TLS on its API port itself, with `TLS_API=Y`, `TLS_CERT` and `TLS_KEY`. The port then takes HTTPS only, and clients set up with an `http://` address fail. `TLS_SIGNAL=Y` and `TLS_RELAY=Y` are different: they add TLS to the ID server and relay ports and still take plain connections there.
+
+## Clients that connect over WebSocket {#clients-that-connect-over-websocket}
+
+**Connect over WebSocket** in NeoDesk Desktop (**Use WebSocket** in RustDesk) is for networks that let only HTTPS out. With a DNS name as ID server, and an API address that starts with `https://`, the app opens `wss://<id-server-address>/ws/id` and `/ws/relay` on port 443. The console can't answer these two, because it uses `/ws/relay` itself, so the ID server needs a host name of its own, different from the console's. For nginx:
+
+```nginx
+server {
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    server_name <id-server-address>;
+
+    ssl_certificate     /etc/letsencrypt/live/<id-server-address>/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/<id-server-address>/privkey.pem;
+
+    proxy_http_version 1.1;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $remote_addr;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection "upgrade";
+    proxy_read_timeout 1h;
+    proxy_send_timeout 1h;
+
+    location = /ws/id {
+        proxy_pass http://127.0.0.1:21118;
+    }
+    location = /ws/relay {
+        proxy_pass http://127.0.0.1:21119;
+    }
+}
+```
+
+Then:
+
+- Enter that name as **Public ID server** under **Settings**, **Server**, **General**, so the clients' ID server and relay both carry it.
+- Set `TRUST_PROXY` and `TRUSTED_PROXIES`, see [Trusting the proxy](#trusting-the-proxy). Without them all these clients seem to come from the proxy's address, and the server refuses their sessions with "ID does not exist".
+- Leave `TLS_SIGNAL` and `TLS_RELAY` off, or use `https://` in the two `proxy_pass` lines: the WebSocket ports take TLS only while they are on.
+
+With an IP address as ID server, the apps use ports 21118 and 21119 directly and need no proxy.
 
 ## Mesh agents behind a proxy
 
