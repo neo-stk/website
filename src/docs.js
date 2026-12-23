@@ -183,9 +183,10 @@
   });
 
   /* ---- The sidebar stays where it is from page to page ----
-     Leaving a page stores how far the list is scrolled and, after a click on one of its
-     entries, where on the screen that entry was. The script right after the list
-     (SIDEBAR_SCRIPT in src/layout.ts) puts the next page's list there before it is shown. */
+     Leaving a page stores how far the list is scrolled and one of its entries: the clicked
+     one with where on the screen it was, else the first in view with where in the list.
+     The script right after the list (SIDEBAR_SCRIPT in src/layout.ts) puts the next page's
+     list there before it is shown. */
   var clicked = null;
   if (panel) {
     panel.addEventListener('click', function (e) {
@@ -194,7 +195,12 @@
     });
     window.addEventListener('pagehide', function () {
       var state = { top: panel.scrollTop };
-      if (clicked) { state.href = clicked.href; state.y = clicked.y; }
+      if (clicked) { state.href = clicked.href; state.y = clicked.y; state.clicked = true; }
+      else {
+        var from = panel.getBoundingClientRect();
+        var first = from.height && [].filter.call(panel.querySelectorAll('a'), function (a) { return a.getBoundingClientRect().top >= from.top; })[0];
+        if (first) { state.href = first.href; state.y = first.getBoundingClientRect().top - from.top; }
+      }
       try { sessionStorage.setItem('sidebar', JSON.stringify(state)); } catch (e) { /* the next page starts at the current entry */ }
     });
   }

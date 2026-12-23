@@ -99,30 +99,43 @@ ${unfolded(s.items, current)
 /**
  * Puts the sidebar where the reader left it, right after the list and so before the page
  * is first shown: a list that is drawn at its top and scrolled afterwards flickers on
- * every click. docs.js stores the list's scroll position when the reader leaves a page,
- * and for a click on an entry also where on the screen it was. The clicked entry is put
- * back at that height, so it stays under the pointer; a page reached another way keeps
- * the list's position, and a current entry that is out of view is moved to the middle.
- * A list that is not shown (the panel on narrow screens) is left alone until docs.js
- * calls this again when the panel opens. It places the list once on each page.
+ * every click. A slow machine can draw the page before it runs this script, so the head
+ * holds the first drawing back until the element behind it is there (rel="expect").
+ *
+ * docs.js stores one entry and where it was when the reader leaves a page: the clicked
+ * one with its height on the screen, else the first in view with its place in the list.
+ * That entry is put back there, so a clicked one stays under the pointer; a current entry
+ * that is out of view is moved to the middle. The text font can arrive after that and
+ * change how many lines an entry further up takes: the current entry keeps its place
+ * then, until the reader does something. A list that is not shown (the panel on narrow
+ * screens) is left alone until docs.js calls this again when the panel opens. It places
+ * the list once on each page.
  */
 const SIDEBAR_SCRIPT = `(function(){
 var side=document.getElementById('sidebar'),done=false;
+function y(a){return a.getBoundingClientRect().top}
+function hold(a){
+if(!window.ResizeObserver)return;
+var at=y(a)-y(side),seen=new ResizeObserver(function(){side.scrollTop+=y(a)-y(side)-at});
+[].forEach.call(side.children,function(c){seen.observe(c)});
+['wheel','touchstart','pointerdown','keydown'].forEach(function(e){addEventListener(e,function(){seen.disconnect()},{once:true,passive:true,capture:true})});
+}
 function place(){
 var box=side.getBoundingClientRect();
 if(done||!box.height)return;
 done=true;
-var here=side.querySelector('a[aria-current="page"]'),was=null,clicked=false;
+var here=side.querySelector('a[aria-current="page"]'),was=null,left,clicked=false;
 try{was=JSON.parse(sessionStorage.getItem('sidebar'))}catch(e){}
 if(was&&was.top>=0){
 side.scrollTop=was.top;
-clicked=!!here&&was.href===here.href;
-if(clicked)side.scrollTop+=here.getBoundingClientRect().top-was.y;
+left=was.href&&[].filter.call(side.querySelectorAll('a'),function(a){return a.href===was.href})[0];
+if(left)side.scrollTop+=y(left)-was.y-(was.clicked?0:box.top);
+clicked=was.clicked&&left===here;
 }
 if(!here)return;
 var at=here.getBoundingClientRect(),top=Math.max(box.top,0),bottom=Math.min(box.bottom,innerHeight);
-if(at.top>=top&&at.bottom<=bottom)return;
-side.scrollTop+=clicked?(at.top<top?at.top-top:at.bottom-bottom):at.top-(top+bottom-at.height)/2;
+if(at.top<top||at.bottom>bottom)side.scrollTop+=clicked?(at.top<top?at.top-top:at.bottom-bottom):at.top-(top+bottom-at.height)/2;
+hold(here);
 }
 window.NeoDeskSidebar=place;
 place();
@@ -223,7 +236,7 @@ ${markdown ? `<link rel="alternate" type="text/markdown" href="${esc(markdown)}"
 ${o.display ? '<link rel="preload" href="/fonts/FunnelDisplay-latin.woff2" as="font" type="font/woff2" crossorigin>\n' : ''}<link rel="preload" href="/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${assets['site.css']}">
 <link rel="stylesheet" href="${assets['docs.css']}">
-<noscript><style>.copy, .menu-button, .search-button kbd { display: none !important; } @media (max-width: 860px) { .layout { display: flex !important; flex-direction: column; } .sidebar { display: block; position: static; order: 2; border-top: 1px solid var(--rule); } }</style></noscript>
+${o.bare || o.plain ? '' : '<link rel="expect" href="#sidebar-placed" blocking="render">\n'}<noscript><style>.copy, .menu-button, .search-button kbd { display: none !important; } @media (max-width: 860px) { .layout { display: flex !important; flex-direction: column; } .sidebar { display: block; position: static; order: 2; border-top: 1px solid var(--rule); } }</style></noscript>
 ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>` : ''}
 <script src="${assets['docs.js']}" defer></script>
 <script defer src="https://stats.neode.sk/script.js" data-website-id="dfeff665-7d84-4338-adc7-dbae4e24d1a3" data-domains="neode.sk" data-do-not-track="true" data-exclude-search="true" data-exclude-hash="true"></script>
@@ -243,6 +256,7 @@ ${o.plain ? '' : `  <nav id="sidebar" class="sidebar" aria-label="${esc(t.docume
     ${sidebar(o, current)}
   </nav>
   <script>${SIDEBAR_SCRIPT}</script>
+  <span id="sidebar-placed" hidden></span>
 `}  <main id="content" class="article">
 ${main}
   </main>
