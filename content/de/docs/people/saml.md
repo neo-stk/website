@@ -69,7 +69,7 @@ Rollen aus Gruppen folgen denselben Regeln wie bei OIDC: Die Rolle beginnt bei d
 
 **Anmeldung testen** schickt dich zum Anbieter und zurück und zeigt unter **Letzter Test**, ob die Konsole die Antwort angenommen hat, welchen Benutzernamen und welche Rolle die Person bekäme, und jedes Attribut, das der Anbieter geschickt hat, damit du die Attributnamen wählen kannst. Der Test meldet niemanden an und legt kein Konto an: Du bleibst als du selbst angemeldet. Er geht auch, solange **Anmeldung mit SAML** noch aus ist, sodass du vor dem Einschalten testen kannst.
 
-![Letzter Test: Der Identitätsanbieter wurde angenommen, grace würde sich als Operator anmelden, darunter die Tabelle der Attribute, die Keycloak geschickt hat](https://img.rath.li/neodeskapp/website/docs-saml/keycloak-test-result-045d47a4.png "660x338")
+![Letzter Test: Der Identitätsanbieter wurde angenommen, grace würde sich als Operator anmelden, darunter die Tabelle der Attribute, die Keycloak geschickt hat](shot:saml-test-result)
 
 Speichere die Einstellungen vorher; der Test nutzt die gespeicherten. Das Ergebnis bleibt 30 Minuten stehen.
 

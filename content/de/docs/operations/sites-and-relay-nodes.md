@@ -134,7 +134,7 @@ Klicke beim Standort auf **Relay-Knoten hinzufügen**. Der Dialog zeigt den Inst
 
 Führe den Befehl auf dem Rechner am Standort aus, wie unten beschrieben. Der Dialog zeigt „Warte auf die Verbindung des Knotens…“ und dann, dass der Knoten dem Standort beigetreten ist. Der Knoten steht unter **Relay-Knoten** mit seinem Status, seiner LAN- und öffentlichen Adresse, seinen aktiven Sitzungen und seinem Verkehr. **Umbenennen…** ändert seinen Namen.
 
-![Die Zeile eines Relay-Knotens, während er eine Sitzung weiterleitet: Sitzungen 1 und sein Datenverkehr](shot:sites-node-session)
+![Die Relay-Knoten eines Standorts, während einer eine Sitzung weiterleitet: Sitzungen 1 und sein Datenverkehr](shot:sites-node-session)
 
 ### Unter Linux und auf einem Raspberry Pi {#on-linux-and-a-raspberry-pi}
 
@@ -279,7 +279,9 @@ Der Linux- und der Windows-Installer nennen diese Einstellungen am Ende. Trag un
 
 Auf der Seite Standorte bekommt die Zeile des Knotens eine Spalte **Weitergeleitete Geräte**, solange er welche weiterleitet. Der Tab **Übersicht** des Geräts zeigt **Verbunden über** mit „Relay-Knoten“ und dem Namen des Knotens.
 
-![Die Zeile eines Relay-Knotens mit seinen weitergeleiteten Geräten und die Zeile Verbunden über eines Geräts](shot:sites-forwarded)
+![Die Zeile eines Relay-Knotens mit der Zahl seiner weitergeleiteten Geräte](shot:sites-forwarded)
+
+![Der Abschnitt Netzwerk eines weitergeleiteten Geräts: sein Standort und Verbunden über mit dem Relay-Knoten](shot:sites-connects-through)
 
 ### Wie Sitzungen laufen {#how-sessions-run}
 

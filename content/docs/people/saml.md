@@ -69,7 +69,7 @@ Roles from groups follow the same rules as OIDC: the role starts at the **Defaul
 
 **Test sign-in** sends you to the provider and back, and shows under **Last test sign-in** whether the console accepted the answer, the user name and role the person would get, and every attribute the provider sent, so you can pick the attribute names. The test signs nobody in and makes no account: you stay signed in as yourself. It works while **Sign in with SAML** is still off, so you can test before you turn it on.
 
-![Last test sign-in: the identity provider was accepted, grace would sign in as operator, and the table of attributes Keycloak sent](https://img.rath.li/neodeskapp/website/docs-saml/keycloak-test-result-045d47a4.png "660x338")
+![Last test sign-in: the identity provider was accepted, grace would sign in as operator, and the table of attributes Keycloak sent](shot:saml-test-result)
 
 Save the settings first; the test uses the saved ones. The result stays for 30 minutes.
 

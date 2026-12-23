@@ -7,6 +7,7 @@
 	},
 	"scale": 1.25,
 	"resolve": {
+		"id.fernhill-it.de:8080": "127.0.0.1:25808",
 		"desk.fernhill-it.de:443": "127.0.0.1:25443"
 	},
 	"shots": [
@@ -2456,6 +2457,176 @@
 				"width": 1440,
 				"height": 566
 			}
+		},
+		{
+			"name": "saml-test-result",
+			"path": "/settings?tab=sso#saml-form",
+			"scale": 1,
+			"viewport": {
+				"width": 1440,
+				"height": 3600
+			},
+			"steps": [
+				{
+					"click": "#saml-form >> role=button[name=\"Test sign-in\"]"
+				},
+				{
+					"fill": [
+						"#username",
+						"grace"
+					]
+				},
+				{
+					"fill": [
+						"#password",
+						"grace"
+					]
+				},
+				{
+					"click": "#kc-login"
+				},
+				{
+					"waitFor": "#saml-test table"
+				},
+				{
+					"wait": 5000
+				}
+			],
+			"clip": "#saml-test",
+			"pad": 14
+		},
+		{
+			"name": "sites",
+			"path": "/sites",
+			"scale": 1,
+			"viewport": {
+				"width": 1440,
+				"height": 1312
+			},
+			"steps": [
+				{
+					"waitFor": "text=Main office"
+				},
+				{
+					"click": "text=Main office"
+				},
+				{
+					"waitFor": "text=main-backup"
+				},
+				{
+					"wait": 800
+				}
+			]
+		},
+		{
+			"name": "sites-node-session",
+			"path": "/sites",
+			"scale": 1,
+			"viewport": {
+				"width": 1440,
+				"height": 1700
+			},
+			"steps": [
+				{
+					"waitFor": "text=Main office"
+				},
+				{
+					"click": "text=Main office"
+				},
+				{
+					"waitFor": "text=main-rack"
+				},
+				{
+					"wait": 800
+				}
+			],
+			"clip": ".sub:has(#nodes-title)",
+			"pad": 14
+		},
+		{
+			"name": "sites-connection-sessions",
+			"path": "/devices?open=900300001",
+			"scale": 1,
+			"viewport": {
+				"width": 1440,
+				"height": 1700
+			},
+			"steps": [
+				{
+					"click": "role=tab[name=\"Metrics\"]"
+				},
+				{
+					"waitFor": "text=branch-rack"
+				},
+				{
+					"wait": 800
+				}
+			],
+			"clip": "section.dp-section:has-text(\"Connection sessions\")",
+			"pad": 14
+		},
+		{
+			"name": "sites-site-to-site",
+			"path": "/sites",
+			"scale": 1,
+			"viewport": {
+				"width": 1440,
+				"height": 1700
+			},
+			"steps": [
+				{
+					"waitFor": "#site-to-site-title"
+				},
+				{
+					"wait": 800
+				}
+			],
+			"clip": "section:has(> .section-head #site-to-site-title)",
+			"pad": 14
+		},
+		{
+			"name": "sites-forwarded",
+			"path": "/sites",
+			"scale": 1,
+			"viewport": {
+				"width": 1440,
+				"height": 1700
+			},
+			"steps": [
+				{
+					"waitFor": "text=Kestrel Freight depot"
+				},
+				{
+					"click": "text=Kestrel Freight depot"
+				},
+				{
+					"waitFor": "text=depot-rack"
+				},
+				{
+					"wait": 800
+				}
+			],
+			"clip": ".sub:has(#nodes-title)",
+			"pad": 14
+		},
+		{
+			"name": "sites-connects-through",
+			"path": "/devices?open=900300004",
+			"scale": 1,
+			"viewport": {
+				"width": 1440,
+				"height": 1700
+			},
+			"steps": [
+				{
+					"waitFor": "text=Connects through"
+				},
+				{
+					"wait": 800
+				}
+			],
+			"clip": "section.dp-section:has-text(\"Connects through\")",
+			"pad": 14
 		},
 		{
 			"name": "sites-add-relay-node",

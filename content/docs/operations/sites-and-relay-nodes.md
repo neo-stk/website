@@ -136,7 +136,7 @@ On the site, click **Add relay node**. The dialog shows the install command for 
 
 Run the command on the machine at the site, as described below. The dialog says "Waiting for the node to connect…" and then that the node joined the site. The node shows under **Relay nodes** with its status, its LAN and public address, its active sessions and its traffic. **Rename…** changes its name.
 
-![A relay node's row while it relays a session: Sessions 1 and its traffic](shot:sites-node-session)
+![The relay nodes of a site while one relays a session: Sessions 1 and its traffic](shot:sites-node-session)
 
 ### On Linux and a Raspberry Pi
 
@@ -281,7 +281,9 @@ The Linux and Windows installers print these settings at the end. Add the site's
 
 On the Sites page, the node's row gets a **Forwarded devices** column while it forwards any. The device's **Overview** tab shows **Connects through** with "Relay node" and the node's name.
 
-![A relay node's row with its forwarded devices, and a device's Connects through row](shot:sites-forwarded)
+![A relay node's row with the number of its forwarded devices](shot:sites-forwarded)
+
+![The Network section of a forwarded device: its site, and Connects through with the relay node](shot:sites-connects-through)
 
 ### How sessions run
 
