@@ -28,7 +28,7 @@ Die Listen laden erst, wenn du sie öffnest, und werden nie regelmäßig abgefra
 
 Der Block **Gerätedaten aus Wazuh** auf der Seite der Verbindung hat je einen Schalter für Schwachstellen, Konfigurationsprüfungen und Inventar. Sie sind eingeschaltet und lesen nur, solange die Agenten-Synchronisierung läuft. Schwachstellen und Inventar kommen alle 30 Minuten aus dem Indexer. Konfigurationsprüfungen kommen einmal am Tag je Agent über die API. Einen Agenten, für den Wazuh noch kein Scan-Ergebnis hat, fragt NeoDesk nach einer Stunde erneut, danach seltener bis einmal am Tag. **Jetzt lesen** in diesem Block liest die wartenden Agenten sofort, im Rahmen des Anfragebudgets der Verbindung.
 
-Die Widgets **Geräte mit den schwerwiegendsten Schwachstellen**, **Wazuh-Alarme nach Stufe** und **Wazuh-Abdeckung** bringen dieselben Daten aufs Dashboard. Konten mit **Sicherheitsdaten von Geräten sehen** können **Wazuh-Abdeckung** ebenfalls hinzufügen; das Widget zählt die Geräte, die sie sehen dürfen.
+Die Widgets **Geräte mit den schwerwiegendsten Schwachstellen**, **Wazuh-Alarme nach Stufe** und **Wazuh-Abdeckung** bringen dieselben Daten aufs Dashboard. **Wazuh-Abdeckung** zählt die Geräte der Verbindung, die in den Einstellungen des Widgets gewählt ist. Bei Konten mit **Sicherheitsdaten von Geräten sehen**, aber ohne **Servereinstellungen ändern**, zählt es die Geräte, die sie sehen dürfen, über alle Verbindungen und jedes nur einmal.
 
 ## Alarme importieren {#import-alerts}
 
@@ -50,6 +50,8 @@ Eine Verbindung einer Organisation importiert nur die Alarme ihrer eigenen Agent
 ### Alarme zu NeoDesks eigenen Ereignissen {#alerts-about-neodesks-own-events}
 
 Wenn NeoDesk auch [seine Ereignisse an Wazuh sendet](/docs/operations/wazuh#send-events), betreffen manche Wazuh-Alarme genau diese. NeoDesk speichert sie und markiert sie mit **Zu NeoDesk-Ereignissen**. Ein Alarm zu einem Ereignis dieses Servers löst nie einen NeoDesk-Alarm aus, egal was eine Regel sagt, damit nichts über Wazuh im Kreis läuft. Alles, was NeoDesk aus einem Wazuh-Alarm auslöst, und was daraus folgt (das Ticket, seine Audit-Einträge), geht nicht an Wazuh.
+
+Das gilt für die Ereignisse einer Wazuh-Verbindung. Ein [Syslog-Ziel](/docs/operations/siem-forwarding), das du selbst auf einen Wazuh-Manager richtest, ist ein gewöhnliches Ziel: Es bekommt auch diese Alarme, also nimm **Alarm ausgelöst** aus seinen Ereignissen.
 
 ## NeoDesk-Alarme aus Wazuh-Alarmen {#neodesk-alerts-from-wazuh-alerts}
 

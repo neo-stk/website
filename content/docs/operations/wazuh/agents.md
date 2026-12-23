@@ -39,7 +39,7 @@ On the same page, **Wazuh agents** lists every agent with its link, and **Device
 
 Under **Device fields kept by this connection**, tick what the connection writes as [device fields](/docs/console/device-fields) and select **Save**. **Wazuh agent status and version** makes the fields **Wazuh agent** (with **No agent** as a value), **Wazuh agent version** and **Wazuh agent outdated**, which is on when the agent is older than the manager. **Critical vulnerabilities**, **High vulnerabilities**, **Configuration check score** and **Serial number** come from the [device data](/docs/operations/wazuh/device-data). Before it saves them, the console asks, because everyone who can see a device then sees these values on it.
 
-Nobody can edit or delete a kept field while the connection keeps it. Device groups, list columns, alert rules and webhook payloads use them like any field, and the devices list gets the presets **No Wazuh agent**, **Wazuh agent disconnected**, **Wazuh agent outdated** and **Critical vulnerabilities**. Switching the agent sync off clears the values and keeps the fields. Unticking a field and saving, or deleting the connection, clears its values and turns it into an ordinary field.
+Nobody can edit or delete a kept field while the connection keeps it. Device groups, list columns, alert rules and webhook payloads use them like any field, and the devices list gets the presets **No Wazuh agent**, **Wazuh agent disconnected**, **Wazuh agent outdated** and **Critical vulnerabilities**. Switching the agent sync off clears the values and keeps the fields. Unticking a field and saving, or deleting the connection, clears its values and turns it into an ordinary field. Device groups and alert rules that use it stay and see an empty field from then on.
 
 ## Install the agent on a device
 
@@ -66,7 +66,7 @@ The **Agent rollout** block on the connection page keeps an agent on every devic
 | **Wazuh groups** | Groups new agents join, separated by commas. Each must exist in Wazuh. |
 | Put each agent into **neodesk-<organization ID>** | Makes that group in Wazuh when it is missing. |
 | **Remove a device's agent from Wazuh when the device is deleted in NeoDesk** | Off by default. See [Devices that are deleted](#devices-that-are-deleted). |
-| **Manager address for agents**, **Manager port for agents** | Where the agents connect. Empty: the host of the API address and port 1514. |
+| **Manager address for agents**, **Manager port for agents** | Where the agents connect. Empty: the host of the API address and port 1514. On a cluster, enter the address of the worker or load balancer the agents should use. |
 
 Every 15 minutes a run compares each device in scope with its link, its last task and its last report, and sends a task to the devices that differ: an install, a repair or an upgrade. It sends tasks only to devices that are online, at most 50 of the connection's tasks at a time. A device whose install failed waits 1, 4, 12 and then 24 hours before the next try. A device that can't take the agent (no package for its system, an app too old, no fleet tasks, outside the device scope of the account the rollout runs as) is listed with the reason and gets no task.
 

@@ -28,7 +28,7 @@ The lists load when you open them and are never polled. NeoDesk reads only the a
 
 The **Device data from Wazuh** block on the connection page has a switch each for vulnerabilities, configuration checks and inventory. They are on, and read only while the agent sync is on. Vulnerabilities and inventory come from the indexer every 30 minutes. Configuration checks come from the API once a day per agent. An agent Wazuh has no scan result for yet is asked again after an hour, then less often up to once a day. **Read now** in that block reads the waiting agents at once, within the connection's request budget.
 
-The widgets **Most vulnerable devices**, **Wazuh alerts by level** and **Wazuh coverage** put the same data on the dashboard. Accounts with **See security data of devices** can add **Wazuh coverage** too; it counts the devices they may see.
+The widgets **Most vulnerable devices**, **Wazuh alerts by level** and **Wazuh coverage** put the same data on the dashboard. **Wazuh coverage** counts the devices of the connection picked in the widget's settings. For accounts with **See security data of devices** but without **Change server settings** it counts the devices they may see over all connections, each device once.
 
 ## Import alerts
 
@@ -50,6 +50,8 @@ A connection of one organization imports only its own agents' alerts. It needs t
 ### Alerts about NeoDesk's own events
 
 When NeoDesk also [sends its events to Wazuh](/docs/operations/wazuh#send-events), some Wazuh alerts are about them. NeoDesk keeps those and marks them **About NeoDesk events**. An alert about an event of this server never raises a NeoDesk alert, whatever a rule says, so nothing can loop through Wazuh. Everything NeoDesk raises from a Wazuh alert, and what follows from it (the ticket, its audit entries), isn't sent to Wazuh.
+
+That covers the events of a Wazuh connection. A [syslog target](/docs/operations/siem-forwarding) you point at a Wazuh manager yourself is an ordinary target: it gets these alerts too, so leave **Alert raised** out of its events.
 
 ## NeoDesk alerts from Wazuh alerts
 
