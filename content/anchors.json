@@ -2219,7 +2219,8 @@
 		"update-from-360-or-370-rc1",
 		"apps-and-server-versions",
 		"browser-updates-on-systemd-hosts",
-		"vm-image"
+		"vm-image",
+		"update-from-420-or-older"
 	],
 	"operations/wazuh": [
 		"what-you-need",
