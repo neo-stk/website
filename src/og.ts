@@ -349,12 +349,16 @@ export function draw(d: OgData): Drawn {
 const GREEN = '#72c98c';
 const RED = '#ff8f80';
 
-/** One labelled number on a release card, such as 48 commits. */
-export interface CardFigure {
-	value: string;
-	label: string;
-	/** Lines added are green and lines removed red, as GitHub shows them */
+/** A run of text in a figure's value; lines added are green and lines removed red, as GitHub shows them */
+export interface FigurePart {
+	text: string;
 	tone?: 'add' | 'remove';
+}
+
+/** One labelled number on a release card, such as 48 commits, or +773 −110 lines changed. */
+export interface CardFigure {
+	value: string | FigurePart[];
+	label: string;
 }
 
 /** The picture at the top of a release's notes: the version, a title and the release's numbers. */
@@ -366,66 +370,50 @@ export interface ReleaseCard {
 	kicker: string;
 	/** The kicker's colour: blue for the server, lime for the client */
 	accent: 'blue' | 'lime';
-	/** 23 November 2026 */
-	date: string;
+	/** At most three are shown, in one line */
 	figures: CardFigure[];
 	/** A short line under the numbers, such as what makes them large */
 	note?: string;
 }
 
+const partsOf = (f: CardFigure): FigurePart[] => (typeof f.value === 'string' ? [{ text: f.value }] : f.value);
+
 /**
- * The SVG of a release card, on the canvas of the link previews: few elements and large
- * type, so it reads at the width GitHub shows release notes and as a 400 px chat embed.
+ * The SVG of a release card, on the canvas of the link previews: the logo and the mark, the
+ * version and its title large, and the numbers as one quiet line at the bottom.
  */
 export function drawReleaseCard(c: ReleaseCard): string {
 	const accent = c.accent === 'lime' ? LIME : BLUE;
-	const kickerY = 178;
-	const kickerWidth = measure(c.kicker, SANS_BOLD, 30);
-	const kicker =
-		`<text x="${LEFT}" y="${kickerY}" font-family="${SANS_BOLD.family}" font-weight="600" font-size="30" fill="${accent}">${xml(c.kicker)}</text>` +
-		`<text x="${(LEFT + kickerWidth).toFixed(1)}" y="${kickerY}" font-family="${SANS.family}" font-weight="400" font-size="30" fill="${MUTED}">${xml(`, ${c.date}`)}</text>`;
+	// The kicker, version and title as one block between the logo and the numbers; a long
+	// title takes a second line and moves the block up
+	const title = fit(c.title, DISPLAY, [60, 56, 52, 48], OG_WIDTH - 2 * LEFT, 2);
+	const kickerY = 214 - ((title.lines.length - 1) * title.size * 1.05) / 2;
+	const kicker = `<text x="${LEFT}" y="${kickerY.toFixed(1)}" font-family="${SANS_BOLD.family}" font-weight="600" font-size="36" fill="${accent}">${xml(c.kicker)}</text>`;
 	// The version is the largest thing on the card; it stays left of the mark
-	const vSize = fit(c.version, DISPLAY, [136, 124, 112, 100, 88], 820, 1).size;
-	const versionY = kickerY + 18 + vSize * 0.78;
-	const version = `<text x="${LEFT - 5}" y="${versionY.toFixed(1)}" font-family="${DISPLAY.family}" font-weight="700" font-size="${vSize}" letter-spacing="${(-0.03 * vSize).toFixed(2)}" fill="${TEXT}">${xml(c.version)}</text>`;
-	const title = fit(c.title, DISPLAY, [50, 46, 42], 1056, 1);
-	const titleY = versionY + 22 + title.size * 0.8;
-	// The numbers in one row: the value large, its label under it
-	// at the largest size that fits; below 52 px a 400 px embed can't be read, so the last
-	// figures (the optional ones) go first
-	const room = OG_WIDTH - 2 * LEFT;
-	const gap = 52;
-	const widthOf = (f: CardFigure, s: number) => Math.max(measure(f.value, DISPLAY, s), measure(f.label, SANS, 28));
-	const fits = (list: CardFigure[], s: number) => list.reduce((w, f) => w + widthOf(f, s), 0) + gap * (list.length - 1) <= room;
-	let shown = c.figures;
-	let size = 64;
-	while (!fits(shown, size)) {
-		if (size > 52) size -= 4;
-		else if (shown.length > 4) {
-			shown = shown.slice(0, -1);
-			size = 64;
-		} else break;
-	}
-	const valueY = 506;
+	const vSize = fit(c.version, DISPLAY, [176, 160, 144, 128, 112], 820, 1).size;
+	const versionY = kickerY + 34 + vSize * 0.74;
+	const version = `<text x="${LEFT - 7}" y="${versionY.toFixed(1)}" font-family="${DISPLAY.family}" font-weight="700" font-size="${vSize}" letter-spacing="${(-0.03 * vSize).toFixed(2)}" fill="${TEXT}">${xml(c.version)}</text>`;
+	const titleY = versionY + 24 + title.size * 0.8;
+	// The numbers in one line: each value in its colour, its label muted after it
+	const size = 28;
+	const gap = 48;
+	const y = OG_HEIGHT - 64;
 	let x = LEFT;
 	let figures = '';
-	for (const f of shown) {
-		const fill = f.tone === 'add' ? GREEN : f.tone === 'remove' ? RED : TEXT;
-		figures +=
-			`<text x="${x.toFixed(1)}" y="${valueY}" font-family="${DISPLAY.family}" font-weight="700" font-size="${size}" letter-spacing="${(-0.02 * size).toFixed(2)}" fill="${fill}">${xml(f.value)}</text>` +
-			`<text x="${x.toFixed(1)}" y="${valueY + 42}" font-family="${SANS.family}" font-weight="400" font-size="28" fill="${MUTED}">${xml(f.label)}</text>`;
-		x += widthOf(f, size) + gap;
+	for (const f of c.figures.slice(0, 3)) {
+		const parts = [...partsOf(f).map((p) => ({ ...p, face: SANS_BOLD })), { text: f.label, tone: undefined, face: SANS }];
+		const text = parts.map((p, i) => (i ? ' ' : '') + p.text).join('');
+		const spans = parts
+			.map(
+				(p, i) =>
+					`<tspan font-family="${p.face.family}" font-weight="${p.face.weight}" fill="${p.tone === 'add' ? GREEN : p.tone === 'remove' ? RED : p.face === SANS ? MUTED : TEXT}">${i ? ' ' : ''}${xml(p.text)}</tspan>`
+			)
+			.join('');
+		figures += `<text x="${x.toFixed(1)}" y="${y}" font-size="${size}">${spans}</text>`;
+		x += measure(text, SANS_BOLD, size) + gap;
 	}
-	const note = c.note ? `<text x="${LEFT}" y="598" font-family="${SANS.family}" font-weight="400" font-size="26" fill="${MUTED}">${xml(c.note)}</text>` : '';
-	return frame(
-		mark(930, -36, 340) +
-			logo(LEFT, 60, 40) +
-			kicker +
-			version +
-			textBlock(title.lines, DISPLAY, title.size, LEFT - 2, titleY, 1, TEXT) +
-			figures +
-			note
-	);
+	const note = c.note ? `<text x="${LEFT}" y="${y - 48}" font-family="${SANS.family}" font-weight="400" font-size="24" fill="${MUTED}">${xml(c.note)}</text>` : '';
+	return frame(mark(930, -36, 340) + logo(LEFT, 64, 36) + kicker + version + textBlock(title.lines, DISPLAY, title.size, LEFT - 3, titleY, 1.05, TEXT) + note + figures);
 }
 
 /** The PNG of a release card at a width; the card is drawn as vectors, so any width is sharp. */

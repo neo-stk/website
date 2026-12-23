@@ -256,10 +256,10 @@ python -m fontTools.varLib.instancer plex.ttf wght=600 --static --update-name-ta
 ## Release cards
 
 The first image in a release's notes is a card drawn by `drawReleaseCard` in
-`src/og.ts`: the version, a title, the date, and the release's commits, files
-changed, lines added and removed and fixes against the release before, counted
-from git. `release-card.ts` draws it into `public/img/releases/<tag>/card.png`,
-next to the release's screenshots:
+`src/og.ts`: the version, a title, and one line with the commits and the
+lines added and removed since the release before, counted from git.
+`release-card.ts` draws it into `public/img/releases/<tag>/card.png`, next
+to the release's screenshots:
 
 ```sh
 node release-card.ts ../neodesk v3.6.0-rc.2 "The first release as NeoDesk" --note "The numbers include the rename of the project."

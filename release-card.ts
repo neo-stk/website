@@ -1,5 +1,5 @@
-// Draws the card at the top of a release's notes: the version, a title, the date and the
-// release's numbers against the release before, counted from git.
+// Draws the card at the top of a release's notes: the version, a title, and the release's
+// commits and lines against the release before, counted from git.
 //
 //   node release-card.ts <repo> <tag> "<title>" [options]
 //
@@ -7,7 +7,7 @@
 //                      same prefix, in version order; name it when that one was never published)
 //   --product <name>   says which product above the version, such as "NeoDesk Desktop"
 //   --accent lime      the colour of that line: blue (default, the server) or lime (the client)
-//   --note "<text>"    a short sentence after "Since v<previous>." under the numbers, such as
+//   --note "<text>"    a short sentence above the numbers, such as
 //                      what makes them large
 //   --out <file>       default public/img/releases/<tag>/card.png in this repository
 //   --width <px>       default 1600
@@ -20,7 +20,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { renderReleaseCard } from './src/og.ts';
 import type { CardFigure } from './src/og.ts';
-import { formatDate, formatNumber } from './src/format.ts';
+import { formatNumber } from './src/format.ts';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
@@ -68,24 +68,21 @@ const number = (re: RegExp) => Number(shortstat.match(re)?.[1] ?? 0);
 const files = number(/(\d+) files? changed/);
 const added = number(/(\d+) insertions?\(\+\)/);
 const removed = number(/(\d+) deletions?\(-\)/);
-const subjects = git('log', '--format=%s', range).split('\n').filter(Boolean);
-const fixes = subjects.filter((s) => /^fix(\([^)]*\))?!?:/.test(s)).length;
-const people = new Set(git('log', '--format=%aN', range).split('\n').filter((n) => n && !n.endsWith('[bot]')));
-// The card is in English; its date is the day in UTC, as on the site
-const date = formatDate(git('log', '-1', '--format=%cI', tag), 'en');
 
 const n = (v: number) => formatNumber(v, 'en');
+// Which release the numbers count from goes into the commits' label
+const since = `v${previous.match(/v?(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)$/)?.[1] ?? previous}`;
 const figures: CardFigure[] = [
-	{ value: n(commits), label: commits === 1 ? 'commit' : 'commits' },
-	{ value: n(files), label: files === 1 ? 'file changed' : 'files changed' },
-	{ value: `+${n(added)}`, label: 'lines added', tone: 'add' },
-	{ value: `−${n(removed)}`, label: 'lines removed', tone: 'remove' }
+	{ value: n(commits), label: `${commits === 1 ? 'commit' : 'commits'} since ${since}` },
+	{
+		value: [
+			{ text: `+${n(added)}`, tone: 'add' },
+			{ text: `−${n(removed)}`, tone: 'remove' }
+		],
+		label: 'lines'
+	}
 ];
-if (people.size > 1) figures.push({ value: n(people.size), label: 'contributors' });
-if (fixes > 0) figures.push({ value: n(fixes), label: fixes === 1 ? 'fix' : 'fixes' });
 
-// The line under the numbers says what they count from, then the --note
-const since = `Since v${previous.match(/v?(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)$/)?.[1] ?? previous}.`;
 const prerelease = version.includes('-');
 const kind = prerelease ? 'pre-release' : 'release';
 const kicker = options.product ? `${options.product} ${kind}` : kind[0].toUpperCase() + kind.slice(1);
@@ -93,9 +90,9 @@ const kicker = options.product ? `${options.product} ${kind}` : kind[0].toUpperC
 const out = options.out ?? path.join(root, 'public/img/releases', tag, 'card.png');
 fs.mkdirSync(path.dirname(out), { recursive: true });
 const png = renderReleaseCard(
-	{ version: `v${version}`, title, kicker, accent: options.accent === 'lime' ? 'lime' : 'blue', date, figures, note: [since, options.note].filter(Boolean).join(' ') },
+	{ version: `v${version}`, title, kicker, accent: options.accent === 'lime' ? 'lime' : 'blue', figures, note: options.note },
 	Number(options.width ?? 1600)
 );
 fs.writeFileSync(out, png);
-console.log(`${tag} against ${previous}: ${commits} commits, ${files} files changed, +${added} -${removed} lines, ${fixes} fixes, ${people.size} contributor(s)`);
+console.log(`${tag} against ${previous}: ${commits} commits, ${files} files changed, +${added} -${removed} lines`);
 console.log(`wrote ${path.relative(process.cwd(), out)} (${png.length} bytes)`);
