@@ -34,14 +34,17 @@ Version 2 schützt auch Sitzungen, die jemand heute aufzeichnet, um sie später 
 
 **Einstellungen**, **Gerätestandards**, **Beitrittsregeln**, **Ältester Schlüsselaustausch** legt die älteste Version fest, die der Server noch annimmt. **Version 0, jede App** ist die Voreinstellung und ändert nichts. Mit **Version 1**:
 
-- weist der Server ältere Apps ab, wenn sie ihn um eine Sitzung bitten, und sie zeigen „This server needs a newer app. Update the app and try again.“;
+- weist der Server ältere Apps ab, wenn sie ihn um eine Sitzung bitten, und sie zeigen „This server needs a newer app, older ones are not allowed. Update the app and try again.“;
 - lehnt der Browser eine Sitzung mit einem Computer ab, dessen App nur Version 0 kennt, und sagt, dass NeoDesk auf diesem Computer für diesen Server zu alt ist;
-- bekommen NeoDesk-Apps die Einstellung vom Server und lehnen Sitzungen mit älteren Apps in beide Richtungen ab, als steuernder und als gesteuerter Computer.
+- bekommen NeoDesk-Apps die Einstellung vom Server und lehnen Sitzungen mit älteren Apps in beide Richtungen ab, als steuernder und als gesteuerter Computer;
+- lehnen NeoDesk-Apps alles ohne Verschlüsselung ab: den direkten Zugriff über IP-Adresse oder Namen sowie TCP- und RDP-Tunnel zu oder von RustDesk und älteren NeoDesk-Apps, die einen Tunnel nach dem Öffnen aus der Verschlüsselung nehmen.
 
 Mit **Version 2** gilt dasselbe für jede App, der sie fehlt, also lässt sich RustDesk mit diesem Server nicht mehr nutzen. Die Meldungen sagen dann, dass eine aktuelle NeoDesk-App nötig ist. Die Auswahl nennt die ältesten Versionen von NeoDesk Desktop und NeoDesk Companion, die Version 2 haben, und es gibt sie, sobald beide veröffentlicht sind.
 
 ::: warning
 Bevor du zu einer älteren Serverversion zurückgehst, stelle hier **Version 1** ein und warte, bis sich deine Computer gemeldet haben. Ein Computer, der noch Version 2 verlangt, lehnt jede Sitzung über einen Server ab, der sie nicht kennt.
+
+Computer mit einer aktuellen App können nach dem Schritt zurück bis zu einen Tag lang keine Meldungen schicken. Sitzungen zu ihnen funktionieren.
 :::
 
 Die Einstellung gilt ab der nächsten Verbindung; offene Sitzungen bleiben.

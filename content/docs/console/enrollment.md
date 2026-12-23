@@ -35,14 +35,17 @@ Version 2 also protects sessions that someone records today to open them with a 
 
 **Settings**, **Device defaults**, **Joining rules**, **Oldest key exchange** sets the oldest version the server still accepts. **Version 0, every app** is the default and changes nothing. With **Version 1**:
 
-- the server refuses older apps when they ask it for a session, and they show "This server needs a newer app. Update the app and try again.";
+- the server refuses older apps when they ask it for a session, and they show "This server needs a newer app, older ones are not allowed. Update the app and try again.";
 - the browser refuses a session with a computer whose app knows only version 0, and says that NeoDesk on that computer is too old for this server;
-- NeoDesk apps get the setting from the server and refuse sessions with older apps in both directions, as the controlling and as the controlled computer.
+- NeoDesk apps get the setting from the server and refuse sessions with older apps in both directions, as the controlling and as the controlled computer;
+- NeoDesk apps refuse whatever has no encryption: direct access by IP address or name, and TCP and RDP tunnels to or from RustDesk and older NeoDesk apps, which take a tunnel out of the encryption once it is open.
 
 With **Version 2** the same goes for every app that lacks it, so RustDesk can no longer be used with this server. The refusals then say that a current NeoDesk app is needed. The choice names the oldest NeoDesk Desktop and NeoDesk Companion that have version 2, and it's there once both are released.
 
 ::: warning
 Before you go back to an older server version, set this to **Version 1** and wait until your computers have checked in. A computer that still asks for version 2 refuses every session over a server that doesn't know it.
+
+Computers with a current app can stop sending reports for up to a day after the step back. Sessions to them work.
 :::
 
 The setting applies to the next connection; sessions that are open stay.
