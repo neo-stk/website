@@ -54,12 +54,11 @@ Builds für eingehende Verbindungen und Schnellhilfe-Sitzungen nehmen keine
 Aufgaben an. Aktualisiere ältere verwaltete Companions, bevor du ihnen Aufgaben
 zuweist.
 
-Der Windows-Dienst führt Aufgaben als LocalSystem aus. Ein verwalteter
-Companion unter macOS führt Skripte mit den Rechten der angemeldeten Person
-aus und nimmt Compliance-Scans an. Installationen, Aktualisierungen,
-Neustarts und das Kopieren von Dateien schlagen fehl. In der Aufgabenausgabe
-siehst du, dass das Gerät keine Aufgaben mit Administratorrechten ausführen
-kann. Ein verwalteter Companion unter Linux läuft normalerweise mit den
+Der Windows-Dienst führt Aufgaben als LocalSystem aus. Auf einem Mac, den
+dein Server [verwaltet](#manage-a-mac), führt der Hintergrunddienst des
+Companions Installationen, Aktualisierungen, Neustarts und das Kopieren von
+Dateien als root aus. Skripte und Compliance-Scans laufen im Companion mit den
+Rechten der angemeldeten Person. Ein verwalteter Companion unter Linux läuft normalerweise mit den
 Rechten der angemeldeten Person. Bei einer Standardinstallation läuft NeoDesk
 Headless als root.
 
@@ -290,6 +289,32 @@ du stattdessen das hier als root aus, ohne Passwort:
 Der Dienst sucht dann auf deinem Server nach einem Update, mit denselben
 Prüfungen. Mit dem Dienst können sich deine Mitarbeitenden auch verbinden,
 wenn niemand angemeldet ist.
+
+### Einen Mac verwalten {#manage-a-mac}
+
+Ein Mac ist verwaltet, sobald ein Administrator des Macs das deinem Server
+erlaubt hat. Ab dann nimmt er [Aufgaben](#fleet-tasks) mit
+Administratorrechten und einen [Wazuh-Agenten](/docs/operations/wazuh/agents)
+an und lässt sich [isolieren und sperren](/docs/operations/wazuh/response).
+Seine Sitzungen kommen über dein Relay, und jemand am Mac klickt weiterhin für
+jede auf **Erlauben**.
+
+- In der App: Installiere den Dienst, wenn der Companion deinem Server
+  beigetreten ist. Die Passwortabfrage nennt deinen Server. Hat der Companion
+  seinen Dienst schon, sagt er, dass deine IT den Mac noch nicht verwalten
+  kann; **Erlauben** öffnet dieselbe Abfrage. Dafür braucht die API eine
+  https-Adresse.
+- Mit einem Werkzeug zur Geräteverwaltung nennst du den Server als root:
+
+```sh
+"/Applications/NeoDesk Companion.app/Contents/MacOS/NeoDesk Companion" --install-service \
+  server=desk.example.com key=SCHLUESSEL_DEINES_SERVERS api=https://desk.example.com
+```
+
+Ein Companion, den dein Server mit eingebauten Einstellungen kompiliert hat,
+braucht keine Argumente. Der Mac gehört dann zu diesem Server: Seine
+Servereinstellungen stehen fest, bis ein Administrator den Dienst
+deinstalliert.
 
 Companions, die dein Server mit seinen Einstellungen eingebaut kompiliert
 (eingebetteter Modus des

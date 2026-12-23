@@ -45,27 +45,28 @@ Alles andere ist gesperrt, und Verbindungen, die vorher offen waren, werden getr
 
 Das Gerät muss die Isolierung bestätigt bekommen: Erhält es innerhalb von 10 Minuten keine Antwort des Servers, die die Isolierung enthält, nimmt es sie zurück, und der Abschnitt sagt, dass sie zurückgenommen sein kann. Einmal bestätigt, bleibt die Isolierung auch bestehen, wenn der Server nicht erreichbar ist. NeoDesk isoliert nicht, solange es seine eigene öffentliche Adresse nicht kennt. Ein Gerät, auf dem dieser NeoDesk-Server oder ein Wazuh-Manager läuft, wird erst isoliert, nachdem du ein Kästchen angekreuzt hast. Virtuelle Maschinen an einer einfachen Bridge und macvlan- oder ipvlan-Container auf dem Gerät werden nicht isoliert.
 
-Unter Windows nutzt NeoDesk Regeln der Windows-Firewall in der Gruppe „NeoDesk isolation“ und lehnt ab, wenn der Firewall-Dienst nicht läuft oder ein Profil ausgeschaltet ist. Unter Linux nutzt es eine eigene nftables-Tabelle, die beim Start vor dem Netzwerk wieder geladen wird.
+Unter Windows nutzt NeoDesk Regeln der Windows-Firewall in der Gruppe „NeoDesk isolation“ und lehnt ab, wenn der Firewall-Dienst nicht läuft oder ein Profil ausgeschaltet ist. Unter Linux nutzt es eine eigene nftables-Tabelle, die beim Start vor dem Netzwerk wieder geladen wird. Auf einem Mac nutzt es eigene Regeln im Paketfilter des Systems (pf) und lehnt ab, wenn Regeln eines anderen Produkts davor kommen; nach einem Neustart gelten sie wieder, sobald der Dienst des Companions läuft, ein paar Sekunden nach dem Netzwerk.
 
 ### Der Ausweg auf dem Gerät {#the-way-out-on-the-device}
 
 Ein Administrator des Geräts kann Sperre und Isolierung dort aufheben, etwa wenn das Gerät den Weg zum Server verloren hat:
 
 ```bash
-neodesk --release-response            # Linux und macOS als root, Windows in einer Eingabeaufforderung mit Administratorrechten
+neodesk --release-response            # Linux als root, Windows in einer Eingabeaufforderung mit Administratorrechten
+sudo "/Applications/NeoDesk Companion.app/Contents/MacOS/NeoDesk Companion" --release-response   # macOS
 ```
 
 Das Gerät schreibt das in die [Audit-Datei des Geräts](/docs/operations/device-audit-file) und meldet es dem Server, der „Ein Administrator auf dem Gerät hat die Isolierung aufgehoben“ zeigt. Solange eine Sperre oder Isolierung gilt, können die Servereinstellungen des Geräts und **Pause** nur von einem Administrator des Geräts geändert werden, und eine solche Änderung hebt vorher beides auf. Auch das Deinstallieren der App entfernt die Regeln.
 
 ### Welches Gerät was kann {#which-device-can-do-what}
 
-| Aktion | Windows | Linux, NeoDesk Headless | Linux- und macOS-Desktops |
-|---|---|---|---|
-| Sitzungen beenden | Ja | Ja | Ja |
-| Neue Sitzungen sperren | Auf dem Gerät und am Server | Auf dem Gerät und am Server | Nur am Server |
-| Bildschirm sperren | Ja | Ja | Nein |
-| Nachricht senden | Ja | Nein | Linux, mit zenity oder kdialog |
-| Isolieren | Ja | Ja, mit nftables | Nein |
+| Aktion | Windows | Linux, NeoDesk Headless | [Verwalteter Mac](/docs/console/companion#manage-a-mac) | NeoDesk Desktop unter Linux und macOS |
+|---|---|---|---|---|
+| Sitzungen beenden | Ja | Ja | Ja | Ja |
+| Neue Sitzungen sperren | Auf dem Gerät und am Server | Auf dem Gerät und am Server | Nur am Server; jede Sitzung kommt über ihn | Nur am Server |
+| Bildschirm sperren | Ja | Ja | Ja | Nein |
+| Nachricht senden | Ja | Nein | Ja | Ja, unter Linux mit zenity oder kdialog |
+| Isolieren | Ja | Ja, mit nftables | Ja | Nein |
 
 Die App auf dem Gerät braucht eine Version, die die Reaktionen kennt. Der Abschnitt nennt die Aktionen, die ein Gerät nicht kann.
 

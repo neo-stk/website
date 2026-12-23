@@ -96,9 +96,9 @@ rights.
 
 - On Windows, the installed Companion service runs tasks as LocalSystem.
   Registry tasks are available only on Windows.
-- On macOS, a managed Companion runs scripts as the signed-in user and
-  takes compliance scans. Install, update, restart and copy file tasks fail
-  with a message that the device can't run tasks that need administrator rights.
+- On a [managed Mac](/docs/console/companion#manage-a-mac), the Companion's
+  background service runs install, update, restart and copy file tasks as
+  root. Scripts and compliance scans run as the signed-in user.
 - On Linux, a managed Companion normally runs as the signed-in user. In a
   standard Linux installation, NeoDesk Headless runs as root and can take
   administrator tasks.

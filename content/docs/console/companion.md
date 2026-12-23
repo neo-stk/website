@@ -51,11 +51,11 @@ server like NeoDesk Desktop. A Companion installed with the Windows rollout
 installer is managed. Generic incoming-only builds and Quick Support sessions
 cannot take tasks. Update an older managed Companion before assigning it work.
 
-The Windows service runs tasks as LocalSystem. A managed macOS Companion runs
-scripts as the signed-in user and takes compliance scans. Install, update,
-restart and copy file tasks fail, and the task output says the device can't
-run tasks that need administrator rights. A managed Linux Companion normally
-runs as the signed-in user. NeoDesk Headless runs as root in a standard Linux
+The Windows service runs tasks as LocalSystem. On a Mac your
+server [manages](#manage-a-mac), the Companion's background service runs
+install, update, restart and copy file tasks as root, and the Companion runs
+scripts and compliance scans as the signed-in user. A managed Linux Companion
+normally runs as the signed-in user. NeoDesk Headless runs as root in a standard Linux
 installation.
 
 ## Deploy it
@@ -266,6 +266,29 @@ management tool, run this as root instead, which needs no password:
 
 The service then looks for an update on your server with the same checks.
 With the service, staff can also connect when nobody is signed in.
+
+### Manage a Mac
+
+A Mac is managed once an administrator of it has let your server manage it.
+From then on it takes [tasks](#fleet-tasks) that need administrator rights, a
+[Wazuh agent](/docs/operations/wazuh/agents), and can be
+[isolated and locked](/docs/operations/wazuh/response). Its sessions come
+through your relay, and someone at the Mac still clicks **Allow** for each.
+
+- In the app: install the service when the Companion has joined your server.
+  The password prompt names your server. A Companion that has its service
+  already says that your IT can't manage the Mac yet; **Allow** opens the same
+  prompt. This needs an https address for the API.
+- With a device management tool, name the server as root:
+
+```sh
+"/Applications/NeoDesk Companion.app/Contents/MacOS/NeoDesk Companion" --install-service \
+  server=desk.example.com key=YOUR_SERVER_KEY api=https://desk.example.com
+```
+
+A Companion your server built with its settings compiled in needs no
+arguments. The Mac then belongs to that server: its server settings are fixed
+until an administrator uninstalls the service.
 
 Companions that your server builds with its settings compiled in (embedded
 mode of the [Companion generator](/docs/development/architecture#the-companion-generator))

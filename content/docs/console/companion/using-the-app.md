@@ -12,9 +12,8 @@ up.
 
 If your company manages this computer through the Companion, your support
 team can send [scheduled tasks](/docs/console/fleet-tasks) without opening a
-support session. On a Mac, the Companion can run scripts with your user
-rights and perform compliance scans. Tasks that need administrator rights
-fail and your support team sees the reason.
+support session. On a Mac, an administrator has to allow this once with their
+password; tasks can then also install software.
 
 ## Open the app
 
