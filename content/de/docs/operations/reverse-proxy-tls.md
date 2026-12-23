@@ -150,7 +150,7 @@ Browser und die NeoDesk-Apps bieten bei HTTPS den hybriden Schlüsselaustausch X
 
 - nginx braucht OpenSSL 3.5 oder neuer. Debian 13 bringt es mit, Debian 12 und Ubuntu 24.04 haben eine ältere Version. `nginx -V` zeigt die Version. Lass `ssl_ecdh_curve` in der Konfiguration weg oder setze `X25519MLKEM768` darin an die erste Stelle.
 - Caddy braucht 2.10 oder neuer.
-- Traefik braucht 3.5 oder neuer. Das Traefik der Docker-Installation ist älter und nutzt X25519.
+- Traefik braucht 3.5 oder neuer. Die Docker-Installation mit `--domain` bringt ein neueres mit, eine ältere Installation bekommt es mit dem nächsten Update.
 
 TLS 1.3 muss an sein, das ist bei allen dreien der Standard. Mit einem älteren Proxy funktioniert alles weiter, nur mit X25519 allein.
 
