@@ -9,6 +9,35 @@ icon: update
 
 How you update depends on how you installed. A Docker install pulls a newer image, and installs set up with `install.sh` or `neodesk-docker.sh` on a systemd Linux host can update and use **Go back** from the browser. The Linux and Windows installers replace the server binary and keep your data and settings, the VM image updates NeoDesk and its appliance scripts and configuration in one click from the console (while Debian OS security packages update separately on a schedule), and the console's **Updates** page can run updates on all of those installs. All of them take their releases from neo-stk/neodesk on GitHub. Each release carries its installers and compose files, and an update takes the new installer from the release it installs.
 
+## Update from 4.2.0 or older
+
+These versions can't find updates by themselves, because NeoDesk moved on GitHub from `neodeskapp` to `neo-stk`. Update once like this; after that, updates work as usual again, also from the console.
+
+- **Linux:**
+
+  ```bash
+  sudo UPDATE_GITHUB_OWNER=neo-stk neodesk-setup --update
+  ```
+
+- **Windows**, in PowerShell as Administrator:
+
+  ```powershell
+  $env:UPDATE_GITHUB_OWNER = 'neo-stk'
+  powershell -NoProfile -ExecutionPolicy Bypass -File C:\NeoDesk\neodesk.ps1 -Update
+  ```
+
+- **Docker**, installed with the script. For the development build, write `dev` instead of `latest`:
+
+  ```bash
+  sudo curl -fsSL https://neode.sk/neodesk-docker.sh -o /opt/neodesk/docker/neodesk-docker.sh
+  sudo bash /opt/neodesk/docker/neodesk-docker.sh update --tag latest
+  ```
+
+- **Your own compose file, Kubernetes or Unraid:** change `ghcr.io/neodeskapp/` to `ghcr.io/neo-stk/` in the image name, then update as usual. A pinned version needs the new tag too.
+- **VM image:** download `neodesk-appliance-{{VERSION}}-linux-amd64.tar` from the [newest release](https://github.com/neo-stk/neodesk/releases/latest). Then choose **Upload an update file…** in the console under **Settings**, **Backup and updates**, **Updates**.
+
+3.6.0-rc.4 and older need [another step](#update-a-360-rc4-install).
+
 ## Releases so far
 
 The first stable release of NeoDesk is 3.6.0, from 29 November 2026. The release candidates before it, 3.6.0-rc.1 to 3.6.0-rc.7, were pre-releases. 4.0.0 is the first stable release of NeoDesk 4; its release candidates 4.0.0-rc.1 to 4.0.0-rc.3 were pre-releases too. The newest release is {{VERSION}}. The Stable channel installs the newest stable release, and so does the `latest` image in Docker.

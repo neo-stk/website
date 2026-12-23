@@ -6,6 +6,35 @@ order: 5
 
 Wie du aktualisierst, hängt davon ab, wie du installiert hast. Eine Docker-Installation zieht ein neueres Image, und Installationen mit `install.sh` oder `neodesk-docker.sh` auf einem systemd-Linux-Host lassen sich im Browser aktualisieren und über **Zurück** ("Go back") wiederherstellen. Die Installer für Linux und Windows ersetzen das Binary des Servers und behalten deine Daten und Einstellungen, das VM-Image aktualisiert NeoDesk zusammen mit seinen Appliance-Skripten und der Konfiguration mit einem Klick in der Konsole (während Debian-Sicherheitsupdates des Betriebssystems getrennt nach Zeitplan laufen), und die Seite **Updates** der Konsole startet Updates für all diese Installationen. Alle beziehen ihre Releases von neo-stk/neodesk auf GitHub. Jedes Release bringt seine Installer und Compose-Dateien mit, und ein Update nimmt den neuen Installer aus dem Release, das es installiert.
 
+## Von 4.2.0 oder älter aktualisieren {#update-from-420-or-older}
+
+Diese Versionen finden Updates nicht von selbst, weil NeoDesk auf GitHub von `neodeskapp` zu `neo-stk` umgezogen ist. Aktualisiere einmal so; danach klappen Updates wieder wie gewohnt, auch aus der Konsole.
+
+- **Linux:**
+
+  ```bash
+  sudo UPDATE_GITHUB_OWNER=neo-stk neodesk-setup --update
+  ```
+
+- **Windows**, in der PowerShell als Administrator:
+
+  ```powershell
+  $env:UPDATE_GITHUB_OWNER = 'neo-stk'
+  powershell -NoProfile -ExecutionPolicy Bypass -File C:\NeoDesk\neodesk.ps1 -Update
+  ```
+
+- **Docker**, mit dem Skript installiert. Für den Entwicklungs-Build schreibst du `dev` statt `latest`:
+
+  ```bash
+  sudo curl -fsSL https://neode.sk/neodesk-docker.sh -o /opt/neodesk/docker/neodesk-docker.sh
+  sudo bash /opt/neodesk/docker/neodesk-docker.sh update --tag latest
+  ```
+
+- **Eigene Compose-Datei, Kubernetes oder Unraid:** Ändere im Namen des Images `ghcr.io/neodeskapp/` zu `ghcr.io/neo-stk/` und aktualisiere dann wie gewohnt. Eine festgelegte Version braucht auch den neuen Tag.
+- **VM-Image:** Lade `neodesk-appliance-{{VERSION}}-linux-amd64.tar` aus dem [neuesten Release](https://github.com/neo-stk/neodesk/releases/latest) herunter. Wähle dann **Update-Datei hochladen…** in der Konsole unter **Einstellungen**, **Sicherung und Updates**, **Updates**.
+
+3.6.0-rc.4 und älter brauchen [einen anderen Schritt](#update-a-360-rc4-install).
+
 ## Die Releases bisher {#releases-so-far}
 
 Das erste stabile Release von NeoDesk ist 3.6.0 vom 29. November 2026. Die Release Candidates davor, 3.6.0-rc.1 bis 3.6.0-rc.7, waren Pre-Releases. 4.0.0 ist das erste stabile Release von NeoDesk 4; seine Release Candidates 4.0.0-rc.1 bis 4.0.0-rc.3 waren ebenfalls Pre-Releases. Das neueste Release ist {{VERSION}}. Der Kanal Stabil installiert das neueste stabile Release, und das Image `latest` unter Docker ebenso.
