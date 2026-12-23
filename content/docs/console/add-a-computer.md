@@ -1,17 +1,17 @@
 ---
 title: Add a computer
-description: Make an invite link that installs NeoDesk on a computer and joins it to your server, approved and in its folder, and set the computer up as it joins.
+description: Download NeoDesk Companion for a computer or send its invite link. The computer joins your server approved, and you set it up as it joins.
 order: 3
 related: /docs/console/unattended-access, /docs/console/enrollment, /docs/getting-started/connect-a-client
 icon: add_to_queue
 ---
 
-An invite link sets up NeoDesk Desktop on a computer and joins it to your
-server. The person at the computer opens the link, installs Desktop, and the
-computer shows up under **Devices**, already approved, with the name and folder
-you picked. Nobody types a server address or a key. While you wait, the invite
-stays open in the console and walks you through the computer's first steps as
-soon as it joins.
+**Add a computer** opens with a download that already knows your server, and an
+invite link for the same download. Install NeoDesk Companion on the computer in
+front of you, or send the link to the person at another one. The computer shows
+up under **Devices**, already approved, under its own name and in the folder you
+picked. Nobody types a server address or a key. While the sheet is open, it
+walks you through the computer's first steps as soon as it joins.
 
 You need the **Approve join requests** permission. For a stock RustDesk client,
 use the values under **Manage**, **Install**, **Manual setup** instead;
@@ -39,29 +39,52 @@ tab for the accounts that may use it: **Install links**,
 person at the computer, silently on many Windows computers; see
 [NeoDesk Companion](/docs/console/companion).
 
-Every field of the invite is optional:
+The sheet makes its invite as it opens. The invite works for 7 days on any
+number of computers, and they join approved. The sheet shows:
+
+- **Download NeoDesk Companion**, for the system you are on, with the file name
+  below it. On Linux you get the install command instead.
+- **Invite link**, with **Copy**, for a computer somewhere else.
+- **Folder**, when you have folders: the folder the computers join.
+  **Unassigned** puts them in none.
+
+To add the computer you are on, download the file and open it. Leave the file
+name as it is, because it carries the invite.
+
+When your server has no release of NeoDesk Companion yet, the sheet says so and
+links to the **Companion** tab, where you
+[import one](/docs/console/companion).
+
+These sections are folded below:
+
+| Section | What is in it |
+|---|---|
+| Other systems | The downloads for the other systems. |
+| One-line install command | A command to paste, for **Windows (PowerShell)** or for **macOS & Linux**. |
+| Options | How long and how often the invite works, and **Send by email**. |
+| Open invites | The invites that still work, with **Revoke**; see [Open invites](#open-invites). |
+
+Under **Options** you can change:
 
 | Field | What it does |
 |---|---|
-| Name | The name the computer gets in Devices. Empty uses the computer's own name. |
-| Folder | The folder it joins. **Unassigned** puts it in none. |
-| Send to | An email address that gets the link. Shown only when email is set up under **Settings**, **Mail and notifications**, **Email** (see [Email settings](/docs/console/settings/email)). |
 | Works for | 1 day, 7 days (the default) or 30 days. |
-| Can be used | **Once** (the default), **5 times**, **25 times** or **Until it expires**. Use more than once to set up several computers with one link; leave **Name** empty then. |
+| Can be used | **Once**, **5 times**, **25 times** or **Until it expires** (the default). |
+| Send by email | An email address that gets the link. Shown only when email is set up under **Settings**, **Mail and notifications**, **Email** (see [Email settings](/docs/console/settings/email)). |
 
-Click **Create invite**.
+Changing **Folder**, **Works for** or **Can be used** makes a new invite, with a
+new download and a new link. The old invite is revoked if no computer joined
+with it, so make your choices before you send the link.
+
+Opening the sheet again in the same browser tab shows the same invite while it
+still works.
 
 ## Send the link
 
-![The invite with its link, code and QR code](shot:add-computer)
+![The Add a computer sheet with the invite link](shot:add-computer)
 
-The invite shows:
-
-- **Invite link**, with **Copy**. Send it to the person at the computer.
-- **Code**, such as `BWC8-AY6F`, for a computer that has NeoDesk already:
-  in the client, **Settings**, **Server**, **Join a server**.
-- A QR code of the link, to open it on a phone and send it on from there.
-- **Send by email**, when email is set up.
+Copy the **Invite link** and send it to the person at the computer, or enter
+their address under **Options**, **Send by email**, and click **Send**.
 
 The link uses the console's public address (`PANEL_PUBLIC_URL` or
 `PANEL_PUBLIC_HOST`, see [Configuration](/docs/operations/configuration)), or
@@ -70,14 +93,14 @@ invite warns that the computer cannot check it talks to your server. Use such a
 link only on a network you trust, or put the console behind
 [a reverse proxy with TLS](/docs/operations/reverse-proxy-tls).
 
-Under the link the sheet says it is waiting, for example "Still waiting for
-Anna's laptop. The link works until 2 Dec 2026, 15:00." Leave the sheet
-open to set the computer up as it joins, or close it with **Done**.
-**Add another computer** makes the next invite.
+The sheet says it is waiting, for example "Still waiting for the computer. The
+link works until 2 Dec 2026, 15:00." Leave the sheet open to set the computer up
+as it joins, or close it with **Done**. When the invite's last use is taken,
+**Add another computer** makes the next one.
 
 ## The welcome mail
 
-With **Send to** or **Send by email**, the server mails the link. The mail
+With **Send by email**, the server mails the link. The mail
 says who invited the person and to which server, for example "Sam invited
 you to Acme IT", and has:
 
@@ -118,28 +141,32 @@ the publisher it names. On a Mac the page adds the Mac's own steps: drag
 NeoDesk Desktop into Applications, open it, come back and click **Open NeoDesk
 Desktop**, and allow Screen Recording and Accessibility.
 
-The downloads are the official releases of NeoDesk Desktop. Your server fetches
-them from GitHub, checks their signature, and serves them itself. When it has
-no release yet, the page says there is no download right now.
+The downloads are the official releases of NeoDesk Companion. Under **Other
+systems**, **Need the technician app? Download NeoDesk Desktop** switches the
+page to NeoDesk Desktop. Your server fetches the releases from GitHub, checks
+their signature, and serves them itself. When it has no release yet, the page
+says there is no download right now.
 
-On Linux the command installs Desktop's package with the system's package
-manager (apt-get, dnf, zypper or yum) and then joins the computer to your
-server. NeoDesk Desktop installs next to a stock RustDesk and leaves it in
-place: it runs as its own service, `neodesk.service`, and its program is
-`/usr/bin/neodesk`. The command installs the build your server offers even
-when the package manager counts it as a downgrade, for example after a release
-candidate, and installs it again when the same version is there already.
+On Linux the command installs NeoDesk Companion and then joins the computer to
+your server. When there is no Companion for the system, it installs NeoDesk
+Desktop's package with the system's package manager (apt-get, dnf, zypper or
+yum). Both install next to a stock RustDesk and leave it in place. NeoDesk
+Desktop runs as its own service, `neodesk.service`, and its program is
+`/usr/bin/neodesk`. The package manager installs the build your server offers
+even when it counts as a downgrade, for example after a release candidate, and
+installs it again when the same version is there already.
 
 If the computer has not shown up after the install, have the person open
-**Settings**, **Server**, **Join a server** in NeoDesk Desktop and type the code.
+**Settings**, **Server**, **Join a server** in NeoDesk Desktop and type the code
+from the page.
 
 ## Set up the computer as it joins
 
-While the invite's sheet is open, it checks every few seconds whether a
-computer joined. When one does, the sheet turns into "Anna's laptop joined"
-with four short steps:
+While the sheet is open, it checks every few seconds whether a computer joined.
+When one does, the sheet turns into "Anna's laptop joined" with four short
+steps:
 
-1. **Name**: the name it shows in Devices and in NeoDesk Viewer, the remote desktop in the browser.
+1. **Name**: it starts with the computer's own name. This is the name it shows in Devices and in NeoDesk Viewer, the remote desktop in the browser.
 2. **Folder**: who can see and reach the computer follows its folder.
 3. **How you reach it**: the two ways to connect. Without a password, the
    person at the computer sees who wants to connect and clicks Accept. With its
@@ -164,7 +191,7 @@ server and the `--enroll` command for a rollout token. See
 
 ## Open invites
 
-**Open invites** at the bottom of the sheet lists the invites that still work,
+**Open invites**, folded at the bottom of the sheet, lists the invites that still work,
 with how many uses are left and until when. **Revoke** ends an invite at once.
 An invite ends by itself when its time is up or its last use is taken.
 

@@ -47,11 +47,11 @@ covers that.
 ## Bring a customer's computers in
 
 Open **Devices**, choose **Add a computer**, pick the customer's folder and
-send the invite link. The person at the computer installs NeoDesk Desktop from
-the link, and the computer shows up in that folder, already approved. For a
-whole office, let one link be used **25 times** and leave the name empty.
+send the invite link. The person at the computer installs NeoDesk Companion from
+the link, and the computer shows up in that folder, already approved. The same
+link works for a whole office, for 7 days.
 
-![The invite with its link, code and QR code](shot:add-computer)
+![The Add a computer sheet with the invite link](shot:add-computer)
 
 Computers that keep the stock RustDesk client get the four values from
 **Client setup** on **Home**, as one config string or through the
@@ -120,7 +120,7 @@ and the **Reports** tab the sessions still waiting for a work report. See
 
 ## Before you start
 
-- Quick support hands out NeoDesk Companion and **Add a computer** NeoDesk Desktop. Your server
+- Quick support and **Add a computer** hand out NeoDesk Companion. Your server
   fetches the signed client releases from GitHub, so it needs access there;
   see [Privacy](/docs/project/privacy).
 - Sessions in the browser always go through the relay, so they use your

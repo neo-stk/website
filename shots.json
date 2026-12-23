@@ -135,6 +135,7 @@
 		{
 			"name": "add-computer",
 			"path": "/devices",
+			"init": "Object.defineProperty(navigator, 'userAgent', { get: () => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36' })",
 			"steps": [
 				{
 					"waitFor": "tbody tr"
@@ -146,10 +147,7 @@
 					"click": "role=button[name=\"Add a computer\"]"
 				},
 				{
-					"fill": [
-						"role=dialog >> role=textbox[name=\"Name\"]",
-						"Reception desk"
-					]
+					"waitFor": "role=dialog >> text=Invite link"
 				},
 				{
 					"select": [
@@ -158,13 +156,7 @@
 					]
 				},
 				{
-					"click": "role=button[name=\"Create invite\"]"
-				},
-				{
-					"waitFor": "text=Invite for Reception desk"
-				},
-				{
-					"wait": 800
+					"wait": 1500
 				}
 			],
 			"annotations": [

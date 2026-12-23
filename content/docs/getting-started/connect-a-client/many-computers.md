@@ -6,7 +6,7 @@ icon: devices_other
 ---
 
 There are two ways to set up many computers. An invite from **Add a computer**
-that works several times installs NeoDesk Desktop and joins each computer
+installs NeoDesk Companion on any number of computers and joins each one
 approved. For the stock RustDesk client, the console gives you the four values
 as one config string, and a PowerShell script that applies it on Windows. This
 page covers both, and what happens when many new devices join at once.
@@ -18,16 +18,18 @@ one rollout token; see [Install it silently](/docs/console/companion#install-it-
 ## With one invite
 
 1. Open **Devices**, then **All devices**, and choose **Add a computer**.
-2. Choose a **Folder** for the computers, and leave **Name** empty so that each
-   one keeps its own name.
-3. Under **Can be used**, choose **5 times**, **25 times** or
-   **Until it expires**, and under **Works for** how long the link works:
-   1, 7 or 30 days. **Until it expires** still ends after 1000 computers.
-4. Choose **Create invite** and send the link to the people at the computers.
+2. Choose a **Folder** for the computers.
+3. The invite works for 7 days on any number of computers, up to 1000. To change
+   that, open **Options**: **Works for** takes 1, 7 or 30 days, and
+   **Can be used** takes **Once**, **5 times**, **25 times** or
+   **Until it expires**.
+4. Copy the **Invite link** and send it to the people at the computers. Do this
+   last, because every change above makes a new link.
 
-Each computer that opens the link gets NeoDesk Desktop: a download on
-Windows and macOS, one command to paste on Linux. It joins approved, in the
-folder you chose, without a stop under **Waiting to join**. **Open invites**
+Each computer that opens the link gets NeoDesk Companion: a download on
+Windows and macOS, one command to paste on Linux. To run a command on Windows
+and macOS too, take it from **One-line install command** in the sheet. Each
+computer joins approved, under its own name and in the folder you chose, without a stop under **Waiting to join**. **Open invites**
 in the same sheet shows how many uses are left, and **Revoke** ends an invite
 early. [Add a computer](/docs/console/add-a-computer) explains the invite in
 detail.

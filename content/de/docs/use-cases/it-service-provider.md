@@ -48,11 +48,10 @@ Konsole sehen, schränkt sie nicht ein; dafür gibt es
 
 Öffne **Geräte**, wähle **Computer hinzufügen**, wähle den Ordner des Kunden
 und schick den Einladungslink. Die Person am Computer installiert über den Link
-NeoDesk Desktop, und der Computer erscheint in diesem Ordner, schon
-genehmigt. Für ein ganzes Büro stellst du **Kann benutzt werden** auf
-**25-mal** und lässt den Namen leer.
+NeoDesk Companion, und der Computer erscheint in diesem Ordner, schon
+genehmigt. Derselbe Link gilt 7 Tage lang für ein ganzes Büro.
 
-![Die Einladung mit Link, Code und QR-Code](shot:add-computer)
+![Der Seitenbereich Computer hinzufügen mit dem Einladungslink](shot:add-computer)
 
 Computer, die beim normalen RustDesk-Client bleiben, bekommen die vier Werte
 aus **Client-Einrichtung** auf **Start**, als eine
@@ -127,7 +126,7 @@ und [Abrechnung](/docs/console/billing).
 
 ## Bevor du anfängst {#before-you-start}
 
-- Die Schnellhilfe gibt NeoDesk Companion aus, **Computer hinzufügen** NeoDesk Desktop. Dein
+- Die Schnellhilfe und **Computer hinzufügen** geben NeoDesk Companion aus. Dein
   Server holt die signierten Client-Releases von GitHub und braucht dafür
   Zugriff; siehe [Datenschutz](/docs/project/privacy).
 - Sitzungen im Browser laufen immer über das Relay und damit über die
