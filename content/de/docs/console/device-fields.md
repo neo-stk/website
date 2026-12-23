@@ -23,7 +23,7 @@ Zwei Berechtigungen bestimmen, was ein Konto mit Feldern darf:
 
 | Berechtigung | Was sie erlaubt | Rollen, die sie von Anfang an haben |
 |---|---|---|
-| **Gerätefelder bearbeiten** | Werte setzen und leeren, für ein Gerät oder viele. Mit einer Rolle auf Serverebene oder **Servereinstellungen ändern** auch Felder anlegen, für den Server und für Organisationen. Als Inhaber oder Admin einer Organisation die Felder dieser Organisation anlegen. | Super-Admin, Administrator, Globaler Administrator, Remote-Operator |
+| **Gerätefelder bearbeiten** | Werte setzen und leeren, für ein Gerät oder viele. Mit einer Rolle auf Serverebene oder **Servereinstellungen ändern** auch Felder anlegen, für den Server und für Organisationen. Als [Organisationsadmin](/docs/people/organizations#organization-admins) die Felder dieser Organisation anlegen. | Super-Admin, Administrator, Globaler Administrator, Remote-Operator |
 | **Eingeschränkte Gerätefelder sehen** | Die als eingeschränkt markierten Felder und ihre Werte sehen | Super-Admin, Administrator, Globaler Administrator |
 
 Wer ein Gerät sehen darf, sieht seine Werte der Felder, die er sehen darf.
@@ -31,9 +31,9 @@ Felder, die des Servers und die von Organisationen, legen Konten mit
 **Gerätefelder bearbeiten** an, die dazu eine Rolle auf Serverebene haben
 (Super-Admin, Administrator, Serveradministrator und Globaler Administrator)
 oder **Servereinstellungen ändern**; mit den Standardberechtigungen fällt der
-Serveradministrator damit heraus. Inhaber und Admins einer Organisation
-brauchen nur **Gerätefelder bearbeiten**, um die Felder dieser Organisation
-anzulegen. Jeder andere Remote-Operator setzt Werte, legt aber keine Felder an.
+Serveradministrator damit heraus. Ein
+[Organisationsadmin](/docs/people/organizations#organization-admins) braucht nur
+**Gerätefelder bearbeiten**, um die Felder seiner Organisation anzulegen. Jeder andere Remote-Operator setzt Werte, legt aber keine Felder an.
 Die Berechtigungen einer Rolle änderst du auf der Seite
 [Berechtigungen](/docs/people/permissions).
 
@@ -48,7 +48,7 @@ Schlüssel haben.
 
 Die Felder einer Organisation stehen auch auf ihrer eigenen Seite:
 **Verwalten**, **Personen**, **Organisationen**, die Organisation,
-**Gerätefelder**. Dort legen ihre Inhaber und Admins sie an.
+**Gerätefelder**. Dort legen ihre Admins sie an.
 
 Ein Server kann 50 Serverfelder haben und jede Organisation 50 eigene Felder.
 Der Abschnitt sagt, wie viele es sind, zum Beispiel „7 von höchstens 50
@@ -101,8 +101,9 @@ sehen das Feld und seine Werte. Für alle anderen gibt es das Feld nicht: Es
 fehlt auf der Geräteseite, in der Liste, in CSV-Dateien und in Berichten, und
 ein Filter danach wird abgelehnt, als hätte kein Feld diesen Schlüssel. Ein
 Konto, das Felder anlegen darf, aber eingeschränkte nicht sieht, sieht das
-Feld unter **Einstellungen** trotzdem, damit es es verwalten kann, aber nie
-seine Werte. Das Audit-Log sagt nur, dass sich ein Wert geändert hat, nie den
+Feld dort, wo es Felder anlegt, trotzdem, damit es es verwalten kann, aber nie
+seine Werte. Typ und Liste eines solchen Felds kann es nicht ändern und
+**Eingeschränkt** nicht wegnehmen. Das Audit-Log sagt nur, dass sich ein Wert geändert hat, nie den
 Wert. Webhooks und Syslog-Ziele bekommen eingeschränkte Werte nie.
 
 ## Personenbezogene Daten {#personal-data}

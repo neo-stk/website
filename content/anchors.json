@@ -2323,7 +2323,8 @@
 		"invitations",
 		"assign-devices",
 		"the-shared-address-book",
-		"settings-and-deleting"
+		"settings-and-deleting",
+		"organization-admins"
 	],
 	"people/passkeys": [
 		"what-the-console-needs",

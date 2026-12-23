@@ -24,12 +24,12 @@ Die Seite liegt unter **Verwalten**, **Personen**, **Organisationen**, für Roll
 | Die Mitglieder sehen | Benutzer anzeigen und Organisationsbenutzer verwalten |
 | Eine Organisation anlegen | Organisationen erstellen |
 | Name, Kurzname, Logo und Adressbuch ändern | Organisationen bearbeiten |
-| Mitglieder hinzufügen und entfernen, Einladungen erstellen und widerrufen | Organisationsbenutzer verwalten |
+| Mitglieder hinzufügen und entfernen, ein Mitglied zum Organisationsadmin machen, Einladungen erstellen und widerrufen | Organisationsbenutzer verwalten |
 | Geräte zuordnen und entfernen | Organisationsgeräte verwalten |
 | Eine Organisation löschen | Organisationen löschen |
-| Ihre Gerätefelder anlegen | Gerätefelder bearbeiten, mit einer Rolle auf Serverebene, **Servereinstellungen ändern** oder als Inhaber oder Admin der Organisation |
+| Ihre Gerätefelder anlegen | Gerätefelder bearbeiten, mit einer Rolle auf Serverebene, **Servereinstellungen ändern** oder als [Organisationsadmin](#organization-admins) |
 
-Inhaber und Admins einer Organisation mit **Gerätefelder bearbeiten**, aber ohne **Benutzer anzeigen**, sehen hier nur ihre eigene Organisation mit ihren [Gerätefeldern](/docs/console/device-fields) und Details.
+Ein Organisationsadmin mit **Gerätefelder bearbeiten**, aber ohne **Benutzer anzeigen**, sieht hier nur seine eigene Organisation mit ihren [Gerätefeldern](/docs/console/device-fields) und Details.
 
 ## Organisation anlegen {#create-an-organization}
 
@@ -51,6 +51,14 @@ Die Liste zeigt für jede Organisation Namen und Kurznamen, die Zahl ihrer Benut
 Du kannst ein Konto der Konsole auch auf der Seite **Personen** hinzufügen: Wähle **Organisationen…** im Menü seiner Zeile, wähle die **Organisation** und klicke auf **Zur Organisation hinzufügen**. Dasselbe Fenster listet, wo die Person Mitglied ist, und nimmt sie mit **Entfernen** wieder heraus. Die Spalte **Organisationen** der Seite Personen zeigt, wo jede Person Mitglied ist.
 
 **Aus der Organisation entfernen** im Menü der Zeile eines Mitglieds löscht ein Konto, das nur für diese Organisation angelegt wurde. Ein Serverkonto bleibt bestehen und verlässt nur die Organisation.
+
+## Organisationsadmins {#organization-admins}
+
+Ein Organisationsadmin legt die [Gerätefelder](/docs/console/device-fields) der Organisation an, mit der Berechtigung **Gerätefelder bearbeiten**, und kann ihre Einladungen über die Server-API lesen. Andere Rechte gibt die Rolle nicht: Für Mitglieder, Geräte, Einstellungen und Richtlinien gelten weiter die Berechtigungen in der Tabelle oben.
+
+Wähle im Tab **Benutzer** im Menü der Zeile eines Mitglieds **Zum Organisationsadmin machen**. Das Mitglied hat dann das Tag **Organisationsadmin**. **Als Admin entfernen** im selben Menü nimmt die Rolle zurück. Beides gilt sofort und steht im [Audit-Log](/docs/console/activity).
+
+Nur ein Konto der Konsole kann Organisationsadmin sein, keine [Client-Anmeldung](#client-sign-ins).
 
 ## Client-Anmeldungen {#client-sign-ins}
 
