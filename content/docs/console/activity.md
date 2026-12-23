@@ -58,7 +58,7 @@ Your own sign-ins to the console are on [Your account](/docs/people/your-account
 
 ### Forwarding
 
-How long the audit log and the server events are kept, the check of the audit log's hash chain, and the SIEM targets that get a copy of every entry. The menu shows it as **Settings**, **Integrations**, **Log forwarding** to accounts that may view the audit log and change the server's configuration. **Retention** and **Hash chain** show for everyone who may view the audit log and opens the page's address; changing the retention and **SIEM targets** need permission to change the server's configuration, which Super admin and Server admin accounts have by default.
+How long the audit log and the server events are kept, the check of the audit log's hash chain, when NeoDesk tells of [unusual activity](#unusual-activity), and the SIEM targets that get a copy of every entry. The menu shows it as **Settings**, **Integrations**, **Log forwarding** to accounts that may view the audit log and change the server's configuration. **Retention** and **Hash chain** show for everyone who may view the audit log and opens the page's address; changing the retention, **Unusual activity** and **SIEM targets** need permission to change the server's configuration, which Super admin and Server admin accounts have by default.
 
 ![The Log forwarding tab: the audit log kept for 365 days, a whole hash chain with the last entry's number and hash, and SIEM targets over TLS, TCP and UDP](shot:audit-forwarding)
 
@@ -115,6 +115,26 @@ sealed: 0
 ```
 
 `head` is the newest entry, and `anchor` the last one the retention deleted, 0 while it has deleted none. After an [Erase account](/docs/people/users-and-roles#export-or-erase-a-persons-data), the entries it rewrote keep their place in the chain and are marked: the check counts them as `redacted` and checks their place, not their content, so the chain stays whole. A broken chain ends the command with exit code 6 and the sentence naming the entry, so a scheduled check can raise an alarm.
+
+#### Unusual activity
+
+NeoDesk tells the admins with the [security alerts](/docs/console/alerts-and-automation#security-alerts) and sends a security event to the integrations when:
+
+| What happens | Default |
+|---|---|
+| An account uses a permission its role was only just raised to have | Within 15 minutes of the raise |
+| An account opens sessions to many different devices | 20 devices within 15 minutes, told once an hour while it goes on |
+| An account's first scheduled task goes to many devices | 25 devices |
+| The audit log's hash chain is broken, or entries at its end are gone | The chain is checked every day, its end every hour |
+
+Change the numbers when your work looks different, for example when one person updates a whole site in an evening. 0 switches one off. Accounts that made a scheduled task before the update that brought this don't count as new, and a run that a schedule starts doesn't count either. The daily check reads the whole log. Switch it off if you check the chain elsewhere.
+
+With the command line:
+
+```bash
+neodesk audit detections
+neodesk audit detections-set --sweep-device-count 40 --sweep-minutes 30
+```
 
 #### SIEM targets
 

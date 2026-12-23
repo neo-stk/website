@@ -268,7 +268,8 @@ Verbindung erneut.
 ## In der Konsole {#in-the-console}
 
 Öffne **Einstellungen**, **Integrationen**, **Protokoll-Weiterleitung**. Er
-hat drei Teile: **Aufbewahrung** und **Hash-Kette**, die die
+hat vier Teile: **Aufbewahrung**, **Hash-Kette** und **Ungewöhnliche
+Aktivitäten**, die die
 [Seite Aktivität](/docs/console/activity#forwarding) erklärt, und
 **SIEM-Ziele**.
 

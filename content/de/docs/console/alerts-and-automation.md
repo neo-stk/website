@@ -166,11 +166,12 @@ die [Befehlsreferenz](/docs/command-line/reference/integrations).
 
 ### Sicherheitswarnungen {#security-alerts}
 
-Drei Warnungen brauchen keine Regel und sind immer eingeschaltet:
+Vier Warnungen brauchen keine Regel und sind immer eingeschaltet:
 
 - **Neue Geräte**: Ein Gerät hat sich registriert, ohne dass ein Admin es genehmigt hat, zum Beispiel im Modus **Offen** oder mit einem Token. Die temporären Geräte der Schnellhilfe und Geräte, die unter **Warten auf Beitritt** genehmigt wurden, zählen nicht.
 - **Beitrittsanfragen**: Ein Gerät wartet unter **Warten auf Beitritt**.
 - **Wiederholt fehlgeschlagene Anmeldungen**: Ein Konto hat 10 fehlgeschlagene Anmeldungen erreicht oder eine Adresse 30, innerhalb von 15 Minuten.
+- **Ungewöhnliche Aktivitäten**: Ein Konto hat etwas Ungewöhnliches getan, oder das Audit-Protokoll ist unterbrochen. [Ab wann das zählt](/docs/console/activity#unusual-activity), stellst du ein.
 
 Sie erscheinen im **Alarmverlauf** und gehen per E-Mail an jedes Admin-Konto mit einer Adresse, oder an die Warnadresse der E-Mail-Einstellungen, wenn keines eine hat. Die Mails werden gesammelt: Die erste geht zwei Minuten nach dem ersten Ereignis raus und listet alles seitdem, und solange weitere Ereignisse kommen, folgen die nächsten nach 1, 3, 6 und 12 Stunden. Ein Rollout von 50 Geräten an einem Tag schickt eine Handvoll Mails, jede mit ihren Geräten. Der Link in der Mail, der Warn-Mails abschaltet, gilt auch für diese.
 
