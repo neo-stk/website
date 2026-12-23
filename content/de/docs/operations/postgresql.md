@@ -8,7 +8,7 @@ Standardmäßig hält NeoDesk seine Geräte, Konten, Einstellungen und die Daten
 
 ## Wann es sich lohnt {#when-to-use-it}
 
-SQLite braucht keine Einrichtung, und jede Installationsart nutzt es, solange du nichts anderes wählst. Der Linux-Installer schlägt es für die meisten Installationen vor und empfiehlt PostgreSQL ab etwa 100 Geräten. PostgreSQL ist auch sinnvoll, wenn du es schon betreibst und Backups und Monitoring dafür hast.
+SQLite braucht keine Einrichtung, und jede Installationsart nutzt es, solange du nichts anderes wählst. Der Linux-Installer schlägt es für die meisten Installationen vor und empfiehlt PostgreSQL ab etwa 100 Geräten. PostgreSQL ist auch sinnvoll, wenn du es schon betreibst und Backups und Monitoring dafür hast, oder wenn keine gespeicherte Änderung verloren gehen darf: Mit SQLite kann ein Stromausfall die Änderungen der letzten Sekunden kosten, die Datenbank beschädigt er aber nie.
 
 In beiden Fällen teilen sich Server und Konsole eine Datenbank. Das Schlüsselpaar, der API-Schlüssel und die hochgeladenen Dateien der Konsole bleiben auf der Platte und brauchen deshalb ein eigenes Backup. Siehe [Backup und Wiederherstellung](/docs/operations/backup).
 
