@@ -170,6 +170,10 @@ To forward these event types to Wazuh with NeoDesk's rules and decoder, see [Waz
 | | **New device** | `security.new_device` |
 | | **Join request waiting** | `security.join_request_waiting` |
 | | **Device tokens refused repeatedly** | `security.device_token_refused` |
+| | **Newly raised role used** | `security.raised_role_used` |
+| | **Sessions to many devices in a short time** | `security.session_sweep` |
+| | **First task on many devices** | `security.first_fleet_task` |
+| | **The audit log's hash chain is broken** | `security.audit_chain_broken` |
 | Quick support | **Quick support feedback** | `quick_support.feedback` |
 | Chat | **Person waiting in chat** | `chat.waiting` |
 | Workflows | **Workflow alert** | `workflow.alert` |
@@ -312,8 +316,16 @@ server that stops in the same moment can lose one.
 - `security.new_device`: a device got in without an admin's click. `reason` is `new_device`.
 - `security.join_request_waiting`: a join request has waited an hour and still waits; `waiting_seconds` says how long. `reason` is `join_request`.
 - `security.device_token_refused`: an address had device tokens refused again and again; `count` says how many. `reason` is `limit_reached`, or `limit_reached_many_addresses` when so many addresses did that they are counted together.
+- `security.raised_role_used`: an account used a permission its role was raised to have minutes before. `from_role` and `to_role` name the roles, `reason` the permission.
+- `security.session_sweep`: an account opened sessions to `device_count` different devices within `minutes`. `reason` is `many_devices`.
+- `security.first_fleet_task`: an account's first scheduled task went to `device_count` devices; `task_id` and `task` name it. `reason` is `first_task`.
+- `security.audit_chain_broken`: the audit log's hash chain is broken at chain number `seq`. `reason` is `went_back` when entries at the end are gone, otherwise what the [check](/docs/console/activity#hash-chain) found: `changed`, `missing_before`, `out_of_order` or `account_changed`.
 
-Every security event has `from_ip`, `reason` and `claimed_id`. `claimed_id` is
+NeoDesk notices the last four itself, with the thresholds under
+[Unusual activity](/docs/console/activity#unusual-activity). The first three of
+them name the account in `user_id` and `username`.
+
+Every other security event has `from_ip`, `reason` and `claimed_id`. `claimed_id` is
 a device ID the request named but nobody proved, so `event.device` and the
 organization stay empty for it. Only `security.new_device` has a device.
 

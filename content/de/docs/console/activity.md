@@ -115,6 +115,26 @@ sealed: 0
 
 `head` ist der neueste Eintrag und `anchor` der letzte, den die Aufbewahrung gelöscht hat, 0, solange sie keinen gelöscht hat. Nach einem [Restlos löschen](/docs/people/users-and-roles#export-or-erase-a-persons-data) eines Kontos behalten die Einträge, die es umgeschrieben hat, ihren Platz in der Kette und sind markiert: Die Prüfung zählt sie als `redacted` und prüft ihren Platz, nicht ihren Inhalt, sodass die Kette vollständig bleibt. Bei einer unterbrochenen Kette endet der Befehl mit dem Exit-Code 6 und dem Satz, der den Eintrag nennt, sodass eine geplante Prüfung Alarm schlagen kann.
 
+#### Ungewöhnliche Aktivitäten {#unusual-activity}
+
+NeoDesk sagt den Admins mit den [Sicherheitswarnungen](/docs/console/alerts-and-automation#security-alerts) Bescheid und schickt den Integrationen ein Sicherheitsereignis, wenn:
+
+| Was passiert | Standard |
+|---|---|
+| Ein Konto nutzt eine Berechtigung, die es gerade erst durch eine höhere Rolle bekommen hat | Innerhalb von 15 Minuten nach der Änderung |
+| Ein Konto öffnet Sitzungen zu vielen verschiedenen Geräten | 20 Geräte in 15 Minuten, einmal pro Stunde gemeldet, solange es weitergeht |
+| Die erste geplante Aufgabe eines Kontos geht an viele Geräte | 25 Geräte |
+| Die Hash-Kette des Audit-Protokolls ist unterbrochen, oder am Ende fehlen Einträge | Die Kette wird täglich geprüft, ihr Ende stündlich |
+
+Ändere die Zahlen, wenn eure Arbeit anders aussieht, etwa wenn eine Person an einem Abend einen ganzen Standort aktualisiert. Mit 0 schaltest du eine Erkennung aus. Konten, die schon vor dem Update mit dieser Funktion eine geplante Aufgabe angelegt haben, zählen nicht als neu, und ein Lauf, den ein Zeitplan startet, zählt auch nicht. Die tägliche Prüfung liest das ganze Protokoll. Schalte sie aus, wenn du die Kette anderswo prüfst.
+
+Mit der Kommandozeile:
+
+```bash
+neodesk audit detections
+neodesk audit detections-set --sweep-device-count 40 --sweep-minutes 30
+```
+
 #### SIEM-Ziele {#siem-targets}
 
 Syslog-Empfänger, die jeden Audit-Eintrag und jede Anmeldung bekommen, sobald sie passieren, über TLS, TCP oder UDP, als JSON oder CEF. Siehe [Weiterleitung an ein SIEM](/docs/operations/siem-forwarding).

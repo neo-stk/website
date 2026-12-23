@@ -173,6 +173,10 @@ Wie du diese Ereignistypen mit den NeoDesk-Regeln und dem Decoder an Wazuh weite
 | | **Neues Gerät** | `security.new_device` |
 | | **Beitrittsanfrage wartet** | `security.join_request_waiting` |
 | | **Gerätetokens wiederholt abgelehnt** | `security.device_token_refused` |
+| | **Höhere Rolle gleich genutzt** | `security.raised_role_used` |
+| | **Sitzungen zu vielen Geräten in kurzer Zeit** | `security.session_sweep` |
+| | **Erste Aufgabe auf vielen Geräten** | `security.first_fleet_task` |
+| | **Die Hash-Kette des Audit-Protokolls ist unterbrochen** | `security.audit_chain_broken` |
 | Schnellhilfe | **Rückmeldung zur Schnellhilfe** | `quick_support.feedback` |
 | Chat | **Person wartet im Chat** | `chat.waiting` |
 | Workflows | **Workflow-Alarm** | `workflow.alert` |
@@ -323,8 +327,16 @@ kommen, ein Server, der im selben Moment anhält, kann also eines verlieren.
 - `security.new_device`: ein Gerät ist ohne Klick eines Admins hereingekommen. `reason` ist `new_device`.
 - `security.join_request_waiting`: eine Beitrittsanfrage wartet seit einer Stunde und wartet noch; `waiting_seconds` sagt, wie lange. `reason` ist `join_request`.
 - `security.device_token_refused`: eine Adresse hat immer wieder abgelehnte Gerätetokens geschickt; `count` sagt, wie viele. `reason` ist `limit_reached` oder `limit_reached_many_addresses`, wenn es so viele Adressen waren, dass sie zusammen gezählt werden.
+- `security.raised_role_used`: ein Konto hat eine Berechtigung genutzt, die es Minuten vorher durch eine höhere Rolle bekommen hat. `from_role` und `to_role` nennen die Rollen, `reason` die Berechtigung.
+- `security.session_sweep`: ein Konto hat innerhalb von `minutes` Minuten Sitzungen zu `device_count` verschiedenen Geräten geöffnet. `reason` ist `many_devices`.
+- `security.first_fleet_task`: die erste geplante Aufgabe eines Kontos ging an `device_count` Geräte; `task_id` und `task` nennen sie. `reason` ist `first_task`.
+- `security.audit_chain_broken`: die Hash-Kette des Audit-Protokolls ist bei der Kettennummer `seq` unterbrochen. `reason` ist `went_back`, wenn am Ende Einträge fehlen, sonst das, was die [Prüfung](/docs/console/activity#hash-chain) gefunden hat: `changed`, `missing_before`, `out_of_order` oder `account_changed`.
 
-Jedes Sicherheitsereignis hat `from_ip`, `reason` und `claimed_id`.
+Die letzten vier bemerkt NeoDesk selbst, mit den Schwellenwerten unter
+[Ungewöhnliche Aktivitäten](/docs/console/activity#unusual-activity). Die
+ersten drei davon nennen das Konto in `user_id` und `username`.
+
+Jedes andere Sicherheitsereignis hat `from_ip`, `reason` und `claimed_id`.
 `claimed_id` ist eine Geräte-ID, die die Anfrage genannt, aber niemand
 bewiesen hat, deshalb bleiben `event.device` und die Organisation dafür leer.
 Nur `security.new_device` hat ein Gerät.

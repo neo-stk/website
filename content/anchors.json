@@ -1118,7 +1118,8 @@
 		"forwarding",
 		"retention",
 		"hash-chain",
-		"siem-targets"
+		"siem-targets",
+		"unusual-activity"
 	],
 	"console/add-a-computer": [
 		"make-an-invite",

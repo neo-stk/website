@@ -159,11 +159,12 @@ command line, `neodesk automation rule-update` sets `notify_emails` and
 
 ### Security alerts {#security-alerts}
 
-Three alerts need no rule and are always on:
+Four alerts need no rule and are always on:
 
 - **New devices**: a device registered without an admin approving it, for example in **Open** mode or with a token. Quick support's temporary devices and devices approved under **Waiting to join** are left out.
 - **Join requests**: a device is waiting under **Waiting to join**.
 - **Repeated failed sign-ins**: an account reached 10 failed sign-ins, or one address 30, within 15 minutes.
+- **Unusual activity**: an account did something out of the ordinary, or the audit log is broken. [When it counts as unusual](/docs/console/activity#unusual-activity) is a setting.
 
 They appear in **Alert history** and go by mail to every admin account that has an address, or to the alert address of the mail settings when none has one. Mails are collected: the first goes out two minutes after the first event and lists everything since, and while events keep coming the next ones follow after 1, 3, 6 and 12 hours. A rollout of 50 devices on one day sends a handful of mails, each listing its devices. The link in the mail that turns off alert mails covers these too.
 

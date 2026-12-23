@@ -116,6 +116,26 @@ sealed: 0
 
 `head` is the newest entry, and `anchor` the last one the retention deleted, 0 while it has deleted none. After an [Erase account](/docs/people/users-and-roles#export-or-erase-a-persons-data), the entries it rewrote keep their place in the chain and are marked: the check counts them as `redacted` and checks their place, not their content, so the chain stays whole. A broken chain ends the command with exit code 6 and the sentence naming the entry, so a scheduled check can raise an alarm.
 
+#### Unusual activity
+
+NeoDesk tells the admins with the [security alerts](/docs/console/alerts-and-automation#security-alerts) and sends a security event to the integrations when:
+
+| What happens | Default |
+|---|---|
+| An account uses a permission its role was only just raised to have | Within 15 minutes of the raise |
+| An account opens sessions to many different devices | 20 devices within 15 minutes, told once an hour while it goes on |
+| An account's first scheduled task goes to many devices | 25 devices |
+| The audit log's hash chain is broken, or entries at its end are gone | The chain is checked every day, its end every hour |
+
+Change the numbers when your work looks different, for example when one person updates a whole site in an evening. 0 switches one off. Accounts that made a scheduled task before the update that brought this don't count as new, and a run that a schedule starts doesn't count either. The daily check reads the whole log. Switch it off if you check the chain elsewhere.
+
+With the command line:
+
+```bash
+neodesk audit detections
+neodesk audit detections-set --sweep-device-count 40 --sweep-minutes 30
+```
+
 #### SIEM targets
 
 Syslog receivers that get every audit entry and sign-in as it happens, over TLS, TCP or UDP, as JSON or CEF. See [Forwarding to a SIEM](/docs/operations/siem-forwarding).

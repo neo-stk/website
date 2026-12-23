@@ -252,8 +252,8 @@ next message, and the message goes again on a new connection.
 
 ## In the console
 
-Open **Settings**, **Integrations**, **Log forwarding**. It has three
-parts: **Retention** and **Hash chain**, which the
+Open **Settings**, **Integrations**, **Log forwarding**. It has four
+parts: **Retention**, **Hash chain** and **Unusual activity**, which the
 [Activity page](/docs/console/activity#forwarding) explains, and
 **SIEM targets**.
 
