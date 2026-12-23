@@ -2125,6 +2125,7 @@
 		"check-the-addresses-clients-get",
 		"https-with-lets-encrypt-on-docker",
 		"which-port-the-proxy-forwards-to",
+		"clients-that-connect-over-websocket",
 		"quantum-safe-key-exchange"
 	],
 	"operations/security": [
