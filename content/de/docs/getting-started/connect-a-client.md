@@ -18,7 +18,7 @@ Einladung nimmst du die Datei des Companions oder von NeoDesk Desktop für dein 
 [Download-Seite](/de/download/). Unter Windows brauchen NeoDesk Desktop ab
 1.6.0 und NeoDesk Companion ab 0.0.18 Windows 10 oder 11 oder Windows
 Server 2016 und neuer. Für Windows 7 und 8 ist
-[NeoDesk Client 1.5.0](https://github.com/neodeskapp/neodesk-client/releases/tag/desktop-v1.5.0) die letzte
+[NeoDesk Client 1.5.0](https://github.com/neo-stk/neodesk-client/releases/tag/desktop-v1.5.0) die letzte
 Version von Desktop und NeoDesk Companion 0.0.17 die letzte des Companion.
 
 NeoDesk Desktop hat keinen eingebauten ID-Server. Bis eine Einladung, ein

@@ -157,7 +157,7 @@ neodesk wazuh pack-uninstall <connection>
 
 ### Mit dem Skript installieren {#install-with-the-script}
 
-Hole `contrib/wazuh` aus dem [NeoDesk-Server-Repository](https://github.com/neodeskapp/neodesk/tree/main/contrib/wazuh). Verwende die Dateien, die zu deinem Server-Build gehören. Der laufende Server kann sein Regelpaket exportieren. Führe das Installationsskript auf dem Wazuh-Manager aus, aus dem Ordner mit `install.sh` und `neodesk_pack.py`.
+Hole `contrib/wazuh` aus dem [NeoDesk-Server-Repository](https://github.com/neo-stk/neodesk/tree/main/contrib/wazuh). Verwende die Dateien, die zu deinem Server-Build gehören. Der laufende Server kann sein Regelpaket exportieren. Führe das Installationsskript auf dem Wazuh-Manager aus, aus dem Ordner mit `install.sh` und `neodesk_pack.py`.
 
 ```bash
 neodesk-server wazuh pack export --out neodesk-wazuh-pack

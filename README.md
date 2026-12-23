@@ -73,7 +73,7 @@ public/img/releases/ the images of the release notes, one folder per tag
 `npm run serve` builds for `http://localhost:4173` unless `SITE_URL` is set.
 `DIST_DIR=<folder>` writes the build there instead of `dist/`.
 `ND_VERSION=3.6.0` sets the version by hand; without it the build reads the
-newest published release of neodeskapp/neodesk, pre-releases included. `DOCS_DIR=<folder>` builds another content folder.
+newest published release of neo-stk/neodesk, pre-releases included. `DOCS_DIR=<folder>` builds another content folder.
 
 ## Two hosts
 
@@ -144,7 +144,7 @@ computer next to a notice about phone scams; below it every file of Desktop's
 release by system, with its size and SHA-256, the package repository's
 commands, the Companion's files, and what the apps need.
 
-The build reads the releases of neodeskapp/neodesk-client from the GitHub API
+The build reads the releases of neo-stk/neodesk-client from the GitHub API
 (`clientReleasesUrl` in `site.config.ts`) and each release's `SHA256SUMS`, and
 stops when a hash there differs from the one GitHub computed. Desktop's tags
 are `desktop-v<version>`; the Companion's are `companion-v<version>`, and its
@@ -269,7 +269,7 @@ node release-card.ts ../neodesk-client desktop-v1.6.0-rc.1 "The apps have new na
 It compares with the tag before by default; name the release with
 `--previous` when the tag before it was never published. The notes link the
 images by commit, as
-`https://raw.githubusercontent.com/neodeskapp/website/<commit>/public/img/releases/<tag>/card.png`.
+`https://raw.githubusercontent.com/neo-stk/website/<commit>/public/img/releases/<tag>/card.png`.
 
 ## The command reference
 

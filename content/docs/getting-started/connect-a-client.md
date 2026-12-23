@@ -19,7 +19,7 @@ NeoDesk Companion needs none of this typed in: an invite link from
 NeoDesk Desktop without an invite, take the file for your system from the [download page](/download/).
 On Windows, NeoDesk Desktop 1.6.0 and NeoDesk Companion 0.0.18 and newer
 need Windows 10 or 11, or Windows Server 2016 or newer. For Windows 7 and 8,
-[NeoDesk Client 1.5.0](https://github.com/neodeskapp/neodesk-client/releases/tag/desktop-v1.5.0) is the last version of
+[NeoDesk Client 1.5.0](https://github.com/neo-stk/neodesk-client/releases/tag/desktop-v1.5.0) is the last version of
 Desktop, and NeoDesk Companion 0.0.17 the last of the Companion.
 
 NeoDesk Desktop has no ID server built in. Until an invite, a pairing code

@@ -66,7 +66,7 @@ const release = toClientRelease(
 		draft: false,
 		prerelease: false,
 		published_at: '2026-11-29T23:30:00Z',
-		html_url: 'https://github.com/neodeskapp/neodesk-client/releases/tag/desktop-v1.5.0',
+		html_url: 'https://github.com/neo-stk/neodesk-client/releases/tag/desktop-v1.5.0',
 		assets: [{ name: 'neodesk-1.5.0-linux-aarch64.deb', size: 42_300_000, browser_download_url: 'https://example.invalid/neodesk-1.5.0-linux-aarch64.deb' }]
 	},
 	new Map(),

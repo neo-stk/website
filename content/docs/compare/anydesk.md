@@ -102,7 +102,7 @@ NeoDesk costs nothing. You may use, change and run it, for commercial work
 too. If you change it and offer it as a network service, you share your
 changes with the people who use it. There is no paid version. Help is free on the
 [NeoDesk Discord](https://discord.gg/nwERSawufr) and in the
-[discussions on GitHub](https://github.com/neodeskapp/neodesk/discussions);
+[discussions on GitHub](https://github.com/neo-stk/neodesk/discussions);
 paid support and help with a setup are available on request at
 [support@neode.sk](mailto:support@neode.sk). See
 [Price and support](/docs/project/license#price-and-support).

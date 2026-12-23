@@ -54,7 +54,7 @@ The script opens its menu. Move with the arrow keys and choose
 ### Where the server comes from
 
 By default the script installs the newest stable release of
-neodeskapp/neodesk for this processor.
+neo-stk/neodesk for this processor.
 
 Before it installs a download, the script checks its SHA-256 against the
 release's `SHA256SUMS` and the release's signed manifest against the release key.
@@ -76,7 +76,7 @@ The script checks its downloads. If you download a file yourself, put it in
 a folder with the files listed below from the same release. Run the command
 for your download in that folder using Bash and OpenSSL 3.
 
-**[Server](https://github.com/neodeskapp/neodesk/releases):** Download
+**[Server](https://github.com/neo-stk/neodesk/releases):** Download
 `SHA256SUMS` and `SHA256SUMS.sig`. The signature covers the line
 `neodesk-release-files-v1` followed by the checksum list.
 
@@ -92,7 +92,7 @@ openssl pkeyutl -verify -pubin -inkey neodesk-release.pem -rawin \
 sha256sum -c --ignore-missing SHA256SUMS
 ```
 
-**[Desktop and Headless](https://github.com/neodeskapp/neodesk-client/releases):**
+**[Desktop and Headless](https://github.com/neo-stk/neodesk-client/releases):**
 Download `SHA256SUMS` and `SHA256SUMS.sig` from the Desktop release. The same
 key signs just the list, without the extra line.
 
@@ -107,7 +107,7 @@ openssl pkeyutl -verify -pubin -inkey neodesk-release.pem -rawin \
 sha256sum -c --ignore-missing SHA256SUMS
 ```
 
-**[Companion](https://github.com/neodeskapp/neodesk-client/releases):** Download
+**[Companion](https://github.com/neo-stk/neodesk-client/releases):** Download
 `manifest.json` and `manifest.sig`. Companion signs the manifest with its own
 key. This command uses `jq` to read the checksums from the signed manifest.
 You don't need `SHA256SUMS`.
@@ -356,7 +356,7 @@ sudo -u postgres dropuser neodesk
 To run your own changes, build the server from a checkout:
 
 ```bash
-git clone --recurse-submodules https://github.com/neodeskapp/neodesk.git
+git clone --recurse-submodules https://github.com/neo-stk/neodesk.git
 cd neodesk
 sudo ./install/neodesk.sh --from-source
 ```

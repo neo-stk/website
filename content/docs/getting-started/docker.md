@@ -600,7 +600,7 @@ To run your own changes, build the image from a checkout instead. The repository
 has a second compose file for that, `install/docker-compose.single.yml`:
 
 ```bash
-git clone --recurse-submodules https://github.com/neodeskapp/neodesk.git
+git clone --recurse-submodules https://github.com/neo-stk/neodesk.git
 cd neodesk
 docker compose -f install/docker-compose.single.yml up -d --build
 ```

@@ -6,7 +6,7 @@ order: 14
 
 CDAP (Connected Device Access Protocol) ist das Protokoll des Servers für Geräte, die keine RustDesk-Clients sind: Sensoren, Steuerungen, Bridges zu anderen Systemen und Agenten. Ein Gerät öffnet einen WebSocket zum Gateway, meldet sich an und schickt ein Manifest mit seinen Werten und Bedienelementen. Danach hält es den Server auf dem Laufenden und beantwortet Befehle. Diese Seite ist für alle, die so ein Gerät oder so eine Bridge schreiben; den Überblick gibt [So funktioniert CDAP](/docs/development/how-cdap-works). Wie du das Gateway betreibst und die Geräte in der Konsole nutzt, steht unter [CDAP-Geräte](/docs/console/cdap); fertige Clients findest du unter [CDAP-SDKs und Bridges](/docs/development/cdap-sdks).
 
-Maßgeblich ist der Go-Code in [`neodesk-server/cdap`](https://github.com/neodeskapp/neodesk/tree/main/neodesk-server/cdap); seine Typen benennen jedes Feld.
+Maßgeblich ist der Go-Code in [`neodesk-server/cdap`](https://github.com/neo-stk/neodesk/tree/main/neodesk-server/cdap); seine Typen benennen jedes Feld.
 
 ## Verbinden {#connecting}
 

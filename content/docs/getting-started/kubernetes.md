@@ -23,7 +23,7 @@ Several replicas need a server image with multi-replica support. Until it is par
 One replica:
 
 ```bash
-git clone https://github.com/neodeskapp/neodesk.git
+git clone https://github.com/neo-stk/neodesk.git
 helm install neodesk neodesk/deploy/helm/neodesk -n neodesk --create-namespace \
   --set publicHost=<server-address>
 ```

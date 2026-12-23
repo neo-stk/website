@@ -231,7 +231,7 @@ docker compose up -d
 
 Ein Prometheus-Container im NeoDesk-Netzwerk ruft `neodesk:21121` für den Server und `neodesk:3375` für die Konsole ab. Von einem anderen Rechner aus nimmt er die veröffentlichten Ports, 21121 und 3375. Mit `METRICS_LISTEN` trägst du den Port außerdem bei `ports:` des Dienstes `neodesk` in der Compose-Datei ein, etwa `- "21130:21130"`.
 
-Im Repository liegt ein [Compose-Beispiel](https://github.com/neodeskapp/neodesk/tree/main/contrib/monitoring), das Prometheus und Grafana neben dem NeoDesk-Stack startet, sich in dessen Netzwerk hängt und die Dashboards und Alarmregeln lädt. Trage in seine `.env` denselben `METRICS_TOKEN` und ein Grafana-Passwort ein, prüfe `NEODESK_NETWORK` (der Stack des Installationsskripts nutzt `docker_neodesk-net`). Starte es dann in diesem Ordner:
+Im Repository liegt ein [Compose-Beispiel](https://github.com/neo-stk/neodesk/tree/main/contrib/monitoring), das Prometheus und Grafana neben dem NeoDesk-Stack startet, sich in dessen Netzwerk hängt und die Dashboards und Alarmregeln lädt. Trage in seine `.env` denselben `METRICS_TOKEN` und ein Grafana-Passwort ein, prüfe `NEODESK_NETWORK` (der Stack des Installationsskripts nutzt `docker_neodesk-net`). Starte es dann in diesem Ordner:
 
 ```bash
 docker compose up -d
@@ -305,7 +305,7 @@ scrape_configs:
       - targets: ["<relay-node-address>:21130"]
 ```
 
-Unter Docker ist das Ziel des Servers Port 21121 und das der Konsole 3375 mit `scheme: http`, außer `HTTPS_ENABLED` ist eingeschaltet. Mit `METRICS_LISTEN` ist das Ziel des Servers dieser Port. Lass die Job-Namen mit `neodesk-` beginnen, weil die Alarmregeln ihre Ziele daran erkennen. [prometheus.yml](https://github.com/neodeskapp/neodesk/blob/main/contrib/monitoring/prometheus/prometheus.yml) im Repository ist ein vollständiges Beispiel.
+Unter Docker ist das Ziel des Servers Port 21121 und das der Konsole 3375 mit `scheme: http`, außer `HTTPS_ENABLED` ist eingeschaltet. Mit `METRICS_LISTEN` ist das Ziel des Servers dieser Port. Lass die Job-Namen mit `neodesk-` beginnen, weil die Alarmregeln ihre Ziele daran erkennen. [prometheus.yml](https://github.com/neo-stk/neodesk/blob/main/contrib/monitoring/prometheus/prometheus.yml) im Repository ist ein vollständiges Beispiel.
 
 Ohne Token trägst du die Adresse des Prometheus-Servers in `METRICS_IP_ALLOWLIST` ein und lässt die Blöcke `authorization` weg.
 
@@ -354,7 +354,7 @@ Mit dem Prometheus Operator fügt `kubectl -n neodesk apply -f monitoring.yaml` 
 
 ## Grafana-Dashboards {#grafana-dashboards}
 
-Das Repository hat vier Dashboards in [contrib/monitoring/grafana/dashboards](https://github.com/neodeskapp/neodesk/tree/main/contrib/monitoring/grafana/dashboards):
+Das Repository hat vier Dashboards in [contrib/monitoring/grafana/dashboards](https://github.com/neo-stk/neodesk/tree/main/contrib/monitoring/grafana/dashboards):
 
 | Dashboard | Was es zeigt |
 |---|---|
@@ -369,11 +369,11 @@ Jedes Dashboard hat oben zwei Variablen, die Prometheus-Datenquelle und die NeoD
 
 Zum Importieren öffnest du in Grafana **Dashboards**, **New**, **Import**, lädst eine JSON-Datei aus dem Ordner hoch, wählst einen Ordner und klickst auf **Import**. Wiederhole das für jede Datei.
 
-Um sie aus Dateien bereitzustellen, kopierst du [neodesk.yml](https://github.com/neodeskapp/neodesk/blob/main/contrib/monitoring/grafana/provisioning/dashboards/neodesk.yml) in den Ordner `provisioning/dashboards` von Grafana, setzt darin `path` auf einen Ordner mit den JSON-Dateien und startest Grafana neu. Die Dashboards erscheinen dann in einem Ordner NeoDesk. Das Compose-Beispiel macht das für dich.
+Um sie aus Dateien bereitzustellen, kopierst du [neodesk.yml](https://github.com/neo-stk/neodesk/blob/main/contrib/monitoring/grafana/provisioning/dashboards/neodesk.yml) in den Ordner `provisioning/dashboards` von Grafana, setzt darin `path` auf einen Ordner mit den JSON-Dateien und startest Grafana neu. Die Dashboards erscheinen dann in einem Ordner NeoDesk. Das Compose-Beispiel macht das für dich.
 
 ## Alarmregeln {#alert-rules}
 
-[neodesk-alerts.yml](https://github.com/neodeskapp/neodesk/blob/main/contrib/monitoring/prometheus/neodesk-alerts.yml) enthält diese Alarme:
+[neodesk-alerts.yml](https://github.com/neo-stk/neodesk/blob/main/contrib/monitoring/prometheus/neodesk-alerts.yml) enthält diese Alarme:
 
 | Alarm | Löst aus, wenn | Schwere |
 |---|---|---|

@@ -98,7 +98,7 @@ server refuses with `update_required`; they show no chat and ask again after
 an hour. With an older app, and with a RustDesk client, the person can only
 read and answer inside a remote session. Apps of your own that use the chat
 socket ask for `?v=3`, as described in the server's
-[PROTOCOL.md](https://github.com/neodeskapp/neodesk/blob/main/neodesk-server/console/routes/chat/PROTOCOL.md).
+[PROTOCOL.md](https://github.com/neo-stk/neodesk/blob/main/neodesk-server/console/routes/chat/PROTOCOL.md).
 
 [NeoDesk Companion](/docs/console/companion) keeps the chat open while it is
 installed: the person reads and answers under **Messages** and gets a

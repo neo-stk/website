@@ -129,6 +129,6 @@ NeoDesk is free and open source under the AGPL-3.0. It sends no analytics,
 crash reports or usage data; [Privacy](/docs/project/privacy) lists the hosts
 the server contacts, such as GitHub for the client downloads. Help is free on
 the [NeoDesk Discord](https://discord.gg/nwERSawufr) and in the
-[discussions on GitHub](https://github.com/neodeskapp/neodesk/discussions); paid
+[discussions on GitHub](https://github.com/neo-stk/neodesk/discussions); paid
 help with a setup is available on request at
 [support@neode.sk](mailto:support@neode.sk).

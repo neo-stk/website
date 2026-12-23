@@ -4,7 +4,7 @@ description: Änderungen an NeoDesk vorschlagen: was ein Pull Request braucht, w
 order: 1
 ---
 
-NeoDesk wird im Repository [neodeskapp/neodesk](https://github.com/neodeskapp/neodesk) auf GitHub entwickelt. Änderungen kommen als Pull Requests gegen `main`, den einzigen Branch des Repositorys. Diese Seite beschreibt, was ein Pull Request braucht; [Aus dem Quellcode bauen](/docs/development/building) und [Tests und Prüfungen](/docs/development/tests-and-checks) beschreiben die Arbeit davor.
+NeoDesk wird im Repository [neo-stk/neodesk](https://github.com/neo-stk/neodesk) auf GitHub entwickelt. Änderungen kommen als Pull Requests gegen `main`, den einzigen Branch des Repositorys. Diese Seite beschreibt, was ein Pull Request braucht; [Aus dem Quellcode bauen](/docs/development/building) und [Tests und Prüfungen](/docs/development/tests-and-checks) beschreiben die Arbeit davor.
 
 ## Eine Änderung vorschlagen {#propose-a-change}
 
@@ -16,11 +16,11 @@ NeoDesk wird im Repository [neodeskapp/neodesk](https://github.com/neodeskapp/ne
 
 Releases werden auf `main` getaggt. Die Details stehen in [Branches, Versionen und Releases](/docs/development/releasing).
 
-Melde Sicherheitsprobleme vertraulich und nicht in einem öffentlichen Issue: Lege auf GitHub ein [Security Advisory](https://github.com/neodeskapp/neodesk/security/advisories/new) an. Den Ablauf beschreibt [SECURITY.md](https://github.com/neodeskapp/.github/blob/main/SECURITY.md).
+Melde Sicherheitsprobleme vertraulich und nicht in einem öffentlichen Issue: Lege auf GitHub ein [Security Advisory](https://github.com/neo-stk/neodesk/security/advisories/new) an. Den Ablauf beschreibt [SECURITY.md](https://github.com/neo-stk/.github/blob/main/SECURITY.md).
 
 ## Regeln für Pull Requests {#pull-request-rules}
 
-Die [Vorlage für Pull Requests](https://github.com/neodeskapp/neodesk/blob/main/.github/pull_request_template.md) fragt nach jedem dieser Punkte:
+Die [Vorlage für Pull Requests](https://github.com/neo-stk/neodesk/blob/main/.github/pull_request_template.md) fragt nach jedem dieser Punkte:
 
 - **Ziel:** `main`.
 - **Keine privaten Daten:** keine Zugangsdaten, privaten Schlüssel, Hostnamen, IP-Adressen, Pfade oder Konfiguration einer echten Installation. Nimm in Docs, Tests und Beispielen Beispieladressen wie `203.0.113.10`. Der Workflow Secret Scan schlägt bei einer Liste bekannter Fingerprints von Betreibern fehl.
@@ -39,7 +39,7 @@ Der Maintainer prüft jeden Pull Request (`.github/CODEOWNERS` trägt ihn für j
 
 ## Code {#code}
 
-- Der Server und seine Werkzeuge sind in Go geschrieben und liegen in `neodesk-server`. Die Web-Konsole ist Svelte und TypeScript und liegt in `web-ui`; ihre Regeln (nur Runes, keine Textliterale im Markup, Tokens für Styles, ein Unit-Test pro Komponente) stehen in [web-ui/README.md](https://github.com/neodeskapp/neodesk/blob/main/web-ui/README.md).
+- Der Server und seine Werkzeuge sind in Go geschrieben und liegen in `neodesk-server`. Die Web-Konsole ist Svelte und TypeScript und liegt in `web-ui`; ihre Regeln (nur Runes, keine Textliterale im Markup, Tokens für Styles, ein Unit-Test pro Komponente) stehen in [web-ui/README.md](https://github.com/neo-stk/neodesk/blob/main/web-ui/README.md).
 - Das Repository enthält kein eigenes JavaScript. Der Befehl `go run ./cmd/repotool check-js` in `neodesk-server` schlägt bei jeder eingecheckten `.js`-, `.mjs`- oder `.cjs`-Datei fehl, die nicht in `.github/javascript-allowlist.txt` steht. Jeder Eintrag dort braucht einen Kommentar, der sagt, warum die Datei JavaScript bleiben muss.
 - Ein neues npm-Paket, dessen Code im Browser landet, muss unter MIT, ISC, 0BSD, BSD-2-Clause, BSD-3-Clause, Apache-2.0 oder der Unlicense stehen und seinen Lizenztext mitliefern. Sonst schlägt der Build der Web-App fehl. `THIRD_PARTY_NOTICES.md` listet dieselben Pakete.
 - Schreibe Tests, die fehlschlagen, wenn das Verhalten kaputt ist, das sie abdecken, und prüfe, dass sie das tun, bevor du dich auf sie verlässt.
@@ -63,7 +63,7 @@ Eine Änderung, die Benutzer bemerken, kann eine Zeile unter `## [Unreleased]` i
 
 ## Lizenzierung von Beiträgen {#contributor-licensing}
 
-NeoDesk wird unter der AGPL-3.0 verbreitet, wie [LICENSE](https://github.com/neodeskapp/neodesk/blob/main/LICENSE) und die Seite [Lizenz](/docs/project/license) beschreiben. Dieser Abschnitt ist die Richtlinie des Maintainers für Beiträge. Er ist keine Rechtsberatung.
+NeoDesk wird unter der AGPL-3.0 verbreitet, wie [LICENSE](https://github.com/neo-stk/neodesk/blob/main/LICENSE) und die Seite [Lizenz](/docs/project/license) beschreiben. Dieser Abschnitt ist die Richtlinie des Maintainers für Beiträge. Er ist keine Rechtsberatung.
 
 ### Urheberrecht {#copyright}
 
@@ -72,14 +72,14 @@ NeoDesk wird unter der AGPL-3.0 verbreitet, wie [LICENSE](https://github.com/neo
 
 ### Mitwirkendenvereinbarung (CLA) {#contributor-license-agreement}
 
-Bevor ein Pull Request gemergt werden kann, unterschreiben alle Autoren seiner Commits die [Mitwirkendenvereinbarung (Contributor License Agreement)](https://github.com/neodeskapp/cla/blob/main/CLA.md). Ein Bot fragt bei deinem ersten Pull Request danach, und die CLA-Prüfung des Pull Requests bleibt rot, bis alle unterschrieben haben. Du unterschreibst, indem du diesen Kommentar im Pull Request schreibst:
+Bevor ein Pull Request gemergt werden kann, unterschreiben alle Autoren seiner Commits die [Mitwirkendenvereinbarung (Contributor License Agreement)](https://github.com/neo-stk/cla/blob/main/CLA.md). Ein Bot fragt bei deinem ersten Pull Request danach, und die CLA-Prüfung des Pull Requests bleibt rot, bis alle unterschrieben haben. Du unterschreibst, indem du diesen Kommentar im Pull Request schreibst:
 
 ```text
 I have read the CLA Document and I hereby sign the CLA
 ```
 
-- Eine Unterschrift gilt für alle Repositorys der Organisation neodeskapp und für alle deine späteren Pull Requests.
-- Die Unterschriften sind öffentlich, in [neodeskapp/cla](https://github.com/neodeskapp/cla): dein GitHub-Benutzername und deine ID, der Pull Request und der Zeitpunkt.
+- Eine Unterschrift gilt für alle Repositorys der Organisation neo-stk und für alle deine späteren Pull Requests.
+- Die Unterschriften sind öffentlich, in [neo-stk/cla](https://github.com/neo-stk/cla): dein GitHub-Benutzername und deine ID, der Pull Request und der Zeitpunkt.
 - Dein Beitrag wird wie der Rest von NeoDesk unter der AGPL-3.0 veröffentlicht. Die Vereinbarung erlaubt der Firma hinter NeoDesk außerdem, ihn unter anderen Bedingungen zu lizenzieren. Das braucht sie, um Lizenzschlüssel für [Enterprise-Funktionen](/docs/project/license#enterprise-features-and-license-keys) und kommerzielle Lizenzen zu verkaufen.
 - Wenn sich die Prüfung nach deiner Unterschrift nicht aktualisiert, kommentiere `recheck`. Ein Commit, dessen Autoren-E-Mail mit keinem GitHub-Konto verknüpft ist, lässt sich keiner Unterschrift zuordnen.
 

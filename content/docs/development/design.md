@@ -9,7 +9,7 @@ icon: palette
 These pages are for people who work on the web console or on NeoDesk Desktop.
 They describe the console's design system as the code has it, in
 `web-ui/kit/src/lib/styles/tokens.css` and the components in `web-ui/kit/src/lib/ui/`.
-Both are in [neodeskapp/ui](https://github.com/neodeskapp/ui), the UI that
+Both are in [neo-stk/ui](https://github.com/neo-stk/ui), the UI that
 NeoDesk and NeoPBX share, which the server repository loads as the git
 submodule `web-ui/kit`. A change to a component or a token goes there first.
 The logo, its colours and the voice are on the

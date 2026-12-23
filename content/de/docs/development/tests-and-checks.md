@@ -85,7 +85,7 @@ cd neodesk-server/console/contract
 ND_URL=http://localhost:3375 go test -tags contract -count=1 -run '^TestCases$/^devices$'
 ```
 
-Die Suite meldet sich mit Konten `e2e_<role>` an, mit dem Passwort aus der Datei, die `ND_PASSWORD_FILE` nennt. Die Matrix schreibt auf jede Route, die sie erreicht; nimm also eine frische Wegwerf-Konsole. Wie du Cases schreibst und Golden Files aufzeichnest und welche Variablen es noch gibt, steht in [der README der Suite](https://github.com/neodeskapp/neodesk/blob/main/neodesk-server/console/contract/README.md).
+Die Suite meldet sich mit Konten `e2e_<role>` an, mit dem Passwort aus der Datei, die `ND_PASSWORD_FILE` nennt. Die Matrix schreibt auf jede Route, die sie erreicht; nimm also eine frische Wegwerf-Konsole. Wie du Cases schreibst und Golden Files aufzeichnest und welche Variablen es noch gibt, steht in [der README der Suite](https://github.com/neo-stk/neodesk/blob/main/neodesk-server/console/contract/README.md).
 
 ## Das lokale Gate {#the-local-gate}
 

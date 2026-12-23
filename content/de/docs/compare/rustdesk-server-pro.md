@@ -124,7 +124,7 @@ NeoDesk kostet nichts. Die AGPL-3.0 erlaubt dir, es zu nutzen, zu ändern und
 zu betreiben, auch gewerblich. Änderst du es und bietest es als Netzwerkdienst
 an, gibst du deine Änderungen an die Leute weiter, die den Dienst nutzen. Eine bezahlte Version gibt es nicht. Hilfe gibt es kostenlos auf dem
 [NeoDesk-Discord](https://discord.gg/nwERSawufr) und in den
-[Diskussionen auf GitHub](https://github.com/neodeskapp/neodesk/discussions);
+[Diskussionen auf GitHub](https://github.com/neo-stk/neodesk/discussions);
 bezahlten Support und Hilfe bei der Einrichtung gibt es auf Anfrage über
 [support@neode.sk](mailto:support@neode.sk). Siehe
 [Preis und Support](/docs/project/license#price-and-support). Ein

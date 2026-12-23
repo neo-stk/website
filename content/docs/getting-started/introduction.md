@@ -28,7 +28,7 @@ phones: you point it at your server and nothing else changes on the client side.
 NeoDesk also has its own apps for Windows, macOS and Linux: NeoDesk Companion
 for the computers you support, which joins your server from an invite link, and
 NeoDesk Desktop for the people who connect to them. Their releases are on
-[github.com/neodeskapp/neodesk-client](https://github.com/neodeskapp/neodesk-client/releases):
+[github.com/neo-stk/neodesk-client](https://github.com/neo-stk/neodesk-client/releases):
 `.exe` and `.msi` for Windows, `.dmg` for macOS, and `.deb`, `.rpm` and a
 portable archive for Linux. The [download page](/download/) recommends the
 file of NeoDesk Desktop for your computer and lists every file with its checksum.
@@ -83,7 +83,7 @@ NeoDesk Companion needs none of them typed in. **Add a computer** on the
 Devices page makes an invite link that installs it and joins the computer to
 your server, see [Add a computer](/docs/console/add-a-computer).
 
-The code is at [github.com/neodeskapp/neodesk](https://github.com/neodeskapp/neodesk)
+The code is at [github.com/neo-stk/neodesk](https://github.com/neo-stk/neodesk)
 and is licensed under the [AGPL-3.0](/docs/project/license).
 
 ## What you need
@@ -150,4 +150,4 @@ TLS: see [Reverse proxy and TLS](/docs/operations/reverse-proxy-tls).
 
 ## Getting help
 
-Ask questions and get help on the [NeoDesk Discord](https://discord.gg/nwERSawufr) or in the [discussions on GitHub](https://github.com/neodeskapp/neodesk/discussions). Report a security problem as [SECURITY.md](https://github.com/neodeskapp/.github/blob/main/SECURITY.md) describes, not in public.
+Ask questions and get help on the [NeoDesk Discord](https://discord.gg/nwERSawufr) or in the [discussions on GitHub](https://github.com/neo-stk/neodesk/discussions). Report a security problem as [SECURITY.md](https://github.com/neo-stk/.github/blob/main/SECURITY.md) describes, not in public.

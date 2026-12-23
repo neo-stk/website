@@ -117,7 +117,7 @@ and is listed in BetterDesk's README as a Bronze Sponsor.
 
 NeoDesk has no paid version and no grant of its own. Help is free on the
 [NeoDesk Discord](https://discord.gg/nwERSawufr) and in the
-[discussions on GitHub](https://github.com/neodeskapp/neodesk/discussions);
+[discussions on GitHub](https://github.com/neo-stk/neodesk/discussions);
 paid support and help with a setup are available on request at
 [support@neode.sk](mailto:support@neode.sk). See
 [License](/docs/project/license) for the license history the two share.

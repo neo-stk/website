@@ -7,7 +7,7 @@ howto: before-you-update, docker, linux, windows, vm-image, check-the-version
 icon: update
 ---
 
-How you update depends on how you installed. A Docker install pulls a newer image, and installs set up with `install.sh` or `neodesk-docker.sh` on a systemd Linux host can update and use **Go back** from the browser. The Linux and Windows installers replace the server binary and keep your data and settings, the VM image updates NeoDesk and its appliance scripts and configuration in one click from the console (while Debian OS security packages update separately on a schedule), and the console's **Updates** page can run updates on all of those installs. All of them take their releases from neodeskapp/neodesk on GitHub. Each release carries its installers and compose files, and an update takes the new installer from the release it installs.
+How you update depends on how you installed. A Docker install pulls a newer image, and installs set up with `install.sh` or `neodesk-docker.sh` on a systemd Linux host can update and use **Go back** from the browser. The Linux and Windows installers replace the server binary and keep your data and settings, the VM image updates NeoDesk and its appliance scripts and configuration in one click from the console (while Debian OS security packages update separately on a schedule), and the console's **Updates** page can run updates on all of those installs. All of them take their releases from neo-stk/neodesk on GitHub. Each release carries its installers and compose files, and an update takes the new installer from the release it installs.
 
 ## Releases so far
 
@@ -17,10 +17,10 @@ The first stable release of NeoDesk is 3.6.0, from 29 November 2026. The release
 
 4.0 changes interfaces that scripts and apps rely on. Update as below, then
 check these points; the release notes of
-[4.0.0](https://github.com/neodeskapp/neodesk/releases/tag/v4.0.0) and of its
-candidates [4.0.0-rc.1](https://github.com/neodeskapp/neodesk/releases/tag/v4.0.0-rc.1),
-[4.0.0-rc.2](https://github.com/neodeskapp/neodesk/releases/tag/v4.0.0-rc.2)
-and [4.0.0-rc.3](https://github.com/neodeskapp/neodesk/releases/tag/v4.0.0-rc.3)
+[4.0.0](https://github.com/neo-stk/neodesk/releases/tag/v4.0.0) and of its
+candidates [4.0.0-rc.1](https://github.com/neo-stk/neodesk/releases/tag/v4.0.0-rc.1),
+[4.0.0-rc.2](https://github.com/neo-stk/neodesk/releases/tag/v4.0.0-rc.2)
+and [4.0.0-rc.3](https://github.com/neo-stk/neodesk/releases/tag/v4.0.0-rc.3)
 have the full list. NeoDesk Desktop 1.6.0, NeoDesk Companion 1.0.0 and
 NeoDesk Headless 1.6.0 go with 4.0.0.
 
@@ -289,7 +289,7 @@ See [VM image](/docs/getting-started/vm-image) for first-time import and VM oper
 
 What it does:
 
-- **Check for updates** looks up the newest release of the update channel in neodeskapp/neodesk, or in the repository that `UPDATE_GITHUB_OWNER` and `UPDATE_GITHUB_REPO` name. The side column shows the channel and the repository it asks.
+- **Check for updates** looks up the newest release of the update channel in neo-stk/neodesk, or in the repository that `UPDATE_GITHUB_OWNER` and `UPDATE_GITHUB_REPO` name. The side column shows the channel and the repository it asks.
 - **Install**, on a Linux or Windows install, downloads that release's binary for this machine into the data folder and checks its size, its SHA-256 and the release signature. It runs the binary to compare its version and commit with the release. With **Create backup before updating** ticked, it saves the running binary and a full backup of the data. Then it puts the new binary in place, keeps the old one as `neodesk-server.prev`, and the service starts the new one. If the new binary does not get ready within three starts, the fourth start puts the old one back and the page shows the failed update.
 - **One-click updates and Go back on the VM image and systemd Docker hosts.** On the VM image, the page updates NeoDesk and its appliance scripts and configuration from the signed update bundle (`neodesk-appliance-{{VERSION}}-linux-amd64.tar`), runs disk-space checks and automatic backups, supports uploading the same `.tar` bundle offline, and configures **Scheduled OS security updates** (`unattended-upgrades`: nightly start hour `0` to `23`, duration `1` to `8` hours, optional auto-restart and **Restart now**). On Docker Compose installs created with `install.sh` or `neodesk-docker.sh` on a systemd Linux host, it hands update and **Go back** requests through `${NEODESK_UPDATER_DIR:-./updater}:/app/data/host-updater` to the host systemd units `neodesk-docker-update.path` and `neodesk-docker-update.service`, with no `/var/run/docker.sock` inside the container.
 - **Update channel** picks **Stable** or **Development**. The choice is saved as `UPDATE_GITHUB_BRANCH` in the env file.

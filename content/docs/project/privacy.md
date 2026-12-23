@@ -5,7 +5,7 @@ order: 2
 icon: privacy_tip
 ---
 
-NeoDesk runs on a machine you control. The project runs no service that receives your devices, accounts or sessions, and the code sends no analytics, crash reports or usage data to anyone. This page lists what the server keeps and every host it contacts. It describes the code of NeoDesk {{VERSION}} from [neodeskapp/neodesk](https://github.com/neodeskapp/neodesk); other builds may differ.
+NeoDesk runs on a machine you control. The project runs no service that receives your devices, accounts or sessions, and the code sends no analytics, crash reports or usage data to anyone. This page lists what the server keeps and every host it contacts. It describes the code of NeoDesk {{VERSION}} from [neo-stk/neodesk](https://github.com/neo-stk/neodesk); other builds may differ.
 
 ## What stays on your server
 
@@ -45,17 +45,17 @@ With `PANEL_MDNS` set to on, the console also announces itself over mDNS (UDP po
 
 ### Updates
 
-When someone opens **Settings**, **Backup and updates**, **Updates**, and when they click **Check for updates**, the console asks GitHub's API (api.github.com) for the releases of neodeskapp/neodesk, or of the repository that `UPDATE_GITHUB_OWNER` and `UPDATE_GITHUB_REPO` name. It keeps the answers for two minutes. **Install** downloads the release from github.com and GitHub's file hosts.
+When someone opens **Settings**, **Backup and updates**, **Updates**, and when they click **Check for updates**, the console asks GitHub's API (api.github.com) for the releases of neo-stk/neodesk, or of the repository that `UPDATE_GITHUB_OWNER` and `UPDATE_GITHUB_REPO` name. It keeps the answers for two minutes. **Install** downloads the release from github.com and GitHub's file hosts.
 
 The requests carry the user agent `NeoDesk-Console/<version>` and no ID of your install. GitHub sees the server's IP address, as with any download. A token in `UPDATE_GITHUB_TOKEN` or `GITHUB_TOKEN` goes to api.github.com only. See [Updating](/docs/operations/updating#the-updates-page-in-the-console).
 
 ### Client downloads for invites
 
-An invite link from **Add a computer** or **Quick support** opens a page with the app to download, NeoDesk Companion. A system without a Companion package gets NeoDesk Desktop, and the page of an invite can switch to it. To fill it, the server looks up the newest release of neodeskapp/neodesk-client on GitHub at most every six hours. It downloads a package the first time someone asks for it, checks it against the release's signed checksums and keeps it in its data folder. `NEODESK_CLIENT_REPO` names another repository. With `NEODESK_CLIENT_RELEASE_DIR` the server takes the packages from that folder and doesn't ask GitHub.
+An invite link from **Add a computer** or **Quick support** opens a page with the app to download, NeoDesk Companion. A system without a Companion package gets NeoDesk Desktop, and the page of an invite can switch to it. To fill it, the server looks up the newest release of neo-stk/neodesk-client on GitHub at most every six hours. It downloads a package the first time someone asks for it, checks it against the release's signed checksums and keeps it in its data folder. `NEODESK_CLIENT_REPO` names another repository. With `NEODESK_CLIENT_RELEASE_DIR` the server takes the packages from that folder and doesn't ask GitHub.
 
 ### NeoDesk Companion releases {alias=support-agents}
 
-The server looks for a new signed release of the Companion on neodeskapp/neodesk-client on GitHub every six hours and imports it, or from the repository `NEODESK_COMPANION_RELEASE_REPO` names. An admin can turn this off with **Import new releases automatically** on the **Companion** tab of **Manage**, **Install**; **Import latest release** there imports right away, also then. Installed Companions download their updates from your server only, never from GitHub, and tell it which version they run.
+The server looks for a new signed release of the Companion on neo-stk/neodesk-client on GitHub every six hours and imports it, or from the repository `NEODESK_COMPANION_RELEASE_REPO` names. An admin can turn this off with **Import new releases automatically** on the **Companion** tab of **Manage**, **Install**; **Import latest release** there imports right away, also then. Installed Companions download their updates from your server only, never from GitHub, and tell it which version they run.
 
 ### Mail
 
@@ -100,7 +100,7 @@ The installers look up the server's public IP address too:
 
 ## Report a connection this page misses
 
-If you find NeoDesk contacting a host that this page doesn't list, report it the way [SECURITY.md](https://github.com/neodeskapp/.github/blob/main/SECURITY.md) describes, not in a public issue.
+If you find NeoDesk contacting a host that this page doesn't list, report it the way [SECURITY.md](https://github.com/neo-stk/.github/blob/main/SECURITY.md) describes, not in a public issue.
 
 ## This website
 

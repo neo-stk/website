@@ -1,7 +1,7 @@
 /* The header's behaviour in the browser, on every page: the home page has it inline,
    the other pages at the front of docs.js.
 
-   Star count: the GitHub button shows the stars of neodeskapp/neodesk as the build read
+   Star count: the GitHub button shows the stars of neo-stk/neodesk as the build read
    them. This asks /stars.json for the current count and puts it in. That address is the
    site's own: nginx answers it from the public Grafana dashboard "GitHub (public)" on
    grafana.neode.sk (panel 1) and caches it for 2 minutes, so visitors' browsers don't

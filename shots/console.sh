@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # The console the docs screenshots are taken from: a NeoDesk server built
-# from a checkout of neodeskapp/neodesk, in a Docker container with fresh
+# from a checkout of neo-stk/neodesk, in a Docker container with fresh
 # demo data. The console answers on http://127.0.0.1:25080, and Caddy
 # (shots/Caddyfile) serves it as https://desk.fernhill-it.de on
 # 127.0.0.1:25443, which shots.ts maps that name to (the "resolve" in

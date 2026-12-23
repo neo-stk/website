@@ -16,7 +16,7 @@ Betriebssystem-Sicherheitsupdates, Backups und SSH über die Web-Konsole.
 Jedes Server-Release veröffentlicht das VM-Image in vier Formaten aus derselben
 Festplatte sowie eine Liste der installierten Debian-Pakete. Lade auf der
 [Download-Seite](/de/download/) oder unter
-[Releases auf GitHub](https://github.com/neodeskapp/neodesk/releases) das
+[Releases auf GitHub](https://github.com/neo-stk/neodesk/releases) das
 Format herunter, das dein Hypervisor liest.
 
 | Datei | Für |

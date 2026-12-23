@@ -32,7 +32,7 @@ macOS und Linux: NeoDesk Companion für die Computer, die du betreust, der
 sich über einen Einladungslink mit deinem Server verbindet, und NeoDesk Desktop
 für alle, die sich mit ihnen verbinden.
 Ihre Releases liegen auf
-[github.com/neodeskapp/neodesk-client](https://github.com/neodeskapp/neodesk-client/releases):
+[github.com/neo-stk/neodesk-client](https://github.com/neo-stk/neodesk-client/releases):
 `.exe` und `.msi` für Windows, `.dmg` für macOS sowie `.deb`, `.rpm` und ein
 portables Archiv für Linux. Die [Download-Seite](/de/download/) empfiehlt die
 Datei für deinen Computer und nennt jede Datei mit ihrer Prüfsumme.
@@ -96,7 +96,7 @@ installiert und den Computer mit deinem Server verbindet, siehe
 [Computer hinzufügen](/docs/console/add-a-computer).
 
 Der Code liegt unter
-[github.com/neodeskapp/neodesk](https://github.com/neodeskapp/neodesk).
+[github.com/neo-stk/neodesk](https://github.com/neo-stk/neodesk).
 NeoDesk steht unter der [AGPL-3.0](/docs/project/license).
 
 ## Was du brauchst {#what-you-need}
@@ -166,4 +166,4 @@ davor: siehe [Reverse Proxy und TLS](/docs/operations/reverse-proxy-tls).
 
 ## Hilfe bekommen {#getting-help}
 
-Fragen stellst du auf dem [NeoDesk-Discord](https://discord.gg/nwERSawufr) oder in den [Diskussionen auf GitHub](https://github.com/neodeskapp/neodesk/discussions), dort bekommst du auch Hilfe. Ein Sicherheitsproblem meldest du so, wie es [SECURITY.md](https://github.com/neodeskapp/.github/blob/main/SECURITY.md) beschreibt, nicht öffentlich.
+Fragen stellst du auf dem [NeoDesk-Discord](https://discord.gg/nwERSawufr) oder in den [Diskussionen auf GitHub](https://github.com/neo-stk/neodesk/discussions), dort bekommst du auch Hilfe. Ein Sicherheitsproblem meldest du so, wie es [SECURITY.md](https://github.com/neo-stk/.github/blob/main/SECURITY.md) beschreibt, nicht öffentlich.
