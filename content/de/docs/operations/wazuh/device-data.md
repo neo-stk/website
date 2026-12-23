@@ -20,13 +20,15 @@ Für jeden verknüpften Agenten zeigt der Tab:
 - **Konfigurationsprüfungen**: die Punktzahl, also die niedrigste Punktzahl der Richtlinien des Agenten, den letzten Scan und für jede Richtlinie ihre Prüfungen mit Ergebnis, Begründung und Abhilfe. Die [Prüfung des NeoDesk-Clients](/docs/operations/wazuh/client-checks) erscheint hier als eine dieser Richtlinien.
 - **Inventar**: Seriennummer, Netzwerkkarten mit ihren MAC-Adressen, installierte Pakete und Windows-Hotfixes, ab Wazuh 4.13. Benutzer, Dienste und Browser-Erweiterungen brauchen Wazuh 4.14.
 
+In den Details eines Alarms öffnet **In Wazuh öffnen** genau diesen Alarm im Discover des Dashboards, wenn die Verbindung eine Dashboard-Adresse hat.
+
 Die Listen laden erst, wenn du sie öffnest, und werden nie regelmäßig abgefragt. NeoDesk liest nur die Daten des eigenen Managers des Agenten, auch wenn sich mehrere Manager einen Indexer teilen.
 
 ### Woher die Daten kommen {#where-the-data-comes-from}
 
 Der Block **Gerätedaten aus Wazuh** auf der Seite der Verbindung hat je einen Schalter für Schwachstellen, Konfigurationsprüfungen und Inventar. Sie sind eingeschaltet und lesen nur, solange die Agenten-Synchronisierung läuft. Schwachstellen und Inventar kommen alle 30 Minuten aus dem Indexer. Konfigurationsprüfungen kommen einmal am Tag je Agent über die API. Einen Agenten, für den Wazuh noch kein Scan-Ergebnis hat, fragt NeoDesk nach einer Stunde erneut, danach seltener bis einmal am Tag. **Jetzt lesen** in diesem Block liest die wartenden Agenten sofort, im Rahmen des Anfragebudgets der Verbindung.
 
-Die Widgets **Geräte mit den schwerwiegendsten Schwachstellen**, **Wazuh-Alarme nach Stufe** und **Wazuh-Abdeckung** bringen dieselben Daten aufs Dashboard.
+Die Widgets **Geräte mit den schwerwiegendsten Schwachstellen**, **Wazuh-Alarme nach Stufe** und **Wazuh-Abdeckung** bringen dieselben Daten aufs Dashboard. Konten mit **Sicherheitsdaten von Geräten sehen** können **Wazuh-Abdeckung** ebenfalls hinzufügen; das Widget zählt die Geräte, die sie sehen dürfen.
 
 ## Alarme importieren {#import-alerts}
 
@@ -63,7 +65,7 @@ Drei Schalter erweitern sie:
 - **Auch Alarme zu Ereignissen anderer NeoDesk-Server**: aus, bis du es einschaltest.
 - **Ticket öffnen**: Jeder Alarm, den die Regel sendet, öffnet ein Ticket an seinem Gerät, einmal je Alarm und Regel. Ein Alarm ohne Gerät öffnet keins.
 
-Ein passender Alarm geht wie jeder Alarm an die Empfänger der Regel: E-Mail und [Benachrichtigungskanäle](/docs/console/settings/notification-channels) innerhalb der Organisation des Alarms. Nach einem Alarm löst die Regel für dasselbe Gerät (oder denselben Agenten) und dieselbe Wazuh-Regel nichts aus, bis ihre Abklingzeit endet; ein Alarm einer anderen Wazuh-Regel löst weiterhin einen aus. Eine Zeile, die die Abklingzeit zurückgehalten hat, sagt das.
+Ein passender Alarm geht wie jeder Alarm an die Empfänger der Regel: E-Mail und [Benachrichtigungskanäle](/docs/console/settings/notification-channels) innerhalb der Organisation des Alarms. Nach einem Alarm löst die Regel für dasselbe Gerät (oder denselben Agenten) und dieselbe Wazuh-Regel nichts aus, bis ihre Abklingzeit endet; ein Alarm einer anderen Wazuh-Regel löst weiterhin einen aus. Eine Zeile, die die Abklingzeit zurückgehalten hat, sagt das. Bei einem Alarm, den das erneute Lesen verspätet gefunden hat, zählt die Abklingzeit ab dem Zeitpunkt des Alarms und hält so keinen auf, der gerade erst ankommt.
 
 **Höchstens Alarme pro Stunde** ist die Bremse der Regel, standardmäßig 60: Eine Regel, die innerhalb einer Stunde mehr auslöst, pausiert sich selbst und löst einen Alarm darüber aus. Sie bleibt pausiert, bis jemand sie fortsetzt.
 
