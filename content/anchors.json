@@ -1475,6 +1475,12 @@
 		"turned-off-by-the-reader",
 		"tickets-by-email"
 	],
+	"console/settings/neopbx": [
+		"set-up-the-link",
+		"call-someone",
+		"incoming-calls",
+		"show-callers-in-neopbx"
+	],
 	"console/settings/notification-channels": [
 		"add-a-channel",
 		"the-services",
