@@ -195,10 +195,10 @@ Commands are on an allowlist: `collect.hardware`, `collect.metrics`, `collect.se
 
 The envelope protects telemetry and commands also where the API runs on plain HTTP. Use HTTPS in production anyway.
 
-1. The client fetches `GET /api/telemetry/key`. It answers `version`, `key_id`, `public_key` (the server's X25519 key) and `signature`, made with the server's Ed25519 key over `1|<key-id>|<public-key>`. The client checks it against the key in its own settings, the same key it uses for the ID server.
+1. The client fetches `GET /api/telemetry/key`. It answers `version`, `key_id`, `public_key` (the server's X25519 key) and `signature`, made with the server's Ed25519 key over `1|<key-id>|<public-key>`. The client checks it against the key in its own settings, the same key it uses for the ID server, and keeps it for an hour. The server publishes a new key every 7 days and opens envelopes for the replaced one for 14 days more.
 2. The client encrypts the JSON with NaCl box between a fresh X25519 key of its own and the server's key, and sends `version` (1), `device_id`, `sequence`, `server_key_id`, `ephemeral_public_key`, `nonce` (24 bytes), `ciphertext`, `signature` and, to get a sealed answer, `response_public_key`. Binary values are base64.
 3. The signature is Ed25519 with the device's own key, the one it registered with the ID server, over `version|device_id|sequence|server_key_id|ephemeral_public_key|nonce|ciphertext`, with `|response_public_key` at the end when present.
-4. The server refuses a wrong signature, another device ID, another server key and a `sequence` that is not higher than the last one. It keeps the last sequence per device in `server_config` (`telemetry_seq_<id>`), so a restart doesn't reset it; a permanent delete of the device removes it.
+4. The server refuses a wrong signature, another device ID, a server key it no longer has and a `sequence` that is not higher than the last one. It keeps the last sequence per device in `server_config` (`telemetry_seq_<id>`), so a restart doesn't reset it; a permanent delete of the device removes it. When only the server key is gone, its unsealed answer says so with `telemetry_key_unknown`, and the client fetches the key again.
 
 The answer to a heartbeat in `neodesk_envelope` is sealed the same way to the client's response key and signed with the server's Ed25519 key. NeoDesk's apps take strategy options and connection mode commands only from inside such a sealed answer.
 
