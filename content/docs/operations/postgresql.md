@@ -9,7 +9,7 @@ By default NeoDesk keeps its devices, accounts, settings and the console's data 
 
 ## When to use it
 
-SQLite needs no setup, and every install type uses it unless you choose otherwise. The Linux installer suggests it for most installs and recommends PostgreSQL from about 100 devices. PostgreSQL also makes sense when you already run it and have backups and monitoring for it.
+SQLite needs no setup, and every install type uses it unless you choose otherwise. The Linux installer suggests it for most installs and recommends PostgreSQL from about 100 devices. PostgreSQL also makes sense when you already run it and have backups and monitoring for it, or when no save may be lost: on SQLite, a power cut can take the last seconds of saves with it, though it never damages the database.
 
 Either way, the server and the console share one database. The key pair, the API key and the console's uploaded files stay on disk, so they need a backup of their own. See [Backup and restore](/docs/operations/backup).
 
