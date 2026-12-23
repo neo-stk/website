@@ -88,6 +88,11 @@ Klicke auf **Aufgabe erstellen**:
   Ein Lauf, der länger dauert, wird abgebrochen und zählt als
   **Zeit überschritten**.
 
+Der Server behält die letzten 64 kB der Ausgabe. Ein Computer, der den Server
+nur über den Port des ID-Servers erreicht, weil die Adresse der API für ihn
+gesperrt ist, kann etwa 40 kB schicken. Ein längeres Ergebnis kommt als
+fehlgeschlagen an, mit seiner Größe.
+
 | Typ | Was auf dem Computer läuft | Skript oder Befehl |
 |---|---|---|
 | **Skript** | Das Skript, unter Windows in PowerShell, unter Linux und macOS in einer Shell | Das Skript |

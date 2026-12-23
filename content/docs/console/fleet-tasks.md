@@ -81,6 +81,10 @@ Click **Create task**:
 - **Retries**, 0 to 3, and **Time limit in seconds**, 30 to 3600. A run that
   takes longer is stopped and counts as timed out.
 
+The server keeps the last 64 kB of the output. A computer that reaches the
+server only through the ID server's port, because the API's address is blocked
+for it, can send about 40 kB. A longer result arrives as failed, with its size.
+
 | Type | What runs on the computer | Script or command |
 |---|---|---|
 | **Script** | The script, in PowerShell on Windows and a shell on Linux and macOS | The script |
