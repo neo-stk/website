@@ -23,7 +23,7 @@ Zwei Berechtigungen bestimmen, was ein Konto mit Feldern darf:
 
 | Berechtigung | Was sie erlaubt | Rollen, die sie von Anfang an haben |
 |---|---|---|
-| **Gerätefelder bearbeiten** | Werte setzen und leeren, für ein Gerät oder viele. Mit einer Rolle auf Serverebene oder **Servereinstellungen ändern** auch Felder anlegen, für den Server und für Organisationen. | Super-Admin, Administrator, Globaler Administrator, Remote-Operator |
+| **Gerätefelder bearbeiten** | Werte setzen und leeren, für ein Gerät oder viele. Mit einer Rolle auf Serverebene oder **Servereinstellungen ändern** auch Felder anlegen, für den Server und für Organisationen. Als Inhaber oder Admin einer Organisation die Felder dieser Organisation anlegen. | Super-Admin, Administrator, Globaler Administrator, Remote-Operator |
 | **Eingeschränkte Gerätefelder sehen** | Die als eingeschränkt markierten Felder und ihre Werte sehen | Super-Admin, Administrator, Globaler Administrator |
 
 Wer ein Gerät sehen darf, sieht seine Werte der Felder, die er sehen darf.
@@ -31,9 +31,10 @@ Felder, die des Servers und die von Organisationen, legen Konten mit
 **Gerätefelder bearbeiten** an, die dazu eine Rolle auf Serverebene haben
 (Super-Admin, Administrator, Serveradministrator und Globaler Administrator)
 oder **Servereinstellungen ändern**; mit den Standardberechtigungen fällt der
-Serveradministrator damit heraus. Inhaber und Admins einer Organisation ohne
-eine solche Rolle legen keine Felder an. Ein Remote-Operator setzt also Werte,
-legt aber keine Felder an. Die Berechtigungen einer Rolle änderst du auf der Seite
+Serveradministrator damit heraus. Inhaber und Admins einer Organisation
+brauchen nur **Gerätefelder bearbeiten**, um die Felder dieser Organisation
+anzulegen. Jeder andere Remote-Operator setzt Werte, legt aber keine Felder an.
+Die Berechtigungen einer Rolle änderst du auf der Seite
 [Berechtigungen](/docs/people/permissions).
 
 ## Serverfelder und Felder einer Organisation {#server-fields-and-organization-fields}
@@ -44,6 +45,10 @@ hinzufügen**, um Felder anzulegen, die nur die Geräte dieser Organisation
 haben. Nur die Mitglieder der Organisation und die Rollen auf Serverebene sehen
 sie. Ein Serverfeld und ein Feld einer Organisation können nicht denselben
 Schlüssel haben.
+
+Die Felder einer Organisation stehen auch auf ihrer eigenen Seite:
+**Verwalten**, **Personen**, **Organisationen**, die Organisation,
+**Gerätefelder**. Dort legen ihre Inhaber und Admins sie an.
 
 Ein Server kann 50 Serverfelder haben und jede Organisation 50 eigene Felder.
 Der Abschnitt sagt, wie viele es sind, zum Beispiel „7 von höchstens 50

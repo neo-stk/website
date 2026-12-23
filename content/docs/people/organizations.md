@@ -28,6 +28,9 @@ The page is under **Manage**, **People**, **Organizations** for roles with **Cre
 | Add and remove members, create and revoke invitations | Manage organization users |
 | Assign and remove devices | Manage organization devices |
 | Delete an organization | Delete organizations |
+| Define its device fields | Edit device fields, with a server-level role, **Change server settings**, or as an owner or admin of the organization |
+
+An owner or admin of an organization with **Edit device fields** but without **View users** sees only their own organization here, with its [device fields](/docs/console/device-fields) and details.
 
 ## Create an organization
 
@@ -37,7 +40,7 @@ The page is under **Manage**, **People**, **Organizations** for roles with **Cre
 4. Optionally enter a **Logo URL**, the web address of an image.
 5. Click **Create organization**.
 
-The list shows each organization's name and slug, its number of users and devices, and when it was made. Click a row to open the organization. Its page has the tabs **Users**, **Devices**, **Address book** and **Settings**, and a **Details** column with the slug, the date, the logo address and the ID.
+The list shows each organization's name and slug, its number of users and devices, and when it was made. Click a row to open the organization. Its page has the tabs **Users**, **Devices**, **Address book**, **Device fields** and **Settings**, and a **Details** column with the slug, the date, the logo address and the ID.
 
 ## Add people
 

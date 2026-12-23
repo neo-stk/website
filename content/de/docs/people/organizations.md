@@ -27,6 +27,9 @@ Die Seite liegt unter **Verwalten**, **Personen**, **Organisationen**, für Roll
 | Mitglieder hinzufügen und entfernen, Einladungen erstellen und widerrufen | Organisationsbenutzer verwalten |
 | Geräte zuordnen und entfernen | Organisationsgeräte verwalten |
 | Eine Organisation löschen | Organisationen löschen |
+| Ihre Gerätefelder anlegen | Gerätefelder bearbeiten, mit einer Rolle auf Serverebene, **Servereinstellungen ändern** oder als Inhaber oder Admin der Organisation |
+
+Inhaber und Admins einer Organisation mit **Gerätefelder bearbeiten**, aber ohne **Benutzer anzeigen**, sehen hier nur ihre eigene Organisation mit ihren [Gerätefeldern](/docs/console/device-fields) und Details.
 
 ## Organisation anlegen {#create-an-organization}
 
@@ -36,7 +39,7 @@ Die Seite liegt unter **Verwalten**, **Personen**, **Organisationen**, für Roll
 4. Trage bei Bedarf unter **Logo-URL** die Webadresse eines Bildes ein.
 5. Klicke auf **Organisation anlegen**.
 
-Die Liste zeigt für jede Organisation Namen und Kurznamen, die Zahl ihrer Benutzer und Geräte und wann sie angelegt wurde. Klicke auf eine Zeile, um die Organisation zu öffnen. Ihre Seite hat die Tabs **Benutzer**, **Geräte**, **Adressbuch** und **Einstellungen** und eine Spalte **Details** mit Kurzname, Datum, Logo-Adresse und ID.
+Die Liste zeigt für jede Organisation Namen und Kurznamen, die Zahl ihrer Benutzer und Geräte und wann sie angelegt wurde. Klicke auf eine Zeile, um die Organisation zu öffnen. Ihre Seite hat die Tabs **Benutzer**, **Geräte**, **Adressbuch**, **Gerätefelder** und **Einstellungen** und eine Spalte **Details** mit Kurzname, Datum, Logo-Adresse und ID.
 
 ## Personen hinzufügen {#add-people}
 
