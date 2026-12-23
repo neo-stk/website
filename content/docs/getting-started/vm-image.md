@@ -43,8 +43,9 @@ MCowBQYDK2VwAyEAiwissiXvSjeFFsG8SdKEZq11uAtRLWCrD7Ky1vfY2n4=
 -----END PUBLIC KEY-----
 EOF
 printf 'neodesk-release-files-v1\n' | cat - SHA256SUMS > SHA256SUMS.signed &&
+base64 -d SHA256SUMS.sig > SHA256SUMS.sig.bin &&
 openssl pkeyutl -verify -pubin -inkey neodesk-release.pem -rawin \
-  -in SHA256SUMS.signed -sigfile <(base64 -d SHA256SUMS.sig) &&
+  -in SHA256SUMS.signed -sigfile SHA256SUMS.sig.bin &&
 sha256sum -c --ignore-missing SHA256SUMS
 ```
 

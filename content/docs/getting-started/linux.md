@@ -87,8 +87,9 @@ MCowBQYDK2VwAyEAiwissiXvSjeFFsG8SdKEZq11uAtRLWCrD7Ky1vfY2n4=
 -----END PUBLIC KEY-----
 EOF
 printf 'neodesk-release-files-v1\n' | cat - SHA256SUMS > SHA256SUMS.signed &&
+base64 -d SHA256SUMS.sig > SHA256SUMS.sig.bin &&
 openssl pkeyutl -verify -pubin -inkey neodesk-release.pem -rawin \
-  -in SHA256SUMS.signed -sigfile <(base64 -d SHA256SUMS.sig) &&
+  -in SHA256SUMS.signed -sigfile SHA256SUMS.sig.bin &&
 sha256sum -c --ignore-missing SHA256SUMS
 ```
 
@@ -102,8 +103,9 @@ cat > neodesk-release.pem <<'EOF'
 MCowBQYDK2VwAyEAiwissiXvSjeFFsG8SdKEZq11uAtRLWCrD7Ky1vfY2n4=
 -----END PUBLIC KEY-----
 EOF
+base64 -d SHA256SUMS.sig > SHA256SUMS.sig.bin &&
 openssl pkeyutl -verify -pubin -inkey neodesk-release.pem -rawin \
-  -in SHA256SUMS -sigfile <(base64 -d SHA256SUMS.sig) &&
+  -in SHA256SUMS -sigfile SHA256SUMS.sig.bin &&
 sha256sum -c --ignore-missing SHA256SUMS
 ```
 
@@ -118,8 +120,9 @@ cat > companion-release.pem <<'EOF'
 MCowBQYDK2VwAyEAq/rt2VD4w5uQuSMp4C02Q+dHKfICxbEvsDPHYFPqV34=
 -----END PUBLIC KEY-----
 EOF
+base64 -d manifest.sig > manifest.sig.bin &&
 openssl pkeyutl -verify -pubin -inkey companion-release.pem -rawin \
-  -in manifest.json -sigfile <(base64 -d manifest.sig) &&
+  -in manifest.json -sigfile manifest.sig.bin &&
 jq -r '.assets[] | "\(.sha256)  \(.name)"' manifest.json | sha256sum -c --ignore-missing
 ```
 

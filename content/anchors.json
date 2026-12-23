@@ -1650,7 +1650,8 @@
 		"scheduled-workflows",
 		"what-one-push-to-main-starts",
 		"common-failures",
-		"run-the-checks-locally"
+		"run-the-checks-locally",
+		"jobs-of-ci"
 	],
 	"development/contributing": [
 		"propose-a-change",

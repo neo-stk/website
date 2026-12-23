@@ -96,7 +96,7 @@ Schlägt der arm64-Build fehl, wird das amd64-Image trotzdem veröffentlicht. Ei
 
 Bevor du den Tag pushst:
 
-- Der Commit, den du taggst, hat Go Server CI, Web UI CI, Installer CI, Secret Scan und Version Verify bestanden.
+- Der Commit, den du taggst, liegt auf `main` mit einem grünen nächtlichen Lauf von CI und einem grünen Installer CI, oder CI ist von Hand gelaufen und grün (`gh workflow run ci.yml`).
 - Das [lokale Gate](/docs/development/tests-and-checks#the-local-gate) besteht, oder wenigstens die Go-Tests, die Tests der Web-App und die Versionsprüfung.
 - Die Sicherheits-Suite besteht:
 

@@ -97,7 +97,7 @@ When the arm64 build fails, the amd64 image is still published. A manual run on 
 
 Before you push the tag:
 
-- The commit you tag passed Go Server CI, Web UI CI, Installer CI, Secret Scan and Version Verify.
+- The commit you tag is on `main` with a green nightly CI run and Installer CI, or passed CI by hand (`gh workflow run ci.yml`).
 - The [local gate](/docs/development/tests-and-checks#the-local-gate) passes, or at least the Go tests, the web app's tests and the version check.
 - The security suite passes:
 
