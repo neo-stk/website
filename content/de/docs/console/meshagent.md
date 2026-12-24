@@ -67,3 +67,15 @@ Ist der Agent offline, bleibt nur **Wake**. Dann geht ein Wake-on-LAN-Paket als 
 Im Viewer schaltet **Sitzung aufzeichnen** unter **Einstellungen** in einer MeshAgent-Sitzung die Aufzeichnung auf dem Server ein oder aus, und die Sitzung verbindet sich neu. Die Aufnahmen stehen unter **Aufgezeichnete Sitzungen** in **MeshCentral-Kompatibilität**, mit **Herunterladen** für Konten, die sich mit Geräten verbinden dürfen. Der Server legt sie als `.mcrec`-Dateien in einem Ordner `mesh-recordings` neben seiner Datenbankdatei ab.
 
 Welche Rolle das Terminal, die Dateien und die Energiebefehle bekommt, steht in [Was jede Rolle darf](/docs/people/users-and-roles#what-each-role-can-do).
+
+### Was heute funktioniert
+
+Diese Werkzeuge brauchen NeoDesk-Server 4.3.2 oder neuer. Davor hat sich ein MeshAgent zwar verbunden und war online, ließ sich aber nicht steuern: Befehl ausführen, Terminal, Dateibrowser, Energiebefehle und Portweiterleitungen taten nichts.
+
+Getestet haben wir, unter Linux mit dem unveränderten MeshAgent, den MeshCentral ausliefert (Agent 1.2.6):
+
+- Befehl ausführen, Terminal und Dateibrowser funktionieren.
+- Energiebefehle erreichen den Agent.
+- TCP- und UDP-Portweiterleitung übertragen in beide Richtungen.
+
+Remote-Desktop (**Web-Fernzugriff** und der Gastlink zum Bildschirm) ist noch nicht bestätigt. Windows-Agents sind damit nicht getestet.

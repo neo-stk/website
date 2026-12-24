@@ -1331,7 +1331,8 @@
 		"install-the-agent-on-a-device",
 		"mesh-groups",
 		"certificates",
-		"using-a-meshagent-device"
+		"using-a-meshagent-device",
+		"what-works-today"
 	],
 	"console/network-monitoring": [
 		"add-a-target",
