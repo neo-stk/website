@@ -45,7 +45,16 @@ and clicks **Yes**. In an elevated prompt this does the same:
 ```
 
 - The permission belongs to the server's key. A new address of the same
-  server keeps it, another server needs it again.
+  server keeps it, another server needs it again. Once a server is allowed,
+  changing its key or API address needs **Unlock** on the Server page.
+- The window says so when the server didn't prove that the key is its own. It
+  can prove it only over https with a certificate the computer trusts. On a
+  network without https, compare the key with the one your console gives you.
+- Until it is allowed, the server changes none of the settings that a person
+  has to unlock on that computer.
+- On Linux and macOS a server needs the same permission for its
+  [USB and drive rules](/docs/console/usb-and-drive-access). There, the Server
+  page shows the command to run instead of a button.
 - NeoDesk Headless has the same command and no window. Until it is allowed,
   the server gets no terminal and no files there either.
 - A server set with a rollout token (`--enroll`) or by an installer with its
