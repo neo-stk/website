@@ -225,6 +225,27 @@ under **Manage**, **Reports and log**, **Audit log** as "Join refused: no proof 
 key", with the device and the address. A computer that keeps trying gets one
 entry a minute, which counts the refusals since the last one.
 
+## A computer that comes from another server {alias=from-another-server}
+
+A computer can move from one NeoDesk server to another with a new invite. The app asks first whether to leave the old server. What the old server set up on the computer then goes different ways.
+
+**Ends with the move**
+
+- The device password the old server's console set. It is removed once the new server has approved the computer and answered it. When the new server has a password for the computer, the app takes that one first, so there is no gap. Without one, nobody gets in with a permanent password until you set one, in the console or at the computer under **Settings**, **Security**. The question before the move and the app's home page say so. A password somebody set at the computer stays.
+- The settings the old server managed, such as updates, the oldest key exchange, and the connection mode of a build that a server controls. The new server's own apply.
+
+**Can be taken over**
+
+- The Wazuh agent. It keeps reporting to its old manager until you decide. The device's **Security** tab says that a former server manages it and offers **Take over agent** and **Remove agent**. A rollout that covers the device takes it over by itself. NeoDesk installs nothing over an agent somebody installed without NeoDesk, also when the old server managed it. **Remove agent** then only takes NeoDesk's own settings out of the agent, which keeps running.
+
+**Stays as it is**
+
+- Printers, network drives, DNS, VPN and proxy settings from a fleet task. Remove what you don't want with a task of the new server, or by hand.
+- Unattended access that the old server switched off. A NeoDesk server decides about it anew. On a computer without one, an administrator runs `neodesk --clear-unattended-access`.
+- Other settings from the old server's policies, such as the clipboard switched off. They are ordinary settings now, which anyone who may change the settings can change.
+
+A computer that goes back to its first server is treated the same way. Its old password doesn't come back by itself, the console sets it again.
+
 ## A reinstalled or reset computer
 
 After NeoDesk is installed again or the computer is reset, the computer can come
