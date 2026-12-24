@@ -60,19 +60,22 @@ installation.
 
 ## Deploy it
 
-Open **Manage**, **Install**, tab **Silent install**. The tab needs
-the permission **Manage joining**.
+Open **Manage**, **Add devices**, tab **Quick setup**, and go to **Silent
+Windows rollout**. It needs the permission **Manage joining**.
 
-![The Silent install tab with a rollout token filled in, the MSI properties on the right and the silent install command at the bottom](shot:silent-install)
+**Generate rollout command & installer** makes a token for many computers and
+shows the command. To choose the token's limits yourself, open **MSI
+properties**.
+
+![Silent Windows rollout with a rollout token filled in, the PowerShell command, and the MSI properties with the install command below it](shot:silent-install)
 
 ### The token
 
 The token admits the computers to your server in every
 [join mode](/docs/console/enrollment#enrollment-modes), without a stop under
-**Waiting to join**. The tab shows the command and the download once a token is
-filled in.
+**Waiting to join**. The command and the download show once a token is filled in.
 
-Click **Create rollout token** for a token that many computers join with:
+Under **MSI properties**, click **Create rollout token** for a token that many computers join with:
 
 ![The Create token dialog with For many computers chosen, a name, Computers allowed and Expires after](shot:silent-install-rollout-token)
 
@@ -84,7 +87,7 @@ Click **Create rollout token** for a token that many computers join with:
 | Folder | The folder every computer that joins with the token goes into. |
 | Policies | The organization whose policies these computers get. |
 
-Click **Create token**, and the tab fills the token in. It is shown only this
+Click **Create token**, and the token is filled in. It is shown only this
 once. Each computer gets its own access when it joins, so the rollout token
 is never the computer's credential. On **Device tokens** the token's row shows
 how many computers joined and how many places are left, for example
@@ -94,7 +97,7 @@ computers that joined alone; you can also raise the limit there.
 A token from **Device tokens** made **For one computer** works too, for just
 that one computer.
 
-**Folder** on the Silent install tab is used only when the token has no folder
+**Folder** beside the button is used only when the token has no folder
 of its own.
 
 ### The download

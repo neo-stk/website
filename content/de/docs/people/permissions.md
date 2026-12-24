@@ -17,7 +17,7 @@ Wähle unter **Rolle, die du änderst** eine Rolle aus. Daneben siehst du, was d
 ### Berechtigung ändern {#change-a-permission}
 
 1. Wähle die Rolle aus.
-2. Setze oder entferne die Haken bei den Berechtigungen. Die Leiste unten auf der Seite listet deine Änderungen.
+2. Schalte die Berechtigungen ein oder aus. Die Leiste unten auf der Seite listet deine Änderungen.
 3. Klicke auf **Änderungen speichern**. Eine geänderte Zeile zeigt **Geändert (Standard: erlaubt)** oder **Geändert (Standard: nicht erlaubt)** und hat eine Schaltfläche **Zurücksetzen**, die den Standard wiederherstellt.
 
 Um jede Berechtigung der Rolle auf ihren Standard zurückzusetzen, klicke unter **Zurücksetzen** auf **Alle Änderungen zurücksetzen…** und bestätige. Die Tabelle der Standardwerte steht unter [Benutzer und Rollen](/docs/people/users-and-roles#what-each-role-can-do).
@@ -41,7 +41,7 @@ Neben den acht eingebauten Rollen kannst du eigene anlegen, etwa eine Rolle Help
 1. Klicke auf **Rollen** unter der Liste der Rollen auf **Neue Rolle…**.
 2. Gib einen **Namen** und bei Bedarf eine **Beschreibung** ein. Die Beschreibung steht hier und auf der Seite Personen neben der Rolle.
 3. Wähle unter **Ausgangspunkt** entweder **Keine Berechtigungen** oder **Kopie einer Rolle** und unter **Zu kopierende Rolle** die Rolle. Die neue Rolle bekommt die Berechtigungen, die diese Rolle jetzt hat. Spätere Änderungen an einer der beiden lassen die andere, wie sie ist.
-4. Klicke auf **Rolle erstellen**. Die Seite wählt die neue Rolle aus, und du setzt ihre Haken wie bei jeder Rolle.
+4. Klicke auf **Rolle erstellen**. Die Seite wählt die neue Rolle aus, und du schaltest ihre Berechtigungen ein wie bei jeder Rolle.
 
 ![Das Fenster Neue Rolle: der Name Helpdesk, eine Beschreibung und eine Kopie von Remote-Operator als Ausgangspunkt](shot:permissions-new-role)
 
@@ -54,7 +54,7 @@ Wähle die eigene Rolle unter **Rolle, die du änderst** aus. Daneben siehst du 
 ![Die Seite Rollen mit der ausgewählten eigenen Rolle Helpdesk](shot:permissions-custom-role)
 
 - **Umbenennen…** ändert den Namen und die Beschreibung. Der Name in Rollenzuordnungen und der API bleibt, damit Rollenzuordnungen, API-Schlüssel und Skripte weiter funktionieren.
-- Haken setzt und entfernst du wie bei den eingebauten Rollen. Eine eigene Rolle hat aber keinen Standard, daher gibt es kein **Zurücksetzen**. Beim Speichern werden alle Konten mit dieser Rolle abgemeldet, so wie wenn ein Konto eine neue Rolle bekommt. Bei der nächsten Anmeldung haben sie die neuen Berechtigungen.
+- Berechtigungen schaltest du wie bei den eingebauten Rollen ein und aus. Eine eigene Rolle hat aber keinen Standard, daher gibt es kein **Zurücksetzen**. Beim Speichern werden alle Konten mit dieser Rolle abgemeldet, so wie wenn ein Konto eine neue Rolle bekommt. Bei der nächsten Anmeldung haben sie die neuen Berechtigungen.
 - **Kopieren…** legt eine neue Rolle mit denselben Berechtigungen an. Das geht auch bei den eingebauten Rollen, als Ausgangspunkt für eine eigene.
 - **Rolle löschen…** am Ende der Seite löscht die Rolle. Eine Rolle, die noch Konten, API-Schlüssel oder die Einstellungen für LDAP, Single Sign-on, SAML und SCIM oder Passkeys verwenden, lässt sich nicht löschen. Die Konsole nennt, was sie noch verwendet, etwa „2 Konten, 1 API-Schlüssel und den LDAP-Einstellungen“. Gib diesen Konten zuerst eine andere Rolle und ändere die Einstellungen.
 

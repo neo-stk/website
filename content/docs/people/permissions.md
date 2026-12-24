@@ -18,7 +18,7 @@ Pick a role under **Role to change**. Next to it you see what the role can do an
 ### Change a permission
 
 1. Pick the role.
-2. Tick or clear the permissions. The bar at the bottom of the page lists your changes.
+2. Turn the permissions on or off. The bar at the bottom of the page lists your changes.
 3. Click **Save changes**. A changed row says **Changed (default: allowed)** or **Changed (default: not allowed)** and has a **Reset** button that puts it back.
 
 To put every permission of the role back to its default, click **Reset all changes…** under **Reset** and confirm. The table of defaults is on [Users and roles](/docs/people/users-and-roles#what-each-role-can-do).
@@ -42,7 +42,7 @@ Next to the eight built-in roles you can make your own, for example a Helpdesk r
 1. On **Roles**, click **New role…** under the list of roles.
 2. Enter a **Name** and, if you like, a **Description**. The description shows next to the role here and on the People page.
 3. Under **Start from**, choose **No permissions**, or **A copy of a role** and pick the role in **Role to copy**. The new role gets the permissions that role has now. Later changes to one of them leave the other as it is.
-4. Click **Create role**. The page selects the new role, and you tick its permissions as for any role.
+4. Click **Create role**. The page selects the new role, and you turn its permissions on as for any role.
 
 ![The New role dialog: the name Helpdesk, a description, and a copy of Remote operator as the start](shot:permissions-new-role)
 
@@ -55,7 +55,7 @@ Pick the custom role under **Role to change**. Next to it you see its descriptio
 ![The Roles page with the custom role Helpdesk selected](shot:permissions-custom-role)
 
 - **Rename…** changes the name and the description. The name in role maps and the API stays, so role maps, API keys and scripts keep working.
-- Ticking and clearing permissions works as for the built-in roles, but a custom role has no defaults, so there is no **Reset**. Saving signs out every account with the role, as giving an account a new role does. They sign in again with the new permissions.
+- Turning permissions on and off works as for the built-in roles, but a custom role has no defaults, so there is no **Reset**. Saving signs out every account with the role, as giving an account a new role does. They sign in again with the new permissions.
 - **Copy…** makes a new role with the same permissions. It works for the built-in roles too, as a starting point for your own.
 - **Delete role…** at the end of the page deletes the role. A role that accounts, API keys or the LDAP, single sign-on, SAML and SCIM or passkey settings still use can't be deleted; the console says what still uses it, such as "2 accounts, 1 API key, and the LDAP settings". Give those accounts another role and change the settings first.
 

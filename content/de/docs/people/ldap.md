@@ -23,15 +23,15 @@ Die Einstellungen liegen in der Datenbank des Servers. Es gibt keine Umgebungsva
 | Einstellung | Bedeutung |
 | --- | --- |
 | **Host** | Hostname oder Adresse des Verzeichnisservers, etwa `dc01.example.com`. |
-| **Port** | `389` für einfaches LDAP und StartTLS, `636` für LDAPS. Ein Haken bei **LDAPS (TLS)** stellt 389 auf 636 um. |
+| **Port** | `389` für einfaches LDAP und StartTLS, `636` für LDAPS. **LDAPS (TLS)** einzuschalten stellt 389 auf 636 um. |
 | **LDAPS (TLS)** | Von Anfang an mit TLS verbinden. |
-| **StartTLS** | Über den unverschlüsselten Port verbinden und dann auf TLS umschalten. Ohne Wirkung, wenn LDAPS angehakt ist. |
+| **StartTLS** | Über den unverschlüsselten Port verbinden und dann auf TLS umschalten. Ohne Wirkung, wenn LDAPS an ist. |
 | **TLS-Prüfung überspringen** | Unter **Erweiterte Optionen**. Das Zertifikat des Servers nicht prüfen. Nur für Tests. |
 | **Verbindungs-Timeout (s)** | Unter **Erweiterte Optionen**. Wie viele Sekunden auf die Verbindung zum Verzeichnis und auf jede seiner Antworten gewartet wird. Standard 10. Eine ganze Anmeldung wartet höchstens 30 Sekunden; siehe [Wie lange eine Anmeldung wartet](#how-long-a-sign-in-waits). |
 | **Direkter Bind** | Bei der Anmeldung den DN des Benutzers aus einer Vorlage bilden, statt ihn mit einem Dienstkonto zu suchen. |
 | **Bind-DN (Dienstkonto)** | Ein Konto mit Lesezugriff, mit dem sich der Server anmeldet, um Benutzer zu suchen. |
 | **Bind-Passwort** | Sein Passwort. Ein gespeichertes Passwort erscheint als Punkte; lass sie stehen, um es zu behalten. |
-| **Basis-DN** | Wo die Suche nach Benutzern beginnt, etwa `dc=example,dc=com`. Nötig, außer Direkter Bind ist angehakt. |
+| **Basis-DN** | Wo die Suche nach Benutzern beginnt, etwa `dc=example,dc=com`. Nötig, außer Direkter Bind ist an. |
 | **Benutzerfilter** | Die Suche nach dem Benutzer, mit `{{username}}` für den Namen, der bei der Anmeldung eingegeben wurde. Standard `(sAMAccountName={{username}})`. |
 | **DN-Vorlage für direkten Bind** | Bei Direktem Bind: der DN des Benutzers mit `{{username}}`, etwa `uid={{username}},ou=users,dc=example,dc=com`. |
 | **Benutzernamen-Attribut** | Unter **Benutzerattribute**. Sein Wert wird in Kleinbuchstaben zum Kontonamen. Standard `sAMAccountName`. |
@@ -93,7 +93,7 @@ Eine Domäne `example.com` mit einem Dienstkonto mit Lesezugriff und zwei Gruppe
 | Einstellung | Wert |
 | --- | --- |
 | **Host** | `dc01.example.com` |
-| **Port** und **LDAPS (TLS)** | `636`, angehakt |
+| **Port** und **LDAPS (TLS)** | `636`, an |
 | **Bind-DN (Dienstkonto)** | `CN=svc-neodesk,OU=Service Accounts,DC=example,DC=com` |
 | **Basis-DN** | `DC=example,DC=com` |
 | **Benutzerfilter** | `(sAMAccountName={{username}})` |

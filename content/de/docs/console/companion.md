@@ -65,19 +65,24 @@ Headless als root.
 
 ## Verteilen {#deploy-it}
 
-Öffne **Verwalten**, **Installieren**, Tab **Stille Installation**.
-Der Tab braucht die Berechtigung **Beitritt verwalten**.
+Öffne **Verwalten**, **Geräte hinzufügen**, Tab **Schnelleinrichtung**, und
+gehe zu **Unbeaufsichtigte Windows-Verteilung**. Dafür brauchst du die
+Berechtigung **Beitritt verwalten**.
 
-![Der Tab Silent install mit eingetragenem Rollout-Token, den MSI-Eigenschaften rechts und dem Befehl für die stille Installation unten](shot:silent-install)
+**Verteilungsbefehl und Installer erstellen** macht einen Token für viele
+Computer und zeigt den Befehl. Willst du die Grenzen des Tokens selbst
+festlegen, öffne **MSI-Eigenschaften**.
+
+![Der Abschnitt Silent Windows rollout mit eingetragenem Rollout-Token, dem PowerShell-Befehl und darunter den MSI-Eigenschaften mit dem Installationsbefehl](shot:silent-install)
 
 ### Der Token {#the-token}
 
 Der Token lässt die Computer in jedem
 [Beitrittsmodus](/docs/console/enrollment#enrollment-modes) auf deinen
-Server, ohne Zwischenstopp unter **Warten auf Beitritt**. Den Befehl und den
-Download zeigt der Tab, sobald ein Token eingetragen ist.
+Server, ohne Zwischenstopp unter **Warten auf Beitritt**. Befehl und Download
+erscheinen, sobald ein Token eingetragen ist.
 
-Klicke auf **Rollout-Token erstellen** für einen Token, mit dem viele Computer
+Klicke unter **MSI-Eigenschaften** auf **Rollout-Token erstellen** für einen Token, mit dem viele Computer
 beitreten:
 
 ![Der Dialog Create token mit gewähltem For many computers, einem Namen, Computers allowed und Expires after](shot:silent-install-rollout-token)
@@ -101,7 +106,7 @@ in Ruhe; dort kannst du auch die Grenze erhöhen.
 Ein Token aus **Gerätetokens**, der **Für einen Computer** erstellt wurde,
 geht auch, für genau diesen einen Computer.
 
-**Ordner** auf dem Tab Stille Installation gilt nur, wenn der Token keinen eigenen
+**Ordner** neben der Schaltfläche gilt nur, wenn der Token keinen eigenen
 Ordner hat.
 
 ### Der Download {#the-download}

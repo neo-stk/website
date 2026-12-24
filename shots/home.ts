@@ -8,8 +8,8 @@
 // - devices: the device list beside the menu, 1200 by 680 CSS pixels at a
 //   device scale of 2.5
 // - detail: a device's side panel, at 2
-// - overview: the top of Home's client setup in the one-column layout with
-//   the page margin, 640 by 496 CSS pixels beside the menu, at 2
+// - overview: the values in Home's Manual & RustDesk setup, in the one-column
+//   layout with the page margin, 640 by 496 CSS pixels beside the menu, at 2
 //
 // The devices and overview windows are as wide as the menu plus the page's
 // width in the picture, so each picture keeps the size the home page lays it
@@ -116,11 +116,12 @@ const PICS: Record<string, Pic> = {
 		path: '/',
 		api: [['POST', '/api/setup-guide/hide']],
 		steps: async (page) => {
-			await page.locator('section.client-setup').waitFor();
+			await page.locator('section.client-setup summary').click();
+			await page.locator('section.client-setup .manual-setup').waitFor();
 			await page.waitForTimeout(3000);
 		},
 		clip: async (page) => {
-			const b = await page.locator('section.client-setup').boundingBox();
+			const b = await page.locator('section.client-setup .host-form').boundingBox();
 			return { x: await menuEdge(page), y: b.y - 16, width: 640, height: 496 };
 		},
 		beside: 640

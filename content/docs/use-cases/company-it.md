@@ -49,9 +49,9 @@ with **Panel access**. See [Users and roles](/docs/people/users-and-roles) and
 
 ## Require a second factor
 
-For accounts that sign in with a password, tick **Require two-factor sign-in**
-under **Settings**, **Sign-in**, **For everyone**. From then on, everyone sets
-up an authenticator app at their next console sign-in, and the RustDesk client
+For accounts that sign in with a password, turn on **Require two-factor sign-in**
+under **Settings**, **Sign-in**, **Signing in to the console**. From then on,
+everyone sets up an authenticator app at their next console sign-in, and the RustDesk client
 asks for the code too. Directory accounts can turn it on for themselves;
 single sign-on accounts use the second factor of your identity provider. See
 [Two-factor sign-in](/docs/people/two-factor).

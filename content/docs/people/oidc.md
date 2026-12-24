@@ -46,7 +46,7 @@ Open the console at that same address when you sign in. The browser carries a co
 | **Redirect URL (callback)** | The redirect address registered at the provider. It must use http or https and end in `/api/auth/oidc/callback` or `/api/oidc/callback`. |
 | **Console address** | The address people open the console at. The server sends the browser there to finish the sign-in. If it is empty, `PANEL_PUBLIC_URL` or `PUBLIC_URL` from the environment is used. |
 | **Scopes** | Default `openid profile email`. |
-| **Use PKCE (recommended)** | Adds PKCE to the sign-in. Ticked for a single sign-on that was never saved; a saved one keeps the value it was saved with. |
+| **Use PKCE (recommended)** | Adds PKCE to the sign-in. On for a single sign-on that was never saved; a saved one keeps the value it was saved with. |
 | **Auto-discovery** | Under **Advanced options**. On by default. Turned off, it shows **Authorization endpoint**, **Token endpoint** and **Userinfo endpoint** to fill in by hand. |
 | **Auto-create users** | On by default: the first sign-in makes an account. Off: only people who already have a single sign-on account here can sign in. |
 | **Prefer single sign-on** | The sign-in page goes straight to the provider (see below). Off by default. |
@@ -120,7 +120,7 @@ A refused sign-in shows "Sign-in failed" in the browser with the reason, such as
 | **Client ID** | `neodesk` |
 | **Redirect URL (callback)** | `https://desk.example.com/api/auth/oidc/callback` |
 | **Console address** | `https://desk.example.com` |
-| **Use PKCE (recommended)** | Ticked |
+| **Use PKCE (recommended)** | On |
 | **Default role** | **Viewer** |
 
 **Groups to roles**, for a provider that sends these names in `groups`:

@@ -27,7 +27,7 @@ channels**, in the section **NeoPBX**. It needs **Change server settings**.
    | `queue.view` | Shows the calls of a queue |
 
 2. In NeoDesk, click **Change** in the section **NeoPBX**. Enter the
-   **Address** of the NeoPBX console and the token, and tick **The link is
+   **Address** of the NeoPBX console and the token, and turn on **The link is
    on**.
 3. Under **Extensions**, choose an account in **Add an account** and enter its
    extension. Repeat this for everyone who uses the link.
