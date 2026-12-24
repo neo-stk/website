@@ -45,6 +45,14 @@ Der Tab lädt die neuesten 2.000 Einträge und zeigt 50 pro Seite. Suche und Fil
 
 Die Konsole ersetzt Passwörter, Secrets, Tokens und Schlüssel in den Details durch drei Sternchen, bevor sie die Einträge speichert. Jeder Eintrag wird beim Schreiben in eine [Hash-Kette](#hash-chain) versiegelt, und Einträge, die älter als die [Aufbewahrung](#retention) sind, werden gelöscht, nach 90 Tagen, wenn du nichts änderst.
 
+#### Was ein Konto sieht, das nur einen Teil der Geräte sieht
+
+Ein Konto, das [nur einen Teil der Geräte sieht](/docs/people/users-and-roles#which-devices-a-user-sees), bekommt die Einträge zu seinen Geräten, seine eigenen Aktionen und die Einträge zu seinem Konto. Das gilt für das Audit-Protokoll, die Server-Ereignisse, den Export, die Berichte, die API und die Kommandozeile. Auch die Zahlen zählen nur diese Einträge.
+
+- Wer sich mit einem seiner Geräte verbunden hat, steht vollständig da. Eine Sitzung von einem seiner Geräte zu einem anderen steht nur da, wenn das Konto sie selbst gestartet hat.
+- Ein Eintrag zu mehreren Geräten auf einmal fehlt, ebenso die Einträge eines gelöschten Geräts, außer das Konto hat sie selbst ausgelöst.
+- Einträge aus der Zeit vor dem Update auf diese Version nennen ihr Gerät nur im Text. Sie sehen nur Konten, die alle Geräte sehen.
+
 ### Server-Ereignisse {#server-events}
 
 Ereignisse, die der Server selbst aufzeichnet, 25 pro Seite. **Anzeigen** grenzt sie auf eine Art ein: **Fehlgeschlagene Anmeldungen**, **Anmeldungen**, **Gerät gesperrt**, **Gerät entsperrt**, **Adresse blockiert**, **Gerät freigegeben**, **Konfiguration geändert** oder **API-Schlüssel erstellt**. Die Spalten sind **Wann**, **Aktion**, **Auslöser**, **Ziel** und **Details**.

@@ -46,6 +46,14 @@ The tab loads the newest 2,000 entries and shows 50 per page. The search and the
 
 The console replaces passwords, secrets, tokens and keys in the details with three stars before it stores them. Each entry is sealed into a [hash chain](#hash-chain) as it is written, and entries older than the [retention](#retention) are deleted, after 90 days unless you change it.
 
+#### What an account limited to some devices sees
+
+An account that [sees only some devices](/docs/people/users-and-roles#which-devices-a-user-sees) gets the entries about its devices, its own actions and the entries about its account. This holds for the audit log, the server events, the export, the reports, the API and the command line. The counts are of those entries too.
+
+- Who connected to one of its devices is shown in full. A session from one of its devices to another one is shown only when the account made it.
+- An entry about several devices at once is hidden, and so are the entries of a deleted device, unless the account wrote them.
+- Entries from before the update to this version name their device in the text only. They show only to accounts that see all devices.
+
 ### Server events
 
 Events the server records itself, 25 per page. **Show** narrows them to one kind: **Failed sign-ins**, **Sign-ins**, **Device banned**, **Device unbanned**, **Address blocked**, **Device approved**, **Configuration changed** or **API key created**. The columns are **When**, **Action**, **Actor**, **Target** and **Details**.
