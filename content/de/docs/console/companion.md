@@ -294,7 +294,9 @@ wenn niemand angemeldet ist.
 
 Ein Mac ist verwaltet, sobald ein Administrator des Macs das deinem Server
 erlaubt hat. Ab dann nimmt er [Aufgaben](#fleet-tasks) mit
-Administratorrechten an. Seine Sitzungen kommen über dein Relay, und jemand am Mac klickt weiterhin für
+Administratorrechten und einen [Wazuh-Agenten](/docs/operations/wazuh/agents)
+an und lässt sich [isolieren und sperren](/docs/operations/wazuh/response).
+Seine Sitzungen kommen über dein Relay, und jemand am Mac klickt weiterhin für
 jede auf **Erlauben**.
 
 - In der App: Installiere den Dienst, wenn der Companion deinem Server

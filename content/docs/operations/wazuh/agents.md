@@ -45,8 +45,8 @@ Nobody can edit or delete a kept field while the connection keeps it. Device gro
 
 A device gets an agent from NeoDesk when:
 
-- it runs Linux or Windows; macOS isn't supported yet,
-- its installed NeoDesk app runs with full rights (the Windows service as SYSTEM, root on Linux) and is recent enough to say it takes the agent job, and
+- it runs Linux or Windows, or is a [managed Mac](/docs/console/companion#manage-a-mac),
+- its installed NeoDesk app runs with full rights (the Windows service as SYSTEM, root on Linux, the Companion's background service on a Mac) and is recent enough to say it takes the agent job, and
 - the connection's agent sync is on.
 
 Open the device's **Security** tab and choose **Install agent**. You need **See security data of devices** and **Manage organization devices**. On an organization's connection to a Wazuh several organizations share, the agent joins the organization's group after its first connection, and the tab says it waits until then ([Connections of an organization](/docs/operations/wazuh#connections-of-an-organization)). NeoDesk registers the agent in Wazuh through the connection, then sends the device a task. The device downloads Wazuh's package from packages.wazuh.com, checks it against the SHA-512 the server read from Wazuh, installs it, writes the agent's key, which reaches only that device in its sealed heartbeat answer, and reports back once the agent runs. The device takes the task within a day. The tab then shows the agent's state, why an install failed or why the device waits.
@@ -106,5 +106,5 @@ Deleting a device in NeoDesk ends its links, its suggestions and the agent's dat
 ## Limits
 
 - NeoDesk doesn't offer Wazuh 4.10.5's agent for Linux devices with rpm packages: the package on Wazuh's site doesn't match the checksum Wazuh publishes for it. Pin another version for those devices.
-- macOS devices get no agent from NeoDesk yet. Install the agent there yourself and link it, or let a suggestion link it.
+- A Mac that isn't managed, and NeoDesk Desktop on a Mac, get no agent from NeoDesk. Install the agent there yourself and link it, or let a suggestion link it.
 - An agent that a device installs but Wazuh never shows connected stays **Installed, waiting for Wazuh to see it connected** for up to an hour, then counts as missing again.
