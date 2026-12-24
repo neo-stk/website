@@ -56,7 +56,10 @@ Eingabeaufforderung mit Administratorrechten geht dasselbe so:
   Computer vertraut. Vergleiche in einem Netz ohne https den Schlüssel mit dem,
   den dir deine Konsole nennt.
 - Bis er erlaubt ist, ändert der Server keine der Einstellungen, die man an dem
-  Computer erst entsperren muss.
+  Computer erst entsperren muss. NeoDesk Desktop fragt dann auch immer nach,
+  bevor sich Mitarbeiter verbinden, egal was die Richtlinie der Organisation
+  zu [Mitarbeitern ohne Nachfrage](/docs/console/unattended-access#session-approval-from-the-policy)
+  sagt.
 - Unter Linux und macOS braucht ein Server dieselbe Erlaubnis für seine
   [USB- und Laufwerksregeln](/docs/console/usb-and-drive-access). Dort zeigt die
   Serverseite statt eines Knopfs den Befehl dafür.

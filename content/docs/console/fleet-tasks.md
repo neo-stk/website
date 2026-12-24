@@ -51,7 +51,9 @@ and clicks **Yes**. In an elevated prompt this does the same:
   can prove it only over https with a certificate the computer trusts. On a
   network without https, compare the key with the one your console gives you.
 - Until it is allowed, the server changes none of the settings that a person
-  has to unlock on that computer.
+  has to unlock on that computer. And NeoDesk Desktop still asks before staff
+  connect, whatever the organization's policy says about
+  [staff who may connect without asking](/docs/console/unattended-access#session-approval-from-the-policy).
 - On Linux and macOS a server needs the same permission for its
   [USB and drive rules](/docs/console/usb-and-drive-access). There, the Server
   page shows the command to run instead of a button.
