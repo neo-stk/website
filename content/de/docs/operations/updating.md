@@ -414,3 +414,5 @@ Auf dem VM-Image rollen fehlgeschlagene Updates automatisch zurück; um ein abge
 Bei einem aus dem Repository gebauten Image checkst du den Commit aus, der vorher lief, und baust neu. Check vor dem nächsten Update wieder deinen Branch aus.
 
 Eine neuere Version kann die Datenbanktabellen geändert haben, und ein älteres Binary funktioniert damit vielleicht nicht. Verhält sich die alte Version nach einem Rollback seltsam, spiele das Backup zurück, das du vor dem Update gemacht hast.
+
+**Die Prüfung des Audit-Protokolls nach dem Zurückrollen.** Seit 4.3.2 enthält ein Eintrag zu einem einzelnen Gerät dieses Gerät, und sein Hash schließt es ein. 4.3.1 und ältere Versionen kennen diese Form nicht. Rollst du auf eine davon zurück und behältst die Daten, meldet die Prüfung den ersten solchen Eintrag als nach dem Versiegeln geändert. Geändert wurde nichts, und in der neueren Version besteht dieselbe Prüfung wieder.
