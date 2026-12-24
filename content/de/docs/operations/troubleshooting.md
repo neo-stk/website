@@ -84,7 +84,7 @@ Unter Windows, in PowerShell als Administrator, ist das die Prüfung, die der In
 & C:\NeoDesk\neodesk-server.exe check --api http://127.0.0.1:21114/api/health --panel https://127.0.0.1:5443/health --insecure --port 127.0.0.1:21116 --port 127.0.0.1:21117
 ```
 
-`/api/health/detail` und `/metrics` liefern mehr, aber nur an die Adressen in `METRICS_IP_ALLOWLIST` oder mit einem API-Schlüssel. Unter Linux und Windows wirkt ein API-Schlüssel auf 21114 nur von diesem Rechner oder von einer Adresse in `API_ALLOW_FROM`; andere Hosts bekommen dort nur die Client-API.
+`/api/health/detail` und `/metrics` liefern mehr, aber nur an die Adressen in `METRICS_IP_ALLOWLIST` oder mit einem API-Schlüssel. Ein API-Schlüssel wirkt dort nur von diesem Rechner oder von einer Adresse in `API_ALLOW_FROM`; andere Hosts bekommen nur die Client-API.
 
 ## Die Konsole öffnet nicht {#the-console-does-not-open}
 

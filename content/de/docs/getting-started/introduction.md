@@ -56,8 +56,8 @@ verbinden. Die API für Clients nutzt 21121. Die Konsole nutzt 3375; die
 Installer für Linux und Windows geben ihr HTTPS auf 5443, und 3375 leitet
 Browser dorthin weiter, während das VM-Image die Konsole ausschließlich über
 HTTPS ausliefert. Die eigene API des Servers lauscht auf 21114, das auch
-RustDesk-Clients antwortet, die den API-Server leer lassen; unter Linux und
-Windows bekommen andere Hosts dort nur die Client-API, die ganze API antwortet
+RustDesk-Clients antwortet, die den API-Server leer lassen; andere
+Hosts bekommen dort nur die Client-API, die ganze API antwortet
 diesem Rechner und den Adressen in `API_ALLOW_FROM`. CDAP-Geräte-Agents
 verbinden sich auf 21122, Relay-Knoten an deinen Standorten auf 21123. [Ports](/docs/operations/ports) listet alle auf und sagt, welche davon
 die Clients brauchen.

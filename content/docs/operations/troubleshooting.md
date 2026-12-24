@@ -85,7 +85,7 @@ On Windows, in PowerShell as Administrator, this is the check the installer runs
 & C:\NeoDesk\neodesk-server.exe check --api http://127.0.0.1:21114/api/health --panel https://127.0.0.1:5443/health --insecure --port 127.0.0.1:21116 --port 127.0.0.1:21117
 ```
 
-`/api/health/detail` and `/metrics` give more, but only to the addresses in `METRICS_IP_ALLOWLIST` or with an API key. On Linux and Windows an API key works on 21114 only from this machine or from an address in `API_ALLOW_FROM`; other hosts get only the client API there.
+`/api/health/detail` and `/metrics` give more, but only to the addresses in `METRICS_IP_ALLOWLIST` or with an API key. An API key works there only from this machine or from an address in `API_ALLOW_FROM`; other hosts get only the client API there.
 
 ## The console does not open
 
