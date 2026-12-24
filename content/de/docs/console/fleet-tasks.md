@@ -31,8 +31,8 @@ ein Workflow lässt sich weiter aufbauen und exportieren.
 
 ## Einem Server einen Windows-Computer anvertrauen {#let-a-server-manage-a-windows-computer}
 
-Unter Windows laufen Aufgaben mit vollen Rechten. Deshalb muss ein
-Administrator des Computers den Server erst erlauben. Eine Installation oder
+Unter Windows laufen Aufgaben mit vollen Rechten. Deshalb muss ab Version
+1.7.1 der Apps ein Administrator des Computers den Server erst erlauben. Eine Installation oder
 ein Server, der mit Administratorrechten eingerichtet wird, bringt das mit.
 Stellt jemand ohne diese Rechte den Server in der App ein, funktionieren
 Sitzungen, und Aufgaben schlagen fehl. In der Ausgabe steht dann, dass das

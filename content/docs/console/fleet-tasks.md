@@ -30,8 +30,8 @@ laid out and exported.
 
 ## Let a server manage a Windows computer
 
-On Windows, tasks run with full rights, so an administrator of the computer
-has to allow its server first. An install or a server setup with administrator
+On Windows, tasks run with full rights, so from version 1.7.1 of the apps an
+administrator of the computer has to allow its server first. An install or a server setup with administrator
 rights does that by itself. When a person without those rights sets the
 server in the app, sessions work, and tasks fail with "This device can't run
 tasks that need administrator rights."
