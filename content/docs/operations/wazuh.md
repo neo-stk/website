@@ -145,7 +145,7 @@ NeoDesk validates the configuration and checks the rules with Wazuh logtest. Fro
 sudo systemctl restart wazuh-manager
 ```
 
-On a Wazuh cluster NeoDesk writes the files to the master, waits until every connected worker has them and lists the nodes. Reload or restart each node yourself. NeoDesk notices a restart by itself. Wazuh's API doesn't tell when a worker finished a reload, so select **Every node has loaded it** once you reloaded them. Each node has its own `ossec.conf`: if a worker lacks a `<list>` line the pack needs, the console names the worker and shows the lines to add there.
+On a Wazuh cluster NeoDesk writes the files to the master, waits until every connected worker has them and lists the nodes. Reload or restart each node yourself. NeoDesk sees by itself when a node has restarted or, from Wazuh 4.13, reloaded. A worker reloads a few seconds after Wazuh took the request. On a busy node the reload can be gone from its log before you open the page: then select **Every node has loaded it**. Each node has its own `ossec.conf`: if a worker lacks a `<list>` line the pack needs, the console names the worker and shows the lines to add there.
 
 Before changing rules or decoders, NeoDesk saves their earlier state in an encrypted snapshot. On failure it tries to restore those files and validates the previous configuration. If it had already attempted to reload the new rules, it also reloads the restored rules. The console shows what was restored and any steps still needed on the manager. NeoDesk keeps the snapshot and tries again every minute while recovery is pending. You can start a new pack operation only after recovery finishes. List files created during the run stay on the manager.
 
@@ -156,7 +156,7 @@ neodesk wazuh pack-install <connection>
 neodesk wazuh pack-uninstall <connection>
 ```
 
-`neodesk wazuh pack-loaded <connection>` confirms that you reloaded every node of a cluster.
+`neodesk wazuh pack-loaded <connection>` confirms that every node of a cluster has loaded the change.
 
 ### Install with the script
 
