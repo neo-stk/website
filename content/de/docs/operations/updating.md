@@ -393,7 +393,7 @@ Start-Service NeoDeskServer
 
 Unter Docker bieten Skript-Installationen auf systemd-Linux-Hosts **Zurück** ("Go back") direkt auf der Seite **Updates** der Konsole an, oder du rollst auf dem Host mit dem Befehl unten zurück.
 
-**Beides setzt auch die Daten auf den Stand vor dem Update zurück.** Was sich seitdem geändert hat, geht verloren, zum Beispiel neue Konten, Geräte, Einstellungen und Aufzeichnungen. Eine Installation mit `--postgres` behält ihre Datenbank, wie sie ist; nur die Dateien gehen zurück, zum Beispiel Aufzeichnungen und Uploads.
+**Beides setzt auch die Daten auf den Stand vor dem Update zurück.** Was sich seitdem geändert hat, geht verloren, zum Beispiel neue Konten, Geräte, Einstellungen und Aufzeichnungen. Mit `--postgres` gilt das auch für die Datenbank. Hat das Update keine vollständige Sicherung davon hinterlassen, oder nutzt du einen eigenen PostgreSQL-Server, geht nur die Version zurück: Datenbank und Dateien bleiben, wie sie sind, und das Skript sagt es.
 
 ```bash
 sudo bash neodesk-docker.sh rollback --yes
