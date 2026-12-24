@@ -75,6 +75,14 @@ Die Passwörter der Richtlinie für unbeaufsichtigten Zugriff eines Geräts sind
 
 Die Codes folgen RFC 6238: HMAC-SHA1, 6 Ziffern, Schritte von 30 Sekunden, mit einem Geheimnis aus 20 Byte. Die Konsole akzeptiert nur den Code des aktuellen Schritts und lehnt einen Code aus einem Schritt ab, mit dem sich das Konto schon angemeldet hat. Der API-Server, über den sich RustDesk-Clients anmelden, akzeptiert auch die Codes des Schritts davor und danach. Die 8 Wiederherstellungscodes werden einmal angezeigt und als bcrypt-Hashes gespeichert, und jeder funktioniert einmal.
 
+### Vertrauenswürdige Geräte {#trusted-devices}
+
+Bei einer Verbindung, die nach einem Zwei-Faktor-Code fragt, kann die anrufende Seite **Diesem Computer vertrauen** anhaken. Der Computer behält dann einen Schlüssel für sie und lässt eine spätere Verbindung von ihr den Code überspringen: Die anrufende Seite signiert diese Sitzung mit dem Schlüssel, und die Signatur gilt nur für die eine Sitzung, ein mitgeschnittener Login ist auf einer anderen also wertlos. Die Funktion ist aus, bis **Vertrauenswürdige Computer** eingeschaltet wird, und sowohl die steuernde als auch die gesteuerte App brauchen 1.7.1 oder neuer. Ein mit einer früheren Version eingerichtetes Vertrauen wird nicht übernommen und muss nach dem Update einmal neu eingerichtet werden.
+
+Ein Vertrauen gehört der Person, die es gegeben hat. Unter Linux und macOS behält die angemeldete Person ihre eigene Liste, zwei Personen an einem Computer werden also beim ersten Verbinden jeweils nach dem Code gefragt, und das Vertrauen der einen zählt in der Sitzung der anderen nicht; am Anmeldefenster, wo niemand angemeldet ist, wird immer nach dem Code gefragt. Den Computer unter **Vertrauenswürdige Computer verwalten** zu entfernen oder ihn auf der anderen Seite zu vergessen beendet das Vertrauen, ebenso ein geändertes dauerhaftes Passwort, das alle auf einmal beendet.
+
+NeoDesk Headless hat keine angemeldete Person, bietet und zählt ein Vertrauen also wie Windows; ein geändertes dauerhaftes Passwort beendet dort alle.
+
 ### Passkeys {#passkeys}
 
 Passkeys und Sicherheitsschlüssel sind WebAuthn-Anmeldedaten, die mit der Bibliothek [go-webauthn](https://github.com/go-webauthn/webauthn) geprüft werden. Die Konsole speichert zu jedem den öffentlichen Schlüssel, den Signaturzähler und die Flags; der private Schlüssel verlässt den Authenticator nie. Jede Zeremonie besteht aus zwei Anfragen: Die Konsole gibt eine Challenge aus 32 Zufallsbytes aus und hält sie in der Sitzung fest, zusammen damit, wofür sie gilt (Passkey hinzufügen, anmelden, zweiter Schritt, Aktion bestätigen), für welches Konto und unter welcher Adresse der Seite; die Antwort des Browsers wird einmal dagegen geprüft, und die Challenge verfällt, wie auch immer das ausgeht. Eine Zeremonie läuft nach fünf Minuten ab.

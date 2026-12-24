@@ -76,6 +76,14 @@ The passwords of a device's unattended access policy are bcrypt hashes.
 
 Codes follow RFC 6238: HMAC-SHA1, 6 digits, 30-second steps, with a 20-byte secret. The console accepts only the code of the current step, and refuses a code from a step that already signed the account in. The API server, which RustDesk clients sign in through, also accepts the codes of the step before and after. The 8 recovery codes are shown once and stored as bcrypt hashes, and each works once.
 
+### Trusted devices {#trusted-devices}
+
+On a connection that asks for a two-factor code, the caller can tick **Trust this computer**. The computer keeps a key for that caller and lets a later connection from it skip the code: the caller signs this session with the key, and the signature covers the one session, so a recorded login is worth nothing on another. The feature is off until **Trusted computers** is turned on, and both the controlling and the controlled app need 1.7.1 or newer. A trust set up with an earlier version does not carry over, so it has to be set up once more after updating.
+
+A trust belongs to the person who gave it. On Linux and macOS the signed-in person keeps their own list, so two people on one computer are each asked for the code the first time they connect, and a trust one gives does not count in the other's session; at the login window, with no one signed in, the code is always asked. Removing the computer under **Manage trusted computers**, or forgetting it on the other side, ends the trust, and so does changing the permanent password, which ends every trust at once.
+
+NeoDesk Headless has no signed-in person, so it offers and counts a trust like Windows; changing the permanent password there ends them all.
+
 ### Passkeys {#passkeys}
 
 Passkeys and security keys are WebAuthn credentials, checked with the [go-webauthn](https://github.com/go-webauthn/webauthn) library. The console keeps each credential's public key, sign counter and flags; the private key never leaves the authenticator. Every ceremony is two requests: the console hands out a challenge of 32 random bytes and keeps it in the session with what it is for (adding a passkey, signing in, the second step, confirming an action), the account and the page's address; the browser's answer is checked once against that and the challenge is dropped, whatever the outcome. A ceremony expires after five minutes.
