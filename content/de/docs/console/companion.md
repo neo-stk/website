@@ -311,6 +311,19 @@ jede auf **Erlauben**.
   server=desk.example.com key=SCHLUESSEL_DEINES_SERVERS api=https://desk.example.com
 ```
 
+Gib danach den Hintergrunddienst des Macs in der Konsole frei, einmal pro Mac.
+Bis dahin warten Aufgaben mit Administratorrechten. Wartet der Mac selbst noch
+auf der Seite mit den Anfragen neuer Geräte, gibst du seinen Dienst mit ihm
+frei. Für Macs, die schon in der Konsole sind, steht dort eine Zeile mit einer
+Schaltfläche, die sie mit ihren Seriennummern auflistet und die angehakten
+freigibt. Die Seite des Geräts zeigt dieselbe Anfrage, und dort nimmst du die
+Freigabe auch zurück. Auf der Kommandozeile geht das mit
+`neodesk enrollment service-keys` und
+`neodesk enrollment service-keys-approve`.
+
+Ein Companion, den du selbst gebaut hast, ist nicht von NeoDesk signiert: Die
+Passwortabfrage sagt das, und jede neue Version braucht einen Administrator.
+
 Ein Companion, den dein Server mit eingebauten Einstellungen kompiliert hat,
 braucht keine Argumente. Der Mac gehört dann zu diesem Server: Seine
 Servereinstellungen stehen fest, bis ein Administrator den Dienst

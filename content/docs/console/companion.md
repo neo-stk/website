@@ -286,6 +286,18 @@ through your relay, and someone at the Mac still clicks **Allow** for each.
   server=desk.example.com key=YOUR_SERVER_KEY api=https://desk.example.com
 ```
 
+Then approve the Mac's background service in the console, once per Mac. Until
+then tasks with administrator rights wait. When the Mac itself waits under
+**Devices**, **Waiting to join**, approving it covers its service too. For Macs
+already in the console, that page has a line with **Approve…**, which lists
+them with their serial numbers and approves the ones you tick. The device's
+page shows the same request, and there you can take the approval back. On the
+command line it is `neodesk enrollment service-keys` and
+`neodesk enrollment service-keys-approve`.
+
+A Companion you built yourself isn't signed by NeoDesk: the password prompt
+says so, and every new version of it needs an administrator.
+
 A Companion your server built with its settings compiled in needs no
 arguments. The Mac then belongs to that server: its server settings are fixed
 until an administrator uninstalls the service.
