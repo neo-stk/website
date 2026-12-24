@@ -69,14 +69,10 @@ In the Viewer, **Record the session** under **Settings** in a MeshAgent session 
 
 Which role gets the terminal, the files and the power commands is in [What each role can do](/docs/people/users-and-roles#what-each-role-can-do).
 
-### What works today
+### What works, and from which version {alias=what-works-today}
 
-These tools need NeoDesk server 4.3.2 or newer. Before that, a MeshAgent connected and showed online but could not be driven: run command, the terminal, the file browser, the power commands and the port relays all did nothing.
+These tools need NeoDesk server 4.3.2 or newer. Before that a MeshAgent connected and showed online but could not be driven: run command, the terminal, the file browser, the remote desktop, the power commands and the port relays all did nothing.
 
-What we have tested, on Linux with the unmodified MeshAgent that MeshCentral ships (agent 1.2.6):
+With the unmodified MeshAgent that MeshCentral ships, on Linux and on Windows, these all work: the remote desktop (**Web remote** and the guest desktop link), **Run command**, the terminal, the file browser, the power commands and the TCP and UDP port relays.
 
-- Run command, the terminal and the file browser work.
-- Power commands reach the agent.
-- The TCP and UDP port relays carry traffic both ways.
-
-Remote desktop (**Web remote** and the guest desktop link) is not confirmed yet. Windows agents aren't tested with any of these.
+The terminal on Windows needs Windows 10 1809 or Windows Server 2019 or newer, because it opens the Windows pseudo-console (ConPTY). On an older Windows the other tools still work, the terminal doesn't.

@@ -1332,7 +1332,8 @@
 		"mesh-groups",
 		"certificates",
 		"using-a-meshagent-device",
-		"what-works-today"
+		"what-works-today",
+		"what-works-and-from-which-version"
 	],
 	"console/network-monitoring": [
 		"add-a-target",
