@@ -57,8 +57,8 @@ on the **Help requests** page lists it with
 
 A quick support session gives you the person's screen, mouse and keyboard.
 That is what the app asks them to allow. The server turns every other
-permission of the session off, among them the clipboard, file transfer and
-printing, sound, the camera, the terminal, tunnels, restarting the computer,
+permission of the session off, among them the clipboard, file transfer,
+sound, the camera, the terminal, tunnels, restarting the computer,
 recording, blocking their input and privacy mode. It refuses a tunnel, RDP,
 terminal or camera session to their computer with "The person did not allow
 this in their quick support session", and a file transfer session too unless
@@ -67,8 +67,7 @@ they allowed files.
 Copying text and copying files are separate permissions. Below the screen,
 mouse and keyboard, the app offers **Copy text between the two computers** and
 **Send and receive files**, both unticked. When the person ticks one, the
-server turns the clipboard, or file transfer and printing, on for that
-session.
+server turns the clipboard or file transfer on for that session.
 
 The chat works in every session; see
 [Chat in quick support](/docs/console/quick-support/chat).

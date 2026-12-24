@@ -107,7 +107,7 @@ Der Teil **Client-Funktionen** im selben Fenster begrenzt, was eine Person in Re
 | Funktion | Wenn sie aus ist |
 | --- | --- |
 | **Fernsteuerung** | Die Sitzung zeigt den Bildschirm, ohne Maus und Tastatur. Bei einem NeoDesk-Agenten sind im Seitenbereich des Geräts Bildschirm, Tastatur und Maus, das Starten und Beenden von Diensten und das Beenden von Prozessen aus. |
-| **Dateiübertragung** | Keine Dateiübertragung und kein Drucken vom Gerät auf den Drucker der Person, die sich verbindet. Bei einem NeoDesk-Agenten sind die Dateien im Seitenbereich des Geräts aus. |
+| **Dateiübertragung** | Keine Dateiübertragung. Von einem Gerät mit der eigenen Windows-App von RustDesk auch kein Drucken auf den Drucker der Person, die sich verbindet. Bei einem NeoDesk-Agenten sind die Dateien im Seitenbereich des Geräts aus. |
 | **Zwischenablage** | Keine gemeinsame Zwischenablage, auch nicht mit einem NeoDesk-Agenten. |
 | **Audio** | Kein Ton vom Gerät. |
 | **Tunnel und Portweiterleitung** | Keine TCP-Tunnel, und damit auch kein RDP über RustDesk. |

@@ -60,8 +60,8 @@ Sitzung bleibt offen, und
 
 Eine Schnellhilfe-Sitzung gibt dir den Bildschirm, die Maus und die Tastatur der
 Person. Genau darum bittet die App sie. Der Server schaltet jede andere
-Berechtigung der Sitzung aus, darunter die Zwischenablage, die Dateiübertragung
-und das Drucken, den Ton, die Kamera, das Terminal, Tunnel, den Neustart des
+Berechtigung der Sitzung aus, darunter die Zwischenablage, die Dateiübertragung,
+den Ton, die Kamera, das Terminal, Tunnel, den Neustart des
 Computers, die Aufzeichnung, das Sperren ihrer Eingabe und den
 Privatsphäre-Modus. Eine Sitzung für Tunnel, RDP, Terminal oder Kamera zu
 ihrem Computer lehnt er mit „The person did not allow this in their quick
@@ -72,7 +72,7 @@ Text kopieren und Dateien kopieren sind eigene Berechtigungen. Unter Bildschirm,
 Maus und Tastatur bietet die App **Text zwischen den beiden Computern kopieren**
 und **Dateien senden und empfangen** an, beide nicht angekreuzt. Kreuzt die
 Person eines an, schaltet der Server für diese Sitzung die Zwischenablage oder
-die Dateiübertragung samt Drucken ein.
+die Dateiübertragung ein.
 
 Der Chat geht in jeder Sitzung; siehe
 [Chat in der Schnellhilfe](/docs/console/quick-support/chat).
