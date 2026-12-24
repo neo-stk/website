@@ -16,8 +16,8 @@ RustDesk-Clients erreichen den Server über eine Handvoll Ports, und die Web-Kon
 | 21117 | TCP | RustDesk-Clients: das Relay, das einspringt, wenn keine direkte Verbindung klappt | Ja |
 | 21118 | TCP | RustDesk-Clients, die auf WebSocket eingestellt sind: der ID-Server | Nur für solche Clients |
 | 21119 | TCP | RustDesk-Clients, die auf WebSocket eingestellt sind: das Relay | Nur für solche Clients |
-| 21121 | TCP (HTTP) | RustDesk-Clients: die Client-API, für Systeminformationen, Anmeldung und das Adressbuch | Ja |
-| 21114 | TCP (HTTP) | RustDesk-Clients, deren **API-Server** leer ist: die Client-API. Unter Linux und Windows auch die eigene API des Servers, die nur dieser Rechner und die Adressen in `API_ALLOW_FROM` ganz bekommen | Ja, für Clients ohne API-Server-Einstellung. Die Installer öffnen ihn |
+| 21121 | TCP (HTTP) | RustDesk-Clients: die Client-API, für Systeminformationen, Anmeldung und das Adressbuch. In Docker auch die eigene API des Servers, mit derselben Grenze wie auf 21114 | Ja |
+| 21114 | TCP (HTTP) | RustDesk-Clients, deren **API-Server** leer ist: die Client-API. Auch die eigene API des Servers, die nur dieser Rechner und die Adressen in `API_ALLOW_FROM` ganz bekommen | Ja, für Clients ohne API-Server-Einstellung. Die Installer öffnen ihn |
 | 21122 | TCP | CDAP-Geräte-Agents | Nur, wenn du sie nutzt |
 | 21123 | TCP (TLS) | Relay-Knoten an deinen Standorten: ihre Steuerverbindung | Nur für Relay-Knoten, die den Server über das Internet erreichen |
 | 3375 | TCP (HTTP) | Browser: die Web-Konsole und Remote Desktop im Browser | Nur über einen Reverse Proxy mit TLS |
@@ -40,25 +40,33 @@ Bis 3.6.0-rc.4 war der Standardport der Konsole 5000. Welche Installationen gewe
 
 `CONSOLE_PORT` oder `PORT` in der env-Datei (`NEODESK_CONSOLE_PORT` in der `.env` unter Docker) zeigt, welchen Port eine Installation nutzt.
 
-### Der API-Port unter Linux und Windows {#the-api-port-on-linux-and-windows}
+### Der API-Port {#the-api-port-on-linux-and-windows}
 
 Clients nutzen 21121 bei jeder Installationsart. Unter Docker lauscht dort die API des Servers selbst. Bei einer Installation unter Linux oder Windows lauscht die API des Servers auf 21114, und die Konsole beantwortet die Client-API auf 21121 und reicht sie an 21114 weiter. Die Konsole gibt den Clients `http://<server-address>:21121` als API-Server. **Was Clients jetzt erhalten** unter **Einstellungen**, **Server**, **Allgemein** zeigt die Adresse, die gerade gilt.
 
 Ein normaler RustDesk-Client, dessen **API-Server** leer ist, schickt seine API-Aufrufe an Port 21114 auf der Adresse des ID-Servers. Jede Installationsart antwortet dort mit der Client-API: Anmeldung, Adressbuch, Heartbeats und Systeminformationen. Docker bedient die API auch auf 21114, und die Compose-Datei veröffentlicht den Port; eine eigene Compose-Datei braucht `- "21114:21114"` bei den Ports des Dienstes `neodesk`. Die Installer öffnen 21114 in der Firewall des Hosts. Eine Installation von davor öffnet ihn, wenn der Firewall-Schritt des Installers wieder läuft: Führ den Installer also erneut aus oder leg die Regel von Hand an. Wo auf 21114 keine API antwortet, verbindet sich das Gerät zwar, aber die Geräteliste zeigt es ohne Hostname, Betriebssystem und Version, und Anmeldung und Adressbuch im Client funktionieren nicht. **API-Server** auf `http://<server-address>:21121` zu setzen, funktioniert ebenfalls bei jeder Installationsart.
 
-Unter Linux und Windows gibt Port 21114 Aufrufern von anderen Rechnern nur die Client-API, mit denselben Pfaden, Ratenlimits und Größengrenzen wie 21121; alles andere antwortet 404. Die ganze API bekommen:
+Der Port der Server-API gibt Aufrufern von anderen Rechnern nur die Client-API, bei jeder Installationsart mit denselben Pfaden, Ratenlimits und Größengrenzen; alles andere antwortet 404. Unter Linux und Windows ist das 21114, in Docker und auf Kubernetes 21121 und 21114. Die ganze API bekommen:
 
-- dieser Rechner, damit Konsole, `neodesk` und Skripte auf dem Server selbst wie bisher funktionieren
+- dieser Rechner, damit Konsole, `neodesk` und Skripte auf dem Server selbst funktionieren. In Docker ist das der Container: Aufrufe vom Docker-Host kommen von der Adresse des Docker-Netzes und zählen als anderer Rechner
 - die Adressen in `API_ALLOW_FROM`, IPs und CIDR-Bereiche durch Kommas getrennt, für Skripte, SDK-Clients und Monitoring auf anderen Rechnern
-- nur für `/metrics`, `/api/health/detail` und `/api/server/stats` die Adressen in `METRICS_IP_ALLOWLIST`, oder jede Adresse mit `METRICS_PUBLIC=Y`; siehe [Monitoring](/docs/operations/monitoring)
+- nur für `/metrics`, `/api/health/detail` und `/api/server/stats` die Adressen in `METRICS_IP_ALLOWLIST`, Aufrufer mit dem Token aus `METRICS_TOKEN`, oder jede Adresse mit `METRICS_PUBLIC=Y`; siehe [Monitoring](/docs/operations/monitoring)
 
-Ein Skript, das die API mit einem API-Schlüssel von einem anderen Rechner aus aufruft, bekommt 404, bis seine Adresse in `API_ALLOW_FROM` steht. Setz sie in der env-Datei und starte den Server neu, mit der Adresse des Skripts, oder mehreren Adressen und Bereichen durch Kommas getrennt, statt `<script-address>`:
+Ein Skript auf einem anderen Rechner nimmt am besten ein [API-Token](/docs/command-line/api-tokens) der Konsole, dafür musst du hier nichts ändern. Ein Skript, das die API des Servers mit einem API-Schlüssel aufruft, bekommt 404, bis seine Adresse in `API_ALLOW_FROM` steht. Setz sie in der env-Datei und starte den Server neu, mit der Adresse des Skripts, oder mehreren Adressen und Bereichen durch Kommas getrennt, statt `<script-address>`:
 
 ```bash
 sudo neodesk-setup --set-config API_ALLOW_FROM=<script-address>
 ```
 
-Ein Reverse Proxy auf demselben Rechner vor 21114 braucht `TRUST_PROXY` und `TRUSTED_PROXIES` mit der Adresse des Proxys. Ohne sie kommt jede Anfrage über ihn von diesem Rechner und bekommt die ganze API. Während der Server startet, antwortet die API auf 21114 Aufrufern von anderen Rechnern ein paar Sekunden lang mit 503 und `Retry-After`, und bleibt bei 503, wenn die Client-API nicht startet. Der Support-Chat eines Computers antwortet auf 21114 wie bisher jedem Aufrufer. Docker und Installationen mit `API_ENABLED=false` haben keinen eigenen Port für die Client-API, dort antwortet 21114 also jedem vollständig, wie 21121.
+In Docker trägst du `API_ALLOW_FROM=<script-address>` in die Datei `.env` neben der Compose-Datei ein und erstellst den Container neu:
+
+```bash
+docker compose up -d
+```
+
+Trag nicht die Adresse des Docker-Netzes selbst ein, etwa 172.17.0.1: Bei manchen Installationen, zum Beispiel mit Rootless Docker, kommt jeder Aufrufer von dort. Führ das Skript dann im Container aus oder nimm ein API-Token der Konsole.
+
+Ein Reverse Proxy auf demselben Rechner vor 21114 braucht `TRUST_PROXY` und `TRUSTED_PROXIES` mit der Adresse des Proxys. Ohne sie kommt jede Anfrage über ihn von diesem Rechner und bekommt die ganze API. Während der Server startet, antwortet die API auf 21114 Aufrufern von anderen Rechnern ein paar Sekunden lang mit 503 und `Retry-After`, und bleibt bei 503, wenn die Client-API nicht startet. Der Support-Chat eines Computers und `/api/health` antworten jedem Aufrufer. Ein Server ohne Konsole (`CONSOLE_PORT=0`) hat keine eigene Client-API, dort antwortet der Port also jedem vollständig.
 
 Das selbst signierte Zertifikat der Installer wird auf 21121 nicht genutzt. Die Installer setzen `RUSTDESK_API_TLS=false` in der env-Datei, was den Port bei unverschlüsseltem HTTP hält, weil RustDesk-Clients kein selbst signiertes Zertifikat akzeptieren. Hast du in `SSL_CERT_PATH` und `SSL_KEY_PATH` ein Zertifikat, dem die Clients vertrauen, setze `RUSTDESK_API_TLS=auto`. Nach einem Neustart liefert 21121 dann HTTPS aus, und die Clients bekommen eine `https://`-Adresse.
 

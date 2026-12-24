@@ -55,14 +55,14 @@ In Docker the port is 21121.
 
 ### Scrapers on other hosts
 
-On Linux and Windows, port 21114 gives callers from other hosts only the client API; see [The API port on Linux and Windows](/docs/operations/ports#the-api-port-on-linux-and-windows). `/metrics`, `/api/health/detail` and `/api/server/stats` answer a Prometheus server on another host only when:
+The server's API port gives callers from other hosts only the client API; see [The API port](/docs/operations/ports#the-api-port-on-linux-and-windows). `/metrics`, `/api/health/detail` and `/api/server/stats` answer a Prometheus server on another host only when:
 
 - its address is in `METRICS_IP_ALLOWLIST`,
 - it sends the `METRICS_TOKEN` bearer token,
 - `METRICS_PUBLIC=Y` is set,
 - or its address is in `API_ALLOW_FROM` and it sends an API key or sign-in token with **View metrics**.
 
-An API key from a host that is not in `API_ALLOW_FROM` gets 404 there. This gate is only on 21114 on Linux and Windows. The `METRICS_LISTEN` port, the console's port and Docker's ports apply the rules of the previous section as they are.
+An API key from a host that is not in `API_ALLOW_FROM` gets 404 there. In Docker, a Prometheus container next to NeoDesk is another host too. The `METRICS_LISTEN` port and the console's port apply the rules of the previous section as they are.
 
 ### Settings
 

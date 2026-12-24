@@ -54,14 +54,14 @@ Unter Docker ist der Port 21121.
 
 ### Scraper auf anderen Rechnern {#scrapers-on-other-hosts}
 
-Unter Linux und Windows gibt Port 21114 Aufrufern von anderen Rechnern nur die Client-API; siehe [Der API-Port unter Linux und Windows](/docs/operations/ports#the-api-port-on-linux-and-windows). `/metrics`, `/api/health/detail` und `/api/server/stats` antworten einem Prometheus-Server auf einem anderen Rechner nur, wenn:
+Der API-Port des Servers gibt Aufrufern von anderen Rechnern nur die Client-API; siehe [Der API-Port](/docs/operations/ports#the-api-port-on-linux-and-windows). `/metrics`, `/api/health/detail` und `/api/server/stats` antworten einem Prometheus-Server auf einem anderen Rechner nur, wenn:
 
 - seine Adresse in `METRICS_IP_ALLOWLIST` steht,
 - er den Token aus `METRICS_TOKEN` mitschickt,
 - `METRICS_PUBLIC=Y` gesetzt ist,
 - oder seine Adresse in `API_ALLOW_FROM` steht und er einen API-Schlüssel oder ein Anmelde-Token mit **Metriken anzeigen** mitschickt.
 
-Ein API-Schlüssel von einem Rechner, der nicht in `API_ALLOW_FROM` steht, bekommt dort 404. Diese Sperre gibt es nur auf 21114 unter Linux und Windows. Der Port aus `METRICS_LISTEN`, der Port der Konsole und die Ports unter Docker wenden die Regeln aus dem Abschnitt davor unverändert an.
+Ein API-Schlüssel von einem Rechner, der nicht in `API_ALLOW_FROM` steht, bekommt dort 404. In Docker ist auch ein Prometheus-Container neben NeoDesk ein anderer Rechner. Der Port aus `METRICS_LISTEN` und der Port der Konsole wenden die Regeln aus dem Abschnitt davor unverändert an.
 
 ### Einstellungen {#settings}
 

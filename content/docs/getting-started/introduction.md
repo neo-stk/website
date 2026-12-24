@@ -50,7 +50,7 @@ clients uses 21121. The console uses 3375; the Linux and Windows installers
 give it HTTPS on 5443, and 3375 sends browsers there, while the VM image serves
 the console over HTTPS only. The server's own API
 listens on 21114, which also answers RustDesk clients that leave the API server
-empty; on Linux and Windows other hosts get only the client API there, and the
+empty; other hosts get only the client API there, and the
 whole API answers this machine and the addresses in `API_ALLOW_FROM`. CDAP
 device agents connect on 21122, and relay nodes at your sites on 21123. [Ports](/docs/operations/ports) lists them all and says which ones
 clients need.
