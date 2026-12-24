@@ -44,10 +44,11 @@ Der Standardport der Konsole ist seit 3.6.0-rc.5 3375; vorher war es 5000. Die B
 
 - Die Konsole auf Port 3375: ihre Seiten, ihre API unter `/api/` und ihre WebSockets unter `/ws/`, über die Remote Desktop im Browser und Live-Updates laufen. Der Proxy muss WebSocket-Upgrades durchreichen.
 - Die Client-API, die der Port der Konsole auch unter `/client-api` ausliefert, sodass derselbe Hostname sie trägt. Siehe [HTTPS für die Client-API](#https-for-the-client-api).
+- Clients, die sich über WebSocket verbinden, unter `/ws/id` und `/ws/relay`. Siehe [Clients, die sich über WebSocket verbinden](#clients-that-connect-over-websocket).
 
 Der ID-Server (21116, TCP und UDP), das Relay (21117) und der NAT-Test (21115) sprechen das RustDesk-Protokoll, kein HTTP. Ein HTTP-Proxy kann sie nicht weiterleiten, deshalb verbinden sich Clients direkt mit diesen Ports. Siehe [Ports und Firewall](/docs/operations/ports).
 
-Schicke jeden Pfad auf dem Hostnamen der Konsole an die Konsole. Sie nutzt `/ws/rendezvous` und `/ws/relay` selbst für Remote Desktop im Browser, leite diese Pfade also nicht auf einen anderen Port um.
+Schicke jeden Pfad auf dem Hostnamen der Konsole an die Konsole. Sie nutzt `/ws/rendezvous` und `/ws/relay` selbst für Remote Desktop im Browser und reicht `/ws/id` und `/ws/relay` von Clients an ID-Server und Relay weiter. Leite diese Pfade also nicht auf einen anderen Port um.
 
 ## Die Konsole lokal halten {#keep-the-console-local}
 
@@ -210,7 +211,7 @@ Die Konsole markiert ihre Sitzungs- und Formular-Cookies als Secure, wenn die An
 
 Der Port der Konsole liefert die Client-API auch unter `/client-api` aus, dieselbe API wie Port 21121. Ein Proxy, der jeden Pfad an die Konsole schickt, wie in den Beispielen oben, trägt sie schon. Trage `https://<server-address>/client-api` als **Öffentliche API-URL** unter **Einstellungen**, **Server**, **Allgemein** ein, dann bekommen neue Clients diese Adresse. Die Einstellung **External reverse proxy** des Installers setzt sie für dich, wenn vorher keine API-Adresse gesetzt war.
 
-Dafür muss die Client-API an sein (`API_ENABLED`, unter Linux und Windows standardmäßig an). Unter Docker ist sie aus, und `/client-api` antwortet mit 404: Gib der API dort einen eigenen Hostnamen, wie unten gezeigt. Clients, die mit `http://<server-address>:21121` eingerichtet sind, laufen auf Port 21121 weiter.
+Das geht bei jeder Installationsart. Clients, die mit `http://<server-address>:21121` eingerichtet sind, laufen auf Port 21121 weiter.
 
 Willst du der API lieber einen eigenen Hostnamen geben, leite einen zweiten Hostnamen über den Proxy an den Port der Client-API, 21121 bei jeder Installationsart. Für nginx fügst du diesen Server-Block neben dem oben ein und setzt für `<api-address>` den Hostnamen der API ein:
 
@@ -250,39 +251,11 @@ Der Server kann TLS auf seinem API-Port auch selbst ausliefern, mit `TLS_API=Y`,
 
 ## Clients, die sich über WebSocket verbinden {#clients-that-connect-over-websocket}
 
-**Über WebSocket verbinden** in NeoDesk Desktop (**Use WebSocket** in RustDesk) ist für Netze gedacht, die nur HTTPS nach außen lassen. Mit einem DNS-Namen als ID-Server und einer API-Adresse, die mit `https://` beginnt, öffnet die App `wss://<id-server-address>/ws/id` und `/ws/relay` auf Port 443. Die Konsole kann diese beiden nicht beantworten, weil sie `/ws/relay` selbst nutzt. Der ID-Server braucht deshalb einen eigenen Hostnamen, der nicht der der Konsole ist. Für nginx:
+**Über WebSocket verbinden** in NeoDesk Desktop (**Use WebSocket** in RustDesk) ist für Netze gedacht, die nur HTTPS nach außen lassen. Mit einem DNS-Namen als ID-Server und einer API-Adresse, die mit `https://` beginnt, öffnet die App `wss://<id-server-address>/ws/id` und `/ws/relay` auf Port 443. Die Konsole beantwortet beide. Ein Proxy, der jeden Pfad an die Konsole schickt, wie in den Beispielen oben, reicht also aus.
 
-```nginx
-server {
-    listen 443 ssl;
-    listen [::]:443 ssl;
-    server_name <id-server-address>;
-
-    ssl_certificate     /etc/letsencrypt/live/<id-server-address>/fullchain.pem;
-    ssl_certificate_key /etc/letsencrypt/live/<id-server-address>/privkey.pem;
-
-    proxy_http_version 1.1;
-    proxy_set_header X-Real-IP $remote_addr;
-    proxy_set_header X-Forwarded-For $remote_addr;
-    proxy_set_header Upgrade $http_upgrade;
-    proxy_set_header Connection "upgrade";
-    proxy_read_timeout 1h;
-    proxy_send_timeout 1h;
-
-    location = /ws/id {
-        proxy_pass http://127.0.0.1:21118;
-    }
-    location = /ws/relay {
-        proxy_pass http://127.0.0.1:21119;
-    }
-}
-```
-
-Danach:
-
-- Trage diesen Namen als **Öffentlicher ID-Server** unter **Einstellungen**, **Server**, **Allgemein** ein, damit ID-Server und Relay der Clients ihn tragen.
+- Trage den Hostnamen der Konsole als **Öffentlicher ID-Server** unter **Einstellungen**, **Server**, **Allgemein** ein, damit ID-Server und Relay der Clients ihn tragen.
 - Setze `TRUST_PROXY` und `TRUSTED_PROXIES`, siehe [Dem Proxy vertrauen](#trusting-the-proxy). Ohne sie scheinen alle diese Clients von der Adresse des Proxys zu kommen, und der Server lehnt ihre Sitzungen mit „ID existiert nicht“ ab.
-- Lass `TLS_SIGNAL` und `TLS_RELAY` aus, oder nimm `https://` in den beiden Zeilen mit `proxy_pass`: Solange sie an sind, nehmen die WebSocket-Ports nur TLS an.
+- Hat der ID-Server einen eigenen Hostnamen, schicke auch diesen an die Konsole: Trage ihn in nginx bei `server_name` ein, oder im Caddyfile in der Adresszeile, und nimm ihn ins Zertifikat auf.
 
 Mit einer IP-Adresse als ID-Server nutzen die Apps die Ports 21118 und 21119 direkt und brauchen keinen Proxy.
 
