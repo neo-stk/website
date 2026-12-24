@@ -61,8 +61,9 @@ Eingabeaufforderung mit Administratorrechten geht dasselbe so:
   zu [Mitarbeitern ohne Nachfrage](/docs/console/unattended-access#session-approval-from-the-policy)
   sagt.
 - Unter Linux und macOS braucht ein Server dieselbe Erlaubnis für seine
-  [USB- und Laufwerksregeln](/docs/console/usb-and-drive-access). Dort zeigt die
-  Serverseite statt eines Knopfs den Befehl dafür.
+  [USB- und Laufwerksregeln](/docs/console/usb-and-drive-access). Ein Mac
+  hat denselben Knopf, unter Linux zeigt die Serverseite stattdessen den
+  Befehl dafür.
 - NeoDesk Headless hat denselben Befehl und kein Fenster. Bis der Server
   erlaubt ist, bekommt er dort auch kein Terminal und keine Dateien.
 - Ein Server, der mit einem Rollout-Token (`--enroll`) oder von einem

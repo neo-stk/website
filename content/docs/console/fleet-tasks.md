@@ -55,8 +55,8 @@ and clicks **Yes**. In an elevated prompt this does the same:
   connect, whatever the organization's policy says about
   [staff who may connect without asking](/docs/console/unattended-access#session-approval-from-the-policy).
 - On Linux and macOS a server needs the same permission for its
-  [USB and drive rules](/docs/console/usb-and-drive-access). There, the Server
-  page shows the command to run instead of a button.
+  [USB and drive rules](/docs/console/usb-and-drive-access). A Mac has the
+  same button, on Linux the Server page shows the command to run instead.
 - NeoDesk Headless has the same command and no window. Until it is allowed,
   the server gets no terminal and no files there either.
 - A server set with a rollout token (`--enroll`) or by an installer with its
