@@ -236,7 +236,7 @@ A computer can move from one NeoDesk server to another with a new invite. The ap
 
 **Can be taken over**
 
-- The Wazuh agent. It keeps reporting to its old manager until you decide. The device's **Security** tab says that a former server manages it and offers **Take over agent** and **Remove agent**. A rollout that covers the device takes it over by itself. NeoDesk installs nothing over an agent somebody installed without NeoDesk, also when the old server managed it.
+- The Wazuh agent. It keeps reporting to its old manager until you decide. The device's **Security** tab says that a former server manages it and offers **Take over agent** and **Remove agent**. A rollout that covers the device takes it over by itself. NeoDesk installs nothing over an agent somebody installed without NeoDesk, also when the old server managed it. **Remove agent** then only takes NeoDesk's own settings out of the agent, which keeps running.
 
 **Stays as it is**
 

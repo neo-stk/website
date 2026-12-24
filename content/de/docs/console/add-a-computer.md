@@ -258,7 +258,7 @@ Ein Computer kann mit einer neuen Einladung von einem NeoDesk-Server zu einem an
 
 **Lässt sich übernehmen**
 
-- Der Wazuh-Agent. Er berichtet weiter an seinen alten Manager, bis du entscheidest. Der Tab **Sicherheit** des Geräts sagt, dass ein früherer Server ihn verwaltet, und bietet **Agent übernehmen** und **Agent entfernen** an. Ein Rollout, zu dem das Gerät gehört, übernimmt ihn von selbst. Über einen Agenten, den jemand ohne NeoDesk installiert hat, installiert NeoDesk nichts, auch wenn der alte Server ihn verwaltet hat.
+- Der Wazuh-Agent. Er berichtet weiter an seinen alten Manager, bis du entscheidest. Der Tab **Sicherheit** des Geräts sagt, dass ein früherer Server ihn verwaltet, und bietet **Agent übernehmen** und **Agent entfernen** an. Ein Rollout, zu dem das Gerät gehört, übernimmt ihn von selbst. Über einen Agenten, den jemand ohne NeoDesk installiert hat, installiert NeoDesk nichts, auch wenn der alte Server ihn verwaltet hat. **Agent entfernen** nimmt dann nur die Einstellungen von NeoDesk aus dem Agenten, er läuft weiter.
 
 **Bleibt, wie es ist**
 
