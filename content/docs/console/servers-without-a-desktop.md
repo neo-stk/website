@@ -88,10 +88,15 @@ sudo apt install ./neodesk-headless_*_amd64.deb
 sudo dnf install ./neodesk-headless-*.x86_64.rpm
 ```
 
-The portable package has its `install.sh` for that, run
-`sudo systemctl restart neodesk` after it. The Windows zip has its
-`install.ps1`. The server keeps its ID and stays joined. The service restarts,
-which ends open terminals.
+The portable package has its `install.sh` for that. Restart the service after
+it:
+
+```sh
+sudo systemctl restart neodesk
+```
+
+The Windows zip has its `install.ps1`. The server keeps its ID and stays
+joined. The service restarts, which ends open terminals.
 
 ## Join it to your server
 
