@@ -16,6 +16,15 @@ So back up the key files with the database, and restore both together. A databas
 
 `.device_vault_key`, in the same folder as the key pair, holds the key of the details saved for [saved sign-in](/docs/console/saved-sign-in) and of the device passwords that organisations store in their address book. The server makes it at its first start. Neither the console's full backup nor the Linux and Windows installers' backups hold it, so a backup alone can't open those passwords. The Docker script's backup does hold it, since it copies the whole data volume. When you move the server, copy the file with the data. A server without it makes a new key, and the saved sign-in details and the address book's device passwords have to be saved again. Keep the file as safe as the key pair: the file and a copy of the database together open the passwords.
 
+Several servers of one installation need the same `.device_vault_key`. When they have different ones, the dashboard says so under **Needs attention**. A password opens only with the file it was saved with, so don't replace a file before you have a copy of it. To put one file on all servers:
+
+1. Copy each server's `.device_vault_key` to a safe place, with the server's name.
+2. Find the file to keep. Run one server at a time, stop the others, and open **Saved sign-in** of a computer that has one. With the right file the sheet shows the account name. For a password set from the console, **Show password** shows it only with the right file.
+3. Stop all servers, put that file on each of them, and start them again.
+4. Passwords that were saved with another file have to be saved again. Before you do, you can still look up the device passwords by starting one server with the copy of that file.
+
+Keep the copies until every password works.
+
 `.integrations_key`, in the same folder, holds the key of the integrations' secrets: webhook signing secrets and the tokens and passwords of the other integrations. The backups treat it like `.device_vault_key`: the console's full backup and the Linux and Windows installers' backups leave it out, the Docker script's backup holds it with the data volume. A server without it makes a new key, and every integration's secrets have to be entered again. Copy it along when you move the server, and keep it as safe as the key pair.
 
 `mesh_agent_server.pem` works the same way for mesh agents. Their `.msh` files name the server by an ID made from this file's key. When the file is missing at start, the server makes a new one and the ID changes, so agents set up with the old `.msh` file no longer accept the server and have to be installed again with a new one.
@@ -202,3 +211,5 @@ sudo systemctl start neodesk-server
 ### On a new machine
 
 Install NeoDesk the same way as before ([Docker](/docs/getting-started/docker), [Linux](/docs/getting-started/linux) or [Windows](/docs/getting-started/windows)), stop it, restore the files or volumes as above, put `.device_vault_key` and `.integrations_key` next to the key pair if your backup doesn't hold them, and start it. Point the server's public address at the new machine, or give clients the new address; with the old key file in place they need nothing else.
+
+After a restore the server makes a new key for the encrypted heartbeats of NeoDesk's apps, since the console's backup and those of the Linux and Windows installers don't hold that key. The Docker manager's copy of the volumes does on SQLite. The apps ask for it within an hour. Until then a computer can show as offline, and its telemetry and commands wait.

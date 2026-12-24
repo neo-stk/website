@@ -152,7 +152,7 @@ The session secret is `SESSION_SECRET`, or else the file `.session_secret` in th
 | Client sign-in tokens, device tokens, quick support session tokens | Database | SHA-256 hashes |
 | Join, support and pairing codes | `server_config` | SHA-256 hashes |
 | Quick support session passwords | Memory only | Given once to the supporter, then forgotten |
-| The telemetry key | `server_config` | An X25519 private key, see [The envelope](/docs/development/architecture#the-envelope) |
+| The telemetry keys | Database, table `server_private`, in no backup but the Docker manager's on SQLite | X25519 private keys, AES-256-GCM with the key in `.device_vault_key`. A new one every 7 days, the replaced one is dropped after 14 more; see [The envelope](/docs/development/architecture#the-envelope) |
 | The key of the device secrets | `.device_vault_key`, next to `id_ed25519` | 32 random bytes in hex, file mode 0600; made at the first start, in no backup but the Docker manager's |
 | Device passwords an organization stores | Database | AES-256-GCM with the key in `.device_vault_key`, sealed for the organization and the device. Rows from before 3.6.0-rc.5, sealed with a key from `ORG_PEER_VAULT_KEY` or else from the secret that signs API tokens, move to the new key at the next start |
 | Saved sign-in details (account name and password) | Database | AES-256-GCM with the key in `.device_vault_key`, sealed for the device and the field; see [Saved sign-in](/docs/console/saved-sign-in) |

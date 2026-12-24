@@ -14,6 +14,15 @@ Sichere die Schlüsseldateien deshalb zusammen mit der Datenbank, und stelle bei
 
 `.device_vault_key` liegt im selben Ordner wie das Schlüsselpaar und enthält den Schlüssel der Angaben für die [gespeicherte Anmeldung](/docs/console/saved-sign-in) und der Gerätepasswörter, die Organisationen in ihrem Adressbuch speichern. Der Server legt die Datei beim ersten Start an. Weder die vollständige Sicherung der Konsole noch die Backups der Installer für Linux und Windows enthalten sie, damit ein Backup allein diese Passwörter nicht öffnet. Das Backup des Docker-Skripts enthält sie, weil es das ganze Daten-Volume kopiert. Ziehst du mit dem Server um, kopiere die Datei mit den Daten. Ein Server ohne sie erzeugt einen neuen Schlüssel, und die Angaben der gespeicherten Anmeldung und die Gerätepasswörter im Adressbuch müssen neu gespeichert werden. Bewahre die Datei so sicher auf wie das Schlüsselpaar: Die Datei und eine Kopie der Datenbank öffnen zusammen die Passwörter.
 
+Mehrere Server einer Installation brauchen dieselbe `.device_vault_key`. Haben sie verschiedene, steht das im Dashboard unter **Benötigt Aufmerksamkeit**. Ein Passwort öffnet sich nur mit der Datei, mit der es gespeichert wurde. Ersetze deshalb keine Datei, von der du keine Kopie hast. So kommt eine Datei auf alle Server:
+
+1. Kopiere die `.device_vault_key` jedes Servers an einen sicheren Ort, mit dem Namen des Servers.
+2. Finde die Datei, die bleibt. Lass immer nur einen Server laufen, stoppe die anderen und öffne **Gespeicherte Anmeldung** bei einem Computer, der eine hat. Mit der richtigen Datei zeigt das Fenster den Kontonamen. Ein Passwort, das du in der Konsole gesetzt hast, zeigt **Passwort anzeigen** nur mit der richtigen Datei an.
+3. Stoppe alle Server, leg diese Datei auf jeden und starte sie wieder.
+4. Passwörter, die mit einer anderen Datei gespeichert wurden, musst du neu speichern. Die Gerätepasswörter kannst du vorher noch nachsehen, wenn du einen Server mit der Kopie dieser Datei startest.
+
+Behalte die Kopien, bis jedes Passwort wieder funktioniert.
+
 `.integrations_key` im selben Ordner enthält den Schlüssel der Geheimnisse der Integrationen: die Signaturgeheimnisse der Webhooks und die Tokens und Passwörter der anderen Integrationen. Die Backups behandeln die Datei wie `.device_vault_key`: Die vollständige Sicherung der Konsole und die Backups der Installer für Linux und Windows lassen sie weg, das Backup des Docker-Skripts enthält sie mit dem Daten-Volume. Ein Server ohne sie erzeugt einen neuen Schlüssel, und die Geheimnisse aller Integrationen müssen neu eingegeben werden. Kopiere sie mit, wenn du mit dem Server umziehst, und bewahre sie so sicher auf wie das Schlüsselpaar.
 
 `mesh_agent_server.pem` funktioniert für Mesh-Agents genauso. Ihre `.msh`-Dateien nennen den Server über eine ID, die aus dem Schlüssel dieser Datei entsteht. Fehlt die Datei beim Start, erzeugt der Server eine neue, und die ID ändert sich. Agents, die mit der alten `.msh`-Datei eingerichtet wurden, akzeptieren den Server dann nicht mehr und müssen mit einer neuen Datei neu installiert werden.
@@ -200,3 +209,5 @@ sudo systemctl start neodesk-server
 ### Auf einem neuen Server {#on-a-new-machine}
 
 Installiere NeoDesk auf demselben Weg wie vorher ([Docker](/docs/getting-started/docker), [Linux](/docs/getting-started/linux) oder [Windows](/docs/getting-started/windows)), stoppe es, stelle die Dateien oder Volumes wie oben beschrieben wieder her, lege `.device_vault_key` und `.integrations_key` neben das Schlüsselpaar, falls dein Backup sie nicht enthält, und starte es. Lass die öffentliche Adresse des Servers auf den neuen Server zeigen oder gib den Clients die neue Adresse. Liegt die alte Schlüsseldatei an ihrem Platz, brauchen die Clients sonst nichts.
+
+Nach einer Wiederherstellung erzeugt der Server einen neuen Schlüssel für die verschlüsselten Heartbeats der NeoDesk-Apps, denn weder die Sicherung der Konsole noch die Backups der Installer für Linux und Windows enthalten ihn. In der Kopie der Volumes, die der Docker-Verwalter macht, ist er unter SQLite dabei. Die Apps rufen ihn innerhalb einer Stunde ab. Bis dahin kann ein Computer als offline erscheinen, und seine Telemetrie und Befehle warten.
