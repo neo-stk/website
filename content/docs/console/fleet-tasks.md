@@ -98,7 +98,8 @@ rights.
   Registry tasks are available only on Windows.
 - On a [managed Mac](/docs/console/companion#manage-a-mac), the Companion's
   background service runs install, update, restart and copy file tasks as
-  root. Scripts and compliance scans run as the signed-in user.
+  root. A Homebrew package installs as the account Homebrew belongs to.
+  Scripts and compliance scans run as the signed-in user.
 - On Linux, a managed Companion normally runs as the signed-in user. In a
   standard Linux installation, NeoDesk Headless runs as root and can take
   administrator tasks.

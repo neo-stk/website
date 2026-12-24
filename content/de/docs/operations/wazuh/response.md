@@ -47,6 +47,8 @@ Das Gerät muss die Isolierung bestätigt bekommen: Erhält es innerhalb von 10 
 
 Unter Windows nutzt NeoDesk Regeln der Windows-Firewall in der Gruppe „NeoDesk isolation“ und lehnt ab, wenn der Firewall-Dienst nicht läuft oder ein Profil ausgeschaltet ist. Unter Linux nutzt es eine eigene nftables-Tabelle, die beim Start vor dem Netzwerk wieder geladen wird. Auf einem Mac nutzt es eigene Regeln im Paketfilter des Systems (pf) und lehnt ab, wenn Regeln eines anderen Produkts davor kommen; nach einem Neustart gelten sie wieder, sobald der Dienst des Companions läuft, ein paar Sekunden nach dem Netzwerk.
 
+Wird die Firewall während einer Isolierung ausgeschaltet, steht im Abschnitt, dass die Isolierung fehlgeschlagen ist, und warum. Das Gerät versucht es weiter und isoliert sich wieder, sobald die Firewall an ist.
+
 ### Der Ausweg auf dem Gerät {#the-way-out-on-the-device}
 
 Ein Administrator des Geräts kann Sperre und Isolierung dort aufheben, etwa wenn das Gerät den Weg zum Server verloren hat:

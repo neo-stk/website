@@ -47,6 +47,8 @@ The device must confirm the isolation: if it gets no answer from the server that
 
 On Windows NeoDesk uses Windows Firewall rules in the group "NeoDesk isolation" and refuses when the firewall service doesn't run or a profile is off. On Linux it uses its own nftables table, loaded again at boot before the network starts. On a Mac it uses rules of its own in the system's packet filter (pf) and refuses when another product's rules come first; after a restart they are back once the Companion's service runs, a few seconds after the network.
 
+When the firewall is switched off during an isolation, the section says that the isolation failed, and why. The device keeps trying and isolates itself again once the firewall is back on.
+
 ### The way out on the device
 
 An administrator of the device can release a block and an isolation there, for example when the device has lost its way to the server:

@@ -105,7 +105,8 @@ nicht mit diesen Rechten ausführen kann, siehst du den Grund im fehlgeschlagene
   LocalSystem aus. Registry-Aufgaben gibt es nur unter Windows.
 - Auf einem [verwalteten Mac](/docs/console/companion#manage-a-mac) führt der
   Hintergrunddienst des Companions Installationen, Aktualisierungen,
-  Neustarts und das Kopieren von Dateien als root aus. Skripte und
+  Neustarts und das Kopieren von Dateien als root aus. Ein Paket aus
+  Homebrew installiert er mit dem Konto, dem Homebrew gehört. Skripte und
   Compliance-Scans laufen mit den Rechten der angemeldeten Person.
 - Unter Linux läuft ein verwalteter Companion normalerweise mit den Rechten
   der angemeldeten Person. Bei einer Standardinstallation läuft NeoDesk

@@ -297,7 +297,7 @@ erlaubt hat. Ab dann nimmt er [Aufgaben](#fleet-tasks) mit
 Administratorrechten und einen [Wazuh-Agenten](/docs/operations/wazuh/agents)
 an und lässt sich [isolieren und sperren](/docs/operations/wazuh/response).
 Seine Sitzungen kommen über dein Relay, und jemand am Mac klickt weiterhin für
-jede auf **Erlauben**.
+jede auf **Erlauben**. Das geht ab Companion 1.7.1 und Server 4.3.2.
 
 - In der App: Installiere den Dienst, wenn der Companion deinem Server
   beigetreten ist. Die Passwortabfrage nennt deinen Server. Hat der Companion
