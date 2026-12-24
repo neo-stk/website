@@ -174,8 +174,8 @@ These limits count the client's address. Behind a reverse proxy, set `TRUST_PROX
 | `API_LOCKOUT_MINUTES` | `15` | How long that lock lasts after the last failure. |
 | `API_ATTEMPT_WINDOW` | `15` | The attempt window, in minutes. |
 | `API_IP_RATE_LIMIT` | `30` | Failed sign-ins from one address, for any account, within the window before the address is refused. |
-| `SIGNAL_RATE_LIMIT_PER_IP` | `20` | New device registrations per address per minute (flag `-signal-rate-limit-per-ip`). Raise it when many devices share one public address; `0` turns it off. |
-| `RELAY_MAX_CONNS_PER_IP` | `20` | Relay connections per address (flag `-relay-max-conns-ip`). `0` means no limit. |
+| `SIGNAL_RATE_LIMIT_PER_IP` | `20` | Per address and minute: new device registrations, and connections to the ID server from an unknown address (flag `-signal-rate-limit-per-ip`). An address that had a session in the last hour gets 60 times as many connections. Raise it when you set up many devices behind one public address; `0` turns it off. |
+| `RELAY_MAX_CONNS_PER_IP` | `20` | Open relay connections per address without an approved session (flag `-relay-max-conns-ip`). An address can have 25 times as many approved sessions, so 500. `0` means no limit. |
 
 ## Metrics
 

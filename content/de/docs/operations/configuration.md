@@ -173,8 +173,8 @@ Diese Limits zählen nach der Adresse des Clients. Hinter einem Reverse Proxy se
 | `API_LOCKOUT_MINUTES` | `15` | Wie lange diese Sperre nach dem letzten Fehlversuch dauert. |
 | `API_ATTEMPT_WINDOW` | `15` | Das Versuchsfenster in Minuten. |
 | `API_IP_RATE_LIMIT` | `30` | Fehlgeschlagene Anmeldungen von einer Adresse, für beliebige Konten, innerhalb des Fensters, bevor die Adresse abgewiesen wird. |
-| `SIGNAL_RATE_LIMIT_PER_IP` | `20` | Neue Geräteregistrierungen pro Adresse und Minute (Flag `-signal-rate-limit-per-ip`). Erhöhe den Wert, wenn sich viele Geräte eine öffentliche Adresse teilen; `0` schaltet das Limit aus. |
-| `RELAY_MAX_CONNS_PER_IP` | `20` | Relay-Verbindungen pro Adresse (Flag `-relay-max-conns-ip`). `0` heißt kein Limit. |
+| `SIGNAL_RATE_LIMIT_PER_IP` | `20` | Pro Adresse und Minute: neue Geräteregistrierungen und Verbindungen zum ID-Server von einer unbekannten Adresse (Flag `-signal-rate-limit-per-ip`). Eine Adresse, die in der letzten Stunde eine Sitzung hatte, bekommt 60-mal so viele Verbindungen. Erhöhe den Wert, wenn du viele Geräte hinter einer öffentlichen Adresse einrichtest; `0` schaltet das Limit aus. |
+| `RELAY_MAX_CONNS_PER_IP` | `20` | Offene Relay-Verbindungen pro Adresse ohne genehmigte Sitzung (Flag `-relay-max-conns-ip`). Eine Adresse kann 25-mal so viele genehmigte Sitzungen haben, also 500. `0` heißt kein Limit. |
 
 ## Metriken {#metrics}
 
