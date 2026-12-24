@@ -150,7 +150,7 @@ deletion of the others.
 | **Put recordings on legal hold** (`recording.hold`) | Put on hold, Change reason and Lift hold (needs Watch recordings) | Super admin |
 
 Only Super admin and Administrator have **Put recordings on legal hold** by
-default. A Super admin can tick it for another role, or for a
+default. A Super admin can turn it on for another role, or for a
 [custom role](/docs/people/permissions#custom-roles), on **Manage**, **People**,
 **Roles**. While Global admin doesn't have it, a Global admin can't
 give a role that does (see

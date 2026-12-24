@@ -24,15 +24,15 @@ The settings are saved in the server's database. There are no environment variab
 | Setting | Meaning |
 | --- | --- |
 | **Host** | Host name or address of the directory server, such as `dc01.example.com`. |
-| **Port** | `389` for plain LDAP and StartTLS, `636` for LDAPS. Ticking **LDAPS (TLS)** switches 389 to 636. |
+| **Port** | `389` for plain LDAP and StartTLS, `636` for LDAPS. Turning on **LDAPS (TLS)** switches 389 to 636. |
 | **LDAPS (TLS)** | Connect with TLS from the start. |
-| **StartTLS** | Connect on the plain port, then switch to TLS. Has no effect when LDAPS is ticked. |
+| **StartTLS** | Connect on the plain port, then switch to TLS. Has no effect when LDAPS is on. |
 | **Skip TLS verify** | Under **Advanced options**. Do not check the server's certificate. Only for tests. |
 | **Connection timeout (s)** | Under **Advanced options**. Seconds to wait for the connection to the directory, and for each of its answers. Default 10. A whole sign-in waits at most 30 seconds; see [How long a sign-in waits](#how-long-a-sign-in-waits). |
 | **Direct bind** | Sign in by building the user's DN from a template instead of searching for it with a service account. |
 | **Bind DN (service account)** | A read-only account the server signs in with to search for users. |
 | **Bind password** | Its password. A saved password shows as dots; leave them to keep it. |
-| **Base DN** | Where the search for users starts, such as `dc=example,dc=com`. Needed unless Direct bind is ticked. |
+| **Base DN** | Where the search for users starts, such as `dc=example,dc=com`. Needed unless Direct bind is on. |
 | **User filter** | The search for the user, with `{{username}}` for the name typed at sign-in. Default `(sAMAccountName={{username}})`. |
 | **Direct bind DN template** | With Direct bind: the user's DN with `{{username}}`, such as `uid={{username}},ou=users,dc=example,dc=com`. |
 | **User name attribute** | Under **User attributes**. Its value, in lower case, becomes the account name. Default `sAMAccountName`. |
@@ -94,7 +94,7 @@ A domain `example.com` with a read-only service account and two groups for NeoDe
 | Setting | Value |
 | --- | --- |
 | **Host** | `dc01.example.com` |
-| **Port** and **LDAPS (TLS)** | `636`, ticked |
+| **Port** and **LDAPS (TLS)** | `636`, on |
 | **Bind DN (service account)** | `CN=svc-neodesk,OU=Service Accounts,DC=example,DC=com` |
 | **Base DN** | `DC=example,DC=com` |
 | **User filter** | `(sAMAccountName={{username}})` |

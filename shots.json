@@ -157,7 +157,7 @@
 					]
 				},
 				{
-					"wait": 1500
+					"wait": 7000
 				}
 			],
 			"annotations": [
@@ -245,7 +245,7 @@
 			"path": "/security-audit?tab=forwarding",
 			"viewport": {
 				"width": 1280,
-				"height": 1250
+				"height": 1680
 			},
 			"steps": [
 				{
@@ -416,7 +416,7 @@
 			"path": "/devices/add?tab=silent-install",
 			"steps": [
 				{
-					"waitFor": "role=button[name=\"Create rollout token\"]"
+					"click": "#silent-install summary"
 				},
 				{
 					"click": "role=button[name=\"Create rollout token\"]"
@@ -441,6 +441,15 @@
 				},
 				{
 					"wait": 800
+				},
+				{
+					"scroll": "#silent-install"
+				},
+				{
+					"replaceText": [
+						"TOKEN=[0-9a-f]{32}",
+						"TOKEN=<token>"
+					]
 				}
 			],
 			"annotations": [
@@ -449,14 +458,18 @@
 					"target": "role=textbox[name=\"Token\"]",
 					"label": "The new token"
 				}
-			]
+			],
+			"viewport": {
+				"width": 1280,
+				"height": 1250
+			}
 		},
 		{
 			"name": "silent-install-rollout-token",
 			"path": "/devices/add?tab=silent-install",
 			"steps": [
 				{
-					"waitFor": "role=button[name=\"Create rollout token\"]"
+					"click": "#silent-install summary"
 				},
 				{
 					"click": "role=button[name=\"Create rollout token\"]"

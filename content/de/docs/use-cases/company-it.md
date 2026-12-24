@@ -51,8 +51,9 @@ Konsole für eine Person oder Gruppe ein. Siehe
 
 ## Einen zweiten Faktor verlangen {#require-a-second-factor}
 
-Für Konten, die sich mit Passwort anmelden, setzt du unter **Einstellungen**,
-**Anmeldung**, **Für alle** den Haken bei **Zwei-Faktor-Anmeldung verlangen**.
+Für Konten, die sich mit Passwort anmelden, schaltest du unter **Einstellungen**,
+**Anmeldung**, **Anmeldung an der Konsole** die Option **Zwei-Faktor-Anmeldung
+verlangen** ein.
 Ab dann richtet jeder bei der nächsten Anmeldung an der Konsole eine
 Authenticator-App ein, und auch der RustDesk-Client fragt nach dem Code.
 Verzeichniskonten können die Zwei-Faktor-Anmeldung selbst einschalten;

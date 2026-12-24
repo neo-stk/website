@@ -45,7 +45,7 @@ Die Einstellungen liegen in der Datenbank des Servers und gelten ohne Neustart a
 | **Weiterleitungs-URL (Callback)** | Die beim Anbieter registrierte Weiterleitungsadresse. Sie muss http oder https nutzen und auf `/api/auth/oidc/callback` oder `/api/oidc/callback` enden. |
 | **Konsolenadresse** | Die Adresse, unter der Personen die Konsole öffnen. Der Server schickt den Browser dorthin, um die Anmeldung abzuschließen. Ist sie leer, gilt `PANEL_PUBLIC_URL` oder `PUBLIC_URL` aus der Umgebung. |
 | **Scopes** | Standard `openid profile email`. |
-| **PKCE verwenden (empfohlen)** | Ergänzt die Anmeldung um PKCE. Angehakt bei einem Single Sign-on, das noch nie gespeichert wurde; ein gespeichertes behält den Wert, mit dem es gespeichert wurde. |
+| **PKCE verwenden (empfohlen)** | Ergänzt die Anmeldung um PKCE. An bei einem Single Sign-on, das noch nie gespeichert wurde; ein gespeichertes behält den Wert, mit dem es gespeichert wurde. |
 | **Automatische Discovery** | Unter **Erweiterte Optionen**. Standardmäßig an. Ausgeschaltet erscheinen **Autorisierungs-Endpoint**, **Token-Endpoint** und **UserInfo-Endpoint**, die du von Hand ausfüllst. |
 | **Benutzer automatisch erstellen** | Standardmäßig an: Die erste Anmeldung legt ein Konto an. Aus: Nur wer hier schon ein Single-Sign-on-Konto hat, kann sich anmelden. |
 | **Single Sign-on bevorzugen** | Die Anmeldeseite geht direkt zum Anbieter (siehe unten). Standardmäßig aus. |
@@ -119,7 +119,7 @@ Eine abgelehnte Anmeldung zeigt im Browser „Sign-in failed“ mit dem Grund, e
 | **Client-ID** | `neodesk` |
 | **Weiterleitungs-URL (Callback)** | `https://desk.example.com/api/auth/oidc/callback` |
 | **Konsolenadresse** | `https://desk.example.com` |
-| **PKCE verwenden (empfohlen)** | Angehakt |
+| **PKCE verwenden (empfohlen)** | An |
 | **Standardrolle** | **Betrachter** |
 
 **Gruppen zu Rollen** für einen Anbieter, der diese Namen in `groups` schickt:

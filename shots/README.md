@@ -12,11 +12,11 @@ export ND_ADMIN_PASSWORD_FILE=~/.cache/neodesk-shots/admin_password
 ND_DEVICE_TOKENS=~/.cache/neodesk-shots/devices node shots/data.ts
 late="settings-email-tickets mailbox mailbox-log ticket-by-mail ticket-comment-menu cdap-devices cdap-device sites sites-node-session sites-connection-sessions sites-site-to-site sites-forwarded sites-connects-through saml-test-result"
 node shots.ts $(node -e 'const m=process.argv[1].split(" ");console.log(require("./shots.json").shots.map(s=>s.name).filter(n=>!m.includes(n)).join(" "))' "$late")
-# After the others: the mail's ticket would show in their lists, the IoT devices in Home's count
+node shots/home.ts
+# After the others: the mail's ticket would show in their lists, the IoT devices in Home's count and the device list
 node shots/data.ts 'tickets by mail'
 docker exec -d ndshots sh -c 'node /nd/cdap.cjs /stack/secrets/admin_password >/stack/logs/cdap.log 2>&1'
 node shots.ts settings-email-tickets mailbox mailbox-log ticket-by-mail ticket-comment-menu cdap-devices cdap-device
-node shots/home.ts
 # The relay nodes last and in this order: each step adds to what the picture before it shows
 node shots/data.ts 'relay nodes of the main office' && node shots.ts sites
 node shots/data.ts 'relay nodes of the other sites' && node shots/data.ts 'computers at the sites'
@@ -72,6 +72,11 @@ list, and some pictures of the docs are not in it (see below).
 - `cdap.cjs` runs in the console's container and keeps two IoT devices of
   Kestrel Freight on its IoT gateway, for the IoT device shots.
 - `home.ts` takes the console pictures of the home page.
+
+On a machine where other Docker networks come and go, Chromium drops its
+connections (`ERR_NETWORK_CHANGED`). Run `shots.ts` and `home.ts` in
+Playwright's image with `--network container:ndshots` then, and with a
+`resolve` in `shots.json` that maps the console to `127.0.0.1:443`.
 
 Every picture comes in light and dark from the same data and size. Look at
 each new picture before you commit it.

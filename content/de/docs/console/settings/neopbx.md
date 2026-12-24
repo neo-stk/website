@@ -27,8 +27,8 @@ brauchst dafür **Servereinstellungen ändern**.
    | `queue.view` | Zeigt die Anrufe einer Warteschlange |
 
 2. Klicke in NeoDesk im Abschnitt **NeoPBX** auf **Ändern**. Trage die
-   **Adresse** der NeoPBX-Konsole und das Token ein und setze den Haken bei
-   **Die Verbindung ist an**.
+   **Adresse** der NeoPBX-Konsole und das Token ein und schalte **Die
+   Verbindung ist an** ein.
 3. Wähle unter **Nebenstellen** bei **Konto hinzufügen** ein Konto und trage
    seine Nebenstelle ein. Wiederhole das für alle, die die Verbindung nutzen.
 4. Klicke auf **Speichern** und danach auf **Testen**.
