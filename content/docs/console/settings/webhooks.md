@@ -228,7 +228,9 @@ except one that was still open: it sends its `session.ended` without a
 | `relay` | How the server relayed the session: `central` or `lan` (its own relay), `node:<id>` or `nodes:<a>,<b>` (relay nodes). Empty when it handed out no relay; the server doesn't see a direct connection, so there is no value for one |
 | `unattended` | What the device reported about how it let the session in: `yes` for the permanent password, `no` for a person's click or a switch of sides. `yes` also when the server vouched for the caller itself (a shell session or unattended access it confirmed). `unknown` when neither says |
 | `recording_id` | The session's recording, empty for none |
+| `target` | Where a TCP or Remote Desktop tunnel leads as the device sees it, such as `127.0.0.1:3389`. Empty for other sessions, and when the device didn't say it: it needs an app that reports it and a server that receives the device's reports encrypted |
 | `duration_seconds` | `session.ended` only: how long it lasted, in seconds |
+| `connections` | Only `session.ended` of a tunnel: how many connections it carried. Left out when the device didn't say it |
 | `reason` | `session.ended` only: `closed`, `relay_closed`, `host_offline` or `superseded` (the operator's next attempt replaced one the device never confirmed) |
 
 On `session.ended`, `transport` and `relay` say how the session ended up, for

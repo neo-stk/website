@@ -234,7 +234,9 @@ senden nichts, außer einer, die noch offen war: Sie sendet ihr
 | `relay` | Wie der Server die Sitzung weitergeleitet hat: `central` oder `lan` (sein eigenes Relay), `node:<id>` oder `nodes:<a>,<b>` (Relay-Knoten). Leer, wenn er kein Relay vergeben hat; eine direkte Verbindung sieht der Server nicht, deshalb gibt es dafür keinen Wert |
 | `unattended` | Was das Gerät gemeldet hat, wie es die Sitzung hereingelassen hat: `yes` beim festen Passwort, `no` bei einem Klick einer Person oder einem Seitenwechsel. `yes` auch, wenn der Server selbst für den Aufrufer bürgt (eine Shell-Sitzung oder ein unbeaufsichtigter Zugriff, den er bestätigt hat). `unknown`, wenn keins davon etwas sagt |
 | `recording_id` | Die Aufzeichnung der Sitzung, leer, wenn es keine gibt |
+| `target` | Wohin ein TCP- oder Remotedesktop-Tunnel aus Sicht des Geräts führt, zum Beispiel `127.0.0.1:3389`. Leer bei anderen Sitzungen und wenn das Gerät es nicht gemeldet hat: Dafür braucht es eine App, die es meldet, und einen Server, der die Meldungen des Geräts verschlüsselt bekommt |
 | `duration_seconds` | Nur `session.ended`: wie lange sie gedauert hat, in Sekunden |
+| `connections` | Nur `session.ended` eines Tunnels: wie viele Verbindungen er getragen hat. Fehlt, wenn das Gerät es nicht gemeldet hat |
 | `reason` | Nur `session.ended`: `closed`, `relay_closed`, `host_offline` oder `superseded` (der nächste Versuch des Operators hat einen ersetzt, den das Gerät nie bestätigt hat) |
 
 Bei `session.ended` sagen `transport` und `relay`, wie die Sitzung am Ende
