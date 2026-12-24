@@ -32,7 +32,8 @@ Er nutzt einen Druckertreiber, den Windows mitbringt, auf x64 und arm64.
    **Einstellungen**, **Erweitert**, **Drucken** kannst du einen Drucker fest
    auswählen oder das Drucken abschalten.
 
-Der Drucker kennt A4 und Letter.
+Der Drucker kennt die üblichen Papierformate. Wo das Windows-Feature **Microsoft
+Print to PDF** abgeschaltet ist, kennt er nur A4 und Letter.
 
 ## Wann der Drucker da ist
 

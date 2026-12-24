@@ -34,7 +34,8 @@ It uses a printer driver that comes with Windows, on x64 and arm64.
    **Advanced**, **Printing** you can choose a printer for good, or turn
    printing off.
 
-The printer has A4 and Letter.
+The printer has the usual paper sizes. Where the Windows feature **Microsoft
+Print to PDF** is turned off, it has A4 and Letter only.
 
 ## When the printer is there
 
