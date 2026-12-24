@@ -247,6 +247,27 @@ Computerschlüssels“, mit dem Gerät und der Adresse. Ein Computer, der es imm
 wieder versucht, bekommt einen Eintrag pro Minute, der die Ablehnungen seit dem
 letzten mitzählt.
 
+## Ein Computer, der von einem anderen Server kommt {#from-another-server}
+
+Ein Computer kann mit einer neuen Einladung von einem NeoDesk-Server zu einem anderen wechseln. Die App fragt vorher, ob er den alten Server verlassen soll. Was der alte Server auf dem Computer eingerichtet hat, geht dann verschiedene Wege.
+
+**Endet mit dem Wechsel**
+
+- Das Gerätepasswort, das die Konsole des alten Servers gesetzt hat. Es wird entfernt, sobald der neue Server den Computer freigegeben und ihm geantwortet hat. Hat der neue Server ein Passwort für den Computer, nimmt die App erst dieses an, es entsteht also keine Lücke. Ohne eines kommt niemand mit einem permanenten Passwort herein, bis du eines setzt, in der Konsole oder am Computer unter **Einstellungen**, **Sicherheit**. Das sagen auch die Frage vor dem Wechsel und die Startseite der App. Ein Passwort, das jemand am Computer gesetzt hat, bleibt.
+- Die Einstellungen, die der alte Server verwaltet hat, etwa Updates, der älteste Schlüsselaustausch und der Verbindungsmodus einer App, die ein Server steuert. Es gelten die des neuen Servers.
+
+**Lässt sich übernehmen**
+
+- Der Wazuh-Agent. Er berichtet weiter an seinen alten Manager, bis du entscheidest. Der Tab **Sicherheit** des Geräts sagt, dass ein früherer Server ihn verwaltet, und bietet **Agent übernehmen** und **Agent entfernen** an. Ein Rollout, zu dem das Gerät gehört, übernimmt ihn von selbst. Über einen Agenten, den jemand ohne NeoDesk installiert hat, installiert NeoDesk nichts, auch wenn der alte Server ihn verwaltet hat.
+
+**Bleibt, wie es ist**
+
+- Drucker, Netzlaufwerke, DNS, VPN und Proxy aus einer Flottenaufgabe. Was du nicht willst, entfernst du mit einer Aufgabe des neuen Servers oder von Hand.
+- Unbeaufsichtigter Zugriff, den der alte Server ausgeschaltet hat. Ein NeoDesk-Server entscheidet darüber neu. Auf einem Computer ohne einen führt ein Administrator `neodesk --clear-unattended-access` aus.
+- Andere Einstellungen aus den Richtlinien des alten Servers, etwa die ausgeschaltete Zwischenablage. Es sind jetzt gewöhnliche Einstellungen, die jeder ändern kann, der die Einstellungen ändern darf.
+
+Für einen Computer, der zu seinem ersten Server zurückkehrt, gilt dasselbe. Sein altes Passwort kommt nicht von selbst zurück, die Konsole setzt es neu.
+
 ## Ein neu installierter oder zurückgesetzter Computer {#a-reinstalled-or-reset-computer}
 
 Nach einer Neuinstallation von NeoDesk oder einem Zurücksetzen des Computers
