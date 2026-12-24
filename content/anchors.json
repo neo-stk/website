@@ -1302,7 +1302,8 @@
 		"tasks",
 		"workflows",
 		"compliance",
-		"send-alert-and-send-message"
+		"send-alert-and-send-message",
+		"let-a-server-manage-a-windows-computer"
 	],
 	"console/help-requests": [
 		"where-help-requests-come-from",
