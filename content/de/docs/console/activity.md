@@ -51,7 +51,7 @@ Ein Konto, das [nur einen Teil der Geräte sieht](/docs/people/users-and-roles#w
 
 - Wer sich mit einem seiner Geräte verbunden hat, steht vollständig da. Eine Sitzung von einem seiner Geräte zu einem anderen steht nur da, wenn das Konto sie selbst gestartet hat.
 - Ein Eintrag zu mehreren Geräten auf einmal fehlt, ebenso die Einträge eines gelöschten Geräts, außer das Konto hat sie selbst ausgelöst.
-- Einträge aus der Zeit vor dem Update auf diese Version nennen ihr Gerät nur im Text. Sie sehen nur Konten, die alle Geräte sehen.
+- Einträge aus der Zeit vor dem Update auf 4.3.2 nennen ihr Gerät nur im Text. Sie sehen nur Konten, die alle Geräte sehen.
 
 ### Server-Ereignisse {#server-events}
 

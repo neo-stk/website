@@ -52,7 +52,7 @@ An account that [sees only some devices](/docs/people/users-and-roles#which-devi
 
 - Who connected to one of its devices is shown in full. A session from one of its devices to another one is shown only when the account made it.
 - An entry about several devices at once is hidden, and so are the entries of a deleted device, unless the account wrote them.
-- Entries from before the update to this version name their device in the text only. They show only to accounts that see all devices.
+- Entries from before the update to 4.3.2 name their device in the text only. They show only to accounts that see all devices.
 
 ### Server events
 
