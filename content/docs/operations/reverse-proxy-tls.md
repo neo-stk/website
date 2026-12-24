@@ -148,7 +148,7 @@ sudo systemctl reload caddy
 
 ## Quantum-safe key exchange {#quantum-safe-key-exchange}
 
-Browsers and the NeoDesk apps offer the hybrid key exchange X25519MLKEM768 when they connect over HTTPS. A recorded connection that uses it stays closed even if someone can break X25519 one day. The console's own HTTPS supports it without any setting. With a proxy in front, the proxy decides:
+Browsers offer the hybrid key exchange X25519MLKEM768 when they connect over HTTPS. The NeoDesk apps don't offer it yet. A recorded connection that uses it stays closed even if someone can break X25519 one day. The console's own HTTPS supports it without any setting. With a proxy in front, the proxy decides:
 
 - nginx needs OpenSSL 3.5 or newer. Debian 13 has it; Debian 12 and Ubuntu 24.04 have an older one. `nginx -V` shows the version. Leave `ssl_ecdh_curve` out of the configuration, or put `X25519MLKEM768` first in it.
 - Caddy needs 2.10 or newer.
