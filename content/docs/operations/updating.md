@@ -410,4 +410,4 @@ For an image built from the repository, check out the commit you ran before and 
 
 A newer version may have changed the database tables, and an older binary may not work with them. If the old version misbehaves after a rollback, restore the backup you made before the update.
 
-**The audit log's check after going back.** Since the release after 4.3.0, an audit entry about one device holds that device, and its hash covers it. 4.3.0 and older don't know this form. If you go back to one of them with the data as it is, **Check the audit log** reports the first such entry as changed after it was sealed. Nothing was changed, and the same check passes again on the newer version.
+**The audit log's check after going back.** Since the release after 4.3.1, an audit entry about one device holds that device, and its hash covers it. 4.3.1 and older don't know this form. If you go back to one of them with the data as it is, **Check the audit log** reports the first such entry as changed after it was sealed. Nothing was changed, and the same check passes again on the newer version.
