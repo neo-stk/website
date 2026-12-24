@@ -108,7 +108,7 @@ The **Client features** part of the same sheet limits what a person may do in re
 | Feature | When it is off |
 | --- | --- |
 | **Remote control** | The session shows the screen, without mouse and keyboard. On a NeoDesk agent, the device panel's screen, keyboard and mouse, starting and stopping services and ending processes are off. |
-| **File transfer** | No file transfer. From a device with RustDesk's own Windows app, also no printing to the printer of the person who connects. On a NeoDesk agent, the device panel's files are off. |
+| **File transfer** | No file transfer, and no printing from the device to the printer of the person who connects. On a NeoDesk agent, the device panel's files are off. |
 | **Clipboard** | No shared clipboard, also not with a NeoDesk agent. |
 | **Audio** | No sound from the device. |
 | **Tunnels and port forwarding** | No TCP tunnels, which includes RDP through RustDesk. |

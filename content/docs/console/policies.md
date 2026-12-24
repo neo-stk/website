@@ -135,7 +135,7 @@ computer.
 | **Allow copy and paste between the computers** | No shared clipboard. |
 | **Allow sound from the device** | The operator hears no sound from the computer. |
 | **Allow session recording** | The operator can't record the session in their app, and the server records none of the computer's sessions, whatever the [recording rules](/docs/console/recordings) say. |
-| **Allow printing to the operator's printer** | Nothing printed on the computer comes out of the operator's printer. Only computers with RustDesk's own Windows app offer this printing, the NeoDesk apps don't. It has its own switch: file transfer off doesn't turn it off. |
+| **Allow printing to the operator's printer** | Nothing printed on the computer comes out of the operator's printer. Only Windows computers offer this printing. It has its own switch: file transfer off doesn't turn it off. |
 
 With **Allowed IP ranges**, the computers take a session only from an
 address in one of the ranges and refuse every other with "Your ip is
