@@ -1127,7 +1127,8 @@
 		"retention",
 		"hash-chain",
 		"siem-targets",
-		"unusual-activity"
+		"unusual-activity",
+		"what-an-account-limited-to-some-devices-sees"
 	],
 	"console/add-a-computer": [
 		"make-an-invite",
@@ -1138,7 +1139,8 @@
 		"the-welcome-mail",
 		"set-up-the-computer-as-it-joins",
 		"a-computer-that-joins-again",
-		"a-server-without-a-desktop"
+		"a-server-without-a-desktop",
+		"a-computer-that-comes-from-another-server"
 	],
 	"console/address-books": [
 		"who-can-do-what",
