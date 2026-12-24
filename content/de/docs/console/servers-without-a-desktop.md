@@ -76,6 +76,26 @@ am Server angemeldet ist. Windows startet es ohne das Passwort des Kontos,
 deshalb öffnet die Shell keine Netzwerkfreigaben, die nach den Anmeldedaten
 des Kontos fragen.
 
+### Aktualisieren {#update-it}
+
+NeoDesk Headless aktualisiert sich nicht selbst, und die Paketquellen
+enthalten nur NeoDesk Desktop. Die Richtlinie **Updates automatisch
+installieren** gilt dafür nicht. Lade das neuere Paket herunter und installiere
+es wie beim ersten Mal:
+
+```sh
+# Debian, Ubuntu
+sudo apt install ./neodesk-headless_*_amd64.deb
+
+# RHEL, Fedora, Rocky Linux, AlmaLinux
+sudo dnf install ./neodesk-headless-*.x86_64.rpm
+```
+
+Das portable Paket hat dafür sein `install.sh`, führe danach
+`sudo systemctl restart neodesk` aus. Das Zip für Windows hat sein
+`install.ps1`. Der Server behält seine ID und bleibt verbunden. Der Dienst
+startet neu, dabei enden offene Terminals.
+
 ## Mit deinem Server verbinden {#join-it-to-your-server}
 
 **Verwalten**, **Geräte hinzufügen**, **Server** zeigt die Befehle für diesen

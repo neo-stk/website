@@ -73,6 +73,26 @@ signed in on the server. Windows starts it without the account's password,
 so the shell can't open network shares that ask for the account's
 credentials.
 
+### Update it
+
+NeoDesk Headless doesn't update itself, and the package repositories have
+only NeoDesk Desktop. The policy **Install updates automatically** doesn't
+apply to it. Download the newer package and install it the same way as the
+first time:
+
+```sh
+# Debian, Ubuntu
+sudo apt install ./neodesk-headless_*_amd64.deb
+
+# RHEL, Fedora, Rocky Linux, AlmaLinux
+sudo dnf install ./neodesk-headless-*.x86_64.rpm
+```
+
+The portable package has its `install.sh` for that, run
+`sudo systemctl restart neodesk` after it. The Windows zip has its
+`install.ps1`. The server keeps its ID and stays joined. The service restarts,
+which ends open terminals.
+
 ## Join it to your server
 
 **Manage**, **Add devices**, **Servers** shows the commands for this
