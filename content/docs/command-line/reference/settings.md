@@ -370,7 +370,7 @@ neodesk settings key-exchange-set --min-version N [flags]
 
 | Flag | What it is |
 |---|---|
-| `--min-version N` | 0 accepts every app; 1 refuses apps that know only the original scheme (required) |
+| `--min-version N` | 0 accepts every app; 1 refuses apps that know only the original scheme; 2 also refuses RustDesk apps and NeoDesk apps without the quantum-safe exchange, once released apps have it (at most newest_version) (required) |
 
 Needs server.config; changes something: needs a token with read and write access. Calls `PUT /api/settings/key-exchange`.
 

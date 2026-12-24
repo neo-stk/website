@@ -87,7 +87,7 @@ neodesk neopbx set [flags]
 | `--enabled` | true switches the link on, false off |
 | `--address ADDRESS` | the NeoPBX console's address, such as https://pbx.example.com |
 | `--pbx-token-stdin` | read the pbx token from standard input (its first line), so it stays out of the command line |
-| `--pbx-token PBX_TOKEN` | an API token of NeoPBX with extension.view, account.view, call.view and call.control |
+| `--pbx-token PBX_TOKEN` | an API token of NeoPBX with extension.view, account.view, call.view, device.view, queue.view and call.control |
 | `--match-email` | true finds the extension of an account without one set by hand by its e-mail address; off by default |
 
 Needs server.config; changes something: needs a token with read and write access; the answer holds secrets or private content. Calls `PUT /api/integrations/neopbx`.

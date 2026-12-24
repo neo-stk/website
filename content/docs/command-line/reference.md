@@ -9,7 +9,7 @@ icon: menu_book
 
 The command line of NeoDesk: every action of the web console, on top of API tokens.
 
-This reference is made from the server's command table: 834 commands in 69 groups. Each group has a page with its commands, their arguments and flags, the permission each needs and the console route it calls.
+This reference is made from the server's command table: 842 commands in 69 groups. Each group has a page with its commands, their arguments and flags, the permission each needs and the console route it calls.
 
 ```bash quoted
 neodesk <group> <action> [arguments] [flags]
@@ -43,7 +43,7 @@ For an AI agent, `neodesk mcp` serves the commands as MCP tools: read only, with
 | [address-books](/docs/command-line/reference/address-books) | Shared address books, their members and each member's rule | 6 |
 | [api-tokens](/docs/command-line/reference/api-tokens) | API tokens for scripts, this command line and AI agents | 5 |
 | [attestation](/docs/command-line/reference/attestation) | The server's performance test and its badge | 6 |
-| [audit](/docs/command-line/reference/audit) | The audit log and the security overview | 9 |
+| [audit](/docs/command-line/reference/audit) | The audit log and the security overview | 11 |
 | [automation](/docs/command-line/reference/automation) | Alert rules, alerts, queued device commands and alert mail | 23 |
 | [backups](/docs/command-line/reference/backups) | Full backups, the backup schedule and restores | 10 |
 | [billing](/docs/command-line/reference/billing) | Billing: packages, contracts, sessions, reports and the clock | 28 |
@@ -78,7 +78,7 @@ For an AI agent, `neodesk mcp` serves the commands as MCP tools: read only, with
 | [mesh](/docs/command-line/reference/mesh) | MeshCentral devices, groups and recordings | 16 |
 | [neopbx](/docs/command-line/reference/neopbx) | The link to a NeoPBX phone system: lookup of callers, click to call and incoming calls | 7 |
 | [network](/docs/command-line/reference/network) | Network checks: targets, monitoring, ping and port tests | 15 |
-| [organizations](/docs/command-line/reference/organizations) | Organizations with their users, devices and settings | 26 |
+| [organizations](/docs/command-line/reference/organizations) | Organizations with their users, devices and settings | 27 |
 | [pairing](/docs/command-line/reference/pairing) | Pairing codes for NeoDesk Desktop and NeoDesk Companion | 5 |
 | [panel-access](/docs/command-line/reference/panel-access) | Which console sections and client features each account may use | 5 |
 | [policies](/docs/command-line/reference/policies) | Organization policies and device attestation | 16 |
@@ -103,10 +103,10 @@ For an AI agent, `neodesk mcp` serves the commands as MCP tools: read only, with
 | [tickets](/docs/command-line/reference/tickets) | Tickets with comments and attachments | 14 |
 | [toolkit](/docs/command-line/reference/toolkit) | Small network and text tools | 8 |
 | [transfers](/docs/command-line/reference/transfers) | File transfers between the console and devices | 5 |
-| [updates](/docs/command-line/reference/updates) | Server updates and the backups taken before them | 16 |
+| [updates](/docs/command-line/reference/updates) | Server updates and the backups taken before them | 18 |
 | [user-groups](/docs/command-line/reference/user-groups) | User groups | 4 |
 | [users](/docs/command-line/reference/users) | Console accounts: create, change, disable, delete | 45 |
-| [wazuh](/docs/command-line/reference/wazuh) | Connections to Wazuh servers: their test, the setup of NeoDesk's users and the roles they need | 41 |
+| [wazuh](/docs/command-line/reference/wazuh) | Connections to Wazuh servers: their test, the setup of NeoDesk's users and the roles they need | 44 |
 
 ## Commands of the command line itself
 

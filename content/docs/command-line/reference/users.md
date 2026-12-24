@@ -740,7 +740,7 @@ Needs user.edit; changes something: needs a token with read and write access. Ca
 
 ## neodesk users set-profile
 
-Set an account's first and last name, which make its display name, its time zone, Formats and Clock.
+Set an account's first and last name, which make its display name, its phone number, time zone, Formats and Clock.
 
 Give only what changes. For an LDAP or single sign-on account the directory or the identity provider sets the name again at its next sign-in.
 
@@ -756,6 +756,7 @@ neodesk users set-profile <id> [flags]
 |---|---|
 | `--first-name FIRST_NAME` | first name; "" takes it away |
 | `--last-name LAST_NAME` | last name; "" takes it away |
+| `--phone PHONE` | phone number such as "+49 30 23125700"; "" takes it away |
 | `--time-zone TIME_ZONE` | an IANA time zone such as Europe/Berlin, "" for none; the console and mails give the person times in it |
 | `--formats FORMATS` | auto, or a Formats locale such as en-GB or de-CH: date order, month names, digits and separators |
 | `--clock CLOCK` | auto, 12h or 24h |
@@ -772,7 +773,7 @@ neodesk users set-profile 12 --formats en-GB --clock 24h
 
 Show one account: profile, sign-in state, role and what it allows.
 
-The same account the users list has, with its display name, language, time zone, the invite that waits, the permissions its role holds in effect and whether it can use Team chat.
+The same account the users list has, with its display name, phone number, language, time zone, the invite that waits, the permissions its role holds in effect and whether it can use Team chat.
 
 ```text quoted
 neodesk users show <id> [flags]

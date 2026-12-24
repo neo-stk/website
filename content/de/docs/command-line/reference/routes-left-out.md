@@ -111,9 +111,21 @@ Called by the chat window of NeoDesk Desktop and NeoDesk Companion with its devi
 - `GET /api/chat/device/files/{file_id}`
 - `GET /api/chat/device/helper/picture`
 
+First-run VM appliance setup happens in the browser before any account or API token exists.
+
+- `GET /api/setup/status`
+
+First-run VM appliance setup happens in the browser with the VM screen setup code before any API token exists.
+
+- `POST /api/setup`
+
 For the sign-in page: whether SAML and password sign-in are on.
 
 - `GET /api/auth/saml/status`
+
+Health probe alias for GET /health; use neodesk server health instead.
+
+- `GET /api/health`
 
 Making API tokens needs a browser session: a token never makes another token.
 
@@ -147,6 +159,14 @@ Passkeys are made and used in the browser (WebAuthn); API tokens cannot use them
 - `POST /api/auth/passkeys/signin`
 - `POST /api/auth/passkeys/confirm/options`
 - `POST /api/auth/passkeys/confirm`
+
+Restarts the VM appliance in a browser session after confirming the signed-in admin's password.
+
+- `POST /api/settings/updates/appliance/os/restart`
+
+Rolls back the VM appliance or Docker Compose install in a browser session after confirming the signed-in admin's password.
+
+- `POST /api/settings/updates/appliance/go-back`
 
 SCIM 2.0 provisioning, for identity providers such as Entra ID and Okta with a SCIM token; API tokens of the command line don't reach it.
 
@@ -215,6 +235,14 @@ Starts a SAML sign-in in the browser, which the identity provider sends back.
 Starts a SAML test sign-in in the browser; settings saml-test shows the result.
 
 - `GET /api/auth/saml/test`
+
+Starts a VM appliance update in a browser session after confirming the signed-in admin's password or second factor.
+
+- `POST /api/settings/updates/appliance/install`
+
+Switches VM appliance SSH access on or off in a browser session after confirming the signed-in admin's password.
+
+- `PUT /api/settings/updates/appliance/ssh`
 
 The HTML of a mail for the settings page's preview; on the command line, settings mail-send-me sends the mail.
 
@@ -438,6 +466,10 @@ The signed-in account's own address on Your account; an API token can't change i
 - `DELETE /api/users/me/email-change`
 - `POST /api/users/me/email-change/resend`
 
+Uploads a signed offline VM appliance tar bundle in a browser session after confirming the signed-in admin's password.
+
+- `POST /api/settings/updates/appliance/upload`
+
 Used by the person who got a link or the device that joins with it, not by an admin.
 
 - `GET /api/d/{public_id}/download/{platform}/{arch}/{format}`
@@ -454,6 +486,7 @@ Used by the person who got a link or the device that joins with it, not by an ad
 - `GET /api/remote/login-info`
 - `GET /api/support/session`
 - `GET /join/{code}/install.sh`
+- `GET /join/{code}/install.ps1`
 - `GET /register-status`
 - `GET /s/{code}/run.sh`
 - `POST /api/guest/mesh/devices/{id}/desktop`

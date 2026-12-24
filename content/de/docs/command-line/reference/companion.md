@@ -63,9 +63,9 @@ Needs enrollment.manage; only reads. Calls `GET /api/companion-releases`.
 
 ## neodesk companion releases-sync
 
-Fetch the newest NeoDesk Companion release from GitHub.
+Import the newest NeoDesk Companion release from GitHub; the command line waits until it is imported (at most 30 minutes; it goes on in the server).
 
-Give the request body with -f key=value (text), -F key=json (numbers, true or false, lists) or --data JSON (or --data @file.json). The answer to a wrong body names what is missing.
+The server checks the newest release's tag at once: a release it has already, or one that isn't newer, is refused right away, and so is an import while another one runs. Then it downloads and checks the release's files after its answer, which takes minutes on a slow line; the command waits for the end in companion auto-import and exits with a failure when the import failed. Through MCP the tool answers at once with running: true; companion auto-import shows importing while it runs and last_result, last_import and last_error after.
 
 ```text quoted
 neodesk companion releases-sync [flags]

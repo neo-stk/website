@@ -1,6 +1,6 @@
 ---
 title: neodesk updates
-description: 16 Befehle. Updates des Servers und die Sicherungen davor.
+description: 18 Befehle. Updates des Servers und die Sicherungen davor.
 order: 66
 quoted: true
 ---
@@ -8,6 +8,32 @@ quoted: true
 Updates des Servers und die Sicherungen davor.
 
 Die Befehle stehen hier auf Englisch, so wie die Kommandozeile sie mit `neodesk updates --help` zeigt. Die Flags, die jeder Befehl kennt, stehen in der [Befehlsreferenz](/docs/command-line/reference#flags-for-every-command).
+
+## neodesk updates appliance
+
+Show the VM appliance or Docker host updater status, disk space, SSH and OS security updates.
+
+```text quoted
+neodesk updates appliance [flags]
+```
+
+Needs server.config; only reads. Calls `GET /api/settings/updates/appliance`.
+
+## neodesk updates appliance-os
+
+Change the VM appliance's nightly OS security update window and auto-restart setting.
+
+```text quoted
+neodesk updates appliance-os --window-start-hours N --window-hours N [flags]
+```
+
+| Flag | What it is |
+|---|---|
+| `--window-start-hours N` | hour of day (0-23) in the VM's time zone when the update window starts (required) |
+| `--window-hours N` | window length in hours (1-8) (required) |
+| `--restart` | automatically restart the VM during the window when an OS update requires a reboot |
+
+Needs server.config; changes something: needs a token with read and write access. Calls `PUT /api/settings/updates/appliance/os`.
 
 ## neodesk updates backup-delete
 
