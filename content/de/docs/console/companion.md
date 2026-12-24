@@ -140,11 +140,11 @@ Installationsbefehl einer Win32-App in Intune, in einem Skript deines
 RMM-Werkzeugs oder in einem Computer-Startskript per Gruppenrichtlinie:
 
 ```powershell
-msiexec /i neodesk-companion.msi /qn SERVER=<id-server> KEY=<server-key> API=<api-address> TOKEN=<rollout-token> GROUP=<folder-id>
+msiexec /i neodesk-companion.msi /qn SERVER=<id-server> KEY=<key> API=<api-address> TOKEN=<rollout-token> GROUP=<folder-id>
 ```
 
 Setz die Werte vom Tab ein: `SERVER` für `<id-server>`, `KEY` für
-`<server-key>`, `API` für `<api-address>`, deinen Token für
+`<key>`, `API` für `<api-address>`, deinen Token für
 `<rollout-token>` und die ID des Ordners für `<folder-id>`. Oder kopiere den
 ganzen Befehl aus **Installationsbefehl**. Lass `GROUP` weg, wenn der Token
 einen Ordner hat. Setze einen Wert nur dann
@@ -304,11 +304,13 @@ jede auf **Erlauben**.
   seinen Dienst schon, sagt er, dass deine IT den Mac noch nicht verwalten
   kann; **Erlauben** öffnet dieselbe Abfrage. Dafür braucht die API eine
   https-Adresse.
-- Mit einem Werkzeug zur Geräteverwaltung nennst du den Server als root:
+- Mit einem Werkzeug zur Geräteverwaltung nennst du den Server als root, mit der
+  Adresse deines Servers statt `<server-address>` und seinem Schlüssel statt
+  `<key>`:
 
 ```sh
 "/Applications/NeoDesk Companion.app/Contents/MacOS/NeoDesk Companion" --install-service \
-  server=desk.example.com key=SCHLUESSEL_DEINES_SERVERS api=https://desk.example.com
+  server=<server-address> key=<key> api=https://<server-address>
 ```
 
 Genehmige danach den Hintergrunddienst des Macs in der Konsole, einmal pro Mac.

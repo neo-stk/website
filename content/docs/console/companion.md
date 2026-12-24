@@ -131,11 +131,11 @@ command of a Win32 app in Intune, in a script of your RMM tool, or in a
 computer startup script set by group policy:
 
 ```powershell
-msiexec /i neodesk-companion.msi /qn SERVER=<id-server> KEY=<server-key> API=<api-address> TOKEN=<rollout-token> GROUP=<folder-id>
+msiexec /i neodesk-companion.msi /qn SERVER=<id-server> KEY=<key> API=<api-address> TOKEN=<rollout-token> GROUP=<folder-id>
 ```
 
 Put in the values from the tab: `SERVER` for `<id-server>`, `KEY` for
-`<server-key>`, `API` for `<api-address>`, your token for `<rollout-token>`
+`<key>`, `API` for `<api-address>`, your token for `<rollout-token>`
 and the folder's id for `<folder-id>`. Or copy the whole command from
 **Install command**. Leave out `GROUP` when the token has a folder. Put a value in double quotes
 only when it holds a space or a quote, and double a quote inside it.
@@ -279,11 +279,12 @@ through your relay, and someone at the Mac still clicks **Allow** for each.
   The password prompt names your server. A Companion that has its service
   already says that your IT can't manage the Mac yet; **Allow** opens the same
   prompt. This needs an https address for the API.
-- With a device management tool, name the server as root:
+- With a device management tool, name the server as root, with your server's
+  address in place of `<server-address>` and its key in place of `<key>`:
 
 ```sh
 "/Applications/NeoDesk Companion.app/Contents/MacOS/NeoDesk Companion" --install-service \
-  server=desk.example.com key=YOUR_SERVER_KEY api=https://desk.example.com
+  server=<server-address> key=<key> api=https://<server-address>
 ```
 
 Then approve the Mac's background service in the console, once per Mac. Until
