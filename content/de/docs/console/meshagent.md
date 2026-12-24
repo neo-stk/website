@@ -68,14 +68,10 @@ Im Viewer schaltet **Sitzung aufzeichnen** unter **Einstellungen** in einer Mesh
 
 Welche Rolle das Terminal, die Dateien und die Energiebefehle bekommt, steht in [Was jede Rolle darf](/docs/people/users-and-roles#what-each-role-can-do).
 
-### Was heute funktioniert
+### Was funktioniert, und ab welcher Version {alias=was-heute-funktioniert}
 
-Diese Werkzeuge brauchen NeoDesk-Server 4.3.2 oder neuer. Davor hat sich ein MeshAgent zwar verbunden und war online, ließ sich aber nicht steuern: Befehl ausführen, Terminal, Dateibrowser, Energiebefehle und Portweiterleitungen taten nichts.
+Diese Werkzeuge brauchen NeoDesk-Server 4.3.2 oder neuer. Davor hat sich ein MeshAgent zwar verbunden und war online, ließ sich aber nicht steuern: Befehl ausführen, Terminal, Dateibrowser, Remote-Desktop, Energiebefehle und Portweiterleitungen taten nichts.
 
-Getestet haben wir, unter Linux mit dem unveränderten MeshAgent, den MeshCentral ausliefert (Agent 1.2.6):
+Mit dem unveränderten MeshAgent, den MeshCentral ausliefert, funktioniert unter Linux und unter Windows alles: der Remote-Desktop (**Web-Fernzugriff** und der Gastlink zum Bildschirm), **Befehl ausführen**, das Terminal, der Dateibrowser, die Energiebefehle und die TCP- und UDP-Portweiterleitungen.
 
-- Befehl ausführen, Terminal und Dateibrowser funktionieren.
-- Energiebefehle erreichen den Agent.
-- TCP- und UDP-Portweiterleitung übertragen in beide Richtungen.
-
-Remote-Desktop (**Web-Fernzugriff** und der Gastlink zum Bildschirm) ist noch nicht bestätigt. Windows-Agents sind damit nicht getestet.
+Das Terminal unter Windows braucht Windows 10 1809 oder Windows Server 2019 oder neuer, weil es die Windows-Pseudokonsole (ConPTY) öffnet. Unter älteren Windows-Versionen funktionieren die anderen Werkzeuge weiter, das Terminal nicht.
