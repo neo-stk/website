@@ -9,8 +9,8 @@ icon: settings
 console in nine sections, each with its tabs. The tabs below are pages of their
 own, at `/settings?tab=` and the tab's name. This page lists them and says
 where each one is described; the pages below it
-cover Appearance, Branding, Email, Time, Recordings, notification channels
-and webhooks.
+cover Appearance, Branding, Email, Time, Recordings, notification channels,
+webhooks and NeoPBX.
 
 ## The tabs
 
@@ -28,7 +28,7 @@ and webhooks.
 | **Integrations**, **MeshCentral** | MeshAgent devices: the state, the mesh groups and the .msh file | [MeshAgent devices](/docs/console/meshagent) |
 | **Mail and notifications**, **Quick support form** | The feedback form after a quick support session | [Feedback after quick support](/docs/console/quick-support/feedback) |
 | **Recording** | Who is recorded, the session watermark, and how long and where recordings are kept | [Recording settings](/docs/console/settings/recordings) |
-| **Mail and notifications**, **Notification channels** | Webhooks, and notification channels for Slack, Microsoft Teams, Discord, ntfy, Gotify and Pushover | [Webhooks](/docs/console/settings/webhooks), [Notification channels](/docs/console/settings/notification-channels) |
+| **Mail and notifications**, **Notification channels** | Webhooks, and notification channels for Slack, Microsoft Teams, Discord, ntfy, Gotify and Pushover, and the link to a NeoPBX phone system | [Webhooks](/docs/console/settings/webhooks), [Notification channels](/docs/console/settings/notification-channels), [NeoPBX](/docs/console/settings/neopbx) |
 | **Device options**, **Device fields** | The fields every device has, such as the customer or the contract end | [Device fields](/docs/console/device-fields) |
 
 The other tabs under **Settings** are pages with an address of their own:

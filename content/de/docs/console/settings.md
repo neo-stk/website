@@ -9,7 +9,8 @@ Einstellungen der Konsole in neun Abschnitten, jeder mit seinen Tabs. Die Tabs
 unten sind eigene Seiten, unter `/settings?tab=` und dem Namen des Tabs. Diese
 Seite listet sie und sagt, wo jeder beschrieben ist;
 die Seiten darunter behandeln Darstellung, Branding, E-Mail, Zeit,
-Aufzeichnungen, Benachrichtigungskanäle und Webhooks.
+Aufzeichnungen, Benachrichtigungskanäle, Webhooks und
+NeoPBX.
 
 ## Die Tabs {#the-tabs}
 
@@ -27,7 +28,7 @@ Aufzeichnungen, Benachrichtigungskanäle und Webhooks.
 | **Integrationen**, **MeshCentral** | MeshAgent-Geräte: der Zustand, die Mesh-Gruppen und die .msh-Datei | [MeshAgent-Geräte](/docs/console/meshagent) |
 | **E-Mail und Benachrichtigungen**, **Schnellhilfe-Formular** | Das Rückmeldeformular nach einer Schnellhilfe-Sitzung | [Rückmeldung nach der Schnellhilfe](/docs/console/quick-support/feedback) |
 | **Aufzeichnung** | Wer aufgezeichnet wird, das Wasserzeichen, und wie lange und wo Aufzeichnungen bleiben | [Aufzeichnungseinstellungen](/docs/console/settings/recordings) |
-| **E-Mail und Benachrichtigungen**, **Benachrichtigungskanäle** | Webhooks und Benachrichtigungskanäle für Slack, Microsoft Teams, Discord, ntfy, Gotify und Pushover | [Webhooks](/docs/console/settings/webhooks), [Benachrichtigungskanäle](/docs/console/settings/notification-channels) |
+| **E-Mail und Benachrichtigungen**, **Benachrichtigungskanäle** | Webhooks und Benachrichtigungskanäle für Slack, Microsoft Teams, Discord, ntfy, Gotify und Pushover, dazu die Verbindung zu einer NeoPBX-Telefonanlage | [Webhooks](/docs/console/settings/webhooks), [Benachrichtigungskanäle](/docs/console/settings/notification-channels), [NeoPBX](/docs/console/settings/neopbx) |
 | **Geräteoptionen**, **Gerätefelder** | Die Felder, die jedes Gerät hat, etwa der Kunde oder das Vertragsende | [Gerätefelder](/docs/console/device-fields) |
 
 Die übrigen Tabs unter **Einstellungen** sind Seiten mit eigener Adresse:
