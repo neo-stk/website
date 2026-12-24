@@ -75,6 +75,10 @@ credentials.
 
 ### Update it
 
+The device page and the device list mark a NeoDesk Headless install that
+runs an older version than the newest NeoDesk release, with a link here.
+Update it by hand, as below; it doesn't update itself.
+
 NeoDesk Headless doesn't update itself, and the package repositories have
 only NeoDesk Desktop. The policy **Install updates automatically** doesn't
 apply to it. Download the newer package and install it the same way as the

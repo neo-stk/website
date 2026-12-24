@@ -78,6 +78,10 @@ des Kontos fragen.
 
 ### Aktualisieren {#update-it}
 
+Die Geräteseite und die Geräteliste markieren eine NeoDesk-Headless-Installation,
+die älter als das neueste NeoDesk-Release ist, und verlinken hierher.
+Aktualisiere sie von Hand wie unten; sie aktualisiert sich nicht selbst.
+
 NeoDesk Headless aktualisiert sich nicht selbst, und die Paketquellen
 enthalten nur NeoDesk Desktop. Die Richtlinie **Updates automatisch
 installieren** gilt dafür nicht. Lade das neuere Paket herunter und installiere
