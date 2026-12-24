@@ -14,7 +14,7 @@ führt er dich durch die ersten Schritte des Computers, sobald er beitritt.
 
 Du brauchst die Berechtigung **Beitrittsanfragen genehmigen**. Für einen normalen
 RustDesk-Client nimmst du stattdessen die Werte unter **Verwalten**,
-**Installieren**, **Manuelle Einrichtung**; siehe
+**Geräte hinzufügen**, **Manuelle Einrichtung**; siehe
 [Einen RustDesk-Client verbinden](/docs/getting-started/connect-a-client).
 
 ## Eine Einladung erstellen {#make-an-invite}
@@ -23,7 +23,7 @@ RustDesk-Client nimmst du stattdessen die Werte unter **Verwalten**,
 
 - **Geräte**, dann **Alle Geräte**: die Schaltfläche **Computer hinzufügen**
   über der Liste.
-- **Verwalten**, **Installieren**, Tab **Installationslinks**: die
+- **Verwalten**, **Geräte hinzufügen**, Tab **Schnelleinrichtung**: die
   Schaltfläche **Computer hinzufügen**.
 - Die Suche in der oberen Leiste (Strg+K): Tippe „Computer hinzufügen“ und wähle
   die Aktion **Computer hinzufügen**.
@@ -32,13 +32,12 @@ RustDesk-Client nimmst du stattdessen die Werte unter **Verwalten**,
 
 ![Die Geräteliste mit markierter Schaltfläche Computer hinzufügen](shot:add-computer-start)
 
-**Installieren** sammelt alle Wege, auf denen ein Computer auf den Server
+**Geräte hinzufügen** sammelt alle Wege, auf denen ein Computer auf den Server
 kommt, jeden als Tab für die Konten, die ihn nutzen dürfen:
-**Installationslinks**, **Gerätetokens**, **Kopplungscodes**,
-**Companion**, **Stille Installation**, **Server**, **Manuelle Einrichtung**
-und **Beitrittsregeln**.
-**Stille Installation** installiert NeoDesk Companion, die App für die Person
-am Computer, still auf vielen Windows-Computern; siehe
+**Schnelleinrichtung**, **Tokens und Codes**, **Companion**, **Server** und
+**Manuelle Einrichtung**. **Unbeaufsichtigte Windows-Verteilung** auf
+**Schnelleinrichtung** installiert NeoDesk Companion, die App für die Person am
+Computer, still auf vielen Windows-Computern; siehe
 [NeoDesk Companion](/docs/console/companion).
 
 Der Seitenbereich erstellt seine Einladung, sobald er sich öffnet. Sie gilt
@@ -74,7 +73,7 @@ Unter **Optionen** kannst du ändern:
 |---|---|
 | Gilt für | 1 Tag, 7 Tage (Standard) oder 30 Tage. |
 | Kann benutzt werden | **Einmal**, **5-mal**, **25-mal** oder **Bis zum Ablauf** (Standard). |
-| Per E-Mail senden | Eine E-Mail-Adresse, die den Link bekommt. Erscheint nur, wenn E-Mail unter **Einstellungen**, **E-Mail und Benachrichtigungen**, **E-Mail** eingerichtet ist (siehe [E-Mail-Einstellungen](/docs/console/settings/email)). |
+| Per E-Mail senden | Eine E-Mail-Adresse, die den Link bekommt. Erscheint nur, wenn E-Mail unter **Einstellungen**, **Integrationen und E-Mail**, **E-Mail** eingerichtet ist (siehe [E-Mail-Einstellungen](/docs/console/settings/email)). |
 
 Änderst du **Ordner**, **Gilt für** oder **Kann benutzt werden**, entsteht eine
 neue Einladung mit neuem Download und neuem Link. Die alte wird widerrufen, wenn
@@ -111,7 +110,7 @@ Mit **Per E-Mail senden** verschickt der Server den Link per Mail. Die Mail sagt
 hat dich zu Acme IT eingeladen“, und enthält:
 
 - Oben das Logo des Servers, in der Akzentfarbe des Servers. Das Logo erscheint,
-  wenn unter **Einstellungen**, **Erscheinungsbild und Marke**, **Branding** ([Branding-Einstellungen](/docs/console/settings/branding#name-and-logo)) ein Bild-Logo als PNG, JPEG oder
+  wenn unter **Einstellungen**, **Erscheinungsbild**, **Branding** ([Branding-Einstellungen](/docs/console/settings/branding#name-and-logo)) ein Bild-Logo als PNG, JPEG oder
   GIF eingestellt ist und die Mail es über HTTPS laden kann. Sonst zeigt die
   Mail den Namen des Servers.
 - Eine Schaltfläche, **NeoDesk Companion einrichten**, in der Akzentfarbe.

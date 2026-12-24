@@ -97,7 +97,7 @@ Die eigenen Links der Konsole, die ein Gerät in einer App öffnen, nutzen `rust
 Ein normaler Client registriert sich, verbindet sich in beide Richtungen, führt die Remote-Sitzung selbst (Bildschirm, Eingabe, Dateiübertragung, Zwischenablage, Chat in der Sitzung, Audio, Terminal, TCP-Tunnel), meldet sich mit einem Konto der Konsole an und bekommt das Adressbuch. Die folgenden Funktionen brauchen NeoDesk Desktop oder NeoDesk Companion, weil ein normaler Client nicht schickt, worauf sie aufbauen:
 
 - **Telemetrie und Hardware-Inventar**: Die Apps von NeoDesk versiegeln sie in ihrem Heartbeat; in einem einfachen Heartbeat ignoriert der Server sie.
-- **Logo und Farben** aus **Client-App** unter **Einstellungen**, **Erscheinungsbild und Marke**, **Branding** (siehe [Branding-Einstellungen](/docs/console/settings/branding#client-app)): Nur die Apps von NeoDesk holen sie ab. Ein normaler Client bekommt nur die Option `display-name`.
+- **Logo und Farben** aus **Client-App** unter **Einstellungen**, **Erscheinungsbild**, **Branding** (siehe [Branding-Einstellungen](/docs/console/settings/branding#client-app)): Nur die Apps von NeoDesk holen sie ab. Ein normaler Client bekommt nur die Option `display-name`.
 - **Computer hinzufügen, Schnellhilfe und Mit Code koppeln**: Sie installieren oder konfigurieren NeoDesk Desktop oder den Companion. Ein normaler Client wird von Hand eingerichtet; siehe [Computer hinzufügen](/docs/console/add-a-computer) und [Schnellhilfe](/docs/console/quick-support).
 - **Verbindungsmodus**: ein Gerät auf nur eingehende Verbindungen umstellen.
 - **Ein Geräte-Token**: Der Server gibt nur dann einen aus, wenn ein Gerät über einen der eigenen Wege von NeoDesk beitritt, und die Anmeldung eines Kontos beweist kein Gerät. Ohne ihn bleiben die Geräte-Routen geschlossen: Hilfeanfragen vom Gerät, Chat mit einem Operator außerhalb einer Sitzung, Remote-Befehle, Dateien aus der Konsole und Richtlinien zum Schutz vor Datenabfluss.
@@ -124,7 +124,7 @@ Arbeite sie ab, wenn die Upstream-Überwachung ein Issue öffnet oder wenn du se
 
 ### 1. Client-Einstellungen {#1-client-settings}
 
-- Der Konfigurations-String, der QR-Code und die vier Werte unter **Client-Einrichtung** auf der Startseite der Konsole und auf dem Tab **Manuelle Einrichtung** von **Installieren** geben dem neuen Client weiterhin seinen ID-Server, das Relay (`host:port`), den API-Server (`http://<server-address>:21121`) und den Schlüssel.
+- Der Konfigurations-String, der QR-Code und die vier Werte unter **Client-Einrichtung** auf der Startseite der Konsole und unter **Verwalten**, **Geräte hinzufügen**, **Manuelle Einrichtung** geben dem neuen Client weiterhin seinen ID-Server, das Relay (`host:port`), den API-Server (`http://<server-address>:21121`) und den Schlüssel.
 - Auf Handys funktionieren die Einstellung `allow-deep-link-server-settings` oder der Import des Konfigurations-Strings weiterhin.
 - Ein Client mit falschen Einstellungen bleibt offline und weicht nicht auf die öffentlichen Server von RustDesk aus.
 - Prüfe, ob der Client ein `ConfigUpdate` aus dem NAT-Test noch übernimmt, und notiere es, wenn nicht.

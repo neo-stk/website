@@ -18,19 +18,19 @@ Der Beitrittsmodus entscheidet, ob ein neues Gerät dem Server von selbst beitre
 
 Unter der Liste zeigt **Warten auf Beitritt**, welcher Modus aktiv ist. Ein in der Konsole gespeicherter Modus bleibt über Neustarts erhalten. Solange keiner gespeichert ist, übernimmt der Server beim Start die Umgebungsvariable `ENROLLMENT_MODE` und speichert sie als Modus, Ohne die Variable startet eine neue Installation in **Verwaltet** und speichert das. Eine Installation, die vor dem Update schon Konten, Geräte oder ein Schlüsselpaar hatte, bleibt **Offen**, bis jemand einen Modus wählt.
 
-Der Modus entscheidet nur über neue Geräte. Ein Gerät, das der Server schon kennt, kann sich in jedem Modus jederzeit wieder registrieren. Tokens erstellst du unter **Verwalten**, **Installieren** auf dem Tab **Gerätetokens**. Ein Gerät, das bei der Registrierung einen gültigen Token sendet, tritt in den Modi **Verwaltet** und **Gesperrt** ohne Wartezeit bei. NeoDesk Desktop und NeoDesk Companion senden es bei der Registrierung; ein normaler RustDesk-Client, 1.5 oder neuer, sendet es mit einem Befehl, siehe [Per Skript mit einem Gerätetoken beitreten](#join-by-script-with-a-device-token).
+Der Modus entscheidet nur über neue Geräte. Ein Gerät, das der Server schon kennt, kann sich in jedem Modus jederzeit wieder registrieren. Tokens erstellst du unter **Verwalten**, **Geräte hinzufügen**, **Tokens und Codes**, **Gerätetokens**. Ein Gerät, das bei der Registrierung einen gültigen Token sendet, tritt in den Modi **Verwaltet** und **Gesperrt** ohne Wartezeit bei. NeoDesk Desktop und NeoDesk Companion senden es bei der Registrierung; ein normaler RustDesk-Client, 1.5 oder neuer, sendet es mit einem Befehl, siehe [Per Skript mit einem Gerätetoken beitreten](#join-by-script-with-a-device-token).
 
 ### Server-Schlüssel {#server-key}
 
 Ein RustDesk-Server kann von jedem Client seinen Schlüssel verlangen, bevor er eine Verbindung vermittelt, und NeoDesk macht das genauso. Eine neue Installation verlangt den Schlüssel ab dem ersten Start. Eine Anfrage mit einem anderen oder ohne Schlüssel wird abgewiesen, und der Client zeigt „Key mismatch“. Geräte, die mit einem Einladungslink oder in der **Client-Einrichtung** eingerichtet wurden, haben den Schlüssel und brauchen nichts weiter.
 
-Eine Installation, die von einer Version ohne diese Prüfung aktualisiert wurde, nimmt Geräte ohne Schlüssel weiter an, damit keines wegfällt. **Verwalten**, **Installieren**, **Beitrittsregeln** zeigt dann unter **Server-Schlüssel**, wie viele Geräte sich ohne den Schlüssel verbunden haben, mit **Schlüssel verlangen** zum Einschalten der Prüfung. **Server-Schlüssel verlangen** an derselben Stelle schaltet sie wieder aus.
+Eine Installation, die von einer Version ohne diese Prüfung aktualisiert wurde, nimmt Geräte ohne Schlüssel weiter an, damit keines wegfällt. **Einstellungen**, **Gerätestandards**, **Beitrittsregeln** zeigt dann unter **Server-Schlüssel**, wie viele Geräte sich ohne den Schlüssel verbunden haben, mit **Schlüssel verlangen** zum Einschalten der Prüfung. **Server-Schlüssel verlangen** an derselben Stelle schaltet sie wieder aus.
 
 ### Ältester Schlüsselaustausch {#oldest-key-exchange}
 
 Jede Sitzung und jede Verbindung einer App zum Server beginnt mit einem Schlüsselaustausch, der die Verschlüsselung einrichtet. Im ursprünglichen Verfahren (Version 0) nutzen beide Richtungen einer Sitzung denselben Schlüssel. Version 1 gibt jeder Richtung ihren eigenen. NeoDesk Desktop ab 1.6.0-rc.4, NeoDesk Companion ab 0.0.18 und RustDesk ab 1.5.0 nutzen Version 1 mit dem Server und untereinander; ältere Apps wie NeoDesk Desktop 1.6.0-rc.3 und NeoDesk Companion 0.0.17 kennen nur Version 0.
 
-**Verwalten**, **Installieren**, **Beitrittsregeln**, **Ältester Schlüsselaustausch** legt die älteste Version fest, die der Server noch annimmt. **Version 0, jede App** ist die Voreinstellung und ändert nichts. Mit **Version 1**:
+**Einstellungen**, **Gerätestandards**, **Beitrittsregeln**, **Ältester Schlüsselaustausch** legt die älteste Version fest, die der Server noch annimmt. **Version 0, jede App** ist die Voreinstellung und ändert nichts. Mit **Version 1**:
 
 - weist der Server ältere Apps ab, wenn sie ihn um eine Sitzung bitten, und sie zeigen „This server needs a newer app. Update the app and try again.“;
 - lehnt der Browser eine Sitzung mit einem Computer ab, dessen App nur Version 0 kennt, und sagt, dass NeoDesk auf diesem Computer für diesen Server zu alt ist;
@@ -70,11 +70,11 @@ Der Modus gilt für RustDesk-Clients. Neue Mesh-Agenten warten unabhängig vom M
 
 ### Den Modus ändern {#changing-the-mode}
 
-Ändere ihn unter **Verwalten**, **Installieren** auf dem Tab **Gerätetokens**, unter **Beitrittsmodus**. Der Modus wird gespeichert, sobald du ihn auswählst. Der Tab braucht die Berechtigung **Beitritt verwalten**: Standardmäßig haben sie Konten mit den Rollen Super-Admin, Administrator, Serveradministrator und Globaler Administrator.
+Ändere ihn unter **Verwalten**, **Geräte hinzufügen**, **Tokens und Codes**, **Gerätetokens**, unter **Beitrittsmodus**. Der Modus wird gespeichert, sobald du ihn auswählst. **Gerätetokens** braucht die Berechtigung **Beitritt verwalten**: Standardmäßig haben sie Konten mit den Rollen Super-Admin, Administrator, Serveradministrator und Globaler Administrator.
 
 Die Änderung gilt sofort für Geräte, die ab dann beitreten. Geräte, die schon auf dem Server sind, funktionieren weiter.
 
-Für Konten mit dieser Berechtigung zeigt **Warten auf Beitritt** unter dem aktuellen Modus den Link **Beitrittsmodus ändern**. Für Konten, die Servereinstellungen ändern dürfen, zeigt **Verwalten**, **Installieren**, **Beitrittsregeln** den aktuellen Modus unter **Beitrittsmodus** mit **Unter Installieren, Gerätetokens ändern**. Beide Links öffnen den Tab **Gerätetokens**. Andere Konten, die **Warten auf Beitritt** öffnen, sehen in der Seitenspalte „Ein Administrator kann das unter Installieren, Gerätetokens ändern.“, solange RustDesk-Clients im Modus **Offen** oder **Gesperrt** warten.
+Für Konten mit dieser Berechtigung zeigt **Warten auf Beitritt** unter dem aktuellen Modus den Link **Beitrittsmodus ändern**. Für Konten, die Servereinstellungen ändern dürfen, zeigt **Einstellungen**, **Gerätestandards**, **Beitrittsregeln** den aktuellen Modus unter **Beitrittsmodus** mit **Unter Installieren, Gerätetokens ändern**. Beide Links öffnen **Gerätetokens**. Andere Konten, die **Warten auf Beitritt** öffnen, sehen in der Seitenspalte „Ein Administrator kann das unter Installieren, Gerätetokens ändern.“, solange RustDesk-Clients im Modus **Offen** oder **Gesperrt** warten.
 
 ::: note
 `ENROLLMENT_MODE_ENV_OVERRIDE=Y` in der Umgebung des Servers sorgt dafür, dass der Server `ENROLLMENT_MODE` bei jedem Start anwendet, auch wenn in der Konsole ein anderer Modus gespeichert ist. Eine Änderung in der Konsole gilt dann nur bis zum nächsten Neustart. Siehe [Konfiguration](/docs/operations/configuration#security).
@@ -84,7 +84,7 @@ Wechselst du zu **Offen**, während RustDesk-Clients warten, wird jedes dieser G
 
 ## Per Skript mit einem Gerätetoken beitreten {#join-by-script-with-a-device-token}
 
-Ein normaler RustDesk-Client, 1.5 oder neuer, kann einem Server im Modus **Verwaltet** oder **Gesperrt** ohne Wartezeit beitreten, mit einem Gerätetoken. Das Token erstellst du unter **Verwalten**, **Installieren** auf dem Tab **Gerätetokens**: **Token erstellen** für eines, **Mehrere erstellen** für eines pro Computer. Dann führst du auf dem Computer, mit installiertem und für diesen Server eingerichtetem RustDesk-Client, diesen Befehl aus, mit dem Token statt `<device-token>`. Unter Linux und macOS:
+Ein normaler RustDesk-Client, 1.5 oder neuer, kann einem Server im Modus **Verwaltet** oder **Gesperrt** ohne Wartezeit beitreten, mit einem Gerätetoken. Das Token erstellst du unter **Verwalten**, **Geräte hinzufügen**, **Tokens und Codes**, **Gerätetokens**: **Token erstellen** für eines, **Mehrere erstellen** für eines pro Computer. Dann führst du auf dem Computer, mit installiertem und für diesen Server eingerichtetem RustDesk-Client, diesen Befehl aus, mit dem Token statt `<device-token>`. Unter Linux und macOS:
 
 ```bash
 sudo rustdesk --deploy --token <device-token>
@@ -144,7 +144,7 @@ Klicke bei einer wartenden Anfrage auf **Genehmigen**. Ein Seitenbereich öffnet
 
 - **Gerätename**: vorbelegt mit dem Namen, den das Gerät gesendet hat. Er erscheint in der Geräteliste.
 - **Ordner**: wohin das Gerät kommt, oder **Kein Ordner**.
-- **Tags**: Hake Tags an, die andere Geräte nutzen, oder tippe einen neuen ein und klicke auf **Hinzufügen**. Ist **Tags aus vorhandenen Geräte-Tags auswählen** unter **Verwalten**, **Installieren**, **Beitrittsregeln** ausgeschaltet, ist das ein einzelnes Textfeld mit den Tags, durch Kommas getrennt.
+- **Tags**: Hake Tags an, die andere Geräte nutzen, oder tippe einen neuen ein und klicke auf **Hinzufügen**. Ist **Tags aus vorhandenen Geräte-Tags auswählen** unter **Einstellungen**, **Gerätestandards**, **Beitrittsregeln** ausgeschaltet, ist das ein einzelnes Textfeld mit den Tags, durch Kommas getrennt.
 - **Gerätegruppen**: Hake die Gruppen an, in denen das Gerät sein soll. Eine Gruppe legt fest, wer das Gerät sehen kann und welche Zugriffsregeln für es gelten. Hier stehen nur Gruppen, die du von Hand füllst; dynamische Gruppen folgen den Tags des Geräts.
 - **Statusmeldungen**: wie oft das Gerät Auslastung, Laufwerke und installierte Software meldet: **Standard**, **Sparsam** oder **Häufig**. Bei Anfragen aus **Lokales Netzwerk** fehlt dieses Feld, und es spielt nur bei Clients eine Rolle, die diese Meldungen senden.
 

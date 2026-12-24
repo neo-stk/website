@@ -4,7 +4,7 @@ description: Einen Host anpingen, einen Port testen, Zertifikat oder DNS prüfen
 order: 19
 ---
 
-**Netzwerk-Tools** unter **Geräte** sind Prüfungen und
+**Netzwerk-Tools** unter **Support**, **Sitzungen** sind Prüfungen und
 Helfer, die auf dem NeoDesk-Server laufen, nicht auf deinem Computer. Ein Ping
 oder eine Portprüfung zeigt, was der Server erreicht. Das hilft, wenn sich ein
 Computer nicht verbinden kann oder ein Relay nicht antwortet.

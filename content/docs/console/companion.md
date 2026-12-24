@@ -338,7 +338,7 @@ staff too, when it is enrolled and the console is on HTTPS. See
 Three places decide, in this order:
 
 1. **Session approval** in the [policies](/docs/console/policies) of the computer's organization,
-   under **Manage**, **Rules**, **Policies**, group **Connection**.
+   under **Manage**, **Policies & security**, **Policies**, group **Connection**.
 2. The computer's own access policy.
 3. **Staff who may connect without asking** in the organization's policies,
    group **Security**, and **Allowed operators** in the computer's access
@@ -430,7 +430,7 @@ msiexec /x neodesk-companion.msi /qn
 ```
 
 To keep people from removing it, turn off **People can remove the app** in
-the policies of the computers' organization, under **Manage**, **Rules**, **Policies**,
+the policies of the computers' organization, under **Manage**, **Policies & security**, **Policies**,
 group **Security**. The app then hides its entry from **Installed apps** and
 from Programs and Features and takes its uninstall shortcut out of the Start
 menu. When the switch is on or not set, removing is allowed. An administrator
@@ -450,7 +450,7 @@ one-time admission that is valid for 24 hours, for this one computer, also
 on a **Managed** or **Locked** server. The computer lands in no folder.
 
 The Companion doesn't ask on a computer that has NeoDesk already, and asks only on
-Windows. Turn the offer off under **Settings**, **Mail and notifications**, **Quick support form**, with
+Windows. Turn the offer off under **Settings**, **Device defaults**, **Quick support form**, with
 **Offer to install after quick support**. It is on by default and applies to
 sessions that start after the change.
 

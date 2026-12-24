@@ -157,7 +157,7 @@ packages** take their values from `BILLING_REQUIRE_WORK_REPORT` and
 |---|---|
 | **Send email for new help requests** | A mail goes out when a device asks for help. |
 | **Notify operators assigned to the device folder or group** | The mail goes to the operators who have the device's folder or group. |
-| **Use alert email when no operator address is available** | When no operator gets the mail, it goes to the **Alert email** under **Settings**, **Mail and notifications**, **Email**. |
+| **Use alert email when no operator address is available** | When no operator gets the mail, it goes to the **Alert email** under **Settings**, **Integrations & mail**, **Email**. |
 | **Include folder name in the email subject** | The subject names the device's folder, so mails can be sorted by it. |
 
 All four are on at first. No mail goes out until a mail server is set up; see

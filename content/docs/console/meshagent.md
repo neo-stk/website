@@ -9,7 +9,7 @@ NeoDesk speaks the protocol of MeshAgent, the agent of MeshCentral. A computer w
 
 ## The MeshCentral layer
 
-The layer is on unless the server starts with `MESH_ENABLED=N`, see [Configuration](/docs/operations/configuration). Its settings are under **Settings**, **Integrations**, **MeshCentral**, in the section **MeshCentral compatibility**, for accounts that may change server settings. The section shows:
+The layer is on unless the server starts with `MESH_ENABLED=N`, see [Configuration](/docs/operations/configuration). Its settings are under **Settings**, **Integrations & mail**, **MeshCentral**, in the section **MeshCentral compatibility**, for accounts that may change server settings. The section shows:
 
 | Row | What it shows |
 |---|---|

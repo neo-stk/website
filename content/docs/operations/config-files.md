@@ -6,7 +6,7 @@ icon: edit_note
 related: /docs/operations/configuration, /docs/operations/security
 ---
 
-**Configuration files** edits the server's configuration files in the browser, so you can change a setting without a shell on the machine. Open **Settings**, **Backup and updates**, **Configuration files**. You need the **Change server settings** permission.
+**Configuration files** edits the server's configuration files in the browser, so you can change a setting without a shell on the machine. Open **Settings**, **Backups & updates**, **Configuration files**. You need the **Change server settings** permission.
 
 ![The Configuration files page with the list of files on the left and the editor on the right](shot:config-files)
 

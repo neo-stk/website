@@ -13,7 +13,7 @@ This page covers what the console and the server recorded: who did what, what th
 
 ## Audit log {alias=security-and-audit,your-sessions}
 
-The audit log has three tabs: **Audit log** and **Server events** under **Manage**, **Reports and log**, and **Log forwarding** under **Settings**, **Integrations**. Each tab loads when you first open it. The audit log loads again every 30 seconds while it is on screen, and **Refresh** on the first two tabs loads them at once.
+The audit log has three tabs: **Audit log** and **Server events** under **Manage**, **Reports and log**, and **Log forwarding** under **Settings**, **Integrations & mail**. Each tab loads when you first open it. The audit log loads again every 30 seconds while it is on screen, and **Refresh** on the first two tabs loads them at once.
 
 ![The audit log narrowed to Settings and server: new SIEM targets, the email settings and the longer retention, each with its time](shot:security-audit)
 
@@ -58,7 +58,7 @@ Your own sign-ins to the console are on [Your account](/docs/people/your-account
 
 ### Forwarding
 
-How long the audit log and the server events are kept, the check of the audit log's hash chain, when NeoDesk tells of [unusual activity](#unusual-activity), and the SIEM targets that get a copy of every entry. The menu shows it as **Settings**, **Integrations**, **Log forwarding** to accounts that may view the audit log and change the server's configuration. **Retention** and **Hash chain** show for everyone who may view the audit log and opens the page's address; changing the retention, **Unusual activity** and **SIEM targets** need permission to change the server's configuration, which Super admin and Server admin accounts have by default.
+How long the audit log and the server events are kept, the check of the audit log's hash chain, when NeoDesk tells of [unusual activity](#unusual-activity), and the SIEM targets that get a copy of every entry. The menu shows it as **Settings**, **Integrations & mail**, **Log forwarding** to accounts that may view the audit log and change the server's configuration. **Retention** and **Hash chain** show for everyone who may view the audit log and opens the page's address; changing the retention, **Unusual activity** and **SIEM targets** need permission to change the server's configuration, which Super admin and Server admin accounts have by default.
 
 ![The Log forwarding tab: the audit log kept for 365 days, a whole hash chain with the last entry's number and hash, and SIEM targets over TLS, TCP and UDP](shot:audit-forwarding)
 

@@ -4,7 +4,7 @@ description: Wer aufgezeichnet wird, das Wasserzeichen, wie lange Aufzeichnungen
 order: 5
 ---
 
-**Einstellungen**, **Aufzeichnung** hat zwei Teile: **Wer aufgezeichnet
+**Einstellungen**, **Gerätestandards**, **Aufzeichnung** hat zwei Teile: **Wer aufgezeichnet
 wird** für Konten mit **Aufzeichnungsregeln festlegen**, und **Speicher**
 für Konten mit **Servereinstellungen ändern**. Was die Aufzeichnungen sind
 und wie man sie abspielt, steht unter

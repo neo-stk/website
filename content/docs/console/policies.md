@@ -9,7 +9,7 @@ related: /docs/people/organizations, /docs/console/companion, /docs/operations/s
 A policy is a set of rules for every computer in one
 [organization](/docs/people/organizations): how a remote session starts, what
 an operator may use in it, password rules, which way connections take, and
-how the app updates. Open it under **Manage**, **Rules**, **Policies**.
+how the app updates. Open it under **Manage**, **Policies & security**, **Policies**.
 
 Policies belong to organizations only. There is no policy per folder, per
 group or per computer, and nothing inherits from another organization. A

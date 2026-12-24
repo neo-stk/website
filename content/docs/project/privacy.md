@@ -45,7 +45,7 @@ With `PANEL_MDNS` set to on, the console also announces itself over mDNS (UDP po
 
 ### Updates
 
-When someone opens **Settings**, **Backup and updates**, **Updates**, and when they click **Check for updates**, the console asks GitHub's API (api.github.com) for the releases of neo-stk/neodesk, or of the repository that `UPDATE_GITHUB_OWNER` and `UPDATE_GITHUB_REPO` name. It keeps the answers for two minutes. **Install** downloads the release from github.com and GitHub's file hosts.
+When someone opens **Settings**, **Backups & updates**, **Updates**, and when they click **Check for updates**, the console asks GitHub's API (api.github.com) for the releases of neo-stk/neodesk, or of the repository that `UPDATE_GITHUB_OWNER` and `UPDATE_GITHUB_REPO` name. It keeps the answers for two minutes. **Install** downloads the release from github.com and GitHub's file hosts.
 
 The requests carry the user agent `NeoDesk-Console/<version>` and no ID of your install. GitHub sees the server's IP address, as with any download. A token in `UPDATE_GITHUB_TOKEN` or `GITHUB_TOKEN` goes to api.github.com only. See [Updating](/docs/operations/updating#the-updates-page-in-the-console).
 
@@ -55,15 +55,15 @@ An invite link from **Add a computer** or **Quick support** opens a page with th
 
 ### NeoDesk Companion releases {alias=support-agents}
 
-The server looks for a new signed release of the Companion on neo-stk/neodesk-client on GitHub every six hours and imports it, or from the repository `NEODESK_COMPANION_RELEASE_REPO` names. An admin can turn this off with **Import new releases automatically** on the **Companion** tab of **Manage**, **Install**; **Import latest release** there imports right away, also then. Installed Companions download their updates from your server only, never from GitHub, and tell it which version they run.
+The server looks for a new signed release of the Companion on neo-stk/neodesk-client on GitHub every six hours and imports it, or from the repository `NEODESK_COMPANION_RELEASE_REPO` names. An admin can turn this off with **Import new releases automatically** on the **Companion** tab of **Manage**, **Add devices**; **Import latest release** there imports right away, also then. Installed Companions download their updates from your server only, never from GitHub, and tell it which version they run.
 
 ### Mail
 
-The console sends mail only through the mail server set under **Settings**, **Mail and notifications**, **Email** or in `SMTP_HOST` (see [Email settings](/docs/console/settings/email) and [Configuration](/docs/operations/configuration#mail)). It mails alerts, help requests from devices, and invite and quick support links that someone chooses to send by mail. The connection test signs in to the mail server without sending a mail. Without a mail server the console sends no mail.
+The console sends mail only through the mail server set under **Settings**, **Integrations & mail**, **Email** or in `SMTP_HOST` (see [Email settings](/docs/console/settings/email) and [Configuration](/docs/operations/configuration#mail)). It mails alerts, help requests from devices, and invite and quick support links that someone chooses to send by mail. The connection test signs in to the mail server without sending a mail. Without a mail server the console sends no mail.
 
 ### Fonts
 
-Picking a font from **Google Fonts** under **Settings**, **Look and brand**, **Appearance** (see [Appearance settings](/docs/console/settings/appearance#fonts)) makes the server download it from fonts.googleapis.com and fonts.gstatic.com. From then on the console serves the font itself.
+Picking a font from **Google Fonts** under **Settings**, **Appearance**, **Appearance** (see [Appearance settings](/docs/console/settings/appearance#fonts)) makes the server download it from fonts.googleapis.com and fonts.gstatic.com. From then on the console serves the font itself.
 
 ### Sign-in providers
 

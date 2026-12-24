@@ -4,7 +4,7 @@ description: Umgebungsdateien, Sitzungsgeheimnis, Sperrliste und Dienstdateien d
 order: 11
 ---
 
-**Konfigurationsdateien** bearbeitet die Konfigurationsdateien des Servers im Browser, sodass du eine Einstellung ohne Shell auf dem Rechner ändern kannst. Öffne **Einstellungen**, **Sicherung und Updates**, **Konfigurationsdateien**. Du brauchst die Berechtigung **Servereinstellungen ändern**.
+**Konfigurationsdateien** bearbeitet die Konfigurationsdateien des Servers im Browser, sodass du eine Einstellung ohne Shell auf dem Rechner ändern kannst. Öffne **Einstellungen**, **Sicherungen und Updates**, **Konfigurationsdateien**. Du brauchst die Berechtigung **Servereinstellungen ändern**.
 
 ![Die Seite Konfigurationsdateien mit der Liste der Dateien links und dem Editor rechts](shot:config-files)
 

@@ -55,7 +55,7 @@ line. Copy it from either place:
 
 - **Support**, **Home**: under **Client setup**, open **More** and choose
   **Copy deploy string**.
-- **Manage**, **Install**, **Manual setup**: the **Config string**
+- **Manage**, **Add devices**, **Manual setup**: the **Config string**
   field, with its **Copy** button.
 
 Both give the same string. On a single computer, import it in the RustDesk
@@ -101,7 +101,7 @@ sudo rustdesk --config '<config-string>'
 ```
 
 For scripts that read the server's key from a file, **Devices**,
-**Manage**, **Install**, **Manual setup** has **Download key file** under
+**Manage**, **Add devices**, **Manual setup** has **Download key file** under
 **Downloads**. It saves the key as `id_ed25519.pub`.
 
 ## When the new devices join
@@ -119,7 +119,7 @@ happens then depends on the join mode:
   while the list is that full, new ones don't get into it until there is room
   again.
 - **Locked**: new RustDesk clients are turned away, unless they join with a
-  device token from **Manage**, **Install**, **Device tokens**.
+  device token from **Manage**, **Add devices**, **Tokens & codes**, **Device tokens**.
 
 A stock RustDesk client, 1.5 or newer, joins a **Managed** or **Locked** server
 without waiting when the rollout script runs

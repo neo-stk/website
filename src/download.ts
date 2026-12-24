@@ -204,7 +204,7 @@ export const DOWNLOAD: Record<string, DownloadStrings> = {
 		sha: 'SHA-256',
 		companionTitle: 'NeoDesk Companion',
 		companionLead: 'The app for the computers you support. The person there asks for help, writes to your team and opens tickets. Started without installing, it joins your server with an invite and works while its window is open.',
-		companionHow: 'You rarely need these files. A <a href="{quick}">quick support</a> link hands out the Companion for your server, and <a href="{silent}">Silent install</a> in the console gives you its MSI with your server\'s values. The files here are the generic builds, without a server.',
+		companionHow: 'You rarely need these files. A <a href="{quick}">quick support</a> link hands out the Companion for your server, and the <a href="{silent}">Silent Windows rollout</a> in the console gives you its MSI with your server\'s values. The files here are the generic builds, without a server.',
 		companionKinds: {
 			exe: { title: 'Program', text: 'The Companion in one file. It runs without installing while its window is open, and Install in it installs it.' },
 			msi: { title: 'MSI package', text: 'Installs the Companion silently, with the server\'s values as properties. For deployment tools such as Intune.' },
@@ -337,7 +337,7 @@ export const DOWNLOAD: Record<string, DownloadStrings> = {
 		sha: 'SHA-256',
 		companionTitle: 'NeoDesk Companion',
 		companionLead: 'Die App für die Computer, die du betreust. Wer dort sitzt, holt sich Hilfe, schreibt deinem Team und eröffnet Tickets. Ohne Installation gestartet, tritt der Companion deinem Server mit einer Einladung bei und läuft, solange sein Fenster offen ist.',
-		companionHow: 'Diese Dateien brauchst du selten. Ein <a href="{quick}">Schnellhilfe</a>-Link gibt den Companion für deinen Server aus, und die <a href="{silent}">stille Installation</a> in der Konsole gibt dir sein MSI mit den Werten deines Servers. Hier stehen die allgemeinen Builds, ohne Server.',
+		companionHow: 'Diese Dateien brauchst du selten. Ein <a href="{quick}">Schnellhilfe</a>-Link gibt den Companion für deinen Server aus, und die <a href="{silent}">Unbeaufsichtigte Windows-Verteilung</a> in der Konsole gibt dir sein MSI mit den Werten deines Servers. Hier stehen die allgemeinen Builds, ohne Server.',
 		companionKinds: {
 			exe: { title: 'Programm', text: 'Der Companion in einer Datei. Er läuft ohne Installation, solange sein Fenster offen ist, und Installieren darin installiert ihn.' },
 			msi: { title: 'MSI-Paket', text: 'Installiert den Companion still, mit den Werten des Servers als Eigenschaften. Für Verteilwerkzeuge wie Intune.' },

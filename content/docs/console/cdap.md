@@ -5,7 +5,7 @@ order: 13
 icon: settings_input_component
 ---
 
-CDAP (Connected Device Access Protocol) is the server's own protocol for devices that are not RustDesk clients: sensors, controllers, cameras, SCADA systems, network devices and agents. A device connects to the server's CDAP gateway, says which values and controls it has, and the console shows them under **Settings**, **Device options**, **IoT devices**. This page is about running the gateway and using those devices. How the parts work together is on [How CDAP works](/docs/development/how-cdap-works), and how to build a device or a bridge for CDAP is in [CDAP protocol](/docs/development/cdap-protocol) and [CDAP SDKs and bridges](/docs/development/cdap-sdks).
+CDAP (Connected Device Access Protocol) is the server's own protocol for devices that are not RustDesk clients: sensors, controllers, cameras, SCADA systems, network devices and agents. A device connects to the server's CDAP gateway, says which values and controls it has, and the console shows them under **Settings**, **IoT**, **IoT devices**. This page is about running the gateway and using those devices. How the parts work together is on [How CDAP works](/docs/development/how-cdap-works), and how to build a device or a bridge for CDAP is in [CDAP protocol](/docs/development/cdap-protocol) and [CDAP SDKs and bridges](/docs/development/cdap-sdks).
 
 ## The gateway
 
@@ -27,7 +27,7 @@ A device that has signed in shows on the **IoT devices** page while it is connec
 
 ## The IoT devices page
 
-Open **Settings**, **Device options**, **IoT devices**. The page needs the **View CDAP devices** permission.
+Open **Settings**, **IoT**, **IoT devices**. The page needs the **View CDAP devices** permission.
 
 ![The IoT devices page with two connected devices, the type filters and the Gateway section under the list](shot:cdap-devices)
 

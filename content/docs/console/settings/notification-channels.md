@@ -9,7 +9,7 @@ related: /docs/console/settings/webhooks, /docs/console/alerts-and-automation, /
 A notification channel posts a short message to a chat or push service when
 something happens on the server: an alert, a help request, a person waiting in
 the chat, a device going offline. The channels are on **Settings**,
-**Mail and notifications**, **Notification channels**, below the
+**Integrations & mail**, **Notification channels**, below the
 [webhooks](/docs/console/settings/webhooks). The tab needs **Change server
 settings**, which Super admin and Server admin accounts have by default.
 

@@ -56,7 +56,7 @@ records the session itself and refuses a session it can't record. An older
 app doesn't know the rule, so its sessions are not recorded. The browser
 viewer enforces the rule for every computer.
 
-![Settings, Recording: rules for the whole server, an organization and a device, and the form that adds or changes a rule](shot:settings-recordings)
+![Settings, Device defaults, Recording: rules for the whole server, an organization and a device, and the form that adds or changes a rule](shot:settings-recordings)
 
 ## Guest links
 

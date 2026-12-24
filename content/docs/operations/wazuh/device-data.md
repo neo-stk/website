@@ -32,7 +32,7 @@ The widgets **Most vulnerable devices**, **Wazuh alerts by level** and **Wazuh c
 
 ## Import alerts
 
-Alerts come from Wazuh's indexer. Open the connection under **Settings**, **Mail and notifications**, **Notification channels**, section **Wazuh**, enter the indexer address and login, and switch on **Import alerts** in **Alerts from Wazuh**. It is off on a new connection.
+Alerts come from Wazuh's indexer. Open the connection under **Settings**, **Integrations & mail**, **Notification channels**, section **Wazuh**, enter the indexer address and login, and switch on **Import alerts** in **Alerts from Wazuh**. It is off on a new connection.
 
 | Setting | Default | What it does |
 |---|---|---|
@@ -43,7 +43,7 @@ Alerts come from Wazuh's indexer. Open the connection under **Settings**, **Mail
 
 The reader runs every 15 seconds and reads only the connection's own manager. An alert that reaches the indexer later than the reread window after its own time is missed. Repeated alerts of one Wazuh rule on one agent, at most 60 seconds apart, become one row for up to ten minutes; only the first one can raise a NeoDesk alert.
 
-The block says in one sentence what the reader does: off, no indexer, waiting for the agent sync, up to date, behind (the connection's request budget is too small for the alerts coming in), rereading late, or stopped with the reason. **Read now** reads at once. **Show imported alerts** opens **Settings**, **Integrations**, **Wazuh**, **Imported Wazuh alerts**: every alert NeoDesk read from Wazuh, also those of agents linked to no device, with filters. That page needs **Change server settings**.
+The block says in one sentence what the reader does: off, no indexer, waiting for the agent sync, up to date, behind (the connection's request budget is too small for the alerts coming in), rereading late, or stopped with the reason. **Read now** reads at once. **Show imported alerts** opens **Settings**, **Integrations & mail**, **Wazuh**, **Imported Wazuh alerts**: every alert NeoDesk read from Wazuh, also those of agents linked to no device, with filters. That page needs **Change server settings**.
 
 A connection of one organization imports only its own agents' alerts. It needs the agent sync and its agent group (or **The whole Wazuh**, see [Connections of an organization](/docs/operations/wazuh#connections-of-an-organization)), and reads nothing until one agent sync has finished.
 

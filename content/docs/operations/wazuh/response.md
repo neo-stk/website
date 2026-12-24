@@ -75,7 +75,7 @@ The devices list marks blocked and isolated devices and has the filter **Isolate
 
 ### Automatic isolation and its caps
 
-**Alerts and automation**, under **Manage**, **Rules**, has the tab **Responses**. It holds the limits for everything rules and workflows do on devices by themselves, and their log. The tab is the whole server's: only an account of the whole server sees and changes it, also when an organization's admin has **Change server settings**.
+**Alerts and automation**, under **Manage**, **Automation**, has the tab **Responses**. It holds the limits for everything rules and workflows do on devices by themselves, and their log. The tab is the whole server's: only an account of the whole server sees and changes it, also when an organization's admin has **Change server settings**.
 
 ![The Responses tab: automatic isolation with its caps of 10 and 5 an hour, the other automatic actions with 60 and 20, the ban after failed sign-ins, and the empty log](https://img.rath.li/neodeskapp/website/docs-wazuh/responses-tab-light-09f52d25.png "1840x1848")
 

@@ -6,7 +6,7 @@ icon: palette
 related: /docs/console/settings/branding, /docs/people/your-account
 ---
 
-**Settings**, **Look and brand**, **Appearance** sets how the console looks for everyone: the
+**Settings**, **Appearance**, **Appearance** sets how the console looks for everyone: the
 theme and its colours, the fonts, the background behind the pages and custom
 CSS. Accounts with **Change server settings** or **Change appearance and
 branding** can open the tab. Changing it needs **Change appearance and

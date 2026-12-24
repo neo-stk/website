@@ -6,7 +6,7 @@ icon: video_settings
 related: /docs/console/recordings, /docs/operations/backup
 ---
 
-**Settings**, **Recording** has two parts: **Who is recorded** for
+**Settings**, **Device defaults**, **Recording** has two parts: **Who is recorded** for
 accounts with **Set recording rules**, and **Storage** for accounts with
 **Change server settings**. What the recordings are and how to play them is
 on [Session recordings](/docs/console/recordings).

@@ -4,7 +4,7 @@ description: USB- und Disc-Laufwerke sperren oder protokollieren, Bildschirme, F
 order: 14.5
 ---
 
-**USB und Laufwerke** unter **Verwalten**, **Regeln** hält die
+**USB und Laufwerke** unter **Verwalten**, **Richtlinien und Sicherheit** hält die
 Regeln dafür, was ein Gerät nutzen darf: USB-Laufwerke, optische Laufwerke,
 Monitore, Festplatten und Nutzungsgrenzen. NeoDesk auf dem Gerät holt seine
 Regeln alle fünf Minuten ab, setzt um, was sein System kann, und meldet für

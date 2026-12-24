@@ -11,11 +11,11 @@ haben. Du siehst die Werte auf der Geräteseite, zeigst sie als Spalten in der
 Geräteliste, filterst und sortierst danach und nutzt sie in Gruppen,
 Flottenaufgaben, Berichten und Alarmregeln.
 
-Die Felder legst du unter **Einstellungen**, **Geräteoptionen**, **Gerätefelder** an. Die Suche in
+Die Felder legst du unter **Einstellungen**, **Gerätestandards**, **Gerätefelder** an. Die Suche in
 der oberen Leiste findet die Seite auch, zum Beispiel über „custom fields“,
 „contract“ oder „warranty“.
 
-![Einstellungen, Geräteoptionen, Gerätefelder: die Serverfelder Customer, Contract end, Location, Asset number, Warranty until, Managed backup und ein eingeschränktes Contract price, jedes mit Schaltflächen zum Verschieben, Ändern und Löschen](shot:device-fields)
+![Einstellungen, Gerätestandards, Gerätefelder: die Serverfelder Customer, Contract end, Location, Asset number, Warranty until, Managed backup und ein eingeschränktes Contract price, jedes mit Schaltflächen zum Verschieben, Ändern und Löschen](shot:device-fields)
 
 ## Wer sie nutzen kann {#who-can-use-them}
 

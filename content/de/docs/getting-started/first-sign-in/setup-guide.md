@@ -40,7 +40,7 @@ eventuell weniger als acht.
 | **Ersten Computer hinzufügen** | **Computer hinzufügen**, direkt auf der Startseite | Der Server ein Gerät hat |
 | **Eine Fernsitzung öffnen** | **Alle Geräte** | Der Server eine Fernsitzung gesehen hat |
 | **Weitere Personen hinzufügen** | **Verwalten**, **Personen** | Es ein weiteres Konto gibt, das nicht deaktiviert ist, oder Single Sign-on oder LDAP eingeschaltet ist |
-| **Sicherung erstellen** | **Einstellungen**, **Sicherung und Updates**, **Sicherungen**, **Sicherung erstellen** | Eine Sicherung auf **Sicherungen** erstellt wurde oder eine geplante Sicherung geklappt hat |
+| **Sicherung erstellen** | **Einstellungen**, **Sicherungen und Updates**, **Sicherungen**, **Sicherung erstellen** | Eine Sicherung auf **Sicherungen** erstellt wurde oder eine geplante Sicherung geklappt hat |
 
 Die Fortschrittszeile über der Liste zählt die Schritte, zum Beispiel „3 von 8
 erledigt. Ein Schritt hakt sich selbst ab, sobald der Server ihn erledigt
@@ -85,7 +85,7 @@ Server aufgebaut hat, im Browser oder in einer App, oder eine, die ein Client
 gemeldet hat.
 
 **Sicherung erstellen** zählt die Sicherungen, die die Konsole erstellt: eine
-unter **Einstellungen**, **Sicherung und Updates**, **Sicherungen**, von Hand oder nach Zeitplan. Der Hinweis des
+unter **Einstellungen**, **Sicherungen und Updates**, **Sicherungen**, von Hand oder nach Zeitplan. Der Hinweis des
 Schritts in der Anleitung sagt dasselbe. Die Sicherungen des Docker-Skripts (`neodesk-docker.sh backup`
 und die, die es vor einem Update anlegt) und des Linux-Installers haken den
 Schritt nicht ab.

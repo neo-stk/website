@@ -165,7 +165,7 @@ Bis zum ersten Speichern hier nehmen **Arbeitsbericht erforderlich** und
 |---|---|
 | **E-Mail bei neuen Hilfeanfragen senden** | Eine Mail geht raus, wenn ein Gerät um Hilfe bittet. |
 | **Zugewiesene Operatoren des Geräteordners oder der Gruppe benachrichtigen** | Die Mail geht an die Operatoren, die den Ordner oder die Gruppe des Geräts haben. |
-| **Warn-E-Mail verwenden, wenn keine Operator-Adresse verfügbar ist** | Bekommt kein Operator die Mail, geht sie an die **Warn-E-Mail** unter **Einstellungen**, **E-Mail und Benachrichtigungen**, **E-Mail**. |
+| **Warn-E-Mail verwenden, wenn keine Operator-Adresse verfügbar ist** | Bekommt kein Operator die Mail, geht sie an die **Warn-E-Mail** unter **Einstellungen**, **Integrationen und E-Mail**, **E-Mail**. |
 | **Ordnernamen in den E-Mail-Betreff aufnehmen** | Der Betreff nennt den Ordner des Geräts, damit sich Mails danach sortieren lassen. |
 
 Alle vier sind anfangs eingeschaltet. Keine Mail geht raus, bevor ein

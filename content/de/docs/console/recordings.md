@@ -60,7 +60,7 @@ aufzeichnen kann. Eine ältere App kennt die Regel nicht, ihre Sitzungen
 werden also nicht aufgezeichnet. Der Browser-Viewer setzt die Regel für
 jeden Computer durch.
 
-![Einstellungen, Aufzeichnung: Regeln für den ganzen Server, eine Organisation und ein Gerät, und das Formular, das eine Regel hinzufügt oder ändert](shot:settings-recordings)
+![Einstellungen, Gerätestandards, Aufzeichnung: Regeln für den ganzen Server, eine Organisation und ein Gerät, und das Formular, das eine Regel hinzufügt oder ändert](shot:settings-recordings)
 
 ## Gastlinks {#guest-links}
 

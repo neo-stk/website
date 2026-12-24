@@ -6,7 +6,7 @@ icon: usb
 related: /docs/console/policies, /docs/console/fleet-tasks, /docs/command-line/reference/resource-control
 ---
 
-**USB and drives**, under **Manage**, **Rules**, keeps the rules for
+**USB and drives**, under **Manage**, **Policies & security**, keeps the rules for
 what a device may use: USB drives, optical drives, monitors, disks and usage
 limits. NeoDesk on the device fetches its rules every five minutes, applies
 what its system can, and reports for each kind of rule whether it follows it.

@@ -4,7 +4,7 @@ description: Sensoren, Controller und Agenten über CDAP verbinden lassen, ihre 
 order: 13
 ---
 
-CDAP (Connected Device Access Protocol) ist das eigene Protokoll des Servers für Geräte, die keine RustDesk-Clients sind: Sensoren, Controller, Kameras, SCADA-Systeme, Netzwerkgeräte und Agenten. Ein Gerät verbindet sich mit dem CDAP-Gateway des Servers und meldet, welche Werte und Steuerelemente es hat, und die Konsole zeigt sie unter **Einstellungen**, **Geräteoptionen**, **IoT-Geräte**. Diese Seite behandelt den Betrieb des Gateways und die Arbeit mit diesen Geräten. Wie die Teile zusammenarbeiten, steht unter [So funktioniert CDAP](/docs/development/how-cdap-works), und wie du ein Gerät oder eine Bridge für CDAP baust, in [CDAP-Protokoll](/docs/development/cdap-protocol) und [CDAP-SDKs und Bridges](/docs/development/cdap-sdks).
+CDAP (Connected Device Access Protocol) ist das eigene Protokoll des Servers für Geräte, die keine RustDesk-Clients sind: Sensoren, Controller, Kameras, SCADA-Systeme, Netzwerkgeräte und Agenten. Ein Gerät verbindet sich mit dem CDAP-Gateway des Servers und meldet, welche Werte und Steuerelemente es hat, und die Konsole zeigt sie unter **Einstellungen**, **IoT-Geräte**, **IoT-Geräte**. Diese Seite behandelt den Betrieb des Gateways und die Arbeit mit diesen Geräten. Wie die Teile zusammenarbeiten, steht unter [So funktioniert CDAP](/docs/development/how-cdap-works), und wie du ein Gerät oder eine Bridge für CDAP baust, in [CDAP-Protokoll](/docs/development/cdap-protocol) und [CDAP-SDKs und Bridges](/docs/development/cdap-sdks).
 
 ## Das Gateway {#the-gateway}
 
@@ -26,7 +26,7 @@ Ein angemeldetes Gerät erscheint auf der Seite **IoT-Geräte**, solange es verb
 
 ## Die Seite IoT-Geräte {#the-iot-devices-page}
 
-Öffne **Einstellungen**, **Geräteoptionen**, **IoT-Geräte**. Die Seite braucht die Berechtigung **CDAP-Geräte ansehen**.
+Öffne **Einstellungen**, **IoT-Geräte**, **IoT-Geräte**. Die Seite braucht die Berechtigung **CDAP-Geräte ansehen**.
 
 ![Die Seite IoT-Geräte mit zwei verbundenen Geräten, den Filtern nach Geräteart und dem Abschnitt Gateway unter der Liste](shot:cdap-devices)
 

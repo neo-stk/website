@@ -14,7 +14,7 @@ picked. Nobody types a server address or a key. While the sheet is open, it
 walks you through the computer's first steps as soon as it joins.
 
 You need the **Approve join requests** permission. For a stock RustDesk client,
-use the values under **Manage**, **Install**, **Manual setup** instead;
+use the values under **Manage**, **Add devices**, **Manual setup** instead;
 see [Connect a RustDesk client](/docs/getting-started/connect-a-client).
 
 ## Make an invite
@@ -23,7 +23,7 @@ Open **Add a computer** from one of these places:
 
 - **Devices**, then **All devices**: the **Add a computer** button above the
   list.
-- **Manage**, **Install**, tab **Install links**: the **Add a computer**
+- **Manage**, **Add devices**, tab **Quick setup**: the **Add a computer**
   button.
 - The search in the top bar (Ctrl+K): type "add computer" and pick the action
   **Add a computer**.
@@ -32,11 +32,11 @@ Open **Add a computer** from one of these places:
 
 ![The device list with the Add a computer button marked](shot:add-computer-start)
 
-**Install** gathers every way a computer gets onto the server, each as a
-tab for the accounts that may use it: **Install links**,
-**Device tokens**, **Pairing codes**, **Companion**, **Silent install**,
-**Server**, **Manual setup** and **Joining rules**. **Silent install** installs NeoDesk Companion, the app for the
-person at the computer, silently on many Windows computers; see
+**Add devices** gathers every way a computer gets onto the server, each as a
+tab for the accounts that may use it: **Quick setup**, **Tokens & codes**,
+**Companion**, **Servers** and **Manual setup**. **Silent Windows rollout** on
+**Quick setup** installs NeoDesk Companion, the app for the person at the
+computer, silently on many Windows computers; see
 [NeoDesk Companion](/docs/console/companion).
 
 The sheet makes its invite as it opens. The invite works for 7 days on any
@@ -70,7 +70,7 @@ Under **Options** you can change:
 |---|---|
 | Works for | 1 day, 7 days (the default) or 30 days. |
 | Can be used | **Once**, **5 times**, **25 times** or **Until it expires** (the default). |
-| Send by email | An email address that gets the link. Shown only when email is set up under **Settings**, **Mail and notifications**, **Email** (see [Email settings](/docs/console/settings/email)). |
+| Send by email | An email address that gets the link. Shown only when email is set up under **Settings**, **Integrations & mail**, **Email** (see [Email settings](/docs/console/settings/email)). |
 
 Changing **Folder**, **Works for** or **Can be used** makes a new invite, with a
 new download and a new link. The old invite is revoked if no computer joined
@@ -105,7 +105,7 @@ says who invited the person and to which server, for example "Sam invited
 you to Acme IT", and has:
 
 - The server's logo at the top, in the server's accent colour. The logo shows
-  when **Settings**, **Look and brand**, **Branding** ([Branding settings](/docs/console/settings/branding#name-and-logo)) has an image logo that is a PNG, JPEG or GIF
+  when **Settings**, **Appearance**, **Branding** ([Branding settings](/docs/console/settings/branding#name-and-logo)) has an image logo that is a PNG, JPEG or GIF
   and the mail can load it over HTTPS. Otherwise the mail shows the server's
   name.
 - One button, **Set up NeoDesk Companion**, in the accent colour.
@@ -186,7 +186,7 @@ sheet after the first one, and walks through each computer that joins.
 ## A server without a desktop
 
 A Linux or Windows server without a desktop gets NeoDesk Headless instead
-of the app. The **Server** tab shows its install commands for both, makes an invite link for one
+of the app. The **Servers** tab shows its install commands for both, makes an invite link for one
 server and the `--enroll` command for a rollout token. See
 [Servers without a desktop](/docs/console/servers-without-a-desktop).
 

@@ -31,7 +31,7 @@ Diese Versionen finden Updates nicht von selbst, weil NeoDesk auf GitHub von `ne
   ```
 
 - **Eigene Compose-Datei, Kubernetes oder Unraid:** Ändere im Namen des Images `ghcr.io/neodeskapp/` zu `ghcr.io/neo-stk/` und aktualisiere dann wie gewohnt. Eine festgelegte Version braucht auch den neuen Tag.
-- **VM-Image:** Lade `neodesk-appliance-{{VERSION}}-linux-amd64.tar` aus dem [neuesten Release](https://github.com/neo-stk/neodesk/releases/latest) herunter. Wähle dann **Update-Datei hochladen…** in der Konsole unter **Einstellungen**, **Sicherung und Updates**, **Updates**.
+- **VM-Image:** Lade `neodesk-appliance-{{VERSION}}-linux-amd64.tar` aus dem [neuesten Release](https://github.com/neo-stk/neodesk/releases/latest) herunter. Wähle dann **Update-Datei hochladen…** in der Konsole unter **Einstellungen**, **Sicherungen und Updates**, **Updates**.
 
 3.6.0-rc.4 und älter brauchen [einen anderen Schritt](#update-a-360-rc4-install).
 
@@ -306,18 +306,18 @@ Eine Installation von einem älteren Skript hat den Server über NSSM oder als g
 
 ## VM-Image {#vm-image}
 
-Öffne **Einstellungen**, **Sicherung und Updates**, **Updates** in der Web-Konsole, um das VM-Image mit einem Klick zu aktualisieren. Das Update spielt NeoDesk zusammen mit den Appliance-Skripten und der Konfiguration aus dem signierten Update-Paket (`neodesk-appliance-{{VERSION}}-linux-amd64.tar`) ein, ohne Shell-Zugriff auf den Host. Debian-Sicherheitsupdates des Betriebssystems laufen getrennt davon über **Geplante Betriebssystem-Sicherheitsupdates** (`unattended-upgrades`).
+Öffne **Einstellungen**, **Sicherungen und Updates**, **Updates** in der Web-Konsole, um das VM-Image mit einem Klick zu aktualisieren. Das Update spielt NeoDesk zusammen mit den Appliance-Skripten und der Konfiguration aus dem signierten Update-Paket (`neodesk-appliance-{{VERSION}}-linux-amd64.tar`) ein, ohne Shell-Zugriff auf den Host. Debian-Sicherheitsupdates des Betriebssystems laufen getrennt davon über **Geplante Betriebssystem-Sicherheitsupdates** (`unattended-upgrades`).
 
 - **Prüfungen und automatisches Backup.** Bevor etwas geändert wird, prüft die VM, ob genug freier Speicherplatz vorhanden ist, verifiziert Signatur und Prüfsummen des Pakets und erstellt automatisch ein Backup.
 - **Automatisches Rollback und Zurück.** Kommt der aktualisierte Server nach dem Neustart nicht gesund hoch, rollt die VM automatisch auf die vorherige Version zurück. Willst du ein abgeschlossenes Update von Hand rückgängig machen, klicke auf der Seite **Updates** auf **Zurück** ("Go back").
 - **Offline-Update-Pakete.** In Netzwerken ohne direkten Zugriff auf GitHub lädst du auf derselben Seite das signierte Offline-Update-Paket (`neodesk-appliance-{{VERSION}}-linux-amd64.tar`) hoch. Die VM prüft die Signatur des Pakets vor der Installation.
-- **Geplante Betriebssystem-Sicherheitsupdates.** Konfiguriere `unattended-upgrades` unter **Einstellungen**, **Sicherung und Updates**, **Updates** mit einer nächtlichen Startstunde (`0` bis `23`), einer Dauer (`1` bis `8` Stunden), einem optionalen automatischen Neustart im Fenster bei Bedarf und **Jetzt neu starten** für einen sofortigen Neustart.
+- **Geplante Betriebssystem-Sicherheitsupdates.** Konfiguriere `unattended-upgrades` unter **Einstellungen**, **Sicherungen und Updates**, **Updates** mit einer nächtlichen Startstunde (`0` bis `23`), einer Dauer (`1` bis `8` Stunden), einem optionalen automatischen Neustart im Fenster bei Bedarf und **Jetzt neu starten** für einen sofortigen Neustart.
 
 Siehe [VM-Image](/docs/getting-started/vm-image) für den ersten Import und den Betrieb der VM.
 
 ## Die Seite „Updates“ in der Konsole {#the-updates-page-in-the-console}
 
-**Einstellungen**, **Sicherung und Updates**, **Updates** fragt GitHub nach einem neueren Release und kann es installieren.
+**Einstellungen**, **Sicherungen und Updates**, **Updates** fragt GitHub nach einem neueren Release und kann es installieren.
 
 ![Die Seite Updates mit Jetzt prüfen, dem Update-Kanal und der installierten Version](shot:updates)
 
@@ -327,7 +327,7 @@ Was die Seite tut:
 - **Install Update** lädt bei einer Installation unter Linux oder Windows das Binary dieses Releases für diesen Rechner in den Datenordner und prüft seine Größe, seinen SHA-256-Hash und die Release-Signatur. Dann startet es das Binary, um seine Version und seinen Commit mit dem Release zu vergleichen. Ist **Vor dem Update eine Sicherung erstellen** angehakt, speichert es das laufende Binary und ein vollständiges Backup der Daten. Danach setzt es das neue Binary ein und behält das alte als `neodesk-server.prev`, und der Dienst startet das neue. Wird das neue Binary innerhalb von drei Starts nicht bereit, legt der vierte Start das alte zurück, und die Seite zeigt das gescheiterte Update.
 - **Ein-Klick-Updates und Zurück auf dem VM-Image und auf systemd-Docker-Hosts.** Auf dem VM-Image aktualisiert die Seite NeoDesk zusammen mit seinen Appliance-Skripten und der Konfiguration aus dem signierten Update-Paket (`neodesk-appliance-{{VERSION}}-linux-amd64.tar`), prüft den Speicherplatz, sichert automatisch, nimmt dasselbe `.tar`-Paket auch offline an und steuert **Geplante Betriebssystem-Sicherheitsupdates** (`unattended-upgrades` mit Startstunde `0` bis `23`, Dauer `1` bis `8` Stunden, optionalem automatischem Neustart und **Jetzt neu starten**). Bei Docker-Compose-Installationen über `install.sh` oder `neodesk-docker.sh` auf einem systemd-Linux-Host übergibt sie Update- und **Zurück**-Anfragen über `${NEODESK_UPDATER_DIR:-./updater}:/app/data/host-updater` an `neodesk-docker-update.path` und `neodesk-docker-update.service` auf dem Host, ohne `/var/run/docker.sock` im Container.
 - **Update-Kanal** wählt **Stabil** oder **Entwicklung**. Die Wahl wird als `UPDATE_GITHUB_BRANCH` in der env-Datei gespeichert.
-- **Vor Updates** unter **Einstellungen**, **Sicherung und Updates**, **Sicherungen** listet die Backups auf, die jede Installation angelegt hat, mit **Diese Dateien wiederherstellen**, um das jeweilige Binary zurückzulegen (siehe [Sicherungen vor Updates](/docs/operations/backup#backups-before-updates)). **Update-Sicherungen behalten** auf derselben Seite legt fest, wie viele es behält.
+- **Vor Updates** unter **Einstellungen**, **Sicherungen und Updates**, **Sicherungen** listet die Backups auf, die jede Installation angelegt hat, mit **Diese Dateien wiederherstellen**, um das jeweilige Binary zurückzulegen (siehe [Sicherungen vor Updates](/docs/operations/backup#backups-before-updates)). **Update-Sicherungen behalten** auf derselben Seite legt fest, wie viele es behält.
 
 Release-Signaturen: Der Release-Schlüssel ist in den Server eingebaut. Ein Release ohne gültige Signatur wird abgelehnt. `UPDATE_MANIFEST_PUBLIC_KEY` fügt weitere Schlüssel hinzu, etwa für die eigenen Releases eines Forks.
 
@@ -341,7 +341,7 @@ Was die Seite nicht kann:
 
 ## Die Version prüfen {#check-the-version}
 
-- In der Konsole: **Einstellungen**, **Sicherung und Updates**, **Updates** zeigt **Installierte Version**, und **Einstellungen**, **Server**, **Allgemein** zeigt **Serverversion** unter **Serverinformationen**.
+- In der Konsole: **Einstellungen**, **Sicherungen und Updates**, **Updates** zeigt **Installierte Version**, und **Einstellungen**, **Server**, **Allgemein** zeigt **Serverversion** unter **Serverinformationen**.
 - Das Binary gibt sie aus. Unter Docker:
 
   ```bash
@@ -407,7 +407,7 @@ NEODESK_IMAGE_TAG=<previous-version>
 docker compose up -d
 ```
 
-Auf dem VM-Image rollen fehlgeschlagene Updates automatisch zurück; um ein abgeschlossenes Update von Hand rückgängig zu machen, klicke unter **Einstellungen**, **Sicherung und Updates**, **Updates** auf **Zurück** ("Go back").
+Auf dem VM-Image rollen fehlgeschlagene Updates automatisch zurück; um ein abgeschlossenes Update von Hand rückgängig zu machen, klicke unter **Einstellungen**, **Sicherungen und Updates**, **Updates** auf **Zurück** ("Go back").
 
 Bei einem aus dem Repository gebauten Image checkst du den Commit aus, der vorher lief, und baust neu. Check vor dem nächsten Update wieder deinen Branch aus.
 

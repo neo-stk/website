@@ -56,7 +56,7 @@ and choose **Show values**. This changes only what you see in this browser tab.
 To set the address for every client, use **Public client endpoints** in the
 settings, see [Set the address clients use](/docs/getting-started/first-sign-in#set-the-address-clients-use).
 
-**Manage**, **Install**, tab **Manual setup** shows the same values
+**Manage**, **Add devices**, tab **Manual setup** shows the same values
 on a page of their own; **Server key and QR code** on **Home** opens it. It
 adds the **Config string**, which holds all four in one line (the same string
 that **Copy deploy string** copies on **Home**), the QR code for
@@ -128,7 +128,7 @@ and is valid for 10 minutes. On the device, type the server address and the
 code. The client then gets the same values as a manual setup, and the join
 mode applies to the device as to any other.
 
-**Manage**, **Install**, tab **Pairing codes** lists the codes that
+**Manage**, **Add devices**, **Tokens & codes**, tab **Pairing codes** lists the codes that
 are still active and lets you revoke one. The
 **Pair with code** button only shows for accounts that may approve new devices.
 
@@ -362,7 +362,7 @@ What happens next depends on the server's join mode:
 
 While a stock client waits for approval or for a token, its log says "Server
 requires deployment." and asks you to run `rustdesk --deploy --token` with an
-"api_token". The token it means is a device token from **Manage**, **Install**, **Device tokens**,
+"api_token". The token it means is a device token from **Manage**, **Add devices**, **Tokens & codes**, **Device tokens**,
 not an API token of the console. The same command skips the wait in
 **Managed** mode.
 

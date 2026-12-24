@@ -80,7 +80,7 @@ CI und das [lokale Gate](/docs/development/tests-and-checks#the-local-gate) füh
 
 Ein Server, den du selbst baust, enthält deine Dateien, siehe [Aus dem Quellcode bauen](/docs/development/building). Um Änderungen ohne neuen Build auszuprobieren, starte den Server mit `CONSOLE_LANG_DIR`, gesetzt auf deinen Ordner `lang`: Dann liest er die Sprachdateien von der Festplatte. Er liest sie beim Start, starte ihn also nach einer Änderung neu.
 
-Die Seite **Übersetzungen** der Konsole zeigt, wie vollständig jede Sprache ist. Öffne **Einstellungen**, **Erscheinungsbild und Marke**, **Übersetzungen** (`/languages`); sie braucht die Berechtigung **Servereinstellungen ändern**.
+Die Seite **Übersetzungen** der Konsole zeigt, wie vollständig jede Sprache ist. Öffne **Einstellungen**, **Erscheinungsbild**, **Übersetzungen** (`/languages`); sie braucht die Berechtigung **Servereinstellungen ändern**.
 
 ![Die Seite Übersetzungen mit jeder Sprache, ihrem übersetzten Anteil, ihrem Status und ihren fehlenden Texten](shot:translations)
 

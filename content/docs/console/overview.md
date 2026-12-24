@@ -116,7 +116,7 @@ The buttons under the values:
 - **Show QR** shows a QR code that the RustDesk app on a phone can scan to fill in the server settings.
 - **More** has **Copy deploy string** and **Windows install script (Intune)**.
 
-Below the buttons are links to **Download RustDesk**, the official release page on GitHub, to **NeoDesk Companion** for the admin roles, and to **Server key and QR code**. The last two open their tabs of **Install**, under **Manage**, see [Add a computer](/docs/console/add-a-computer).
+Below the buttons are links to **Download RustDesk**, the official release page on GitHub, to **NeoDesk Companion** for the admin roles, and to **Server key and QR code**. The last two open their tabs under **Manage**, **Add devices**, see [Add a computer](/docs/console/add-a-computer).
 
 How to put these values into a client is explained in [Connect a RustDesk client](/docs/getting-started/connect-a-client).
 

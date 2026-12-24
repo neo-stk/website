@@ -12,7 +12,7 @@ Diese Seite behandelt, was die Konsole und der Server aufgezeichnet haben: wer w
 
 ## Audit-Protokoll {#audit-log alias=security-and-audit,your-sessions}
 
-Das Audit-Protokoll hat drei Tabs: **Audit-Protokoll** und **Server-Ereignisse** unter **Verwalten**, **Berichte und Protokoll**, und **Protokoll-Weiterleitung** unter **Einstellungen**, **Integrationen**. Jeder Tab lädt, wenn du ihn zum ersten Mal öffnest. Das Audit-Protokoll lädt alle 30 Sekunden neu, solange es auf dem Bildschirm ist, und **Aktualisieren** auf den ersten beiden Tabs lädt sie sofort.
+Das Audit-Protokoll hat drei Tabs: **Audit-Protokoll** und **Server-Ereignisse** unter **Verwalten**, **Berichte und Protokoll**, und **Protokoll-Weiterleitung** unter **Einstellungen**, **Integrationen und E-Mail**. Jeder Tab lädt, wenn du ihn zum ersten Mal öffnest. Das Audit-Protokoll lädt alle 30 Sekunden neu, solange es auf dem Bildschirm ist, und **Aktualisieren** auf den ersten beiden Tabs lädt sie sofort.
 
 ![Das Audit-Protokoll, eingegrenzt auf Einstellungen und Server: neue SIEM-Ziele, die E-Mail-Einstellungen und die längere Aufbewahrung, jeweils mit Zeit](shot:security-audit)
 
@@ -57,7 +57,7 @@ Deine eigenen Anmeldungen an der Konsole stehen auf [Ihr Konto](/docs/people/you
 
 ### Weiterleitung {#forwarding}
 
-Wie lange das Audit-Protokoll und die Server-Ereignisse aufbewahrt werden, die Prüfung der Hash-Kette des Audit-Protokolls, ab wann NeoDesk [ungewöhnliche Aktivitäten](#unusual-activity) meldet, und die SIEM-Ziele, die jeden Eintrag als Kopie bekommen. Das Menü zeigt sie als **Einstellungen**, **Integrationen**, **Protokoll-Weiterleitung** Konten, die das Audit-Protokoll ansehen und die Konfiguration des Servers ändern dürfen. **Aufbewahrung** und **Hash-Kette** sieht jeder, der das Audit-Protokoll ansehen darf und die Adresse der Seite öffnet; die Aufbewahrung ändern, **Ungewöhnliche Aktivitäten** und **SIEM-Ziele** brauchen die Berechtigung, die Konfiguration des Servers zu ändern, die Konten mit den Rollen Super-Admin und Serveradministrator standardmäßig haben.
+Wie lange das Audit-Protokoll und die Server-Ereignisse aufbewahrt werden, die Prüfung der Hash-Kette des Audit-Protokolls, ab wann NeoDesk [ungewöhnliche Aktivitäten](#unusual-activity) meldet, und die SIEM-Ziele, die jeden Eintrag als Kopie bekommen. Das Menü zeigt sie als **Einstellungen**, **Integrationen und E-Mail**, **Protokoll-Weiterleitung** Konten, die das Audit-Protokoll ansehen und die Konfiguration des Servers ändern dürfen. **Aufbewahrung** und **Hash-Kette** sieht jeder, der das Audit-Protokoll ansehen darf und die Adresse der Seite öffnet; die Aufbewahrung ändern, **Ungewöhnliche Aktivitäten** und **SIEM-Ziele** brauchen die Berechtigung, die Konfiguration des Servers zu ändern, die Konten mit den Rollen Super-Admin und Serveradministrator standardmäßig haben.
 
 ![Der Tab Protokoll-Weiterleitung: das Audit-Protokoll 365 Tage aufbewahrt, eine vollständige Hash-Kette mit Nummer und Hash des letzten Eintrags und SIEM-Ziele über TLS, TCP und UDP](shot:audit-forwarding)
 

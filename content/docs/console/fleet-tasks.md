@@ -6,7 +6,7 @@ icon: deployed_code
 related: /docs/console/alerts-and-automation, /docs/console/inventory, /docs/people/organizations
 ---
 
-**Scheduled tasks**, under **Manage**, **Rules**, does work on many computers at once. It has four tabs: **Resources**, **Tasks**,
+**Scheduled tasks**, under **Manage**, **Automation**, does work on many computers at once. It has four tabs: **Resources**, **Tasks**,
 **Workflows** and **Compliance**.
 
 The page needs **Manage organization devices**, which Super admin, Administrator

@@ -10,7 +10,7 @@ NeoDesk kann dem Wazuh-Agenten auf einem Gerät eine eigene Richtlinie für die 
 
 ## Einschalten {#switch-it-on}
 
-Öffne die Verbindung unter **Einstellungen**, **E-Mail und Benachrichtigungen**, **Benachrichtigungskanäle**, Abschnitt **Wazuh** und schalte unter **Prüfung des NeoDesk-Clients** den Schalter **Einstellungen des NeoDesk-Clients mit Wazuh prüfen** ein. Er ist aus, bis du ihn einschaltest. **Mindestversion des Clients** ist optional: drei Zahlen, etwa `1.6.0`. Leer heißt: keine Versionsprüfung.
+Öffne die Verbindung unter **Einstellungen**, **Integrationen und E-Mail**, **Benachrichtigungskanäle**, Abschnitt **Wazuh** und schalte unter **Prüfung des NeoDesk-Clients** den Schalter **Einstellungen des NeoDesk-Clients mit Wazuh prüfen** ein. Er ist aus, bis du ihn einschaltest. **Mindestversion des Clients** ist optional: drei Zahlen, etwa `1.6.0`. Leer heißt: keine Versionsprüfung.
 
 ![Die Prüfung des NeoDesk-Clients an einer Wazuh-Verbindung: der Schalter, eine Mindestversion 1.6.0 und der Download der Richtlinie für Agenten, die NeoDesk nicht verwaltet](https://img.rath.li/neodeskapp/website/docs-wazuh/client-check-light-e4f3eb83.png "1342x994")
 

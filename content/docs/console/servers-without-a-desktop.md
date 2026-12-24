@@ -75,7 +75,7 @@ credentials.
 
 ## Join it to your server
 
-**Manage**, **Install**, **Server** shows the commands for this
+**Manage**, **Add devices**, **Servers** shows the commands for this
 server. You need **Approve join requests** to see the tab.
 
 The browser and the server both have to reach NeoDesk over HTTPS: the
@@ -111,8 +111,8 @@ The link works once, for 24 hours.
 
 ### Many servers: a rollout token
 
-Make a token for many computers under **Manage**, **Install**,
-**Device tokens**, then run on each server. The **Server** tab shows the
+Make a token for many computers under **Manage**, **Add devices**,
+**Tokens & codes**, **Device tokens**, then run on each server. The **Servers** tab shows the
 command with your server's address for `<server-address>` and its public key
 for `<key>`; put the token in for `<token>`:
 

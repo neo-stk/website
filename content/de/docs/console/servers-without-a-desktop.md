@@ -78,7 +78,7 @@ des Kontos fragen.
 
 ## Mit deinem Server verbinden {#join-it-to-your-server}
 
-**Verwalten**, **Installieren**, **Server** zeigt die Befehle für diesen
+**Verwalten**, **Geräte hinzufügen**, **Server** zeigt die Befehle für diesen
 Server. Für den Tab brauchst du **Beitrittsanfragen genehmigen**.
 
 Browser und Server müssen NeoDesk beide über HTTPS erreichen: Die Adresse
@@ -115,7 +115,7 @@ Der Link funktioniert einmal, 24 Stunden lang.
 
 ### Viele Server: ein Rollout-Token {#many-servers-a-rollout-token}
 
-Erstelle unter **Verwalten**, **Installieren**, **Gerätetokens** ein
+Erstelle unter **Verwalten**, **Geräte hinzufügen**, **Tokens und Codes**, **Gerätetokens** ein
 Token für viele Computer und führe auf jedem Server aus. Der Tab **Server**
 zeigt den Befehl mit der Adresse deines Servers für `<server-address>` und
 seinem öffentlichen Schlüssel für `<key>`; setze das Token für `<token>` ein:

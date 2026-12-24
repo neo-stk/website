@@ -11,7 +11,7 @@ NeoDesk calls people from your own phone, and shows who is calling while your
 phone rings, with a **Connect** button for each of the caller's computers.
 Neither product needs the other.
 
-The link is under **Settings**, **Mail and notifications**, **Notification
+The link is under **Settings**, **Integrations & mail**, **Notification
 channels**, in the section **NeoPBX**. It needs **Change server settings**.
 
 ## Set up the link

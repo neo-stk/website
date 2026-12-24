@@ -32,7 +32,7 @@ Die Widgets **Geräte mit den schwerwiegendsten Schwachstellen**, **Wazuh-Alarme
 
 ## Alarme importieren {#import-alerts}
 
-Alarme kommen aus dem Indexer von Wazuh. Öffne die Verbindung unter **Einstellungen**, **E-Mail und Benachrichtigungen**, **Benachrichtigungskanäle**, Abschnitt **Wazuh**, trage Adresse und Zugang des Indexers ein und schalte unter **Alarme aus Wazuh** den Schalter **Alarme importieren** ein. Bei einer neuen Verbindung ist er aus.
+Alarme kommen aus dem Indexer von Wazuh. Öffne die Verbindung unter **Einstellungen**, **Integrationen und E-Mail**, **Benachrichtigungskanäle**, Abschnitt **Wazuh**, trage Adresse und Zugang des Indexers ein und schalte unter **Alarme aus Wazuh** den Schalter **Alarme importieren** ein. Bei einer neuen Verbindung ist er aus.
 
 | Einstellung | Standard | Was sie tut |
 |---|---|---|
@@ -43,7 +43,7 @@ Alarme kommen aus dem Indexer von Wazuh. Öffne die Verbindung unter **Einstellu
 
 Der Leser läuft alle 15 Sekunden und liest nur den eigenen Manager der Verbindung. Ein Alarm, der den Indexer später als das Fenster für erneutes Lesen nach seiner eigenen Zeit erreicht, wird verpasst. Wiederholte Alarme einer Wazuh-Regel auf einem Agenten, höchstens 60 Sekunden auseinander, werden für bis zu zehn Minuten zu einer Zeile; nur der erste davon kann einen NeoDesk-Alarm auslösen.
 
-Der Block sagt in einem Satz, was der Leser tut: aus, kein Indexer, wartet auf die Agenten-Synchronisierung, aktuell, im Rückstand (das Anfragebudget der Verbindung reicht nicht für die eingehenden Alarme), liest verspätet nach, oder angehalten mit dem Grund. **Jetzt lesen** liest sofort. **Importierte Alarme anzeigen** öffnet **Einstellungen**, **Integrationen**, **Wazuh**, **Importierte Wazuh-Alarme**: alle Alarme, die NeoDesk aus Wazuh gelesen hat, auch die von Agenten ohne verknüpftes Gerät, mit Filtern. Diese Seite braucht **Servereinstellungen ändern**.
+Der Block sagt in einem Satz, was der Leser tut: aus, kein Indexer, wartet auf die Agenten-Synchronisierung, aktuell, im Rückstand (das Anfragebudget der Verbindung reicht nicht für die eingehenden Alarme), liest verspätet nach, oder angehalten mit dem Grund. **Jetzt lesen** liest sofort. **Importierte Alarme anzeigen** öffnet **Einstellungen**, **Integrationen und E-Mail**, **Wazuh**, **Importierte Wazuh-Alarme**: alle Alarme, die NeoDesk aus Wazuh gelesen hat, auch die von Agenten ohne verknüpftes Gerät, mit Filtern. Diese Seite braucht **Servereinstellungen ändern**.
 
 Eine Verbindung einer Organisation importiert nur die Alarme ihrer eigenen Agenten. Sie braucht die Agenten-Synchronisierung und ihre Agentengruppe (oder **Den ganzen Wazuh**, siehe [Verbindungen einer Organisation](/docs/operations/wazuh#connections-of-an-organization)) und liest nichts, bevor eine Agenten-Synchronisierung fertig ist.
 

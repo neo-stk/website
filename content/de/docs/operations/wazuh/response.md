@@ -75,7 +75,7 @@ Die Geräteliste markiert gesperrte und isolierte Geräte und hat den Filter **I
 
 ### Automatische Isolierung und ihre Obergrenzen {#automatic-isolation-and-its-caps}
 
-**Warnungen und Automatisierung** unter **Verwalten**, **Regeln** hat den Tab **Reaktionen**. Dort stehen die Grenzen für alles, was Regeln und Workflows von selbst an Geräten tun, und ihr Protokoll. Der Tab gehört dem ganzen Server: Nur ein Konto des ganzen Servers sieht und ändert ihn, auch wenn der Admin einer Organisation **Servereinstellungen ändern** hat.
+**Warnungen und Automatisierung** unter **Verwalten**, **Automatisierung** hat den Tab **Reaktionen**. Dort stehen die Grenzen für alles, was Regeln und Workflows von selbst an Geräten tun, und ihr Protokoll. Der Tab gehört dem ganzen Server: Nur ein Konto des ganzen Servers sieht und ändert ihn, auch wenn der Admin einer Organisation **Servereinstellungen ändern** hat.
 
 ![Der Tab Reaktionen: die automatische Isolierung mit ihren Obergrenzen, die anderen automatischen Aktionen, die Sperre nach fehlgeschlagenen Anmeldungen und das leere Protokoll](https://img.rath.li/neodeskapp/website/docs-wazuh/responses-tab-light-09f52d25.png "1840x1848")
 

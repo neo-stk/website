@@ -6,7 +6,7 @@ icon: mail
 related: /docs/operations/configuration, /docs/console/settings/branding, /docs/console/billing, /docs/console/tickets-by-email
 ---
 
-**Settings**, **Mail and notifications**, **Email** sets up the mail server the console sends its mail
+**Settings**, **Integrations & mail**, **Email** sets up the mail server the console sends its mail
 through: invites, password links, security notices, alerts, help requests and
 the answers to tickets by email.
 Without one the console sends no mail, and the options that need mail, such as

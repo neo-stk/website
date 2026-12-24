@@ -4,7 +4,7 @@ description: Standard-Design und Farben der Konsole, Schriften und Hintergrund, 
 order: 1
 ---
 
-**Einstellungen**, **Erscheinungsbild und Marke**, **Darstellung** legt fest, wie die Konsole für alle aussieht:
+**Einstellungen**, **Erscheinungsbild**, **Darstellung** legt fest, wie die Konsole für alle aussieht:
 das Design und seine Farben, die Schriften, der Hintergrund hinter den Seiten
 und eigenes CSS. Konten mit **Servereinstellungen ändern** oder **Darstellung
 und Branding ändern** können den Tab öffnen. Ändern braucht **Darstellung

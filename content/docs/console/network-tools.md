@@ -6,7 +6,7 @@ icon: construction
 related: /docs/console/network-monitoring, /docs/console/unattended-access
 ---
 
-**Network tools**, under **Devices**, are checks and helpers
+**Network tools**, under **Support**, **Sessions**, are checks and helpers
 that run on the NeoDesk server, not on your computer. A ping or port check
 shows what the server can reach, which helps when a computer can't connect
 or a relay doesn't answer.

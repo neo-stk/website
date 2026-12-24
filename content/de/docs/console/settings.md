@@ -5,7 +5,7 @@ order: 30
 ---
 
 **Einstellungen**, der dritte Bereich des Menüs, enthält die serverweiten
-Einstellungen der Konsole in neun Abschnitten, jeder mit seinen Tabs. Die Tabs
+Einstellungen der Konsole in sieben Abschnitten, jeder mit seinen Tabs. Die Tabs
 unten sind eigene Seiten, unter `/settings?tab=` und dem Namen des Tabs. Diese
 Seite listet sie und sagt, wo jeder beschrieben ist;
 die Seiten darunter behandeln Darstellung, Branding, E-Mail, Zeit,
@@ -20,22 +20,21 @@ NeoPBX.
 | **Anmeldung**, **Anmeldung** | Wie lange RustDesk-Apps angemeldet bleiben, die Anmelderegeln für jedes Konto der Konsole, Passkeys, die Netzwerke, die sich anmelden dürfen, und die Sicherheits-Mails | [Anmeldung](/docs/operations/security#sign-in), [Erlaubte Netzwerke](/docs/operations/security#allowed-networks), [Zwei-Faktor-Anmeldung](/docs/people/two-factor), [Passkeys](/docs/people/passkeys#settings) |
 | **Anmeldung**, **Verzeichnis** | Anmeldung mit einem Verzeichnis wie Active Directory | [LDAP und Active Directory](/docs/people/ldap) |
 | **Anmeldung**, **Single Sign-on** | Anmeldung über einen OpenID-Connect- oder SAML-2.0-Anbieter und das Ausschalten der Anmeldung mit Passwort | [Single Sign-on mit OIDC](/docs/people/oidc), [Single Sign-on mit SAML](/docs/people/saml) |
-| **Beitrittsregeln**, unter **Verwalten**, **Installieren** | Wie ein neues Gerät auf den Server kommt, und was Personen standardmäßig von Geräten sehen | [Warten auf Beitritt](/docs/console/enrollment) |
-| **Erscheinungsbild und Marke**, **Darstellung** | Das Design und seine Farben, Schriften und der Hintergrund | [Darstellungs-Einstellungen](/docs/console/settings/appearance) |
-| **Erscheinungsbild und Marke**, **Branding** | Dein Name und Logo, die Anmelde- und die Downloadseite und die Client-App | [Branding-Einstellungen](/docs/console/settings/branding) |
-| **E-Mail und Benachrichtigungen**, **E-Mail** | Der Mailserver, Absender und Fußzeile der Mails und eine Vorschau jeder Mail | [E-Mail-Einstellungen](/docs/console/settings/email) |
+| **Gerätestandards**, **Beitrittsregeln** | Wie ein neues Gerät auf den Server kommt, und was Personen standardmäßig von Geräten sehen | [Warten auf Beitritt](/docs/console/enrollment) |
+| **Erscheinungsbild**, **Darstellung** | Das Design und seine Farben, Schriften und der Hintergrund | [Darstellungs-Einstellungen](/docs/console/settings/appearance) |
+| **Erscheinungsbild**, **Branding** | Dein Name und Logo, die Anmelde- und die Downloadseite und die Client-App | [Branding-Einstellungen](/docs/console/settings/branding) |
+| **Integrationen und E-Mail**, **E-Mail** | Der Mailserver, Absender und Fußzeile der Mails und eine Vorschau jeder Mail | [E-Mail-Einstellungen](/docs/console/settings/email) |
 | **Server**, **Zeit** | Die Zeitzone für die Abrechnung und der Uhrzeitabgleich | [Zeiteinstellungen](/docs/console/settings/time) |
-| **Integrationen**, **MeshCentral** | MeshAgent-Geräte: der Zustand, die Mesh-Gruppen und die .msh-Datei | [MeshAgent-Geräte](/docs/console/meshagent) |
-| **E-Mail und Benachrichtigungen**, **Schnellhilfe-Formular** | Das Rückmeldeformular nach einer Schnellhilfe-Sitzung | [Rückmeldung nach der Schnellhilfe](/docs/console/quick-support/feedback) |
-| **Aufzeichnung** | Wer aufgezeichnet wird, das Wasserzeichen, und wie lange und wo Aufzeichnungen bleiben | [Aufzeichnungseinstellungen](/docs/console/settings/recordings) |
-| **E-Mail und Benachrichtigungen**, **Benachrichtigungskanäle** | Webhooks und Benachrichtigungskanäle für Slack, Microsoft Teams, Discord, ntfy, Gotify und Pushover, dazu die Verbindung zu einer NeoPBX-Telefonanlage | [Webhooks](/docs/console/settings/webhooks), [Benachrichtigungskanäle](/docs/console/settings/notification-channels), [NeoPBX](/docs/console/settings/neopbx) |
-| **Geräteoptionen**, **Gerätefelder** | Die Felder, die jedes Gerät hat, etwa der Kunde oder das Vertragsende | [Gerätefelder](/docs/console/device-fields) |
+| **Integrationen und E-Mail**, **MeshCentral** | MeshAgent-Geräte: der Zustand, die Mesh-Gruppen und die .msh-Datei | [MeshAgent-Geräte](/docs/console/meshagent) |
+| **Gerätestandards**, **Schnellhilfe-Formular** | Das Rückmeldeformular nach einer Schnellhilfe-Sitzung | [Rückmeldung nach der Schnellhilfe](/docs/console/quick-support/feedback) |
+| **Gerätestandards**, **Aufzeichnung** | Wer aufgezeichnet wird, das Wasserzeichen, und wie lange und wo Aufzeichnungen bleiben | [Aufzeichnungseinstellungen](/docs/console/settings/recordings) |
+| **Integrationen und E-Mail**, **Benachrichtigungskanäle** | Webhooks und Benachrichtigungskanäle für Slack, Microsoft Teams, Discord, ntfy, Gotify und Pushover, dazu die Verbindung zu einer NeoPBX-Telefonanlage | [Webhooks](/docs/console/settings/webhooks), [Benachrichtigungskanäle](/docs/console/settings/notification-channels), [NeoPBX](/docs/console/settings/neopbx) |
+| **Gerätestandards**, **Gerätefelder** | Die Felder, die jedes Gerät hat, etwa der Kunde oder das Vertragsende | [Gerätefelder](/docs/console/device-fields) |
 
 Die übrigen Tabs unter **Einstellungen** sind Seiten mit eigener Adresse:
-**Server**, **Status**; **Relay-Server**; **Erscheinungsbild und Marke**,
-**Übersetzungen**; **Geräteoptionen**, **IoT-Geräte** und **Ablauf-Editor**;
-**Sicherung und Updates**; **Integrationen**, **Wazuh** und
-**Protokoll-Weiterleitung**. Siehe zum Beispiel
+**Server**, **Status** und **Relay-Server**; **Erscheinungsbild**,
+**Übersetzungen**; **Integrationen und E-Mail**, **Wazuh** und
+**Protokoll-Weiterleitung**; **Sicherungen und Updates**; **IoT-Geräte**. Siehe zum Beispiel
 [Backup und Wiederherstellung](/docs/operations/backup) und
 [Aktualisieren](/docs/operations/updating).
 

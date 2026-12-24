@@ -101,7 +101,7 @@ lässt ihn auf NeoDesk zeigen. Die Schritte stehen unter
 1. Mach die Konsole über HTTPS erreichbar, unter der Adresse, die die Agenten
    nutzen werden: hinter einem [Reverse Proxy mit TLS](/docs/operations/reverse-proxy-tls)
    oder mit dem eigenen HTTPS der Konsole.
-2. Öffne unter **Einstellungen**, **Integrationen**, **MeshCentral**, **MeshCentral-Kompatibilität**
+2. Öffne unter **Einstellungen**, **Integrationen und E-Mail**, **MeshCentral**, **MeshCentral-Kompatibilität**
    den Punkt **MeshAgent auf einem Gerät installieren** und lade die .msh-Datei
    herunter. Prüfe ihre Zeile `MeshServer=`.
 3. Installiere den MeshAgent auf jedem Gerät mit dieser .msh-Datei.

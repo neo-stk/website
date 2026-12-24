@@ -8,7 +8,7 @@ NeoDesk spricht das Protokoll von MeshAgent, dem Agenten von MeshCentral. Ein Co
 
 ## Die MeshCentral-Schicht {#the-meshcentral-layer}
 
-Die Schicht ist eingeschaltet, außer der Server startet mit `MESH_ENABLED=N`, siehe [Konfiguration](/docs/operations/configuration). Ihre Einstellungen liegen unter **Einstellungen**, **Integrationen**, **MeshCentral**, im Abschnitt **MeshCentral-Kompatibilität**, für Konten, die Servereinstellungen ändern dürfen. Der Abschnitt zeigt:
+Die Schicht ist eingeschaltet, außer der Server startet mit `MESH_ENABLED=N`, siehe [Konfiguration](/docs/operations/configuration). Ihre Einstellungen liegen unter **Einstellungen**, **Integrationen und E-Mail**, **MeshCentral**, im Abschnitt **MeshCentral-Kompatibilität**, für Konten, die Servereinstellungen ändern dürfen. Der Abschnitt zeigt:
 
 | Zeile | Was sie zeigt |
 |---|---|

@@ -57,7 +57,7 @@ A Windows install uses `C:\NeoDesk` and `C:\NeoDeskConsole` the same way. On Lin
 
 ## The Backups page in the console {#the-backup-page-in-the-console}
 
-**Settings**, **Backup and updates**, **Backups** makes backups while the server runs. The links at the top of the page jump to its parts: **Make a backup**, **Scheduled backups**, **Before updates**, **Restore from a backup** and **What a backup holds now**.
+**Settings**, **Backups & updates**, **Backups** makes backups while the server runs. The links at the top of the page jump to its parts: **Make a backup**, **Scheduled backups**, **Before updates**, **Restore from a backup** and **What a backup holds now**.
 
 ![The Backups page with Make a backup, Scheduled backups and Before updates](shot:backups)
 
@@ -140,7 +140,7 @@ On Windows, a UNC path such as `\\<nas-address>\backups` works as well, when the
 
 ## Cold backup of a Docker install
 
-Stopping the container first gives a consistent copy of everything. For an install made with the script, `sudo bash neodesk-docker.sh backup` does that: it stops the container, saves both volumes as one `.tar.gz` with a copy of `docker-compose.yml`, `docker-compose.override.yml` and `.env` in `backups` in the install folder, and starts the container again. With PostgreSQL it adds a dump of the database. It keeps the last five backups. These backups don't show under **Settings**, **Backup and updates**, **Backups** in the console, and they don't tick the setup guide's **Make a backup** step. See [Install with Docker](/docs/getting-started/docker#other-commands-of-the-script).
+Stopping the container first gives a consistent copy of everything. For an install made with the script, `sudo bash neodesk-docker.sh backup` does that: it stops the container, saves both volumes as one `.tar.gz` with a copy of `docker-compose.yml`, `docker-compose.override.yml` and `.env` in `backups` in the install folder, and starts the container again. With PostgreSQL it adds a dump of the database. It keeps the last five backups. These backups don't show under **Settings**, **Backups & updates**, **Backups** in the console, and they don't tick the setup guide's **Make a backup** step. See [Install with Docker](/docs/getting-started/docker#other-commands-of-the-script).
 
 By hand, run this in the folder with the compose file:
 

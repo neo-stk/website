@@ -6,7 +6,7 @@ icon: notifications_active
 related: /docs/console/fleet-tasks, /docs/console/network-monitoring
 ---
 
-**Alerts and automation**, under **Manage**, **Rules**, has five tabs:
+**Alerts and automation**, under **Manage**, **Automation**, has five tabs:
 **Alert rules**, **Alert history**, **Remote commands**, **Maintenance**
 (see [Maintenance windows](/docs/console/maintenance-windows)) and
 **Responses** (see [Response actions](/docs/operations/wazuh/response#rules-and-workflows)). A rule watches a
@@ -141,7 +141,7 @@ A rule's alerts go to the recipients under **Recipients** in the rule form.
 
 - **Mail addresses**: one or more addresses, separated by commas or line
   breaks. Each alert of the rule goes to each of them by mail, through the
-  mail server under **Settings**, **Mail and notifications**, **Email** (see
+  mail server under **Settings**, **Integrations & mail**, **Email** (see
   [Email settings](/docs/console/settings/email)), in the language and time
   zone of the recipient's account. Without a mail server, no mail goes out;
   **Open email settings** under the field leads there.

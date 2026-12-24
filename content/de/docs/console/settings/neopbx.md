@@ -10,8 +10,7 @@ und siehst, wer anruft, während dein Telefon klingelt. Für jeden Computer der
 Person gibt es dabei einen Knopf **Verbinden**. Keins der beiden Produkte
 braucht das andere.
 
-Die Verbindung findest du unter **Einstellungen**, **E-Mail und
-Benachrichtigungen**, **Benachrichtigungskanäle**, im Abschnitt **NeoPBX**. Du
+Die Verbindung findest du unter **Einstellungen**, **Integrationen und E-Mail**, **Benachrichtigungskanäle**, im Abschnitt **NeoPBX**. Du
 brauchst dafür **Servereinstellungen ändern**.
 
 ## Die Verbindung einrichten {#set-up-the-link}

@@ -28,7 +28,7 @@ arrives in the folder becomes a ticket or a comment.
 
 ## Add a mailbox
 
-Go to **Settings**, **Mail and notifications**, **Email**. The section **Tickets by email** lists your
+Go to **Settings**, **Integrations & mail**, **Email**. The section **Tickets by email** lists your
 mailboxes, each with its address and whether the last read worked: **Read**
 and when, **Reading failed** with what the mail server said, **Not read yet**
 or **Off**. **How it works** under the list sums up the rules of this page.

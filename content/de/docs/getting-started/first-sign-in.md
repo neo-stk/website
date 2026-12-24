@@ -158,31 +158,30 @@ in einem Bereich hat, etwa ein Techniker, bekommt keine Bereichsschaltflächen.
 | Bereich | Eintrag | Tabs |
 |---------|---------|------|
 | Support | Start | |
-| Support | Geräte | Alle Geräte, Warten auf Beitritt, Adressbücher, Standorte, Netzwerk-Tools |
+| Support | Geräte | Alle Geräte, Warten auf Beitritt, Adressbücher, Standorte |
 | Support | Anfragen | Hilfeanfragen, Tickets, Rückmeldungen |
 | Support | Chat | |
-| Support | Sitzungen | Aktuell offen, Aufzeichnungen |
-| Verwalten | Installieren | Installationslinks, Gerätetokens, Kopplungscodes, Companion, Stille Installation, Server, Manuelle Einrichtung, Beitrittsregeln |
+| Support | Sitzungen | Aktuell offen, Aufzeichnungen, Netzwerk-Tools |
+| Verwalten | Geräte hinzufügen | Schnelleinrichtung, Tokens und Codes, Companion, Server, Manuelle Einrichtung |
 | Verwalten | Personen | Personen, Organisationen, Rollen |
-| Verwalten | Regeln | Richtlinien, Warnungen und Automatisierung, USB und Laufwerke, Datenschutz, Geräteprüfung, Geplante Aufgaben |
+| Verwalten | Richtlinien und Sicherheit | Richtlinien, USB und Laufwerke, Datenschutz, Geräteprüfung |
+| Verwalten | Automatisierung | Warnungen und Automatisierung, Geplante Aufgaben |
 | Verwalten | Überwachung | Inventar, Netzwerk, Sicherheitsprüfungen, App-Nutzung |
 | Verwalten | Berichte und Protokoll | Berichte, Audit-Protokoll, Server-Ereignisse |
 | Verwalten | Abrechnung | Pakete, Sitzungen, Berichte |
-| Einstellungen | Server | Allgemein, Zeit, Status |
-| Einstellungen | Relay-Server | |
+| Einstellungen | Server | Allgemein, Zeit, Status, Relay-Server |
 | Einstellungen | Anmeldung | Anmeldung, Verzeichnis, Single Sign-on |
-| Einstellungen | Erscheinungsbild und Marke | Branding, Darstellung, Übersetzungen |
-| Einstellungen | E-Mail und Benachrichtigungen | E-Mail, Benachrichtigungskanäle, Schnellhilfe-Formular |
-| Einstellungen | Geräteoptionen | Gerätefelder, IoT-Geräte, Ablauf-Editor |
-| Einstellungen | Aufzeichnung | |
-| Einstellungen | Sicherung und Updates | Sicherungen, Updates, Konfigurationsdateien, Kapazitätstest |
-| Einstellungen | Integrationen | MeshCentral, Wazuh, Protokoll-Weiterleitung |
+| Einstellungen | Erscheinungsbild | Branding, Darstellung, Übersetzungen |
+| Einstellungen | Gerätestandards | Beitrittsregeln, Schnellhilfe-Formular, Aufzeichnung, Gerätefelder |
+| Einstellungen | Integrationen und E-Mail | E-Mail, Benachrichtigungskanäle, Wazuh, MeshCentral, Protokoll-Weiterleitung |
+| Einstellungen | Sicherungen und Updates | Sicherungen, Updates, Konfigurationsdateien, Kapazitätstest |
+| Einstellungen | IoT-Geräte | IoT-Geräte, Ablauf-Editor |
 
 Die Zahl neben **Chat** sagt, wie viele Nachrichten du noch nicht gelesen hast.
 Die Zahl neben **Geräte** und seinem Tab **Warten auf Beitritt** sagt, wie
 viele Geräte auf eine Genehmigung warten.
 
-**Installieren** sammelt alle Wege, auf denen ein Computer auf den Server
+**Geräte hinzufügen** sammelt alle Wege, auf denen ein Computer auf den Server
 kommt, je einer pro Tab. Jeder Tab erscheint nur für Konten, die ihn nutzen
 dürfen. Siehe [Computer hinzufügen](/docs/console/add-a-computer).
 
@@ -267,25 +266,25 @@ funktionieren also weiter.
 
 | Vorher | Jetzt |
 |--------|-------|
-| Einstellungen, Sicherung | Einstellungen, Sicherung und Updates, Sicherungen |
-| Einstellungen, Updates | Einstellungen, Sicherung und Updates, Updates; die Sicherungen vor Updates liegen auf seinem Tab Sicherungen |
-| Einstellungen, Erweitert | Einstellungen, Sicherung und Updates, Konfigurationsdateien |
+| Einstellungen, Sicherung | Einstellungen, Sicherungen und Updates, Sicherungen |
+| Einstellungen, Updates | Einstellungen, Sicherungen und Updates, Updates; die Sicherungen vor Updates liegen auf seinem Tab Sicherungen |
+| Einstellungen, Erweitert | Einstellungen, Sicherungen und Updates, Konfigurationsdateien |
 | Einstellungen, Serverstatus | Einstellungen, Server, Status |
-| Einstellungen, Relay-Server | Einstellungen, Relay-Server |
+| Einstellungen, Relay-Server | Einstellungen, Server, Relay-Server |
 | Einstellungen, Anmeldung: dein Passwort und die Zwei-Faktor-Anmeldung | Dein Konto |
 | Einstellungen, Anmeldung: LDAP und OIDC | Einstellungen, Anmeldung, Verzeichnis und Single Sign-on |
-| Einstellungen, Allgemein: Sichtbarkeit von Geräten und Verfügbarkeitsverlauf | Verwalten, Installieren, Beitrittsregeln |
-| Einstellungen, Allgemein: MeshCentral-Kompatibilität | Einstellungen, Integrationen, MeshCentral |
-| Einstellungen, Darstellung: Name, Logo, Anmeldeseite, Downloadseite und Fernzugriff im Browser | Einstellungen, Erscheinungsbild und Marke, Branding |
-| Branding der Client-App | Einstellungen, Erscheinungsbild und Marke, Branding, Client-App |
-| Client-Einrichtung, Gerätetokens, Kopplungscodes, Support-Agenten, NeoDesk-Agenten | Verwalten, Installieren, je ein Tab |
+| Einstellungen, Allgemein: Sichtbarkeit von Geräten und Verfügbarkeitsverlauf | Einstellungen, Gerätestandards, Beitrittsregeln |
+| Einstellungen, Allgemein: MeshCentral-Kompatibilität | Einstellungen, Integrationen und E-Mail, MeshCentral |
+| Einstellungen, Darstellung: Name, Logo, Anmeldeseite, Downloadseite und Fernzugriff im Browser | Einstellungen, Erscheinungsbild, Branding |
+| Branding der Client-App | Einstellungen, Erscheinungsbild, Branding, Client-App |
+| Client-Einrichtung, Gerätetokens, Kopplungscodes, Support-Agenten, NeoDesk-Agenten | Verwalten, Geräte hinzufügen |
 | Registrierungsanfragen | Geräte, Warten auf Beitritt |
 | Sicherheit und Protokoll: Audit-Protokoll und Server-Ereignisse | Verwalten, Berichte und Protokoll |
 | Sicherheit und Protokoll: Sicherheitsprüfungen und Härtung | Verwalten, Überwachung, Sicherheitsprüfungen |
 | Sicherheit und Protokoll: Ihre Sitzungen | Dein Konto, Angemeldete Geräte |
 | API-Tokens | Dein Konto, API-Tokens |
 | Kommerzialisierung und Abrechenbare Sitzungen | Verwalten, Abrechnung |
-| Richtlinien, Warnungen und Automatisierung, USB- und Laufwerkszugriff, Schutz vor Datenabfluss, Geräteidentität | Verwalten, Regeln |
+| Richtlinien, Warnungen und Automatisierung, USB- und Laufwerkszugriff, Schutz vor Datenabfluss, Geräteidentität | Verwalten, Richtlinien und Sicherheit; die Warnungen liegen unter Verwalten, Automatisierung |
 | Plattform-Unterstützung | Hilfe, unten in der schmalen Leiste |
 | Die Schaltflächen für Design, Sprache und Barrierefreiheit in der oberen Leiste | Das Kontomenü, unten in der schmalen Leiste |
 | Fernzugriff im Browser, in einem eigenen Tab | Sitzungen, Aktuell offen, in der Konsole |

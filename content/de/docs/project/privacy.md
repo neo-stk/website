@@ -44,7 +44,7 @@ Ist `PANEL_MDNS` eingeschaltet, kündigt sich die Konsole außerdem per mDNS (UD
 
 ### Updates {#updates}
 
-Wenn jemand **Einstellungen**, **Sicherung und Updates**, **Updates** öffnet und wenn jemand auf **Jetzt prüfen** klickt, fragt die Konsole die API von GitHub (api.github.com) nach den Releases von neo-stk/neodesk oder des Repositorys, das `UPDATE_GITHUB_OWNER` und `UPDATE_GITHUB_REPO` nennen. Sie behält die Antworten zwei Minuten lang. **Install Update** lädt das Release von github.com und den Datei-Hosts von GitHub herunter.
+Wenn jemand **Einstellungen**, **Sicherungen und Updates**, **Updates** öffnet und wenn jemand auf **Jetzt prüfen** klickt, fragt die Konsole die API von GitHub (api.github.com) nach den Releases von neo-stk/neodesk oder des Repositorys, das `UPDATE_GITHUB_OWNER` und `UPDATE_GITHUB_REPO` nennen. Sie behält die Antworten zwei Minuten lang. **Install Update** lädt das Release von github.com und den Datei-Hosts von GitHub herunter.
 
 Die Anfragen tragen den User-Agent `NeoDesk-Console/<version>` und keine Kennung deiner Installation. GitHub sieht die IP-Adresse des Servers, wie bei jedem Download. Ein Token in `UPDATE_GITHUB_TOKEN` oder `GITHUB_TOKEN` geht nur an api.github.com. Siehe [Aktualisieren](/docs/operations/updating#the-updates-page-in-the-console).
 
@@ -54,15 +54,15 @@ Ein Einladungslink aus **Computer hinzufügen** oder **Schnellhilfe** öffnet ei
 
 ### Releases von NeoDesk Companion {#neodesk-companion-releases alias=support-agents}
 
-Der Server sucht alle sechs Stunden auf GitHub nach einem neuen signierten Release des Companions bei neo-stk/neodesk-client, oder im Repository, das `NEODESK_COMPANION_RELEASE_REPO` nennt, und importiert es. Ein Admin kann das mit **Neue Versionen automatisch importieren** auf dem Tab **Companion** unter **Verwalten**, **Installieren** ausschalten; **Neueste Version importieren** dort importiert sofort, auch dann. Installierte Companions laden ihre Updates nur von deinem Server, nie von GitHub, und teilen ihm mit, welche Version sie haben.
+Der Server sucht alle sechs Stunden auf GitHub nach einem neuen signierten Release des Companions bei neo-stk/neodesk-client, oder im Repository, das `NEODESK_COMPANION_RELEASE_REPO` nennt, und importiert es. Ein Admin kann das mit **Neue Versionen automatisch importieren** auf dem Tab **Companion** unter **Verwalten**, **Geräte hinzufügen** ausschalten; **Neueste Version importieren** dort importiert sofort, auch dann. Installierte Companions laden ihre Updates nur von deinem Server, nie von GitHub, und teilen ihm mit, welche Version sie haben.
 
 ### E-Mail {#mail}
 
-Die Konsole verschickt E-Mails nur über den Mailserver, der unter **Einstellungen**, **E-Mail und Benachrichtigungen**, **E-Mail** oder in `SMTP_HOST` eingestellt ist (siehe [E-Mail-Einstellungen](/docs/console/settings/email) und [Konfiguration](/docs/operations/configuration#mail)). Sie verschickt Alarme, Hilfeanfragen von Geräten sowie Einladungs- und Schnellhilfe-Links, die jemand per E-Mail verschicken will. Der Verbindungstest meldet sich am Mailserver an, ohne eine E-Mail zu verschicken. Ohne Mailserver verschickt die Konsole keine E-Mails.
+Die Konsole verschickt E-Mails nur über den Mailserver, der unter **Einstellungen**, **Integrationen und E-Mail**, **E-Mail** oder in `SMTP_HOST` eingestellt ist (siehe [E-Mail-Einstellungen](/docs/console/settings/email) und [Konfiguration](/docs/operations/configuration#mail)). Sie verschickt Alarme, Hilfeanfragen von Geräten sowie Einladungs- und Schnellhilfe-Links, die jemand per E-Mail verschicken will. Der Verbindungstest meldet sich am Mailserver an, ohne eine E-Mail zu verschicken. Ohne Mailserver verschickt die Konsole keine E-Mails.
 
 ### Schriften {#fonts}
 
-Wählt jemand unter **Einstellungen**, **Erscheinungsbild und Marke**, **Darstellung** (siehe [Darstellungs-Einstellungen](/docs/console/settings/appearance#fonts)) eine Schrift aus **Google Fonts**, lädt der Server sie von fonts.googleapis.com und fonts.gstatic.com herunter. Danach liefert die Konsole die Schrift selbst aus.
+Wählt jemand unter **Einstellungen**, **Erscheinungsbild**, **Darstellung** (siehe [Darstellungs-Einstellungen](/docs/console/settings/appearance#fonts)) eine Schrift aus **Google Fonts**, lädt der Server sie von fonts.googleapis.com und fonts.gstatic.com herunter. Danach liefert die Konsole die Schrift selbst aus.
 
 ### Anmeldeanbieter {#sign-in-providers}
 

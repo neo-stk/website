@@ -10,7 +10,7 @@ NeoDesk reads the agents of a [Wazuh connection](/docs/operations/wazuh) and lin
 
 ## Read the agents
 
-Open the connection under **Settings**, **Mail and notifications**, **Notification channels**, section **Wazuh** and switch on **Sync agents from Wazuh** in the **Wazuh agents** block. It is off on a new connection. The sync reads the manager's agents every 5 minutes, or from one agent group when you enter it under **Wazuh agent group**. An agent that two complete syncs no longer found is marked removed and kept for 7 days with its link. The manager's own agent (000) is never linked to a device.
+Open the connection under **Settings**, **Integrations & mail**, **Notification channels**, section **Wazuh** and switch on **Sync agents from Wazuh** in the **Wazuh agents** block. It is off on a new connection. The sync reads the manager's agents every 5 minutes, or from one agent group when you enter it under **Wazuh agent group**. An agent that two complete syncs no longer found is marked removed and kept for 7 days with its link. The manager's own agent (000) is never linked to a device.
 
 Seeing a device's agent, in its **Security** tab, needs the permission **See security data of devices**. Super admin, Administrator and Server admin have it by default, operators don't.
 
@@ -21,7 +21,7 @@ NeoDesk links an agent to a device by itself only on a proof:
 - **Registered by NeoDesk**: NeoDesk registered the agent for that device when it installed it, and Wazuh still has the agent under that ID with that registration time.
 - **Reported by the device**: the device's signed report names the agent and the fingerprint of its key, and both are those NeoDesk issued for that device.
 
-Everything else is a suggestion that a person confirms or rejects under **Settings**, **Integrations**, **Wazuh**, **Link suggestions**, one by one or several at once. Each suggestion lists every reason that matched, strongest first:
+Everything else is a suggestion that a person confirms or rejects under **Settings**, **Integrations & mail**, **Wazuh**, **Link suggestions**, one by one or several at once. Each suggestion lists every reason that matched, strongest first:
 
 | Reason | What matched |
 |---|---|

@@ -223,7 +223,7 @@ die Unterhaltung öffnet. Sie nutzt den Namen, das Logo und die Akzentfarbe
 deines Servers, und jede Person bekommt sie in der Sprache ihres Kontos. Pro
 Wartezeit gibt es eine Mail; eine Antwort aus der Konsole beendet das Warten.
 
-Die Konsole schickt sie über den Mailserver unter **Einstellungen**, **E-Mail und Benachrichtigungen**, **E-Mail**; siehe [E-Mail-Einstellungen](/docs/console/settings/email).
+Die Konsole schickt sie über den Mailserver unter **Einstellungen**, **Integrationen und E-Mail**, **E-Mail**; siehe [E-Mail-Einstellungen](/docs/console/settings/email).
 
 Die [Benachrichtigungskanäle](/docs/console/settings/notification-channels),
 die unter **Benachrichtigungskanäle** in den
