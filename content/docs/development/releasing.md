@@ -11,6 +11,23 @@ For maintainers. How a change becomes a development build and a tag becomes a re
 
 `main` is the repository's only branch: the default branch and the target of pull requests. Releases are `v*` tags on it. A tag with a suffix, such as `v3.6.0-rc.1`, is published as a pre-release.
 
+## Version numbers
+
+From 2027 a version is year, release and fix:
+
+| Version | Meaning |
+|---|---|
+| `27.1.0` | The first feature release of 2027 |
+| `27.1.1` | A fix for it |
+| `27.2.0` | The next feature release |
+| `28.1.0` | The first feature release of 2028 |
+
+The server, Desktop, Headless and Companion of a release share the first two numbers. The last one can differ, because a fix comes out only for what it changes. An app without changes skips a release. The apps share one version in `Cargo.toml`, so a fix for one of them takes the next free last number.
+
+The number does not say whether an update breaks something. Write that into the release notes, at the top.
+
+RustDesk reads from an app's version what it can do. In RustDesk's protocol the apps therefore name a RustDesk version, `PROTOCOL_VERSION` in `src/common.rs`, and not their own.
+
 ## The product version
 
 The root `VERSION` file holds the product version. The server and its web console report the same one. These files repeat it, and every bump writes all of them:
@@ -18,6 +35,7 @@ The root `VERSION` file holds the product version. The server and its web consol
 - `VERSION`, `neodesk-server/VERSION` and `neodesk-server/internal/productversion/VERSION`, which the binary embeds
 - the installers: `install/neodesk.sh`, `install/neodesk.ps1`, `install/neodesk-docker.sh` and `install/install.sh`
 - `docker/Dockerfile`, `docker/Dockerfile.server` and `docker/entrypoint.sh`
+- the Helm chart, `deploy/helm/neodesk/Chart.yaml`
 - `CHANGELOG.md`: the `## [Unreleased]` section becomes the new version's section, with the date and a compare link, and a new empty `## [Unreleased]` opens above it
 
 The SDKs under `sdks/` keep versions of their own.
@@ -27,8 +45,8 @@ The bump workflow does this with `repotool` (in `neodesk-server`):
 ```bash
 go run ./cmd/repotool bump-version --verify            # every file names the version in VERSION
 go run ./cmd/repotool bump-version --sync              # write VERSION into the files that drifted
-go run ./cmd/repotool bump-version --patch             # +0.0.1
-go run ./cmd/repotool bump-version --minor             # +0.1.0
+go run ./cmd/repotool bump-version --patch             # the next development build
+go run ./cmd/repotool bump-version --release           # the next feature release
 go run ./cmd/repotool bump-version --set 3.6.0-rc.5    # an explicit version, X.Y.Z or X.Y.Z-suffix
 go run ./cmd/repotool bump-version --patch --dry-run   # show the new version, write nothing
 go run ./cmd/repotool bump-version --list-paths        # the files a bump writes
@@ -78,7 +96,7 @@ The stable channel installs the newest stable release. In a repository without o
 
 ### Client releases
 
-[neo-stk/neodesk-client](https://github.com/neo-stk/neodesk-client) publishes Desktop and Headless together under `desktop-v<version>`. The server release key signs `SHA256SUMS` without the extra line. Companion releases use `companion-v<version>` and a separate key to sign `manifest.json`. The signature is in `manifest.sig`. See [Check a download yourself](/docs/getting-started/linux#check-a-download).
+[neo-stk/neodesk-client](https://github.com/neo-stk/neodesk-client) publishes Desktop and Headless together under `desktop-v<version>`. The server release key signs `SHA256SUMS` without the extra line. Companion releases use `companion-v<version>`, with the version in `Cargo.toml`, and a separate key to sign `manifest.json`. The signature is in `manifest.sig`. See [Check a download yourself](/docs/getting-started/linux#check-a-download).
 
 ### Docker images
 

@@ -10,6 +10,23 @@ Für Maintainer. Wie aus einer Änderung ein Entwicklungs-Build wird und aus ein
 
 `main` ist der einzige Branch des Repositorys: der Standard-Branch und das Ziel von Pull Requests. Releases sind `v*`-Tags auf diesem Branch. Ein Tag mit Suffix, etwa `v3.6.0-rc.1`, wird als Pre-Release veröffentlicht.
 
+## Versionsnummern {#version-numbers}
+
+Ab 2027 besteht eine Version aus Jahr, Release und Fix:
+
+| Version | Bedeutung |
+|---|---|
+| `27.1.0` | Das erste Feature-Release von 2027 |
+| `27.1.1` | Ein Fix dafür |
+| `27.2.0` | Das nächste Feature-Release |
+| `28.1.0` | Das erste Feature-Release von 2028 |
+
+Server, Desktop, Headless und Companion eines Releases haben dieselben ersten zwei Zahlen. Die letzte kann abweichen, weil ein Fix nur für das erscheint, was er ändert. Eine App ohne Änderungen überspringt ein Release. Die Apps teilen sich eine Version in `Cargo.toml`, daher nimmt ein Fix für eine von ihnen die nächste freie letzte Zahl.
+
+Die Nummer sagt nicht, ob ein Update etwas bricht. Schreib das in die Release Notes, ganz nach oben.
+
+RustDesk liest aus der Version einer App, was sie kann. Im Protokoll von RustDesk nennen die Apps deshalb eine RustDesk-Version, `PROTOCOL_VERSION` in `src/common.rs`, und nicht ihre eigene.
+
 ## Die Produktversion {#the-product-version}
 
 Die Datei `VERSION` im Wurzelordner enthält die Produktversion. Der Server und seine Web-Konsole melden dieselbe. Diese Dateien wiederholen sie, und jeder Bump schreibt sie alle:
@@ -17,6 +34,7 @@ Die Datei `VERSION` im Wurzelordner enthält die Produktversion. Der Server und 
 - `VERSION`, `neodesk-server/VERSION` und `neodesk-server/internal/productversion/VERSION`, das ins Binary eingebettet wird
 - die Installer: `install/neodesk.sh`, `install/neodesk.ps1`, `install/neodesk-docker.sh` und `install/install.sh`
 - `docker/Dockerfile`, `docker/Dockerfile.server` und `docker/entrypoint.sh`
+- das Helm-Chart, `deploy/helm/neodesk/Chart.yaml`
 - `CHANGELOG.md`: Der Abschnitt `## [Unreleased]` wird zum Abschnitt der neuen Version, mit Datum und Vergleichslink, und darüber beginnt ein neuer, leerer `## [Unreleased]`
 
 Die SDKs unter `sdks/` haben eigene Versionen.
@@ -26,8 +44,8 @@ Der Bump-Workflow erledigt das mit `repotool` (in `neodesk-server`):
 ```bash
 go run ./cmd/repotool bump-version --verify            # every file names the version in VERSION
 go run ./cmd/repotool bump-version --sync              # write VERSION into the files that drifted
-go run ./cmd/repotool bump-version --patch             # +0.0.1
-go run ./cmd/repotool bump-version --minor             # +0.1.0
+go run ./cmd/repotool bump-version --patch             # the next development build
+go run ./cmd/repotool bump-version --release           # the next feature release
 go run ./cmd/repotool bump-version --set 3.6.0-rc.5    # an explicit version, X.Y.Z or X.Y.Z-suffix
 go run ./cmd/repotool bump-version --patch --dry-run   # show the new version, write nothing
 go run ./cmd/repotool bump-version --list-paths        # the files a bump writes
@@ -77,7 +95,7 @@ Der stabile Kanal installiert das neueste stabile Release. In einem Repository o
 
 ### Client-Releases {#client-releases}
 
-In [neo-stk/neodesk-client](https://github.com/neo-stk/neodesk-client) erscheinen Desktop und Headless zusammen unter `desktop-v<version>`. Der Server-Schlüssel signiert hier `SHA256SUMS` ohne zusätzliche Zeile. Companion erscheint unter `companion-v<version>`. `manifest.sig` ist die Signatur von `manifest.json` mit dem eigenen Companion-Schlüssel. So [prüfst du einen Download](/docs/getting-started/linux#check-a-download).
+In [neo-stk/neodesk-client](https://github.com/neo-stk/neodesk-client) erscheinen Desktop und Headless zusammen unter `desktop-v<version>`. Der Server-Schlüssel signiert hier `SHA256SUMS` ohne zusätzliche Zeile. Companion erscheint unter `companion-v<version>` mit der Version aus `Cargo.toml`. `manifest.sig` ist die Signatur von `manifest.json` mit dem eigenen Companion-Schlüssel. So [prüfst du einen Download](/docs/getting-started/linux#check-a-download).
 
 ### Docker-Images {#docker-images}
 
