@@ -311,13 +311,13 @@ jede auf **Erlauben**.
   server=desk.example.com key=SCHLUESSEL_DEINES_SERVERS api=https://desk.example.com
 ```
 
-Gib danach den Hintergrunddienst des Macs in der Konsole frei, einmal pro Mac.
-Bis dahin warten Aufgaben mit Administratorrechten. Wartet der Mac selbst noch
-auf der Seite mit den Anfragen neuer Geräte, gibst du seinen Dienst mit ihm
-frei. Für Macs, die schon in der Konsole sind, steht dort eine Zeile mit einer
-Schaltfläche, die sie mit ihren Seriennummern auflistet und die angehakten
-freigibt. Die Seite des Geräts zeigt dieselbe Anfrage, und dort nimmst du die
-Freigabe auch zurück. Auf der Kommandozeile geht das mit
+Genehmige danach den Hintergrunddienst des Macs in der Konsole, einmal pro Mac.
+Bis dahin warten Aufgaben mit Administratorrechten. Steht der Mac selbst noch
+unter **Geräte**, **Warten auf Beitritt**, genehmigst du seinen Dienst mit ihm
+zusammen. Für Macs, die schon in der Konsole sind, hat diese Seite eine Zeile
+mit **Genehmigen…**: Sie listet die Macs mit ihren Seriennummern auf und
+genehmigt die angehakten. Die Seite des Geräts zeigt dieselbe Anfrage, und dort
+nimmst du die Genehmigung auch zurück. Auf der Kommandozeile geht das mit
 `neodesk enrollment service-keys` und
 `neodesk enrollment service-keys-approve`.
 
