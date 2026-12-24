@@ -144,7 +144,7 @@ NeoDesk prüft die Konfiguration und testet die Regeln mit Wazuh logtest. Ab Waz
 sudo systemctl restart wazuh-manager
 ```
 
-Bei einem Wazuh-Cluster schreibt NeoDesk die Dateien auf den Master, wartet, bis jeder verbundene Worker sie hat, und listet die Knoten auf. Lade jeden Knoten selbst neu oder starte ihn neu. Einen Neustart erkennt NeoDesk von selbst. Ob ein Worker fertig neu geladen hat, sagt die Wazuh-API nicht. Wähle deshalb **Alle Knoten haben sie geladen**, sobald du sie neu geladen hast. Jeder Knoten hat eine eigene `ossec.conf`: Fehlt einem Worker eine `<list>`-Zeile, die das Paket braucht, nennt die Konsole den Worker und zeigt die Zeilen, die du dort einfügst.
+Bei einem Wazuh-Cluster schreibt NeoDesk die Dateien auf den Master, wartet, bis jeder verbundene Worker sie hat, und listet die Knoten auf. Lade jeden Knoten selbst neu oder starte ihn neu. NeoDesk erkennt von selbst, wenn ein Knoten neu gestartet oder, ab Wazuh 4.13, neu geladen hat. Ein Worker lädt einige Sekunden, nachdem Wazuh die Anfrage angenommen hat, neu. Auf einem stark ausgelasteten Knoten kann das Neuladen schon aus dem Protokoll verschwunden sein, bevor du die Seite öffnest: Wähle dann **Alle Knoten haben sie geladen**. Jeder Knoten hat eine eigene `ossec.conf`: Fehlt einem Worker eine `<list>`-Zeile, die das Paket braucht, nennt die Konsole den Worker und zeigt die Zeilen, die du dort einfügst.
 
 Vor dem Ändern der Regeln oder Decoder speichert NeoDesk deren vorherigen Stand verschlüsselt. Bei einem Fehler versucht es, die Dateien wiederherzustellen, und prüft die vorherige Konfiguration. Falls NeoDesk schon versucht hatte, die neuen Regeln zu laden, lädt es die wiederhergestellten Regeln erneut. Die Konsole zeigt, was NeoDesk wiederhergestellt hat und was du noch auf dem Manager tun kannst. Solange die Wiederherstellung aussteht, behält NeoDesk die Sicherung und versucht es jede Minute erneut. Erst nach der Wiederherstellung kannst du einen neuen Vorgang mit dem Paket starten. Beim Vorgang neu angelegte Listen bleiben auf dem Manager.
 
@@ -155,7 +155,7 @@ neodesk wazuh pack-install <connection>
 neodesk wazuh pack-uninstall <connection>
 ```
 
-`neodesk wazuh pack-loaded <verbindung>` bestätigt, dass du jeden Knoten eines Clusters neu geladen hast.
+`neodesk wazuh pack-loaded <verbindung>` bestätigt, dass jeder Knoten eines Clusters die Änderung geladen hat.
 
 ### Mit dem Skript installieren {#install-with-the-script}
 
