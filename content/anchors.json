@@ -1451,7 +1451,8 @@
 		"policy",
 		"in-the-audit-log",
 		"older-and-newer-versions",
-		"windows-server"
+		"windows-server",
+		"update-it"
 	],
 	"console/settings": [
 		"the-tabs",
@@ -1759,7 +1760,8 @@
 		"what-a-release-holds",
 		"client-releases",
 		"docker-images",
-		"before-a-stable-release"
+		"before-a-stable-release",
+		"version-numbers"
 	],
 	"development/rustdesk-compatibility": [
 		"what-the-server-speaks",
