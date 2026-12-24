@@ -43,8 +43,9 @@ bleibt in einer Warteschlange liegen. Ist ein Dokument noch unterwegs, wenn die
 Verbindung endet, wird es entfernt, und der Computer sagt es. Das gilt auch für
 eines, das zu groß ist, über 256 MB.
 
-Sind mehrere Personen gleichzeitig verbunden, bekommt die Seiten, wer sich
-zuerst verbunden hat.
+Sind mehrere Personen gleichzeitig verbunden, bekommt die Seiten, wer dort
+zuletzt Maus oder Tastatur benutzt hat, oder wer sich zuletzt verbunden hat,
+wenn das noch niemand getan hat.
 
 ## Wer drucken darf
 

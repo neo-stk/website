@@ -44,8 +44,9 @@ connected who can print. Otherwise it isn't in the list, so no document waits in
 a queue. If a document is still on its way when the connection ends, it is
 removed, and the computer says so. So does one that is too large, above 256 MB.
 
-If several people connect at the same time, the one who connected first gets the
-pages.
+If several people are connected at the same time, the pages go to the one who
+last used the mouse or keyboard there, or to the one who connected last if
+nobody has yet.
 
 ## Who can print
 
