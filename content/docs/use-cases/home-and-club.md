@@ -103,7 +103,7 @@ the server settings.
 ## Wake a computer at home
 
 The server can wake a computer in its own network with Wake-on-LAN: open
-**Devices**, **Network tools**, then **Wake-on-LAN**, and enter the
+**Support**, **Sessions**, **Network tools**, then **Wake-on-LAN**, and enter the
 computer's MAC address. The packet leaves from the server, so this works for
 computers in the same network as the server. See
 [Unattended access and Wake-on-LAN](/docs/console/unattended-access#wake-on-lan).
