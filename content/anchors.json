@@ -72,6 +72,8 @@
 		"neodesk-attestation-status"
 	],
 	"command-line/reference/audit": [
+		"neodesk-audit-detections",
+		"neodesk-audit-detections-set",
 		"neodesk-audit-events",
 		"neodesk-audit-export",
 		"neodesk-audit-hardening",
@@ -575,6 +577,7 @@
 		"neodesk-organizations-list",
 		"neodesk-organizations-member-add",
 		"neodesk-organizations-member-remove",
+		"neodesk-organizations-member-role",
 		"neodesk-organizations-settings",
 		"neodesk-organizations-settings-set",
 		"neodesk-organizations-update",
@@ -897,6 +900,8 @@
 		"neodesk-transfers-start"
 	],
 	"command-line/reference/updates": [
+		"neodesk-updates-appliance",
+		"neodesk-updates-appliance-os",
 		"neodesk-updates-backup-delete",
 		"neodesk-updates-backups",
 		"neodesk-updates-backups-prune",
@@ -979,6 +984,8 @@
 		"neodesk-wazuh-coverage",
 		"neodesk-wazuh-create",
 		"neodesk-wazuh-delete",
+		"neodesk-wazuh-device-coverage",
+		"neodesk-wazuh-devices-without-agent",
 		"neodesk-wazuh-events-deliveries",
 		"neodesk-wazuh-events-delivery",
 		"neodesk-wazuh-events-show",
@@ -992,6 +999,7 @@
 		"neodesk-wazuh-most-vulnerable",
 		"neodesk-wazuh-pack",
 		"neodesk-wazuh-pack-install",
+		"neodesk-wazuh-pack-loaded",
 		"neodesk-wazuh-pack-uninstall",
 		"neodesk-wazuh-reject",
 		"neodesk-wazuh-roles",

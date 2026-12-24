@@ -1,6 +1,6 @@
 ---
 title: neodesk audit
-description: 9 commands. The audit log and the security overview.
+description: 11 commands. The audit log and the security overview.
 order: 6
 quoted: true
 icon: receipt_long
@@ -9,6 +9,43 @@ icon: receipt_long
 The audit log and the security overview.
 
 `neodesk audit --help` lists the same commands in the terminal. The flags every command takes are in the [command reference](/docs/command-line/reference#flags-for-every-command).
+
+## neodesk audit detections
+
+Show when NeoDesk tells of something unusual.
+
+The thresholds of what NeoDesk detects itself: a raised role used at once, sessions to many devices in a short time, a first fleet task on many devices and a broken audit log.
+
+```text quoted
+neodesk audit detections [flags]
+```
+
+Needs audit.view; only reads. Calls `GET /api/settings/audit/detections`.
+
+## neodesk audit detections-set
+
+Set when NeoDesk tells of something unusual.
+
+Thresholds that aren't given stay. 0 minutes or devices switches a detection off, except --sweep-minutes.
+
+```text quoted
+neodesk audit detections-set [flags]
+```
+
+| Flag | What it is |
+|---|---|
+| `--raised-role-minutes N` | minutes after a raised role in which its use is told, 0 to 1440 |
+| `--sweep-device-count N` | different devices within --sweep-minutes that are a sweep, 0 to 10000 |
+| `--sweep-minutes N` | minutes a sweep's devices are counted in, 1 to 1440 |
+| `--first-fleet-task-device-count N` | devices from which an account's first fleet task is told, 0 to 10000 |
+| `--audit-chain` | check the audit log's hash chain every day |
+
+Needs server.config; changes something: needs a token with read and write access. Calls `PUT /api/settings/audit/detections`.
+
+```bash quoted
+neodesk audit detections-set --sweep-device-count 40 --sweep-minutes 30
+neodesk audit detections-set --raised-role-minutes 0
+```
 
 ## neodesk audit events
 

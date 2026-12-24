@@ -1,6 +1,6 @@
 ---
 title: neodesk wazuh
-description: 41 Befehle. Verbindungen zu Wazuh-Servern: ihr Test, die Einrichtung der NeoDesk-Benutzer und die Rollen, die sie brauchen.
+description: 44 Befehle. Verbindungen zu Wazuh-Servern: ihr Test, die Einrichtung der NeoDesk-Benutzer und die Rollen, die sie brauchen.
 order: 69
 quoted: true
 ---
@@ -221,6 +221,36 @@ Needs server.config or wazuh.manage; changes something: needs a token with read 
 neodesk wazuh delete <id> --api-admin wazuh-wui --api-admin-password-stdin < api-admin.txt
 ```
 
+## neodesk wazuh device-coverage
+
+Count the devices you may see with a Wazuh agent, without one, and with a disconnected or outdated one.
+
+```text quoted
+neodesk wazuh device-coverage [flags]
+```
+
+Needs device.security_view; only reads. Calls `GET /api/integrations/wazuh/coverage`.
+
+## neodesk wazuh devices-without-agent
+
+List the devices of a connection that no agent is linked to.
+
+```text quoted
+neodesk wazuh devices-without-agent <id> [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<id>` | The connection's ID (see wazuh list) |
+
+| Flag | What it is |
+|---|---|
+| `--search SEARCH` | only devices whose ID or name contains this |
+| `--offset N` | skip this many |
+| `--limit N` | how many, at most 500 (default 50) |
+
+Needs server.config or wazuh.manage, and device.view; only reads. Calls `GET /api/integrations/wazuh/connections/{id}/devices-without-agent`.
+
 ## neodesk wazuh events-deliveries
 
 List deliveries to the Wazuh event target.
@@ -340,7 +370,7 @@ neodesk wazuh fields-keep <id> [flags]
 
 | Flag | What it is |
 |---|---|
-| `--keys JSON` | a JSON array of field keys to keep, or omit to keep agent state and version |
+| `--keys JSON` | a JSON array of field keys to keep, or omit to keep the agent's state, version and whether it is outdated |
 
 Needs server.config or wazuh.manage; changes something: needs a token with read and write access. Calls `POST /api/integrations/wazuh/connections/{id}/fields`.
 
@@ -432,7 +462,7 @@ Needs server.config or wazuh.manage; only reads. Calls `GET /api/integrations/wa
 
 Install or update the content pack on the connection's Wazuh and wait for the run to end (at most 3 minutes; it goes on in the server).
 
-The rule and decoder files under the pack's names are NeoDesk's: an update replaces them and edits in them are lost; a file of such a name without the pack's header stops the run. A list is created only where the manager has none, and never changed or removed. A rule file that uses a list the manager doesn't declare is left out and the run ends partial with the &lt;list> lines to add to ossec.conf; install again after adding them. Before anything changes NeoDesk keeps the files it replaces; it uploads, reads the files back, validates, runs a spot check through logtest and only then reloads analysisd. A failure puts the files of before back. Wazuh before 4.13 loads changed rules only when the admin restarts the manager: the run then ends restart_needed with the command, and NeoDesk never restarts a manager. A manager that runs as a cluster is refused (result cluster): install the pack there with contrib/wazuh/install.sh on the master. The command exits with a failure when the run ends failed, refused or cluster, or stops half way. The rule ids start at the connection's pack_base_rule_id (wazuh update &lt;id> -F pack_base_rule_id=101000).
+The rule and decoder files under the pack's names are NeoDesk's: an update replaces them and edits in them are lost; a file of such a name without the pack's header stops the run. A list is created only where the manager has none, and never changed or removed. A rule file that uses a list the manager doesn't declare is left out and the run ends partial with the &lt;list> lines to add to ossec.conf; install again after adding them. Before anything changes NeoDesk keeps the files it replaces; it uploads, reads the files back, validates, runs a spot check through logtest and only then reloads analysisd. A failure puts the files of before back. Wazuh before 4.13 loads changed rules only when the admin restarts the manager: the run then ends restart_needed with the command, and NeoDesk never restarts a manager. On a cluster the files go to the master and the run ends restart_needed: reload or restart every node. When NeoDesk doesn't see a reload by itself, confirm it with wazuh pack-loaded. The command exits with a failure when the run ends failed or refused, or stops half way. The rule ids start at the connection's pack_base_rule_id (wazuh update &lt;id> -F pack_base_rule_id=101000).
 
 ```text quoted
 neodesk wazuh pack-install <id> [flags]
@@ -443,6 +473,22 @@ neodesk wazuh pack-install <id> [flags]
 | `<id>` | The connection's ID (see wazuh list) |
 
 Needs server.config or wazuh.manage; changes something: needs a token with read and write access. Calls `POST /api/integrations/wazuh/connections/{id}/pack/install`.
+
+## neodesk wazuh pack-loaded
+
+Confirm that every node of a Wazuh cluster loaded the content pack's change after you reloaded them.
+
+NeoDesk sees a node's restart by itself, and from Wazuh 4.13 a reload too, as long as the node's log still shows it. This takes your word for the rest.
+
+```text quoted
+neodesk wazuh pack-loaded <id> [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<id>` | The connection's ID (see wazuh list) |
+
+Needs server.config or wazuh.manage; changes something: needs a token with read and write access. Calls `POST /api/integrations/wazuh/connections/{id}/pack/loaded`.
 
 ## neodesk wazuh pack-uninstall
 

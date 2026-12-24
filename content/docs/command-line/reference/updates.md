@@ -1,6 +1,6 @@
 ---
 title: neodesk updates
-description: 16 commands. Server updates and the backups taken before them.
+description: 18 commands. Server updates and the backups taken before them.
 order: 66
 quoted: true
 icon: update
@@ -9,6 +9,32 @@ icon: update
 Server updates and the backups taken before them.
 
 `neodesk updates --help` lists the same commands in the terminal. The flags every command takes are in the [command reference](/docs/command-line/reference#flags-for-every-command).
+
+## neodesk updates appliance
+
+Show the VM appliance or Docker host updater status, disk space, SSH and OS security updates.
+
+```text quoted
+neodesk updates appliance [flags]
+```
+
+Needs server.config; only reads. Calls `GET /api/settings/updates/appliance`.
+
+## neodesk updates appliance-os
+
+Change the VM appliance's nightly OS security update window and auto-restart setting.
+
+```text quoted
+neodesk updates appliance-os --window-start-hours N --window-hours N [flags]
+```
+
+| Flag | What it is |
+|---|---|
+| `--window-start-hours N` | hour of day (0-23) in the VM's time zone when the update window starts (required) |
+| `--window-hours N` | window length in hours (1-8) (required) |
+| `--restart` | automatically restart the VM during the window when an OS update requires a reboot |
+
+Needs server.config; changes something: needs a token with read and write access. Calls `PUT /api/settings/updates/appliance/os`.
 
 ## neodesk updates backup-delete
 

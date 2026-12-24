@@ -1,6 +1,6 @@
 ---
 title: neodesk organizations
-description: 26 commands. Organizations with their users, devices and settings.
+description: 27 commands. Organizations with their users, devices and settings.
 order: 41
 quoted: true
 icon: corporate_fare
@@ -286,6 +286,31 @@ neodesk organizations member-remove <id> <user_id> [flags]
 | `<user_id>` | The user id |
 
 Needs org.manage_users; changes something: needs a token with read and write access; deletes or ends something for good, so it asks first unless --yes is given. Calls `DELETE /api/panel/org/{id}/members/{user_id}`.
+
+## neodesk organizations member-role
+
+Make a member of an organization its admin, or a plain member again.
+
+Only for members that are console accounts. An organization's admin defines its device fields and reads its invitations through the server API.
+
+```text quoted
+neodesk organizations member-role <id> <user_id> --role admin|user [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<id>` | The ID |
+| `<user_id>` | The user id |
+
+| Flag | What it is |
+|---|---|
+| `--role admin\|user` | admin, or user for a plain member (required) |
+
+Needs org.manage_users; changes something: needs a token with read and write access. Calls `PUT /api/panel/org/{id}/members/{user_id}/role`.
+
+```bash quoted
+neodesk organizations member-role 7b0c2f4e-1d7a-4c55-9a51-0c4f5a1a2b3c 5 --role admin
+```
 
 ## neodesk organizations settings
 
