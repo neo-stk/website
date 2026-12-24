@@ -7,7 +7,7 @@ order: 6
 Ein Benachrichtigungskanal schickt eine kurze Nachricht an einen Chat- oder
 Push-Dienst, wenn auf dem Server etwas passiert: ein Alarm, eine Hilfeanfrage,
 eine Person, die im Chat wartet, ein Gerät, das offline geht. Die Kanäle
-findest du unter **Einstellungen**, **E-Mail und Benachrichtigungen**,
+findest du unter **Einstellungen**, **Integrationen und E-Mail**,
 **Benachrichtigungskanäle**, unter den
 [Webhooks](/docs/console/settings/webhooks). Der Tab braucht
 **Servereinstellungen ändern**, das Konten mit den Rollen Super-Admin und

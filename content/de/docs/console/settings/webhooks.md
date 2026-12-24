@@ -8,7 +8,7 @@ Ein Webhook sendet die Ereignisse, die du wählst, an eine Adresse von dir, als
 JSON POST, signiert mit einem Geheimnis, das nur der Server und dein Empfänger
 kennen. Ein Skript, ein Ticketsystem oder ein Automatisierungswerkzeug kann
 dann auf einen Alarm, ein neues Gerät oder eine Hilfeanfrage reagieren.
-Webhooks findest du unter **Einstellungen**, **E-Mail und Benachrichtigungen**,
+Webhooks findest du unter **Einstellungen**, **Integrationen und E-Mail**,
 **Benachrichtigungskanäle**, im Abschnitt **Webhooks** über den
 [Benachrichtigungskanälen](/docs/console/settings/notification-channels). Der
 Tab braucht **Servereinstellungen ändern**, das Konten mit den Rollen
@@ -86,7 +86,7 @@ Jedes Ereignis ist ein POST mit diesem JSON als Body:
 | `event.subject` | Worum es geht, in wenigen Worten: der Name der Regel, der Titel des Tickets. |
 | `event.link` | Der Alarm, das Gerät, das Ticket oder die Seite in der Konsole. Er ist nur dabei, wenn der Server die öffentliche Adresse der Konsole kennt, dieselbe, auf die ihre Mails verlinken (`PANEL_PUBLIC_URL`, siehe [Adressen und Ports](/docs/operations/configuration#addresses-and-ports)). |
 | `event.data` | Die Einzelheiten dieser Art von Ereignis. |
-| `server` | Der Name des Servers, wie **Einstellungen**, **Erscheinungsbild und Marke**, **Branding** ihn setzt, und seine Adresse. |
+| `server` | Der Name des Servers, wie **Einstellungen**, **Erscheinungsbild**, **Branding** ihn setzt, und seine Adresse. |
 
 Die Anfrage trägt diese Header:
 

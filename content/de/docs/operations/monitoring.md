@@ -44,7 +44,7 @@ Jeder Metrik-Endpunkt antwortet:
 
 Alle anderen bekommen 401, und wer angemeldet ist, aber **Metriken anzeigen** nicht hat, bekommt 403. Dieselben Regeln schützen `/api/health/detail` und `/api/server/stats`.
 
-Gib einem Scraper `METRICS_TOKEN` oder trage ihn in `METRICS_IP_ALLOWLIST` ein. Der API-Schlüssel des Servers, den **Verwalten**, **Installieren**, **Manuelle Einrichtung** bei **Für Skripte** zeigt, kann den ganzen Server verwalten. Gib ihn deshalb nicht an Prometheus. Für einen Blick von Hand auf dem Server selbst, mit dem Token in `METRICS_TOKEN`:
+Gib einem Scraper `METRICS_TOKEN` oder trage ihn in `METRICS_IP_ALLOWLIST` ein. Der API-Schlüssel des Servers, den **Verwalten**, **Geräte hinzufügen**, **Manuelle Einrichtung** bei **Für Skripte** zeigt, kann den ganzen Server verwalten. Gib ihn deshalb nicht an Prometheus. Für einen Blick von Hand auf dem Server selbst, mit dem Token in `METRICS_TOKEN`:
 
 ```bash
 curl -H "Authorization: Bearer $METRICS_TOKEN" http://127.0.0.1:21114/metrics
@@ -438,13 +438,13 @@ Einmal pro Stunde löscht der Server, was älter ist als diese Grenzen:
 
 | Einträge | Aufbewahrt für |
 |---|---|
-| Das Audit-Protokoll der Konsole | 90 Tage, oder was **Audit-Protokoll und Server-Ereignisse aufbewahren für** unter **Einstellungen**, **Integrationen**, **Protokoll-Weiterleitung** sagt |
+| Das Audit-Protokoll der Konsole | 90 Tage, oder was **Audit-Protokoll und Server-Ereignisse aufbewahren für** unter **Einstellungen**, **Integrationen und E-Mail**, **Protokoll-Weiterleitung** sagt |
 | Die Ereignisse des Servers | So lange wie das Audit-Protokoll |
 | Verbindungs-, Dateiübertragungs- und Alarmeinträge, die Clients senden | 90 Tage |
 | Verbindungssitzungen | 90 Tage |
 | Warnungsverlauf, Fernbefehle, App-Nutzung, Ereignisse der Data Loss Prevention und Netzwerkprüfungen | 90 Tage |
 | Gerätemetriken (CPU, Arbeitsspeicher, Datenträger) | 7 Tage |
 | Beitrittsanfragen, die niemand beantwortet hat | 30 Tage |
-| Verfügbarkeitsverlauf, wenn er eingeschaltet ist | 30 Tage, oder was **Verlauf aufbewahren (Tage)** unter **Verwalten**, **Installieren**, **Beitrittsregeln**, **Verfügbarkeitsverlauf** sagt |
+| Verfügbarkeitsverlauf, wenn er eingeschaltet ist | 30 Tage, oder was **Verlauf aufbewahren (Tage)** unter **Einstellungen**, **Gerätestandards**, **Beitrittsregeln**, **Verfügbarkeitsverlauf** sagt |
 
 Nur die Aufbewahrung des Audit-Protokolls samt den Ereignissen des Servers und die des Verfügbarkeitsverlaufs lassen sich ändern; siehe [Aufbewahrung](/docs/console/activity#retention). Das Log und die Datei aus `AUDIT_LOG_FILE` räumt der Server nicht auf.

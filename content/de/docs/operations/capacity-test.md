@@ -4,7 +4,7 @@ description: Messen, wie viele Verbindungen der Server verkraftet, bis CPU, Spei
 order: 12
 ---
 
-Der Kapazitätstest ist ein Lasttest. Er öffnet simulierte Verbindungen zum ID-Server und zum Relay des Servers, bis CPU, Speicher oder Datenträger des Rechners 80 % erreichen, und gibt dem Server nach der Zahl der verkrafteten Verbindungen eine Stufe. Öffne **Einstellungen**, **Sicherung und Updates**, **Kapazitätstest**. Du brauchst die Berechtigung **Kapazitätstests ausführen**, die Konten mit der Rolle Super-Admin, Administrator und Serveradministrator von Haus aus haben.
+Der Kapazitätstest ist ein Lasttest. Er öffnet simulierte Verbindungen zum ID-Server und zum Relay des Servers, bis CPU, Speicher oder Datenträger des Rechners 80 % erreichen, und gibt dem Server nach der Zahl der verkrafteten Verbindungen eine Stufe. Öffne **Einstellungen**, **Sicherungen und Updates**, **Kapazitätstest**. Du brauchst die Berechtigung **Kapazitätstests ausführen**, die Konten mit der Rolle Super-Admin, Administrator und Serveradministrator von Haus aus haben.
 
 ![Die Seite Kapazitätstest vor dem ersten Test, mit der Warnung, Kapazitätstest starten und den Stufen](shot:capacity-test)
 

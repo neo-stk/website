@@ -63,7 +63,7 @@ usually do, for example through Intune. Then run the script from **Home**,
 **Client setup**, **More**, **Windows install script (Intune)**: it gives
 RustDesk your server's four values, and can also set a permanent password for
 unattended access. For NeoDesk Companion, make one
-invite link under **Manage**, **Install**, **Add a computer** that works several times.
+invite link under **Manage**, **Add devices**, **Add a computer** that works several times.
 See [Set up many computers at once](/docs/getting-started/connect-a-client/many-computers).
 
 New installs start in the **Managed** join mode: a new RustDesk client

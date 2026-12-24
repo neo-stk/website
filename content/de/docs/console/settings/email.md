@@ -4,7 +4,7 @@ description: Den Mailserver der Konsole einrichten und testen, Absender und Fuß
 order: 3
 ---
 
-**Einstellungen**, **E-Mail und Benachrichtigungen**, **E-Mail** richtet den Mailserver ein, über den die Konsole
+**Einstellungen**, **Integrationen und E-Mail**, **E-Mail** richtet den Mailserver ein, über den die Konsole
 ihre Mails verschickt: Einladungen, Passwort-Links, Sicherheitshinweise, Alarme,
 Hilfeanfragen und die Antworten zu Tickets per E-Mail. Ohne Mailserver verschickt die Konsole keine Mails, und die
 Optionen, die eine Mail brauchen, etwa **Per E-Mail senden** bei Einladungen,

@@ -109,7 +109,7 @@ open ones in a widget.
 The console also sends a mail for each new help request. It goes to the
 accounts that are allowed on the device's folder or device groups, by name or
 through a user group, when they have an email address. When nobody fits, it
-goes to the **Alert email** addresses under **Settings**, **Mail and notifications**, **Email**. Each
+goes to the **Alert email** addresses under **Settings**, **Integrations & mail**, **Email**. Each
 address gets one mail per request. The mail names the device, its ID, its
 folder and the message, and has a button that opens **Help requests**. Its
 footer has a link that turns these mails off for that address.
@@ -126,7 +126,7 @@ You set these mails under **Manage**, [Billing](/docs/console/billing#billing-se
 
 Seeing the section needs **View billing**, changing it **Manage billing
 packages and contracts**. No mail goes out until a mail server is set up
-under **Settings**, **Mail and notifications**, **Email**; see [Email settings](/docs/console/settings/email).
+under **Settings**, **Integrations & mail**, **Email**; see [Email settings](/docs/console/settings/email).
 
 The same section has **Notification channels**, for accounts with **Change
 server settings**. Each ticked channel gets a message in Slack, Teams or

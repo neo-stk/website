@@ -15,7 +15,7 @@ You need a role that may create accounts: Super admin, Administrator or Global a
 
 1. Open **Manage**, **People**, and click **Add user**.
 2. Choose how the person gets a password:
-   - **Send an invite by email**: the person gets a link and chooses their own password. The link works for 7 days. Enter the **Email** the invite goes to. The **Username** is optional; left empty, it is the part of the address before the @. The sheet starts with this choice when the console can send email. Without a mail server under **Settings**, **Mail and notifications**, **Email** (see [Email settings](/docs/console/settings/email)) it can't be chosen.
+   - **Send an invite by email**: the person gets a link and chooses their own password. The link works for 7 days. Enter the **Email** the invite goes to. The **Username** is optional; left empty, it is the part of the address before the @. The sheet starts with this choice when the console can send email. Without a mail server under **Settings**, **Integrations & mail**, **Email** (see [Email settings](/docs/console/settings/email)) it can't be chosen.
    - **Set a password now**: enter a **Username** of 3 to 64 characters (letters, digits, dot, underscore, at sign or hyphen) and a **Password** that meets the [password rules](#password-rules), and pass the password on yourself. Optionally enter an **Email**.
 
    A username that differs from another account's only in letter case, such as `Anna` next to `anna`, is refused, also when LDAP, OIDC, SAML or SCIM make or rename the account. Pairs that exist from before keep working, and the server names them in its log at every start so you can rename one.
@@ -225,7 +225,7 @@ Super admin, Administrator, Server admin and Global admin always see every devic
 - **Folder access**: folders whose devices the person sees. A folder chosen for anyone is hidden from other operators and viewers who are not given it.
 - **Direct devices**: devices the person sees whatever their folders and groups, one device ID per row; **Add a device** adds a row.
 
-The **Device visibility default** under **Manage**, **Install**, **Joining rules** sets what happens around that. With **Open**, people see every device except those in a folder or device group whose access list leaves them out. With **Restricted**, they see only the devices they were given, and someone given nothing sees an empty device list. Under Open, giving a person a folder hides that folder from others but does not narrow the person's own view, so use Restricted to limit people to certain devices. The **Devices** column on the People page shows the result for each account.
+The **Device visibility default** under **Settings**, **Device defaults**, **Joining rules** sets what happens around that. With **Open**, people see every device except those in a folder or device group whose access list leaves them out. With **Restricted**, they see only the devices they were given, and someone given nothing sees an empty device list. Under Open, giving a person a folder hides that folder from others but does not narrow the person's own view, so use Restricted to limit people to certain devices. The **Devices** column on the People page shows the result for each account.
 
 To make a user group, click **Create group** in the **User groups** section of the People page, then add people to it when you edit them. Deleting a group takes away the device access its members had through it. It needs a role that may change every member of the group, and the [console access](/docs/people/permissions#console-access) limits the group put on its members stay with them as their own settings.
 
@@ -235,7 +235,7 @@ Someone who should connect to a few devices and see nothing else gets the Remote
 
 1. Under **Devices**, put the devices in a folder (see [Folders](/docs/console/devices#folders)).
 2. On the People page, add the person with the role **Remote operator**. Under **Device access**, choose the folder in **Folder access**. For a team, make a user group instead, choose it in the folder's **Allowed user groups**, and put the people in the group.
-3. Under **Manage**, **Install**, **Joining rules**, set **Device visibility default** to **Restricted**. Under **Open** the person would also see every device that is in no folder or group with an access list.
+3. Under **Settings**, **Device defaults**, **Joining rules**, set **Device visibility default** to **Restricted**. Under **Open** the person would also see every device that is in no folder or group with an access list.
 
 The person can then connect from [NeoDesk Viewer](/docs/console/remote-in-browser), which runs in the browser, or from the RustDesk app and change their own password under **Your account**. Device access decides only which devices they see: when they connect, the device still asks for its RustDesk password or for approval on its screen. To hide parts of the console from them as well, use [console access](/docs/people/permissions#console-access).
 

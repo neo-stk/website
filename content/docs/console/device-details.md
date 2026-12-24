@@ -48,7 +48,7 @@ If the device never reported anything, the tab says "No hardware information ava
 
 - **Server metrics**: a short summary.
 - **Usage history**: a chart of CPU, memory and disk use in percent, and under it a chart of the network traffic in bytes per second, received and sent. Each point is a sample from the heartbeats the device sends. A break in the lines means no samples came in for a while, usually because the device was off. With only one sample so far, the section gives its values in a sentence.
-- **Availability history**: the status changes of one day as a band and a table, with **Previous day** and **Next day**. The server records these only while **Availability history** is turned on in **Manage**, **Install**, **Joining rules**.
+- **Availability history**: the status changes of one day as a band and a table, with **Previous day** and **Next day**. The server records these only while **Availability history** is turned on in **Settings**, **Device defaults**, **Joining rules**.
 - **Connection sessions**: who connected to the device, when, from which IP address, whether the connection was **Direct / punch** or went through the **Relay**, and how long it lasted. On a server with [relay nodes](/docs/operations/sites-and-relay-nodes), the relay that carried it is under the transport: the central relay, a node, or two nodes for a session between two sites.
 
 ### Usage data
@@ -75,7 +75,7 @@ Tags change as soon as you add or remove one. Type a tag and press Enter or **Ad
 
 ### Fields
 
-The values of the [device fields](/docs/console/device-fields) the device has, in the order of **Settings**, **Device options**, **Device fields**, each with its help text. Dates and numbers show as your console language writes them, links open in a new tab, and a choice field with several values lists them all. A value the device takes from the field's default is marked **Default**, a field without a value says **Not set**, and a restricted field carries the mark **Restricted**.
+The values of the [device fields](/docs/console/device-fields) the device has, in the order of **Settings**, **Device defaults**, **Device fields**, each with its help text. Dates and numbers show as your console language writes them, links open in a new tab, and a choice field with several values lists them all. A value the device takes from the field's default is marked **Default**, a field without a value says **Not set**, and a restricted field carries the mark **Restricted**.
 
 ![The Fields tab of reception-01: Customer, Contract end, Location, Asset number, Warranty until, Managed backup, a restricted Contract price and the clinic's Treatment room](shot:device-fields-panel)
 

@@ -40,7 +40,7 @@ The `environment:` list in the compose file wins over `.env`. Most of its entrie
 
 ## Linux
 
-The installer runs the server as the systemd service `neodesk-server`, defined in `/etc/systemd/system/neodesk-server.service`. The unit sets `NEODESK_ENV_FILE` to the console's env file, by default `/opt/NeoDeskConsole/.env`, and that file holds most settings. The console can edit it too, under **Settings**, **Backup and updates**, **Configuration files**; see [Configuration files](/docs/operations/config-files).
+The installer runs the server as the systemd service `neodesk-server`, defined in `/etc/systemd/system/neodesk-server.service`. The unit sets `NEODESK_ENV_FILE` to the console's env file, by default `/opt/NeoDeskConsole/.env`, and that file holds most settings. The console can edit it too, under **Settings**, **Backups & updates**, **Configuration files**; see [Configuration files](/docs/operations/config-files).
 
 The unit also sets a few variables itself, and those win over the env file: `GO_API_PORT=21114`, `MESH_ENABLED=Y`, and the connection strategy chosen at install (`P2P_FIRST`, `ALWAYS_USE_RELAY`, `P2P_FALLBACK_MS` and `SAME_NAT_RELAY`). Its command line passes the relay address, the key file, the API port, the registration rate limit and, when the installer made certificates, the TLS flags. A variable in the env file overrides the matching flag, for example `RELAY_SERVERS` overrides `-relay-servers`. The installer writes the unit again on every update and repair, with the arguments and extra settings the unit had.
 
@@ -202,7 +202,7 @@ The Prometheus metrics of the server, the console and relay nodes. Every group i
 
 ## Mail
 
-The console uses these only while no mail server is saved under **Settings**, **Mail and notifications**, **Email** (see [Email settings](/docs/console/settings/email)). It reads them at every send.
+The console uses these only while no mail server is saved under **Settings**, **Integrations & mail**, **Email** (see [Email settings](/docs/console/settings/email)). It reads them at every send.
 
 | Variable | Default | What it does |
 |---|---|---|

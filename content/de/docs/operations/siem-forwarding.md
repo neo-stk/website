@@ -13,7 +13,7 @@ im SIEM liegt außerhalb der Reichweite von allen, die die Datenbank von
 NeoDesk ändern können. Sie ist deshalb der Zeuge, wenn ein Eintrag in NeoDesk
 umgeschrieben wurde.
 
-Eingerichtet wird das unter **Einstellungen**, **Integrationen**, **Protokoll-Weiterleitung** oder
+Eingerichtet wird das unter **Einstellungen**, **Integrationen und E-Mail**, **Protokoll-Weiterleitung** oder
 mit der Kommandozeile `neodesk`. Beides braucht die Berechtigung, die
 Konfiguration des Servers zu ändern, die Konten mit den Rollen Super-Admin und
 Serveradministrator standardmäßig haben.
@@ -267,7 +267,7 @@ Verbindung erneut.
 
 ## In der Konsole {#in-the-console}
 
-Öffne **Einstellungen**, **Integrationen**, **Protokoll-Weiterleitung**. Er
+Öffne **Einstellungen**, **Integrationen und E-Mail**, **Protokoll-Weiterleitung**. Er
 hat vier Teile: **Aufbewahrung**, **Hash-Kette** und **Ungewöhnliche
 Aktivitäten**, die die
 [Seite Aktivität](/docs/console/activity#forwarding) erklärt, und

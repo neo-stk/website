@@ -159,7 +159,7 @@ The [bridges README](https://github.com/neo-stk/neodesk/blob/main/bridges/README
 
 ## The flow builder
 
-The console's **Flow builder** page, at `/cdap-studio`, is an editor for data flows. The menu shows it under **Settings**, **Device options**, to accounts with the **Send commands to CDAP devices** permission, which also opening the page needs. Super admin, Administrator and Global admin accounts have it by default.
+The console's **Flow builder** page, at `/cdap-studio`, is an editor for data flows. The menu shows it under **Settings**, **IoT**, to accounts with the **Send commands to CDAP devices** permission, which also opening the page needs. Super admin, Administrator and Global admin accounts have it by default.
 
 - **Nodes**: you drag nodes from three groups onto the canvas and connect them. **Sources**: Modbus TCP, Modbus RTU, SNMP Poll, REST Poll, MQTT Subscribe, Webhook, Device Telemetry, Database Query, File Watch. **Processing**: Filter, Transform, Aggregate, Delay, Debounce, Switch, Merge, Script. **Outputs**: Widget Update, Alert, Command, Log, REST Call, MQTT Publish, Database Write, Email, Modbus Write. **Node settings** holds each node's settings.
 - **Saving**: **Save flow** stores the flow on the server. Each flow belongs to the account that made it; super admins see and change all of them. **Open flow** lists the saved ones.

@@ -6,7 +6,7 @@
     "build": "node build.ts",
     "serve": "node build.ts --serve",
     "typecheck": "tsc -p tsconfig.json",
-    "test": "node --test test/chrome.test.ts test/download.test.ts test/pricing.test.ts test/search.test.ts test/checks.test.ts test/format.test.ts test/old-names.test.ts",
+    "test": "node --test test/chrome.test.ts test/download.test.ts test/pricing.test.ts test/search.test.ts test/checks.test.ts test/format.test.ts test/old-names.test.ts test/menu-names.test.ts",
     "test:search": "node search-test.ts",
     "test:sidebar": "node sidebar-test.ts",
     "test:download": "node download-test.ts",

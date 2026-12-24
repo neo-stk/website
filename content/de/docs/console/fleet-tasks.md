@@ -4,7 +4,7 @@ description: Skripte, Installationen und Updates auf vielen Computern ausführen
 order: 16
 ---
 
-**Geplante Aufgaben** unter **Verwalten**, **Regeln** erledigt Arbeit auf
+**Geplante Aufgaben** unter **Verwalten**, **Automatisierung** erledigt Arbeit auf
 vielen Computern auf einmal. Die
 Seite hat vier Tabs: **Ressourcen**, **Aufgaben**, **Workflows** und
 **Compliance**.

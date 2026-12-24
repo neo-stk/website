@@ -10,7 +10,7 @@ NeoDesk liest die Agenten einer [Wazuh-Verbindung](/docs/operations/wazuh) und v
 
 ## Agenten lesen {#read-the-agents}
 
-Öffne die Verbindung unter **Einstellungen**, **E-Mail und Benachrichtigungen**, **Benachrichtigungskanäle**, Abschnitt **Wazuh** und schalte im Block **Wazuh-Agenten** den Schalter **Agenten aus Wazuh synchronisieren** ein. Bei einer neuen Verbindung ist er aus. Die Synchronisierung liest alle 5 Minuten die Agenten des Managers, oder nur die einer Agentengruppe, wenn du sie unter **Wazuh-Agentengruppe** einträgst. Ein Agent, den zwei vollständige Synchronisierungen nicht mehr gefunden haben, gilt als entfernt und bleibt mit seiner Verknüpfung noch 7 Tage gespeichert. Der eigene Agent des Managers (000) wird nie mit einem Gerät verknüpft.
+Öffne die Verbindung unter **Einstellungen**, **Integrationen und E-Mail**, **Benachrichtigungskanäle**, Abschnitt **Wazuh** und schalte im Block **Wazuh-Agenten** den Schalter **Agenten aus Wazuh synchronisieren** ein. Bei einer neuen Verbindung ist er aus. Die Synchronisierung liest alle 5 Minuten die Agenten des Managers, oder nur die einer Agentengruppe, wenn du sie unter **Wazuh-Agentengruppe** einträgst. Ein Agent, den zwei vollständige Synchronisierungen nicht mehr gefunden haben, gilt als entfernt und bleibt mit seiner Verknüpfung noch 7 Tage gespeichert. Der eigene Agent des Managers (000) wird nie mit einem Gerät verknüpft.
 
 Um den Agenten eines Geräts im Tab **Sicherheit** zu sehen, brauchst du die Berechtigung **Sicherheitsdaten von Geräten sehen**. Super-Admin, Administrator und Serveradministrator haben sie von Anfang an, Operatoren nicht.
 
@@ -21,7 +21,7 @@ Von sich aus verknüpft NeoDesk einen Agenten nur mit einem Nachweis:
 - **Registriert von NeoDesk**: NeoDesk hat den Agenten beim Installieren für dieses Gerät registriert, und Wazuh führt den Agenten noch unter dieser ID mit dieser Registrierungszeit.
 - **Wird vom Gerät gemeldet**: Die signierte Meldung des Geräts nennt den Agenten und den Fingerabdruck seines Schlüssels, und beide sind die, die NeoDesk für dieses Gerät ausgegeben hat.
 
-Alles andere ist ein Vorschlag, den eine Person unter **Einstellungen**, **Integrationen**, **Wazuh**, **Verknüpfungsvorschläge** bestätigt oder ablehnt, einzeln oder mehrere auf einmal. Jeder Vorschlag nennt alle Gründe, die zutreffen, den stärksten zuerst:
+Alles andere ist ein Vorschlag, den eine Person unter **Einstellungen**, **Integrationen und E-Mail**, **Wazuh**, **Verknüpfungsvorschläge** bestätigt oder ablehnt, einzeln oder mehrere auf einmal. Jeder Vorschlag nennt alle Gründe, die zutreffen, den stärksten zuerst:
 
 | Grund | Was übereinstimmt |
 |---|---|

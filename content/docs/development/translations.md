@@ -81,7 +81,7 @@ CI and the [local gate](/docs/development/tests-and-checks#the-local-gate) run i
 
 A server you build yourself carries your files, see [Building from source](/docs/development/building). To try changes without building again, start the server with `CONSOLE_LANG_DIR` set to your `lang` folder: it then reads the language files from disk. It reads them when it starts, so restart it after a change.
 
-The console's **Translations** page shows how complete each language is. Open **Settings**, **Look and brand**, **Translations** (`/languages`); it needs the **Change server settings** permission.
+The console's **Translations** page shows how complete each language is. Open **Settings**, **Appearance**, **Translations** (`/languages`); it needs the **Change server settings** permission.
 
 ![The Translations page with each language, how much of it is translated, its status and its missing texts](shot:translations)
 

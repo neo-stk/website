@@ -58,7 +58,7 @@ du in diesem Browser-Tab siehst. Die Adresse für alle Clients legst du in den
 Einstellungen unter **Öffentliche Client-Endpunkte** fest, siehe
 [Die Adresse für die Clients festlegen](/docs/getting-started/first-sign-in#set-the-address-clients-use).
 
-**Verwalten**, **Installieren**, Tab **Manuelle Einrichtung** zeigt
+**Verwalten**, **Geräte hinzufügen**, Tab **Manuelle Einrichtung** zeigt
 dieselben Werte auf einer eigenen Seite; **Serverschlüssel und QR-Code** auf
 **Start** öffnet sie. Dazu kommen die **Konfigurationszeichenfolge**, die alle vier in
 einer Zeile enthält (dieselbe Zeichenfolge, die **Deploy-String kopieren** auf
@@ -137,7 +137,7 @@ und den Code ein. Der Client bekommt dann dieselben Werte wie bei der
 Einrichtung von Hand, und für das Gerät gilt der Beitrittsmodus wie für jedes
 andere.
 
-**Verwalten**, **Installieren**, Tab **Kopplungscodes** listet die Codes,
+**Verwalten**, **Geräte hinzufügen**, **Tokens und Codes**, Tab **Kopplungscodes** listet die Codes,
 die noch aktiv sind, und lässt dich einen davon
 widerrufen. Die Schaltfläche **Mit Code koppeln** erscheint nur bei Konten, die
 neue Geräte genehmigen dürfen.
@@ -385,7 +385,7 @@ Solange ein normaler Client auf eine Genehmigung oder ein Token wartet, steht
 in seinem Log „Server requires deployment.“, mit der Bitte,
 `rustdesk --deploy --token` mit einem „api_token“ auszuführen. Gemeint ist ein
 Gerätetoken aus
-**Verwalten**, **Installieren**, **Gerätetokens**, kein API-Token der
+**Verwalten**, **Geräte hinzufügen**, **Tokens und Codes**, **Gerätetokens**, kein API-Token der
 Konsole. Derselbe Befehl erspart auch im Modus **Verwaltet** das Warten.
 
 Eine neue Installation startet im Modus **Verwaltet**, mit Docker, unter Linux

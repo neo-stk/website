@@ -6,7 +6,7 @@ icon: speed
 related: /docs/operations/server-status, /docs/operations/monitoring
 ---
 
-The capacity test is a load test. It opens simulated connections to the server's ID server and relay until the machine's CPU, memory or disk reaches 80 %, and gives the server a tier by the number of connections it handled. Open **Settings**, **Backup and updates**, **Capacity test**. You need the **Run capacity tests** permission, which Super admin, Administrator and Server admin accounts have by default.
+The capacity test is a load test. It opens simulated connections to the server's ID server and relay until the machine's CPU, memory or disk reaches 80 %, and gives the server a tier by the number of connections it handled. Open **Settings**, **Backups & updates**, **Capacity test**. You need the **Run capacity tests** permission, which Super admin, Administrator and Server admin accounts have by default.
 
 ![The Capacity test page before a first test, with the warning, Run capacity test and the tiers](shot:capacity-test)
 

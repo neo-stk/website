@@ -4,7 +4,7 @@ description: Warnungen bekommen, wenn ein Gerät eine Grenze überschreitet, sie
 order: 15
 ---
 
-**Warnungen und Automatisierung** unter **Verwalten**, **Regeln** hat fünf
+**Warnungen und Automatisierung** unter **Verwalten**, **Automatisierung** hat fünf
 Tabs: **Alarmregeln**, **Alarmverlauf**, **Remote-Befehle**, **Wartung**
 (siehe [Wartungsfenster](/docs/console/maintenance-windows)) und **Reaktionen**
 (siehe [Reaktionen](/docs/operations/wazuh/response#rules-and-workflows)). Eine Regel
@@ -147,7 +147,7 @@ Formular der Regel.
 
 - **E-Mail-Adressen**: eine oder mehrere Adressen, getrennt durch Kommas oder
   Zeilenumbrüche. Jede Warnung der Regel geht per E-Mail an jede davon, über
-  den Mailserver unter **Einstellungen**, **E-Mail und Benachrichtigungen**, **E-Mail** (siehe
+  den Mailserver unter **Einstellungen**, **Integrationen und E-Mail**, **E-Mail** (siehe
   [E-Mail-Einstellungen](/docs/console/settings/email)), in der Sprache und
   Zeitzone des Kontos jedes Empfängers. Ohne Mailserver geht keine E-Mail
   hinaus; **E-Mail-Einstellungen öffnen** unter dem Feld führt dorthin.

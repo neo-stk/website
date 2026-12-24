@@ -97,7 +97,7 @@ und keine Servereinstellungen. Dann legst du fest, welche Geräte er sieht:
 1. Leg die Computer jedes Kunden in einen eigenen Ordner.
 2. Gib dem Techniker diesen Ordner unter **Gerätezugriff**, oder nimm mehrere
    Techniker in eine Benutzergruppe und lass die Gruppe im Ordner zu.
-3. Setze unter **Verwalten**, **Installieren**, **Beitrittsregeln** die
+3. Setze unter **Einstellungen**, **Gerätestandards**, **Beitrittsregeln** die
    **Standard-Sichtbarkeit von Geräten** auf **Eingeschränkt**, damit jeder nur
    die Geräte sieht, die ihm zugewiesen sind.
 

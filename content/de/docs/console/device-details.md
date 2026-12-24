@@ -47,7 +47,7 @@ Hat das Gerät nie etwas gemeldet, steht im Tab „Keine Hardwareinformationen v
 
 - **Server-Metriken**: eine kurze Zusammenfassung.
 - **Auslastungsverlauf**: ein Diagramm der CPU-, Arbeitsspeicher- und Festplattennutzung in Prozent und darunter ein Diagramm des Netzwerkverkehrs in Bytes pro Sekunde, empfangen und gesendet. Jeder Punkt ist ein Messwert aus den Heartbeats, die das Gerät sendet. Eine Lücke in den Linien heißt, dass eine Zeit lang keine Messwerte ankamen, meist weil das Gerät aus war. Gibt es erst einen Messwert, nennt der Abschnitt seine Werte in einem Satz.
-- **Verfügbarkeitsverlauf**: die Statuswechsel eines Tages als Band und als Tabelle, mit **Vorheriger Tag** und **Nächster Tag**. Der Server zeichnet sie nur auf, solange **Verfügbarkeitsverlauf** unter **Verwalten**, **Installieren**, **Beitrittsregeln** eingeschaltet ist.
+- **Verfügbarkeitsverlauf**: die Statuswechsel eines Tages als Band und als Tabelle, mit **Vorheriger Tag** und **Nächster Tag**. Der Server zeichnet sie nur auf, solange **Verfügbarkeitsverlauf** unter **Einstellungen**, **Gerätestandards**, **Beitrittsregeln** eingeschaltet ist.
 - **Verbindungssitzungen**: wer sich mit dem Gerät verbunden hat, wann, von welcher IP-Adresse, ob die Verbindung **Direkt / Punch** lief oder über das **Relay** ging und wie lange sie dauerte. Auf einem Server mit [Relay-Knoten](/docs/operations/sites-and-relay-nodes) steht unter der Verbindungsart, welches Relay sie trug: das zentrale Relay, ein Knoten oder bei einer Sitzung zwischen zwei Standorten zwei Knoten.
 
 ### Auslastungsdaten {#usage-data}
@@ -74,7 +74,7 @@ Tags ändern sich sofort, wenn du einen hinzufügst oder entfernst. Tippe einen 
 
 ### Felder {#fields}
 
-Die Werte der [Gerätefelder](/docs/console/device-fields), die das Gerät hat, in der Reihenfolge unter **Einstellungen**, **Geräteoptionen**, **Gerätefelder**, jeder mit seinem Hilfetext. Datumsangaben und Zahlen stehen so da, wie deine Konsolensprache sie schreibt, Links öffnen sich in einem neuen Tab, und ein Auswahlfeld mit mehreren Werten listet sie alle. Ein Wert, den das Gerät vom Standardwert des Felds hat, ist mit **Standard** markiert, ein Feld ohne Wert sagt **Nicht gesetzt**, und ein eingeschränktes Feld trägt die Markierung **Eingeschränkt**.
+Die Werte der [Gerätefelder](/docs/console/device-fields), die das Gerät hat, in der Reihenfolge unter **Einstellungen**, **Gerätestandards**, **Gerätefelder**, jeder mit seinem Hilfetext. Datumsangaben und Zahlen stehen so da, wie deine Konsolensprache sie schreibt, Links öffnen sich in einem neuen Tab, und ein Auswahlfeld mit mehreren Werten listet sie alle. Ein Wert, den das Gerät vom Standardwert des Felds hat, ist mit **Standard** markiert, ein Feld ohne Wert sagt **Nicht gesetzt**, und ein eingeschränktes Feld trägt die Markierung **Eingeschränkt**.
 
 ![Der Tab Felder von reception-01: Customer, Contract end, Location, Asset number, Warranty until, Managed backup, ein eingeschränktes Contract price und der Treatment room der Praxis](shot:device-fields-panel)
 

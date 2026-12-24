@@ -30,7 +30,7 @@ A new connection sends and reads nothing until you switch its parts on. The even
 
 ## Connect
 
-Open **Settings**, **Mail and notifications**, **Notification channels** and select **Add Wazuh connection** in the section **Wazuh**. The connection's settings, its test and every block on this and the following pages open from there. **Settings**, **Integrations**, **Wazuh** holds the agents and the imported alerts. Choose the whole server or one organization as the scope. You set the scope when you add the connection. A connection of the whole server needs the `server.config` permission, an organization's connection `server.config` or `wazuh.manage` (see [Connections of an organization](#connections-of-an-organization)). An organization connection only sends its organization's events and audit entries, and excludes sign-ins and what concerns the whole server.
+Open **Settings**, **Integrations & mail**, **Notification channels** and select **Add Wazuh connection** in the section **Wazuh**. The connection's settings, its test and every block on this and the following pages open from there. **Settings**, **Integrations & mail**, **Wazuh** holds the agents and the imported alerts. Choose the whole server or one organization as the scope. You set the scope when you add the connection. A connection of the whole server needs the `server.config` permission, an organization's connection `server.config` or `wazuh.manage` (see [Connections of an organization](#connections-of-an-organization)). An organization connection only sends its organization's events and audit entries, and excludes sign-ins and what concerns the whole server.
 
 ![Wazuh connections in the NeoDesk console, with a file target enabled](shot:wazuh-connections)
 
@@ -94,7 +94,7 @@ To remove a connection yourself, open it and select **Delete**. With the adminis
 
 A connection of an organization is seen and used only by accounts that reach that organization: the server-level roles and the organization's members. A connection of the whole server is seen only by server-level roles. An account that holds the permission but doesn't reach the connection gets "not found", as for a connection that doesn't exist. An account without `server.config` or `wazuh.manage` is refused.
 
-To let a role manage its organizations' connections without every server setting, give it **Manage Wazuh connections** (`wazuh.manage`). Its holders find their organizations' connections under **Settings**, **Mail and notifications**, **Notification channels**, which then shows only the section **Wazuh**, and the agents and imported alerts of those connections under **Settings**, **Integrations**, **Wazuh**. A connection of the whole server still needs `server.config`.
+To let a role manage its organizations' connections without every server setting, give it **Manage Wazuh connections** (`wazuh.manage`). Its holders find their organizations' connections under **Settings**, **Integrations & mail**, **Notification channels**, which then shows only the section **Wazuh**, and the agents and imported alerts of those connections under **Settings**, **Integrations & mail**, **Wazuh**. A connection of the whole server still needs `server.config`.
 
 ### One agent group or the whole Wazuh
 
@@ -129,7 +129,7 @@ A move lifts nothing: a block of new sessions or an isolation in force stays whe
 
 ### Install from the console
 
-Open the connection under **Settings**, **Mail and notifications**, **Notification channels**, section **Wazuh**, run **Test connection**, then select **Install pack** in **Wazuh content pack**. You need NeoDesk's `server.config` permission. The connection's Wazuh API user needs the [permissions above](#create-the-users-yourself). The setup in the console grants them for the manager version it detects. If you upgrade Wazuh to 4.13 or later, run setup again or add `manager:restart` to the API role you created.
+Open the connection under **Settings**, **Integrations & mail**, **Notification channels**, section **Wazuh**, run **Test connection**, then select **Install pack** in **Wazuh content pack**. You need NeoDesk's `server.config` permission. The connection's Wazuh API user needs the [permissions above](#create-the-users-yourself). The setup in the console grants them for the manager version it detects. If you upgrade Wazuh to 4.13 or later, run setup again or add `manager:restart` to the API role you created.
 
 ![The Wazuh content pack in the NeoDesk console](shot:wazuh-pack)
 

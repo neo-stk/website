@@ -158,7 +158,7 @@ Die [README der Bridges](https://github.com/neo-stk/neodesk/blob/main/bridges/RE
 
 ## Der Ablauf-Editor {#the-flow-builder}
 
-Die Seite **Ablauf-Editor** der Konsole, unter `/cdap-studio`, ist ein Editor für Datenflüsse. Das Menü zeigt sie unter **Einstellungen**, **Geräteoptionen** Konten mit der Berechtigung **Befehle an CDAP-Geräte senden**, die auch das Öffnen der Seite braucht. Konten mit den Rollen Super-Admin, Administrator und Globaler Administrator haben sie standardmäßig.
+Die Seite **Ablauf-Editor** der Konsole, unter `/cdap-studio`, ist ein Editor für Datenflüsse. Das Menü zeigt sie unter **Einstellungen**, **IoT-Geräte** Konten mit der Berechtigung **Befehle an CDAP-Geräte senden**, die auch das Öffnen der Seite braucht. Konten mit den Rollen Super-Admin, Administrator und Globaler Administrator haben sie standardmäßig.
 
 - **Knoten**: Du ziehst Knoten aus drei Gruppen auf die Arbeitsfläche und verbindest sie. **Quellen**: Modbus TCP, Modbus RTU, SNMP-Abfrage, REST-Abfrage, MQTT abonnieren, Webhook, Gerätetelemetrie, Datenbankabfrage, Dateiüberwachung. **Verarbeitung**: Filter, Umwandeln, Zusammenfassen, Verzögerung, Entprellen, Verzweigung, Zusammenführen, Skript. **Ausgaben**: Widget aktualisieren, Alarm, Befehl, Protokoll, REST-Aufruf, MQTT veröffentlichen, In Datenbank schreiben, E-Mail, Modbus schreiben. Unter **Knoteneinstellungen** stehen die Einstellungen jedes Knotens.
 - **Speichern**: **Flow speichern** legt den Flow auf dem Server ab. Jeder Flow gehört dem Konto, das ihn angelegt hat; Super-Admins sehen und ändern alle. **Flow öffnen** listet die gespeicherten Flows auf.

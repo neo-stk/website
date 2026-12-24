@@ -4,7 +4,7 @@ description: Dein Name und Logo auf Konsole, Anmelde- und Downloadseite und in N
 order: 2
 ---
 
-**Einstellungen**, **Erscheinungsbild und Marke**, **Branding** bringt deinen Namen auf das, was andere sehen:
+**Einstellungen**, **Erscheinungsbild**, **Branding** bringt deinen Namen auf das, was andere sehen:
 das Menü und den Browser-Tab der Konsole, die Anmeldeseite, die
 Downloadseite, den Hintergrund von NeoDesk Viewer, der im Browser läuft, und NeoDesk Desktop und NeoDesk Companion auf den
 Computern, die du betreust. Konten mit **Servereinstellungen ändern** oder **Darstellung und

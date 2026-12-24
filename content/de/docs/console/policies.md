@@ -8,7 +8,7 @@ Eine Richtlinie ist eine Reihe von Regeln für alle Computer einer
 [Organisation](/docs/people/organizations): wie eine Remote-Sitzung beginnt,
 was ein Operator darin nutzen darf, Passwortregeln, welchen Weg Verbindungen
 nehmen und wie sich die App aktualisiert. Du öffnest sie unter
-**Verwalten**, **Regeln**, **Richtlinien**.
+**Verwalten**, **Richtlinien und Sicherheit**, **Richtlinien**.
 
 Richtlinien gehören nur zu Organisationen. Es gibt keine Richtlinie pro
 Ordner, Gruppe oder Computer, und nichts wird von einer anderen Organisation

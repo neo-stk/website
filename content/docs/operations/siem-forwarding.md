@@ -14,7 +14,7 @@ and the hash of the entry before it. The copy in the SIEM is out of reach of
 anyone who can change NeoDesk's database, so it is the witness when an entry
 in NeoDesk was rewritten.
 
-You set it up under **Settings**, **Integrations**, **Log forwarding**, or with the
+You set it up under **Settings**, **Integrations & mail**, **Log forwarding**, or with the
 `neodesk` command line. Both need permission to change the server's
 configuration, which Super admin and Server admin accounts have by default.
 
@@ -252,7 +252,7 @@ next message, and the message goes again on a new connection.
 
 ## In the console
 
-Open **Settings**, **Integrations**, **Log forwarding**. It has four
+Open **Settings**, **Integrations & mail**, **Log forwarding**. It has four
 parts: **Retention**, **Hash chain** and **Unusual activity**, which the
 [Activity page](/docs/console/activity#forwarding) explains, and
 **SIEM targets**.

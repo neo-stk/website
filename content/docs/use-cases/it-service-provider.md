@@ -93,7 +93,7 @@ Then decide which devices they see:
 1. Keep each customer's computers in a folder of its own.
 2. Give the technician that folder under **Device access**, or put several
    technicians in a user group and allow the group on the folder.
-3. Under **Manage**, **Install**, **Joining rules**, set **Device visibility default** to
+3. Under **Settings**, **Device defaults**, **Joining rules**, set **Device visibility default** to
    **Restricted**, so people see only the devices they were given.
 
 [Users and roles](/docs/people/users-and-roles#example-an-operator-for-some-devices)

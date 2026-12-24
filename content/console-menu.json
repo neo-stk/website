@@ -1,0 +1,378 @@
+[
+	{
+		"en": "Support",
+		"de": "Support",
+		"entries": [
+			{
+				"en": "Home",
+				"de": "Start",
+				"tabs": [
+					{
+						"en": "Home",
+						"de": "Start"
+					}
+				]
+			},
+			{
+				"en": "Devices",
+				"de": "Geräte",
+				"tabs": [
+					{
+						"en": "All devices",
+						"de": "Alle Geräte"
+					},
+					{
+						"en": "Waiting to join",
+						"de": "Warten auf Beitritt"
+					},
+					{
+						"en": "Address books",
+						"de": "Adressbücher"
+					},
+					{
+						"en": "Sites",
+						"de": "Standorte"
+					}
+				]
+			},
+			{
+				"en": "Requests",
+				"de": "Anfragen",
+				"tabs": [
+					{
+						"en": "Help requests",
+						"de": "Hilfeanfragen"
+					},
+					{
+						"en": "Tickets",
+						"de": "Tickets"
+					},
+					{
+						"en": "Feedback",
+						"de": "Rückmeldungen"
+					}
+				]
+			},
+			{
+				"en": "Chat",
+				"de": "Chat",
+				"tabs": [
+					{
+						"en": "Chat",
+						"de": "Chat"
+					}
+				]
+			},
+			{
+				"en": "Sessions",
+				"de": "Sitzungen",
+				"tabs": [
+					{
+						"en": "Open now",
+						"de": "Aktuell offen"
+					},
+					{
+						"en": "Recordings",
+						"de": "Aufzeichnungen"
+					},
+					{
+						"en": "Network tools",
+						"de": "Netzwerk-Tools"
+					}
+				]
+			}
+		]
+	},
+	{
+		"en": "Manage",
+		"de": "Verwalten",
+		"entries": [
+			{
+				"en": "Add devices",
+				"de": "Geräte hinzufügen",
+				"tabs": [
+					{
+						"en": "Quick setup",
+						"de": "Schnelleinrichtung"
+					},
+					{
+						"en": "Tokens & codes",
+						"de": "Tokens und Codes"
+					},
+					{
+						"en": "Companion",
+						"de": "Companion"
+					},
+					{
+						"en": "Servers",
+						"de": "Server"
+					},
+					{
+						"en": "Manual setup",
+						"de": "Manuelle Einrichtung"
+					}
+				]
+			},
+			{
+				"en": "People",
+				"de": "Personen",
+				"tabs": [
+					{
+						"en": "People",
+						"de": "Personen"
+					},
+					{
+						"en": "Organizations",
+						"de": "Organisationen"
+					},
+					{
+						"en": "Roles",
+						"de": "Rollen"
+					}
+				]
+			},
+			{
+				"en": "Policies & security",
+				"de": "Richtlinien und Sicherheit",
+				"tabs": [
+					{
+						"en": "Policies",
+						"de": "Richtlinien"
+					},
+					{
+						"en": "USB and drives",
+						"de": "USB und Laufwerke"
+					},
+					{
+						"en": "Data protection",
+						"de": "Datenschutz"
+					},
+					{
+						"en": "Device verification",
+						"de": "Geräteprüfung"
+					}
+				]
+			},
+			{
+				"en": "Automation",
+				"de": "Automatisierung",
+				"tabs": [
+					{
+						"en": "Alerts and automation",
+						"de": "Warnungen und Automatisierung"
+					},
+					{
+						"en": "Scheduled tasks",
+						"de": "Geplante Aufgaben"
+					}
+				]
+			},
+			{
+				"en": "Monitoring",
+				"de": "Überwachung",
+				"tabs": [
+					{
+						"en": "Inventory",
+						"de": "Inventar"
+					},
+					{
+						"en": "Network",
+						"de": "Netzwerk"
+					},
+					{
+						"en": "Security checks",
+						"de": "Sicherheitsprüfungen"
+					},
+					{
+						"en": "App usage",
+						"de": "App-Nutzung"
+					}
+				]
+			},
+			{
+				"en": "Reports and log",
+				"de": "Berichte und Protokoll",
+				"tabs": [
+					{
+						"en": "Reports",
+						"de": "Berichte"
+					},
+					{
+						"en": "Audit log",
+						"de": "Audit-Protokoll"
+					},
+					{
+						"en": "Server events",
+						"de": "Server-Ereignisse"
+					}
+				]
+			},
+			{
+				"en": "Billing",
+				"de": "Abrechnung",
+				"tabs": [
+					{
+						"en": "Packages",
+						"de": "Pakete"
+					},
+					{
+						"en": "Sessions",
+						"de": "Sitzungen"
+					},
+					{
+						"en": "Reports",
+						"de": "Berichte"
+					}
+				]
+			}
+		]
+	},
+	{
+		"en": "Settings",
+		"de": "Einstellungen",
+		"entries": [
+			{
+				"en": "Server",
+				"de": "Server",
+				"tabs": [
+					{
+						"en": "General",
+						"de": "Allgemein"
+					},
+					{
+						"en": "Time",
+						"de": "Zeit"
+					},
+					{
+						"en": "Status",
+						"de": "Status"
+					},
+					{
+						"en": "Relay servers",
+						"de": "Relay-Server"
+					}
+				]
+			},
+			{
+				"en": "Sign-in",
+				"de": "Anmeldung",
+				"tabs": [
+					{
+						"en": "Sign-in",
+						"de": "Anmeldung"
+					},
+					{
+						"en": "Directory",
+						"de": "Verzeichnis"
+					},
+					{
+						"en": "Single sign-on",
+						"de": "Single Sign-on"
+					}
+				]
+			},
+			{
+				"en": "Appearance",
+				"de": "Erscheinungsbild",
+				"tabs": [
+					{
+						"en": "Branding",
+						"de": "Branding"
+					},
+					{
+						"en": "Appearance",
+						"de": "Darstellung"
+					},
+					{
+						"en": "Translations",
+						"de": "Übersetzungen"
+					}
+				]
+			},
+			{
+				"en": "Device defaults",
+				"de": "Gerätestandards",
+				"tabs": [
+					{
+						"en": "Joining rules",
+						"de": "Beitrittsregeln"
+					},
+					{
+						"en": "Quick support form",
+						"de": "Schnellhilfe-Formular"
+					},
+					{
+						"en": "Recording",
+						"de": "Aufzeichnung"
+					},
+					{
+						"en": "Device fields",
+						"de": "Gerätefelder"
+					}
+				]
+			},
+			{
+				"en": "Integrations & mail",
+				"de": "Integrationen und E-Mail",
+				"tabs": [
+					{
+						"en": "Email",
+						"de": "E-Mail"
+					},
+					{
+						"en": "Notification channels",
+						"de": "Benachrichtigungskanäle"
+					},
+					{
+						"en": "Wazuh",
+						"de": "Wazuh"
+					},
+					{
+						"en": "MeshCentral",
+						"de": "MeshCentral"
+					},
+					{
+						"en": "Log forwarding",
+						"de": "Protokoll-Weiterleitung"
+					}
+				]
+			},
+			{
+				"en": "Backups & updates",
+				"de": "Sicherungen und Updates",
+				"tabs": [
+					{
+						"en": "Backups",
+						"de": "Sicherungen"
+					},
+					{
+						"en": "Updates",
+						"de": "Updates"
+					},
+					{
+						"en": "Configuration files",
+						"de": "Konfigurationsdateien"
+					},
+					{
+						"en": "Capacity test",
+						"de": "Kapazitätstest"
+					}
+				]
+			},
+			{
+				"en": "IoT",
+				"de": "IoT-Geräte",
+				"tabs": [
+					{
+						"en": "IoT devices",
+						"de": "IoT-Geräte"
+					},
+					{
+						"en": "Flow builder",
+						"de": "Ablauf-Editor"
+					}
+				]
+			}
+		]
+	}
+]

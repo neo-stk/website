@@ -55,7 +55,7 @@ Eine Windows-Installation nutzt `C:\NeoDesk` und `C:\NeoDeskConsole` auf dieselb
 
 ## Die Seite „Sicherungen“ in der Konsole {#the-backup-page-in-the-console}
 
-**Einstellungen**, **Sicherung und Updates**, **Sicherungen** erstellt Backups, während der Server läuft. Die Links oben auf der Seite springen zu ihren Teilen: **Sicherung erstellen**, **Geplante Sicherungen**, **Vor Updates**, **Aus einer Sicherung wiederherstellen** und **Was eine Sicherung jetzt enthält**.
+**Einstellungen**, **Sicherungen und Updates**, **Sicherungen** erstellt Backups, während der Server läuft. Die Links oben auf der Seite springen zu ihren Teilen: **Sicherung erstellen**, **Geplante Sicherungen**, **Vor Updates**, **Aus einer Sicherung wiederherstellen** und **Was eine Sicherung jetzt enthält**.
 
 ![Die Seite Sicherungen mit Sicherung erstellen, Geplante Sicherungen und Vor Updates](shot:backups)
 
@@ -138,7 +138,7 @@ Unter Windows funktioniert auch ein UNC-Pfad wie `\\<nas-address>\backups`, wenn
 
 ## Kaltes Backup einer Docker-Installation {#cold-backup-of-a-docker-install}
 
-Stoppst du den Container vorher, bekommst du eine konsistente Kopie von allem. Bei einer Installation mit dem Skript erledigt das `sudo bash neodesk-docker.sh backup`. Es stoppt den Container, speichert beide Volumes als eine `.tar.gz` mit einer Kopie von `docker-compose.yml`, `docker-compose.override.yml` und `.env` in `backups` im Installationsordner und startet den Container wieder. Mit PostgreSQL kommt ein Dump der Datenbank dazu. Es behält die letzten fünf Backups. Diese Backups erscheinen nicht unter **Einstellungen**, **Sicherung und Updates**, **Sicherungen** in der Konsole und haken den Schritt **Sicherung erstellen** der Einrichtungsanleitung nicht ab. Siehe [Installation mit Docker](/docs/getting-started/docker#other-commands-of-the-script).
+Stoppst du den Container vorher, bekommst du eine konsistente Kopie von allem. Bei einer Installation mit dem Skript erledigt das `sudo bash neodesk-docker.sh backup`. Es stoppt den Container, speichert beide Volumes als eine `.tar.gz` mit einer Kopie von `docker-compose.yml`, `docker-compose.override.yml` und `.env` in `backups` im Installationsordner und startet den Container wieder. Mit PostgreSQL kommt ein Dump der Datenbank dazu. Es behält die letzten fünf Backups. Diese Backups erscheinen nicht unter **Einstellungen**, **Sicherungen und Updates**, **Sicherungen** in der Konsole und haken den Schritt **Sicherung erstellen** der Einrichtungsanleitung nicht ab. Siehe [Installation mit Docker](/docs/getting-started/docker#other-commands-of-the-script).
 
 Von Hand führst du das im Ordner mit der Compose-Datei aus:
 

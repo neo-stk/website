@@ -59,7 +59,7 @@ Schlüssel in einer Zeile. Kopiere sie von einer der beiden Stellen:
 
 - **Support**, **Start**: Öffne unter **Client-Einrichtung** das Menü
   **Mehr** und wähle **Deploy-String kopieren**.
-- **Verwalten**, **Installieren**, **Manuelle Einrichtung**: das Feld
+- **Verwalten**, **Geräte hinzufügen**, **Manuelle Einrichtung**: das Feld
   **Konfigurationszeichenfolge** mit seiner Schaltfläche **Kopieren**.
 
 Beide liefern dieselbe Zeichenfolge. Auf einem einzelnen Computer importierst
@@ -109,7 +109,7 @@ sudo rustdesk --config '<config-string>'
 ```
 
 Für Skripte, die den Schlüssel des Servers aus einer Datei lesen, gibt es unter
-**Verwalten**, **Installieren**, **Manuelle Einrichtung** im Bereich
+**Verwalten**, **Geräte hinzufügen**, **Manuelle Einrichtung** im Bereich
 **Downloads** die
 Schaltfläche **Schlüsseldatei herunterladen**. Sie speichert den Schlüssel als
 `id_ed25519.pub`.
@@ -129,7 +129,7 @@ Einstellungen läuft. Was dann passiert, hängt vom Beitrittsmodus ab:
   können gleichzeitig warten; solange die Liste so voll ist, kommen neue erst
   hinein, wenn wieder Platz ist.
 - **Gesperrt**: Neue RustDesk-Clients werden abgewiesen, außer sie treten mit
-  einem Gerätetoken aus **Verwalten**, **Installieren**, **Gerätetokens** bei.
+  einem Gerätetoken aus **Verwalten**, **Geräte hinzufügen**, **Tokens und Codes**, **Gerätetokens** bei.
 
 Ein normaler RustDesk-Client, 1.5 oder neuer, tritt einem Server im Modus
 **Verwaltet** oder **Gesperrt** ohne Wartezeit bei, wenn das Skript für die

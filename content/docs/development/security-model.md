@@ -37,7 +37,7 @@ On TCP, the ID server begins with a key exchange that RustDesk clients from 1.2 
 2. The client checks the signature, encrypts a fresh symmetric key with NaCl box to the server's key, and sends it with its own public key.
 3. From then on every message is encrypted with NaCl secretbox (XSalsa20 and Poly1305). The nonce is a counter that goes up by one per message.
 
-With key exchange version 1, which the server offers and NeoDesk Desktop from 1.6.0-rc.4, NeoDesk Companion from 0.0.18 and RustDesk clients from 1.5.0 pick, each direction has a key of its own, derived from the symmetric key and both connection keys with keyed BLAKE2b, so no key and nonce pair is used both ways. The server signs the version it offers, so nobody in between can talk a client down to the old scheme. A client that picks version 0 gets one key for both directions, as before. **Oldest key exchange** under **Manage**, **Install**, **Joining rules** refuses clients below a version; see [Waiting to join](/docs/console/enrollment).
+With key exchange version 1, which the server offers and NeoDesk Desktop from 1.6.0-rc.4, NeoDesk Companion from 0.0.18 and RustDesk clients from 1.5.0 pick, each direction has a key of its own, derived from the symmetric key and both connection keys with keyed BLAKE2b, so no key and nonce pair is used both ways. The server signs the version it offers, so nobody in between can talk a client down to the old scheme. A client that picks version 0 gets one key for both directions, as before. **Oldest key exchange** under **Settings**, **Device defaults**, **Joining rules** refuses clients below a version; see [Waiting to join](/docs/console/enrollment).
 
 Because the Curve25519 key belongs to the connection, a leaked `id_ed25519` doesn't open recorded connections. A client that sends anything other than the key exchange first is served without encryption. Messages over UDP are never encrypted.
 
@@ -164,7 +164,7 @@ The database itself is not encrypted. Treat it, the env file and every backup as
 
 ## Audit trail
 
-The server's events (sign-ins, refused registrations, sessions allowed and denied, changes to devices, accounts and settings) and the console's own audit log are kept in the database for 90 days, or as long as the retention under **Settings**, **Integrations**, **Log forwarding** says. Each audit log entry is sealed into a hash chain that `neodesk audit verify` checks, and can go to a SIEM as it is written; see [Activity and audit log](/docs/console/activity#hash-chain) and [Forwarding to a SIEM](/docs/operations/siem-forwarding). Each server event names the account or API key that acted, or the client's address where no account acted, as for a sign-in or a device. `AUDIT_LOG_FILE` also appends the server's events to a file.
+The server's events (sign-ins, refused registrations, sessions allowed and denied, changes to devices, accounts and settings) and the console's own audit log are kept in the database for 90 days, or as long as the retention under **Settings**, **Integrations & mail**, **Log forwarding** says. Each audit log entry is sealed into a hash chain that `neodesk audit verify` checks, and can go to a SIEM as it is written; see [Activity and audit log](/docs/console/activity#hash-chain) and [Forwarding to a SIEM](/docs/operations/siem-forwarding). Each server event names the account or API key that acted, or the client's address where no account acted, as for a sign-in or a device. `AUDIT_LOG_FILE` also appends the server's events to a file.
 
 ## Releases
 

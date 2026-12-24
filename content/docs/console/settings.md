@@ -6,7 +6,7 @@ icon: settings
 ---
 
 **Settings**, the third area of the menu, holds the server-wide settings of the
-console in nine sections, each with its tabs. The tabs below are pages of their
+console in seven sections, each with its tabs. The tabs below are pages of their
 own, at `/settings?tab=` and the tab's name. This page lists them and says
 where each one is described; the pages below it
 cover Appearance, Branding, Email, Time, Recordings, notification channels,
@@ -20,21 +20,21 @@ webhooks and NeoPBX.
 | **Sign-in**, **Sign-in** | How long RustDesk apps stay signed in, the sign-in rules for every console account, passkeys, the networks that may sign in, and the security mails | [Sign-in](/docs/operations/security#sign-in), [Allowed networks](/docs/operations/security#allowed-networks), [Two-factor sign-in](/docs/people/two-factor), [Passkeys](/docs/people/passkeys#settings) |
 | **Sign-in**, **Directory** | Sign-in with a directory such as Active Directory | [LDAP and Active Directory](/docs/people/ldap) |
 | **Sign-in**, **Single sign-on** | Sign-in through an OpenID Connect or SAML 2.0 provider, and turning password sign-in off | [Single sign-on with OIDC](/docs/people/oidc), [Single sign-on with SAML](/docs/people/saml) |
-| **Joining rules**, under **Manage**, **Install** | How a new device gets onto the server, and what people see of devices by default | [Waiting to join](/docs/console/enrollment) |
-| **Look and brand**, **Appearance** | The theme and its colours, fonts and the background | [Appearance settings](/docs/console/settings/appearance) |
-| **Look and brand**, **Branding** | Your name and logo, the sign-in and download pages, and the client app | [Branding settings](/docs/console/settings/branding) |
-| **Mail and notifications**, **Email** | The mail server, the sender and footer of the mails, and a preview of each mail | [Email settings](/docs/console/settings/email) |
+| **Device defaults**, **Joining rules** | How a new device gets onto the server, and what people see of devices by default | [Waiting to join](/docs/console/enrollment) |
+| **Appearance**, **Appearance** | The theme and its colours, fonts and the background | [Appearance settings](/docs/console/settings/appearance) |
+| **Appearance**, **Branding** | Your name and logo, the sign-in and download pages, and the client app | [Branding settings](/docs/console/settings/branding) |
+| **Integrations & mail**, **Email** | The mail server, the sender and footer of the mails, and a preview of each mail | [Email settings](/docs/console/settings/email) |
 | **Server**, **Time** | The billing time zone and the clock synchronisation | [Time settings](/docs/console/settings/time) |
-| **Integrations**, **MeshCentral** | MeshAgent devices: the state, the mesh groups and the .msh file | [MeshAgent devices](/docs/console/meshagent) |
-| **Mail and notifications**, **Quick support form** | The feedback form after a quick support session | [Feedback after quick support](/docs/console/quick-support/feedback) |
-| **Recording** | Who is recorded, the session watermark, and how long and where recordings are kept | [Recording settings](/docs/console/settings/recordings) |
-| **Mail and notifications**, **Notification channels** | Webhooks, and notification channels for Slack, Microsoft Teams, Discord, ntfy, Gotify and Pushover, and the link to a NeoPBX phone system | [Webhooks](/docs/console/settings/webhooks), [Notification channels](/docs/console/settings/notification-channels), [NeoPBX](/docs/console/settings/neopbx) |
-| **Device options**, **Device fields** | The fields every device has, such as the customer or the contract end | [Device fields](/docs/console/device-fields) |
+| **Integrations & mail**, **MeshCentral** | MeshAgent devices: the state, the mesh groups and the .msh file | [MeshAgent devices](/docs/console/meshagent) |
+| **Device defaults**, **Quick support form** | The feedback form after a quick support session | [Feedback after quick support](/docs/console/quick-support/feedback) |
+| **Device defaults**, **Recording** | Who is recorded, the session watermark, and how long and where recordings are kept | [Recording settings](/docs/console/settings/recordings) |
+| **Integrations & mail**, **Notification channels** | Webhooks, and notification channels for Slack, Microsoft Teams, Discord, ntfy, Gotify and Pushover, and the link to a NeoPBX phone system | [Webhooks](/docs/console/settings/webhooks), [Notification channels](/docs/console/settings/notification-channels), [NeoPBX](/docs/console/settings/neopbx) |
+| **Device defaults**, **Device fields** | The fields every device has, such as the customer or the contract end | [Device fields](/docs/console/device-fields) |
 
 The other tabs under **Settings** are pages with an address of their own:
-**Server**, **Status**; **Relay servers**; **Look and brand**,
-**Translations**; **Device options**, **IoT devices** and **Flow builder**;
-**Backup and updates**; **Integrations**, **Wazuh** and **Log forwarding**.
+**Server**, **Status** and **Relay servers**; **Appearance**,
+**Translations**; **Integrations & mail**, **Wazuh** and **Log forwarding**;
+**Backups & updates**; **IoT**.
 See for example [Backup and restore](/docs/operations/backup) and
 [Updating](/docs/operations/updating).
 

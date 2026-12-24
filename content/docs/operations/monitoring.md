@@ -45,7 +45,7 @@ Every metrics endpoint answers:
 
 Everyone else gets 401, and a signed-in caller without **View metrics** gets 403. The same rules guard `/api/health/detail` and `/api/server/stats`.
 
-For a scraper, use `METRICS_TOKEN` or `METRICS_IP_ALLOWLIST`. The server API key that **Manage**, **Install**, **Manual setup** shows under **For scripts** can manage the whole server, so don't give it to Prometheus. For a look by hand from the server itself, with the token in `METRICS_TOKEN`:
+For a scraper, use `METRICS_TOKEN` or `METRICS_IP_ALLOWLIST`. The server API key that **Manage**, **Add devices**, **Manual setup** shows under **For scripts** can manage the whole server, so don't give it to Prometheus. For a look by hand from the server itself, with the token in `METRICS_TOKEN`:
 
 ```bash
 curl -H "Authorization: Bearer $METRICS_TOKEN" http://127.0.0.1:21114/metrics
@@ -439,13 +439,13 @@ Once an hour the server deletes what is older than these limits:
 
 | Record | Kept for |
 |---|---|
-| The console's audit log | 90 days, or what **Keep the audit log and server events for** under **Settings**, **Integrations**, **Log forwarding** says |
+| The console's audit log | 90 days, or what **Keep the audit log and server events for** under **Settings**, **Integrations & mail**, **Log forwarding** says |
 | The server's events | The same as the audit log |
 | Connection, file transfer and alarm records that clients send | 90 days |
 | Connection sessions | 90 days |
 | Alert history, remote commands, app usage, data loss prevention events and network checks | 90 days |
 | Device metrics (CPU, memory, disk) | 7 days |
 | Join requests nobody answered | 30 days |
-| Availability history, when it is on | 30 days, or what **Keep history for (days)** under **Manage**, **Install**, **Joining rules**, **Availability history** says |
+| Availability history, when it is on | 30 days, or what **Keep history for (days)** under **Settings**, **Device defaults**, **Joining rules**, **Availability history** says |
 
 Only the audit log with the server's events and the availability history can be changed; see [Retention](/docs/console/activity#retention). The log and the `AUDIT_LOG_FILE` file are not pruned by the server.

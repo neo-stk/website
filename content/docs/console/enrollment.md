@@ -19,19 +19,19 @@ The join mode decides whether a new device can join the server by itself or has 
 
 Under the list, **Waiting to join** shows which mode is on. A mode saved in the console stays across restarts. While none is saved, the server takes the `ENROLLMENT_MODE` environment variable at its start and saves it as the mode. Without the variable, a new install starts in **Managed** and saves that. An install that already had accounts, devices or a key pair before it was upgraded stays **Open** until someone picks a mode.
 
-The mode only decides about new devices. A device the server already knows can always register again, in every mode. Tokens are created under **Manage**, **Install**, on the **Device tokens** tab. A device that sends a valid token when it registers joins in **Managed** and **Locked** mode without waiting. NeoDesk Desktop and NeoDesk Companion send it when they register; a stock RustDesk client, 1.5 or newer, sends it with a command, see [Join by script with a device token](#join-by-script-with-a-device-token).
+The mode only decides about new devices. A device the server already knows can always register again, in every mode. Tokens are created under **Manage**, **Add devices**, **Tokens & codes**, **Device tokens**. A device that sends a valid token when it registers joins in **Managed** and **Locked** mode without waiting. NeoDesk Desktop and NeoDesk Companion send it when they register; a stock RustDesk client, 1.5 or newer, sends it with a command, see [Join by script with a device token](#join-by-script-with-a-device-token).
 
 ### Server key {#server-key}
 
 A RustDesk server can ask every client for its key before it brokers a connection, and NeoDesk does the same. A new install asks for the key from its first start. A request with another key or none is refused, and the client shows "Key mismatch". Devices set up with an invite link or **Client setup** have the key, so they need nothing.
 
-An install upgraded from a version without this check keeps accepting devices that have no key, so none of them drops off. **Manage**, **Install**, **Joining rules** then shows under **Server key** how many devices connected without the key, with **Require the key** to switch the check on. **Require the server key** in the same place switches it off again.
+An install upgraded from a version without this check keeps accepting devices that have no key, so none of them drops off. **Settings**, **Device defaults**, **Joining rules** then shows under **Server key** how many devices connected without the key, with **Require the key** to switch the check on. **Require the server key** in the same place switches it off again.
 
 ### Oldest key exchange {#oldest-key-exchange}
 
 Every session and every app's connection to the server starts with a key exchange, which sets up the encryption. In the original scheme (version 0) both directions of a session use the same key. Version 1 gives each direction its own key. NeoDesk Desktop from 1.6.0-rc.4, NeoDesk Companion from 0.0.18 and RustDesk from 1.5.0 use version 1 with the server and with each other; older apps, such as NeoDesk Desktop 1.6.0-rc.3 and NeoDesk Companion 0.0.17, know only version 0.
 
-**Manage**, **Install**, **Joining rules**, **Oldest key exchange** sets the oldest version the server still accepts. **Version 0, every app** is the default and changes nothing. With **Version 1**:
+**Settings**, **Device defaults**, **Joining rules**, **Oldest key exchange** sets the oldest version the server still accepts. **Version 0, every app** is the default and changes nothing. With **Version 1**:
 
 - the server refuses older apps when they ask it for a session, and they show "This server needs a newer app. Update the app and try again.";
 - the browser refuses a session with a computer whose app knows only version 0, and says that NeoDesk on that computer is too old for this server;
@@ -71,11 +71,11 @@ The mode applies to RustDesk clients. New mesh agents wait for approval in the s
 
 ### Changing the mode
 
-Change it under **Manage**, **Install**, on the **Device tokens** tab, under **Join mode**. The mode is saved as soon as you pick it. The tab needs the permission **Manage joining**: Super admin, Administrator, Server admin and Global admin accounts have it by default.
+Change it under **Manage**, **Add devices**, **Tokens & codes**, **Device tokens**, under **Join mode**. The mode is saved as soon as you pick it. **Device tokens** needs the permission **Manage joining**: Super admin, Administrator, Server admin and Global admin accounts have it by default.
 
 The change applies right away to devices that join from then on. Devices already on the server keep working.
 
-For accounts with that permission, **Waiting to join** has **Change the join mode** under the current mode. For accounts that may change server settings, **Manage**, **Install**, **Joining rules** shows the current mode under **Join mode** with **Change it under Install, Device tokens**. Both links open the **Device tokens** tab. Other accounts that open **Waiting to join** see "An administrator can change this under Install, Device tokens." in the side column while RustDesk clients wait in the **Open** or **Locked** mode.
+For accounts with that permission, **Waiting to join** has **Change the join mode** under the current mode. For accounts that may change server settings, **Settings**, **Device defaults**, **Joining rules** shows the current mode under **Join mode** with **Change it under Add devices, Tokens & codes**. Both links open **Device tokens**. Other accounts that open **Waiting to join** see "An administrator can change this under Add devices, Tokens & codes." in the side column while RustDesk clients wait in the **Open** or **Locked** mode.
 
 ::: note
 `ENROLLMENT_MODE_ENV_OVERRIDE=Y` in the server's environment makes the server apply `ENROLLMENT_MODE` at every start, over the mode saved in the console. A change made in the console then lasts only until the next restart. See [Configuration](/docs/operations/configuration#security).
@@ -85,7 +85,7 @@ If you switch to **Open** while RustDesk clients are waiting, each of those devi
 
 ## Join by script with a device token {#join-by-script-with-a-device-token}
 
-A stock RustDesk client, 1.5 or newer, can join a **Managed** or **Locked** server without waiting, with a device token. Create the token under **Manage**, **Install**, on the **Device tokens** tab: **Create token** for one, **Create several** for one per computer. Then, on the computer, with the RustDesk client installed and set up for this server, run it with the token in place of `<device-token>`. On Linux and macOS:
+A stock RustDesk client, 1.5 or newer, can join a **Managed** or **Locked** server without waiting, with a device token. Create the token under **Manage**, **Add devices**, **Tokens & codes**, **Device tokens**: **Create token** for one, **Create several** for one per computer. Then, on the computer, with the RustDesk client installed and set up for this server, run it with the token in place of `<device-token>`. On Linux and macOS:
 
 ```bash
 sudo rustdesk --deploy --token <device-token>
@@ -145,7 +145,7 @@ Click **Approve** on a waiting request. A side sheet opens with the request's de
 
 - **Device name**: filled in with the name the device sent. It is shown in the device list.
 - **Folder**: where the device goes, or **No folder**.
-- **Tags**: tick tags that other devices use, or type a new one and click **Add**. When **Pick tags from existing device tags** is off in **Manage**, **Install**, **Joining rules**, this is one text field with the tags separated by commas.
+- **Tags**: tick tags that other devices use, or type a new one and click **Add**. When **Pick tags from existing device tags** is off in **Settings**, **Device defaults**, **Joining rules**, this is one text field with the tags separated by commas.
 - **Device groups**: tick the groups the device should be in. A group decides who can see the device and which access rules apply to it. Only groups you fill by hand are listed; dynamic groups follow the device's tags.
 - **Status reports**: how often the device reports usage, disks and installed software: **Standard**, **Light** or **Frequent**. This field is missing for **Local network** requests, and it only matters for clients that send these reports.
 

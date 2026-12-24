@@ -10,7 +10,7 @@ NeoDesk can give the Wazuh agent on a device a configuration-check (SCA) policy 
 
 ## Switch it on
 
-Open the connection under **Settings**, **Mail and notifications**, **Notification channels**, section **Wazuh** and switch on **Check the NeoDesk client's settings with Wazuh** in **NeoDesk client check**. It is off by default. **Minimum client version** is optional: three numbers, such as `1.6.0`. Empty means no version check.
+Open the connection under **Settings**, **Integrations & mail**, **Notification channels**, section **Wazuh** and switch on **Check the NeoDesk client's settings with Wazuh** in **NeoDesk client check**. It is off by default. **Minimum client version** is optional: three numbers, such as `1.6.0`. Empty means no version check.
 
 ![The NeoDesk client check on a Wazuh connection: the switch, a minimum client version of 1.6.0, and the download of the policy for agents NeoDesk doesn't manage](https://img.rath.li/neodeskapp/website/docs-wazuh/client-check-light-e4f3eb83.png "1342x994")
 

@@ -109,7 +109,7 @@ scannt den Code und füllt die Servereinstellungen aus.
 ## Einen Computer zu Hause aufwecken {#wake-a-computer-at-home}
 
 Der Server kann einen Computer in seinem eigenen Netz per Wake-on-LAN
-aufwecken: Öffne **Geräte**, **Netzwerk-Tools**, dann **Wake-on-LAN**, und
+aufwecken: Öffne **Support**, **Sitzungen**, **Netzwerk-Tools**, dann **Wake-on-LAN**, und
 gib die MAC-Adresse des Computers ein. Das Paket geht vom Server aus, das
 klappt also für Computer im selben Netz wie der Server. Siehe
 [Unbeaufsichtigter Zugriff und Wake-on-LAN](/docs/console/unattended-access#wake-on-lan).

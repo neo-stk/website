@@ -148,31 +148,30 @@ An account with pages in one area only, like a technician, gets no area buttons.
 | Area | Entry | Tabs |
 |------|-------|------|
 | Support | Home | |
-| Support | Devices | All devices, Waiting to join, Address books, Sites, Network tools |
+| Support | Devices | All devices, Waiting to join, Address books, Sites |
 | Support | Requests | Help requests, Tickets, Feedback |
 | Support | Chat | |
-| Support | Sessions | Open now, Recordings |
-| Manage | Install | Install links, Device tokens, Pairing codes, Companion, Silent install, Server, Manual setup, Joining rules |
+| Support | Sessions | Open now, Recordings, Network tools |
+| Manage | Add devices | Quick setup, Tokens & codes, Companion, Servers, Manual setup |
 | Manage | People | People, Organizations, Roles |
-| Manage | Rules | Policies, Alerts and automation, USB and drives, Data protection, Device verification, Scheduled tasks |
+| Manage | Policies & security | Policies, USB and drives, Data protection, Device verification |
+| Manage | Automation | Alerts and automation, Scheduled tasks |
 | Manage | Monitoring | Inventory, Network, Security checks, App usage |
 | Manage | Reports and log | Reports, Audit log, Server events |
 | Manage | Billing | Packages, Sessions, Reports |
-| Settings | Server | General, Time, Status |
-| Settings | Relay servers | |
+| Settings | Server | General, Time, Status, Relay servers |
 | Settings | Sign-in | Sign-in, Directory, Single sign-on |
-| Settings | Look and brand | Branding, Appearance, Translations |
-| Settings | Mail and notifications | Email, Notification channels, Quick support form |
-| Settings | Device options | Device fields, IoT devices, Flow builder |
-| Settings | Recording | |
-| Settings | Backup and updates | Backups, Updates, Configuration files, Capacity test |
-| Settings | Integrations | MeshCentral, Wazuh, Log forwarding |
+| Settings | Appearance | Branding, Appearance, Translations |
+| Settings | Device defaults | Joining rules, Quick support form, Recording, Device fields |
+| Settings | Integrations & mail | Email, Notification channels, Wazuh, MeshCentral, Log forwarding |
+| Settings | Backups & updates | Backups, Updates, Configuration files, Capacity test |
+| Settings | IoT | IoT devices, Flow builder |
 
 The number next to **Chat** is how many messages you haven't read. The number
 next to **Devices** and its tab **Waiting to join** is how many devices wait for
 approval.
 
-**Install** gathers every way a computer gets onto the server, one tab each.
+**Add devices** gathers every way a computer gets onto the server, one tab each.
 Each tab shows only for accounts that may use it. See
 [Add a computer](/docs/console/add-a-computer).
 
@@ -250,25 +249,25 @@ lead to the new pages, so bookmarks and links in mails keep working.
 
 | Before | Now |
 |--------|-----|
-| Settings, Backup | Settings, Backup and updates, Backups |
-| Settings, Updates | Settings, Backup and updates, Updates; the backups made before updates are on its Backups tab |
-| Settings, Advanced | Settings, Backup and updates, Configuration files |
+| Settings, Backup | Settings, Backups & updates, Backups |
+| Settings, Updates | Settings, Backups & updates, Updates; the backups made before updates are on its Backups tab |
+| Settings, Advanced | Settings, Backups & updates, Configuration files |
 | Settings, Server status | Settings, Server, Status |
-| Settings, Relay servers | Settings, Relay servers |
+| Settings, Relay servers | Settings, Server, Relay servers |
 | Settings, Sign-in: your password and two-factor sign-in | Your account |
 | Settings, Sign-in: LDAP and OIDC | Settings, Sign-in, Directory and Single sign-on |
-| Settings, General: device visibility and availability history | Manage, Install, Joining rules |
-| Settings, General: MeshCentral compatibility | Settings, Integrations, MeshCentral |
-| Settings, Appearance: name, logo, sign-in page, download page and remote viewer | Settings, Look and brand, Branding |
-| Client app branding | Settings, Look and brand, Branding, Client app |
-| Client setup, Device tokens, Pairing codes, Support agents, NeoDesk Agents | Manage, Install, one tab each |
+| Settings, General: device visibility and availability history | Settings, Device defaults, Joining rules |
+| Settings, General: MeshCentral compatibility | Settings, Integrations & mail, MeshCentral |
+| Settings, Appearance: name, logo, sign-in page, download page and remote viewer | Settings, Appearance, Branding |
+| Client app branding | Settings, Appearance, Branding, Client app |
+| Client setup, Device tokens, Pairing codes, Support agents, NeoDesk Agents | Manage, Add devices |
 | Enrollment requests | Devices, Waiting to join |
 | Security and audit: Audit log and Server events | Manage, Reports and log |
 | Security and audit: Security checks and Hardening | Manage, Monitoring, Security checks |
 | Security and audit: Your sessions | Your account, Signed-in devices |
 | API tokens | Your account, API tokens |
 | Commercialization and Billable sessions | Manage, Billing |
-| Policies, Alerts and automation, USB and drive access, Data loss prevention, Device identity | Manage, Rules |
+| Policies, Alerts and automation, USB and drive access, Data loss prevention, Device identity | Manage, Policies & security; the alerts are under Manage, Automation |
 | Platform support | Help, at the bottom of the rail |
 | Theme, language and accessibility buttons in the top bar | The account menu, at the bottom of the rail |
 | Remote desktop in browser, in a tab of its own | Sessions, Open now, inside the console |

@@ -368,7 +368,7 @@ und den Listen der Mitarbeiter, wenn es beigetreten ist und die Konsole
 Drei Stellen entscheiden, in dieser Reihenfolge:
 
 1. **Freigabe von Sitzungen** in den [Richtlinien](/docs/console/policies) der Organisation des
-   Computers, unter **Verwalten**, **Regeln**, **Richtlinien**, Gruppe **Verbindung**.
+   Computers, unter **Verwalten**, **Richtlinien und Sicherheit**, **Richtlinien**, Gruppe **Verbindung**.
 2. Die eigene Zugriffsrichtlinie des Computers.
 3. **Mitarbeiter, die sich ohne Nachfrage verbinden dürfen** in den
    Richtlinien der Organisation, Gruppe **Sicherheit**, und **Zugelassene
@@ -471,7 +471,7 @@ msiexec /x neodesk-companion.msi /qn
 
 Damit Leute die App nicht entfernen, schalte **Personen können die App
 entfernen** in den Richtlinien der Organisation der Computer aus, unter
-**Verwalten**, **Regeln**, **Richtlinien**, Gruppe **Sicherheit**. Die App blendet dann
+**Verwalten**, **Richtlinien und Sicherheit**, **Richtlinien**, Gruppe **Sicherheit**. Die App blendet dann
 ihren Eintrag in **Installierte Apps** und in Programme und Features aus und
 nimmt ihre Verknüpfung zum Deinstallieren aus dem Startmenü. Ist der Schalter
 an oder nicht festgelegt, ist das Entfernen erlaubt. Ein Administrator kann
@@ -493,7 +493,7 @@ genau diesen Computer, auch auf einem Server im Modus **Verwaltet** oder
 **Gesperrt**. Der Computer kommt in keinen Ordner.
 
 Auf einem Computer, der schon NeoDesk hat, fragt der Companion nicht, und er
-fragt nur unter Windows. Schalte das Angebot unter **Einstellungen**, **E-Mail und Benachrichtigungen**, **Schnellhilfe-Formular** mit **Nach der Schnellhilfe die Installation anbieten** aus.
+fragt nur unter Windows. Schalte das Angebot unter **Einstellungen**, **Gerätestandards**, **Schnellhilfe-Formular** mit **Nach der Schnellhilfe die Installation anbieten** aus.
 Es ist anfangs an und gilt für Sitzungen, die nach der Änderung beginnen.
 
 ## Wo du antwortest {#where-you-answer}

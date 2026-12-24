@@ -28,7 +28,7 @@ Mail, die in dem Ordner ankommt, wird zu einem Ticket oder einem Kommentar.
 
 ## Ein Postfach hinzufügen {#add-a-mailbox}
 
-Geh zu **Einstellungen**, **E-Mail und Benachrichtigungen**, **E-Mail**. Der Abschnitt **Tickets per E-Mail**
+Geh zu **Einstellungen**, **Integrationen und E-Mail**, **E-Mail**. Der Abschnitt **Tickets per E-Mail**
 listet deine Postfächer, jedes mit seiner Adresse und ob das letzte Lesen
 geklappt hat: **Gelesen** und wann, **Lesen fehlgeschlagen** mit dem, was der
 Mailserver gemeldet hat, **Noch nicht gelesen** oder **Aus**. **So

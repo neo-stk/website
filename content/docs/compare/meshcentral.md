@@ -90,7 +90,7 @@ NeoDesk. [MeshAgent devices](/docs/console/meshagent) has the steps:
 1. Make the console reachable over HTTPS, at the address the agents will use,
    behind a [reverse proxy with TLS](/docs/operations/reverse-proxy-tls) or with
    the console's own HTTPS.
-2. Under **Settings**, **Integrations**, **MeshCentral**, **MeshCentral compatibility**, open
+2. Under **Settings**, **Integrations & mail**, **MeshCentral**, **MeshCentral compatibility**, open
    **Install MeshAgent on a device** and download the .msh file. Check its
    `MeshServer=` line.
 3. Install MeshAgent on each device with that .msh file.

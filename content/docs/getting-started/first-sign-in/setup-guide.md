@@ -37,7 +37,7 @@ do itself, so another admin can see fewer than eight.
 | **Add your first computer** | **Add a computer**, right on **Home** | The server has a device |
 | **Open a remote session** | **All devices** | The server has seen a remote session |
 | **Add the people who help** | **Manage**, **People** | Another account that is not disabled exists, or single sign-on or LDAP is on |
-| **Make a backup** | **Settings**, **Backup and updates**, **Backups**, **Create a backup** | A backup was made on **Backups**, or a scheduled backup succeeded |
+| **Make a backup** | **Settings**, **Backups & updates**, **Backups**, **Create a backup** | A backup was made on **Backups**, or a scheduled backup succeeded |
 
 The progress line above the list counts the steps, for example "3 of 8 done. A
 step ticks itself once the server sees it done." When every step is done it
@@ -78,7 +78,7 @@ Linux and Windows scripts set it up on 5443.
 **Open a remote session** counts any session to any device: one the server
 set up, in the browser or in an app, or one a client reported.
 
-**Make a backup** counts the backups the console makes: one under **Settings**, **Backup and updates**, **Backups**, made by hand or on a schedule. The step's hint in the guide says
+**Make a backup** counts the backups the console makes: one under **Settings**, **Backups & updates**, **Backups**, made by hand or on a schedule. The step's hint in the guide says
 the same. The backups of the Docker script (`neodesk-docker.sh backup`, and the
 one it makes before an update) and of the Linux installer don't tick it.
 

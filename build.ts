@@ -35,6 +35,8 @@ import type { Page, Section, Shared, Pager } from './src/types.ts';
 import { LOCALES, DEFAULT_LOCALE, missingStrings, stringsOf, fill } from './src/i18n.ts';
 import { formatBytes, dayKey, formatProblems } from './src/format.ts';
 import { oldNameProblems } from './src/old-names.ts';
+import { menuProblems } from './src/menu-names.ts';
+import type { MenuArea } from './src/menu-names.ts';
 import type { Locale, Strings } from './src/i18n.ts';
 import { checkOldNames, checkConsolePort, checkVersion, checkWithoutScripts, checkButtonNames, checkIndexing, checkLocales, checkTranslations, checkLlms, checkStructuredData, checkMarkdownLinks, checkSeo, checkPreviews } from './src/checks.ts';
 import { checkSkipLinks, checkHeadingLinks, checkAriaLabels, checkLabelInName, checkTablesAndRegions, checkLinkNames, checkBreadcrumbs } from './src/checks.ts';
@@ -76,6 +78,7 @@ problems.push(...PREVIEW_GLYPHS.map((n) => `src/design-previews.ts: icon ${n} is
 /* ---------- small helpers ---------- */
 
 const read = (file: string) => fs.readFileSync(file, 'utf8').replace(/\r\n?/g, '\n');
+const CONSOLE_MENU: MenuArea[] = JSON.parse(read(at('content/console-menu.json')));
 /** Writes a file at its logical place; the docs tree goes to dist/docs/, each language under it (src/urls.ts). */
 function write(rel: string, data: string | Buffer) {
 	const file = path.join(DIST, urls.distOf(rel));
@@ -370,6 +373,8 @@ function loadPages(dir: string, locale: Locale, version: string): Page[] {
 		for (const p of formatProblems(body.trimStart())) problems.push(`${rel}:${bodyLine + p.line - 1}: "${p.text}": ${p.message}`);
 		// Names the server renamed or dropped, code blocks included (src/old-names.ts)
 		for (const p of oldNameProblems(body.trimStart(), slug)) problems.push(`${rel}:${bodyLine + p.line - 1}: "${p.text}" is an old name; the server's is ${p.now}`);
+		// Paths into the console's menu
+		for (const p of menuProblems(body.trimStart(), CONSOLE_MENU, locale.code === 'de' ? 'de' : 'en')) problems.push(`${rel}:${bodyLine + p.line - 1}: ${p.message}`);
 		// The server's wazuhdocs command generates these tables for both locales.
 		let pageBody = body;
 		if (slug === 'operations/wazuh') {

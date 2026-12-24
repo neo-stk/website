@@ -27,7 +27,7 @@ auf **Neuen Link erstellen**. Der Link gilt einmal, für eine Stunde.
 ![Der Dialog Schnellhilfe mit Sitzungslink und QR-Code, der auf die Person wartet](shot:quick-support)
 
 Der Link steht oben: Schick ihn mit **Kopieren** oder mit
-**Per E-Mail senden**, wenn E-Mail unter **Einstellungen**, **E-Mail und Benachrichtigungen**, **E-Mail**
+**Per E-Mail senden**, wenn E-Mail unter **Einstellungen**, **Integrationen und E-Mail**, **E-Mail**
 eingerichtet ist (siehe [E-Mail-Einstellungen](/docs/console/settings/email)). Der QR-Code mit seiner Beschriftung steht daneben, für ein
 Handy. Wie bei Einladungen nutzt der Link die öffentliche Adresse
 der Konsole und warnt, wenn sie reines HTTP ist; siehe

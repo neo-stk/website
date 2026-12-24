@@ -150,7 +150,7 @@ the Linux host.
 
 ### One-click updates
 
-Open **Settings**, **Backup and updates**, **Updates** in the web console to
+Open **Settings**, **Backups & updates**, **Updates** in the web console to
 update NeoDesk and its appliance scripts and configuration in one click from
 the signed update bundle (`neodesk-appliance-{{VERSION}}-linux-amd64.tar`).
 Debian OS security packages are handled separately under **Scheduled OS
@@ -167,7 +167,7 @@ page. See [Updating](/docs/operations/updating#vm-image) for details.
 ### Scheduled OS security updates
 
 Debian OS security packages are updated separately from NeoDesk appliance
-updates via `unattended-upgrades`. On **Settings**, **Backup and updates**,
+updates via `unattended-upgrades`. On **Settings**, **Backups & updates**,
 **Updates**, configure a nightly maintenance window with a start hour (`0` to
 `23`) and duration (`1` to `8` hours) in the VM's time zone. You can also turn
 on automatic restarts during the window when a security update requires a
@@ -183,7 +183,7 @@ space, pending updates or required reboots directly after sign-in.
 
 SSH is disabled by default, and password authentication stays off. When you
 need shell access for troubleshooting or maintenance, open **Settings**,
-**Backup and updates**, **Updates** in the web console, add one or more SSH
+**Backups & updates**, **Updates** in the web console, add one or more SSH
 public keys and switch SSH on. SSH grants key-only access to the `admin`
 account with passwordless `sudo`. Once you finish, switch SSH off again on the
 same page, or choose **Switch SSH off** in the VM console menu without opening
@@ -191,8 +191,7 @@ a shell.
 
 ### Backups and restore on the VM
 
-Create, schedule and restore full backups from **Settings**, **Backup and
-updates**, **Backups** (see [Backup and restore](/docs/operations/backup)), or
+Create, schedule and restore full backups from **Settings**, **Backups & updates**, **Backups** (see [Backup and restore](/docs/operations/backup)), or
 send daily encrypted copies off-site (see
 [Off-site recovery](/docs/operations/backup/offsite-recovery)). A full backup
 includes the database, settings and server key pair, so restoring it onto a

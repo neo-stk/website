@@ -153,7 +153,7 @@ Linux-Host anzumelden.
 
 ### Ein-Klick-Updates {#one-click-updates}
 
-Öffne **Einstellungen**, **Sicherung und Updates**, **Updates** in der
+Öffne **Einstellungen**, **Sicherungen und Updates**, **Updates** in der
 Web-Konsole, um NeoDesk zusammen mit seinen Appliance-Skripten und der
 Konfiguration mit einem Klick aus dem signierten Update-Paket
 (`neodesk-appliance-{{VERSION}}-linux-amd64.tar`) zu aktualisieren.
@@ -174,7 +174,7 @@ Details stehen unter [Aktualisieren](/docs/operations/updating#vm-image).
 
 Debian-Sicherheitsupdates für das Betriebssystem werden getrennt von
 NeoDesk-Appliance-Updates über `unattended-upgrades` eingespielt. Unter
-**Einstellungen**, **Sicherung und Updates**, **Updates** legst du dafür ein
+**Einstellungen**, **Sicherungen und Updates**, **Updates** legst du dafür ein
 nächtliches Wartungsfenster mit Startstunde (`0` bis `23`) und Dauer (`1` bis
 `8` Stunden) in der Zeitzone der VM fest. Dort kannst du auch den automatischen
 Neustart im Fenster einschalten, wenn ein Sicherheitsupdate einen Neustart
@@ -191,7 +191,7 @@ Anmeldung.
 
 SSH ist standardmäßig ausgeschaltet, und die Anmeldung per Passwort bleibt
 deaktiviert. Brauchst du für Fehlersuche oder Wartung Zugriff per Shell, öffne
-**Einstellungen**, **Sicherung und Updates**, **Updates** in der Web-Konsole,
+**Einstellungen**, **Sicherungen und Updates**, **Updates** in der Web-Konsole,
 hinterlege einen oder mehrere öffentliche SSH-Schlüssel und schalte SSH ein.
 SSH erlaubt ausschließlich die Anmeldung per Schlüssel für das Konto `admin`
 mit passwortlosem `sudo`. Bist du fertig, schalte SSH auf derselben Seite
@@ -201,7 +201,7 @@ Shell zu öffnen.
 ### Backup und Wiederherstellung auf der VM {#backups-and-restore-on-the-vm}
 
 Vollständige Backups erstellst, planst und spielst du unter **Einstellungen**,
-**Sicherung und Updates**, **Sicherungen** zurück (siehe
+**Sicherungen und Updates**, **Sicherungen** zurück (siehe
 [Backup und Wiederherstellung](/docs/operations/backup)). Für tägliche
 verschlüsselte Kopien auf externem Speicher siehe
 [Wiederherstellung von außerhalb](/docs/operations/backup/offsite-recovery).

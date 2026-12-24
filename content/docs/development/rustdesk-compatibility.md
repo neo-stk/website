@@ -98,7 +98,7 @@ The console's own links that open a device in an app use `rustdesk://`; see [Lin
 A stock client registers, connects in both directions, runs the remote session itself (screen, input, file transfer, clipboard, chat in the session, audio, terminal, TCP tunnels), signs in with a console account and gets the address book. These need NeoDesk Desktop or NeoDesk Companion, because a stock client doesn't send what they are built on:
 
 - **Telemetry and hardware inventory**: NeoDesk's apps seal them into its heartbeat; the server ignores them in a plain one.
-- **Logo and colours** from **Client app** under **Settings**, **Look and brand**, **Branding** (see [Branding settings](/docs/console/settings/branding#client-app)): only NeoDesk's apps fetch them. A stock client gets only the `display-name` option.
+- **Logo and colours** from **Client app** under **Settings**, **Appearance**, **Branding** (see [Branding settings](/docs/console/settings/branding#client-app)): only NeoDesk's apps fetch them. A stock client gets only the `display-name` option.
 - **Add a computer, Quick support and Pair with code**: they install or configure NeoDesk Desktop or the Companion. A stock client is set up by hand; see [Add a computer](/docs/console/add-a-computer) and [Quick support](/docs/console/quick-support).
 - **Connection mode**: switching a device to incoming-only.
 - **A device token**: the server issues one only when a device joins through one of NeoDesk's own steps, and an account's sign-in proves no device. Without it the device routes stay closed: help requests from the device, chat with an operator outside a session, remote commands, files sent from the console and data loss prevention policies.
@@ -125,7 +125,7 @@ Run this when the upstream watch opens an issue, or when you notice a new releas
 
 ### 1. Client settings
 
-- The config string, the QR code and the four values under **Client setup** on the console's **Home**, and on the **Manual setup** tab of **Install**, still give the new client its ID server, relay (`host:port`), API server (`http://<server-address>:21121`) and key.
+- The config string, the QR code and the four values under **Client setup** on the console's **Home**, and under **Manage**, **Add devices**, **Manual setup**, still give the new client its ID server, relay (`host:port`), API server (`http://<server-address>:21121`) and key.
 - On phones, the setting `allow-deep-link-server-settings`, or importing the config string, still works.
 - A client with wrong settings stays offline and doesn't fall back to RustDesk's public servers.
 - Check whether the client still applies a `ConfigUpdate` from the NAT test, and note it when it doesn't.

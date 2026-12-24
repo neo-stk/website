@@ -63,6 +63,8 @@ cli-reference.ts     writes the command reference from the server's clidocs outp
 content/openapi.json the server's OpenAPI description; the build makes the API reference from it
 src/openapi.ts       the API reference's pages, made from content/openapi.json at build time
 openapi-sync.ts      copies the OpenAPI description from a server checkout into content/openapi.json
+content/console-menu.json the console's menu in English and German; the build checks the menu paths in the docs against it
+menu-sync.ts         writes content/console-menu.json from a server checkout
 search-test.ts       checks in a headless browser that search finds the expected pages
 sidebar-test.ts      checks in a headless browser that the docs sidebar stays in place from page to page
 src/search.ts        the search index and its check
