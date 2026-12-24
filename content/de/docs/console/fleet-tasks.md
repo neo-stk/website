@@ -29,6 +29,32 @@ Hat der Server keine Flottenfunktionen, sagt das ein Hinweis oben. Die
 Formulare öffnen sich trotzdem, damit du siehst, was sich einstellen lässt, und
 ein Workflow lässt sich weiter aufbauen und exportieren.
 
+## Einem Server einen Windows-Computer anvertrauen {#let-a-server-manage-a-windows-computer}
+
+Unter Windows laufen Aufgaben mit vollen Rechten. Deshalb muss ein
+Administrator des Computers den Server erst erlauben. Eine Installation oder
+ein Server, der mit Administratorrechten eingerichtet wird, bringt das mit.
+Stellt jemand ohne diese Rechte den Server in der App ein, funktionieren
+Sitzungen, und Aufgaben schlagen fehl. In der Ausgabe steht dann, dass das
+Gerät keine Aufgaben ausführen kann, die Administratorrechte brauchen.
+
+Um den Server nachträglich zu erlauben, öffne in der App **Einstellungen**,
+**Server** und klicke auf **Erlauben**. Ein Administrator bestätigt, sieht
+Adresse und Schlüssel des Servers und klickt auf **Ja**. In einer
+Eingabeaufforderung mit Administratorrechten geht dasselbe so:
+
+```powershell
+& "$env:ProgramFiles\NeoDesk Desktop\neodesk.exe" --allow-server
+```
+
+- Die Erlaubnis gehört zum Schlüssel des Servers. Eine neue Adresse desselben
+  Servers behält sie, ein anderer Server braucht sie neu.
+- NeoDesk Headless hat denselben Befehl und kein Fenster. Bis der Server
+  erlaubt ist, bekommt er dort auch kein Terminal und keine Dateien.
+- Ein Server, der mit einem Rollout-Token (`--enroll`) oder von einem
+  Installationsprogramm mit eingebautem Server kommt, ist immer erlaubt, weil
+  ihn nur ein Administrator so einstellen kann.
+
 ## Ressourcen {#resources}
 
 Eine Ressource ist ein Drucker, ein Netzlaufwerk, DNS-Server, ein VPN oder ein

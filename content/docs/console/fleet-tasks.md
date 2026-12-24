@@ -28,6 +28,30 @@ When the server has no fleet functions, a notice at the top says so. The
 forms still open, so you can see what can be set, and a workflow can still be
 laid out and exported.
 
+## Let a server manage a Windows computer
+
+On Windows, tasks run with full rights, so an administrator of the computer
+has to allow its server first. An install or a server setup with administrator
+rights does that by itself. When a person without those rights sets the
+server in the app, sessions work, and tasks fail with "This device can't run
+tasks that need administrator rights."
+
+To allow the server afterwards, open **Settings**, **Server** in the app and
+click **Allow**. An administrator confirms, sees the server's address and key,
+and clicks **Yes**. In an elevated prompt this does the same:
+
+```powershell
+& "$env:ProgramFiles\NeoDesk Desktop\neodesk.exe" --allow-server
+```
+
+- The permission belongs to the server's key. A new address of the same
+  server keeps it, another server needs it again.
+- NeoDesk Headless has the same command and no window. Until it is allowed,
+  the server gets no terminal and no files there either.
+- A server set with a rollout token (`--enroll`) or by an installer with its
+  server built in is always allowed, because only an administrator can set it
+  that way.
+
 ## Resources
 
 A resource is a printer, a network drive, DNS servers, a VPN or a proxy that
