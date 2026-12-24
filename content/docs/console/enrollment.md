@@ -75,7 +75,7 @@ Change it under **Manage**, **Add devices**, **Tokens & codes**, **Device tokens
 
 The change applies right away to devices that join from then on. Devices already on the server keep working.
 
-For accounts with that permission, **Waiting to join** has **Change the join mode** under the current mode. For accounts that may change server settings, **Settings**, **Device defaults**, **Joining rules** shows the current mode under **Join mode** with **Change it under Install, Device tokens**. Both links open **Device tokens**. Other accounts that open **Waiting to join** see "An administrator can change this under Install, Device tokens." in the side column while RustDesk clients wait in the **Open** or **Locked** mode.
+For accounts with that permission, **Waiting to join** has **Change the join mode** under the current mode. For accounts that may change server settings, **Settings**, **Device defaults**, **Joining rules** shows the current mode under **Join mode** with **Change it under Add devices, Tokens & codes**. Both links open **Device tokens**. Other accounts that open **Waiting to join** see "An administrator can change this under Add devices, Tokens & codes." in the side column while RustDesk clients wait in the **Open** or **Locked** mode.
 
 ::: note
 `ENROLLMENT_MODE_ENV_OVERRIDE=Y` in the server's environment makes the server apply `ENROLLMENT_MODE` at every start, over the mode saved in the console. A change made in the console then lasts only until the next restart. See [Configuration](/docs/operations/configuration#security).

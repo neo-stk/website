@@ -74,7 +74,7 @@ Der Modus gilt für RustDesk-Clients. Neue Mesh-Agenten warten unabhängig vom M
 
 Die Änderung gilt sofort für Geräte, die ab dann beitreten. Geräte, die schon auf dem Server sind, funktionieren weiter.
 
-Für Konten mit dieser Berechtigung zeigt **Warten auf Beitritt** unter dem aktuellen Modus den Link **Beitrittsmodus ändern**. Für Konten, die Servereinstellungen ändern dürfen, zeigt **Einstellungen**, **Gerätestandards**, **Beitrittsregeln** den aktuellen Modus unter **Beitrittsmodus** mit **Unter Installieren, Gerätetokens ändern**. Beide Links öffnen **Gerätetokens**. Andere Konten, die **Warten auf Beitritt** öffnen, sehen in der Seitenspalte „Ein Administrator kann das unter Installieren, Gerätetokens ändern.“, solange RustDesk-Clients im Modus **Offen** oder **Gesperrt** warten.
+Für Konten mit dieser Berechtigung zeigt **Warten auf Beitritt** unter dem aktuellen Modus den Link **Beitrittsmodus ändern**. Für Konten, die Servereinstellungen ändern dürfen, zeigt **Einstellungen**, **Gerätestandards**, **Beitrittsregeln** den aktuellen Modus unter **Beitrittsmodus** mit **Unter Geräte hinzufügen, Tokens und Codes ändern**. Beide Links öffnen **Gerätetokens**. Andere Konten, die **Warten auf Beitritt** öffnen, sehen in der Seitenspalte „Ein Administrator kann das unter Geräte hinzufügen, Tokens und Codes ändern.“, solange RustDesk-Clients im Modus **Offen** oder **Gesperrt** warten.
 
 ::: note
 `ENROLLMENT_MODE_ENV_OVERRIDE=Y` in der Umgebung des Servers sorgt dafür, dass der Server `ENROLLMENT_MODE` bei jedem Start anwendet, auch wenn in der Konsole ein anderer Modus gespeichert ist. Eine Änderung in der Konsole gilt dann nur bis zum nächsten Neustart. Siehe [Konfiguration](/docs/operations/configuration#security).
