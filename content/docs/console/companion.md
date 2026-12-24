@@ -270,10 +270,9 @@ With the service, staff can also connect when nobody is signed in.
 ### Manage a Mac
 
 A Mac is managed once an administrator of it has let your server manage it.
-From then on it takes [tasks](#fleet-tasks) that need administrator rights, a
-[Wazuh agent](/docs/operations/wazuh/agents), and can be
-[isolated and locked](/docs/operations/wazuh/response). Its sessions come
-through your relay, and someone at the Mac still clicks **Allow** for each.
+From then on it takes [tasks](#fleet-tasks) that need administrator rights.
+Its sessions come through your relay, and someone at the Mac still clicks
+**Allow** for each.
 
 - In the app: install the service when the Companion has joined your server.
   The password prompt names your server. A Companion that has its service

@@ -45,8 +45,8 @@ Solange die Verbindung ein Feld pflegt, kann niemand es bearbeiten oder löschen
 
 Ein Gerät bekommt einen Agenten von NeoDesk, wenn:
 
-- es unter Linux oder Windows läuft oder ein [verwalteter Mac](/docs/console/companion#manage-a-mac) ist,
-- seine installierte NeoDesk-App mit vollen Rechten läuft (der Windows-Dienst als SYSTEM, root unter Linux, der Hintergrunddienst des Companions auf einem Mac) und neu genug ist, um zu melden, dass sie den Agenten-Auftrag annimmt, und
+- es unter Linux oder Windows läuft; macOS geht noch nicht,
+- seine installierte NeoDesk-App mit vollen Rechten läuft (der Windows-Dienst als SYSTEM, root unter Linux) und neu genug ist, um zu melden, dass sie den Agenten-Auftrag annimmt, und
 - die Agenten-Synchronisierung der Verbindung eingeschaltet ist.
 
 Öffne im Gerät den Tab **Sicherheit** und wähle **Agent installieren**. Du brauchst **Sicherheitsdaten von Geräten sehen** und **Organisationsgeräte verwalten**. Bei der Verbindung einer Organisation zu einem Wazuh, den sich mehrere Organisationen teilen, kommt der Agent nach seiner ersten Verbindung in die Gruppe der Organisation, und bis dahin zeigt der Tab, dass er wartet ([Verbindungen einer Organisation](/docs/operations/wazuh#connections-of-an-organization)). NeoDesk registriert den Agenten über die Verbindung in Wazuh und schickt dem Gerät dann einen Auftrag. Das Gerät lädt das Paket von Wazuh von packages.wazuh.com, prüft es gegen den SHA-512, den der Server bei Wazuh gelesen hat, installiert es, schreibt den Schlüssel des Agenten, der nur dieses Gerät in seiner versiegelten Heartbeat-Antwort erreicht, und meldet sich, sobald der Agent läuft. Das Gerät nimmt den Auftrag innerhalb eines Tages an. Der Tab zeigt dann den Zustand des Agenten, warum eine Installation fehlschlug oder worauf das Gerät wartet.
@@ -106,5 +106,5 @@ Löschst du ein Gerät in NeoDesk, enden seine Verknüpfungen, seine Vorschläge
 ## Grenzen {#limits}
 
 - Für Linux-Geräte mit rpm-Paketen bietet NeoDesk den Agenten von Wazuh 4.10.5 nicht an: Das Paket auf Wazuhs Seite passt nicht zu der Prüfsumme, die Wazuh dafür veröffentlicht. Lege für diese Geräte eine andere Version fest.
-- Ein Mac, der nicht verwaltet ist, und NeoDesk Desktop auf einem Mac bekommen keinen Agenten von NeoDesk. Installiere ihn dort selbst und verknüpfe ihn, oder lass einen Vorschlag ihn verknüpfen.
+- macOS-Geräte bekommen noch keinen Agenten von NeoDesk. Installiere ihn dort selbst und verknüpfe ihn, oder lass einen Vorschlag ihn verknüpfen.
 - Ein Agent, den ein Gerät installiert, den Wazuh aber nie verbunden sieht, bleibt bis zu einer Stunde **Installiert, wartet darauf, dass Wazuh ihn verbunden sieht** und zählt danach wieder als fehlend.
