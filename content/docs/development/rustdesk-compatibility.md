@@ -47,7 +47,7 @@ NeoDesk Desktop has no public fallback ID server: its list of built-in ID server
 
 **API server** can be `http://<server-address>:21121`, the client API port on every install type, or the HTTPS address of a reverse proxy in front of it. A stock client that leaves it empty sends its API calls to the ID server's host at the ID server's port minus 2, 21114. When the API listens on another port, as in Docker (21121), the server answers on that derived port too. On Linux and Windows the server's own API is on 21114, and callers from other hosts get only the client API there. The installers of every install type open 21114, so the field can stay empty. With an empty field, RustDesk 1.5.3 did not fall back to `HttpProxyRequest` through the ID server when 21114 didn't answer; the server still answers that request when a client sends one. NeoDesk Desktop or the Companion, with the field empty, uses `http://` with the ID server's host and port 21121. It sends its enrollment calls only over HTTP, never through the ID server, so fill the field in when the API is at another address, such as behind a reverse proxy.
 
-The server can also send ID servers in `ConfigUpdate`, in its answer to the NAT test, but only when `RENDEZVOUS_SERVERS` is set, and never relay addresses. Don't use it to move clients to another server: set the servers in the client.
+The server can also send ID servers in `ConfigUpdate`, in its answer to the NAT test, but only when `RENDEZVOUS_SERVERS` is set, and never relay addresses. NeoDesk's apps don't use that list. Don't use it to move clients to another server: set the servers in the client.
 
 ### The relay address a device is sent
 
