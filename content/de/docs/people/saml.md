@@ -59,7 +59,7 @@ Eine Anmeldung beginnt immer in der Konsole. Eine Anmeldung, die der Anbieter vo
 
 Die Adresse der Metadaten darf in einem privaten Netz liegen, wo Anbieter oft stehen. Vom Server selbst oder von einer Cloud-Metadatenadresse lädt die Konsole nie, folgt keinen Weiterleitungen und liest höchstens 1 MB.
 
-Rollen aus Gruppen folgen denselben Regeln wie bei OIDC: Die Rolle beginnt bei der **Standardrolle**, eine Gruppe aus der Zuordnung kann sie nur anheben, und mit ausgefüllter Zuordnung wird die Rolle bei jeder Anmeldung neu gesetzt. Siehe [Rollen aus Gruppen](/docs/people/oidc#roles-from-groups). Gruppennamen müssen Zeichen für Zeichen passen. Entra ID schickt Objekt-IDs der Gruppen, solange du es nicht auf Namen umstellst.
+Rollen aus Gruppen folgen denselben Regeln wie bei OIDC: Die Rolle einer passenden Gruppe zählt, auch wenn die **Standardrolle** mehr Rechte hat, und mit ausgefüllter Zuordnung wird die Rolle bei jeder Anmeldung neu gesetzt. Siehe [Rollen aus Gruppen](/docs/people/oidc#roles-from-groups). Gruppennamen müssen Zeichen für Zeichen passen. Entra ID schickt Objekt-IDs der Gruppen, solange du es nicht auf Namen umstellst.
 
 ::: warning
 **Super-Admin** und **Administrator** haben jede Berechtigung. Steht eine davon in der **Standardrolle**, bekommt jeder, den dein Anbieter durchlässt, die volle Kontrolle über den Server.
