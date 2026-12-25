@@ -4,7 +4,7 @@ export interface MenuName { en: string; de: string }
 export interface MenuArea extends MenuName { entries: (MenuName & { tabs: MenuName[] })[] }
 
 /** Names that follow **Settings** in the docs but belong to an app or to Windows, not to the console */
-const ELSEWHERE = new Set(['Security', 'Sicherheit', 'Network', 'Netzwerk', 'Show advanced settings', 'Erweiterte Einstellungen anzeigen', 'Apps', 'Title', 'Titel']);
+const ELSEWHERE = new Set(['Security', 'Sicherheit', 'Network', 'Netzwerk', 'Show advanced settings', 'Erweiterte Einstellungen anzeigen', 'Apps', 'Title', 'Titel', 'Advanced', 'Erweitert']);
 
 /**
  * The menu paths of a Markdown text that the console doesn't have. It reads only paths

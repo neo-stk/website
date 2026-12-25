@@ -144,7 +144,7 @@ Richtlinie schaltet nie ein, was jemand am Computer ausgeschaltet hat.
 | **Kopieren und Einfügen zwischen den Computern erlauben** | Keine gemeinsame Zwischenablage. |
 | **Ton vom Gerät erlauben** | Der Bediener hört keinen Ton vom Computer. |
 | **Sitzungsaufzeichnung erlauben** | Der Bediener kann die Sitzung in seiner App nicht aufzeichnen, und der Server zeichnet keine Sitzung des Computers auf, egal was die [Aufzeichnungsregeln](/docs/console/recordings) sagen. |
-| **Drucken auf dem Drucker des Bedieners erlauben** | Was auf dem Computer gedruckt wird, kommt nicht aus dem Drucker des Bedieners. Nur Computer mit der eigenen Windows-App von RustDesk bieten dieses Drucken an, die NeoDesk-Apps nicht. Es hat einen eigenen Schalter: Dateiübertragung aus schaltet es nicht ab. |
+| **Drucken auf dem Drucker des Bedieners erlauben** | Was auf dem Computer gedruckt wird, kommt nicht aus dem Drucker des Bedieners. Nur Windows-Computer bieten dieses Drucken an. Es hat einen eigenen Schalter: Dateiübertragung aus schaltet es nicht ab. |
 
 Mit **Erlaubte IP-Bereiche** nehmen die Computer eine Sitzung nur von einer
 Adresse in einem der Bereiche an und lehnen jede andere mit „Your ip is
