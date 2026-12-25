@@ -145,6 +145,14 @@ When the Modbus device or the REST API refuses a write, the bridge answers the c
 
 A webhook entry of the REST bridge with `alert_severity` (`critical`, `warning` or `info`) adds an alert to the manifest. Once a matching webhook has set the entry's widget, the alert shows under **Active alerts** with `alert_message`, and it stays there until the bridge reconnects. Its `widget_id` has to start with a letter or `_` and hold only letters, digits, `_` and `.`.
 
+The REST bridge takes a webhook only from a sender that knows `http.webhook_secret`, and it doesn't start without one while the config has `webhooks`. Make one with:
+
+```bash
+openssl rand -hex 32
+```
+
+A sender gives it as `Authorization: Bearer <secret>`, as the password in the address (`http://bridge:<secret>@192.0.2.10:8090/webhook`), or by signing the body in `X-Hub-Signature-256`, as GitHub does. The bridge listens on `http.webhook_host`, by default `127.0.0.1`. For senders on other machines, and in a container, set it to the machine's address or to `0.0.0.0`. The bridge speaks plain HTTP, so put a reverse proxy with HTTPS in front of it when the senders come through a network you don't trust.
+
 To start one, install the SDK and the bridge's packages, copy the example config, set `server`, `api_key` and `device_id` in it and run the script with it:
 
 ```bash
