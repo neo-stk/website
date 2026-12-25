@@ -28,6 +28,41 @@ When the server has no fleet functions, a notice at the top says so. The
 forms still open, so you can see what can be set, and a workflow can still be
 laid out and exported.
 
+## Let a server manage a Windows computer
+
+On Windows, tasks run with full rights, so from version 1.7.1 of the apps an
+administrator of the computer has to allow its server first. An install or a server setup with administrator
+rights does that by itself. When a person without those rights sets the
+server in the app, sessions work, and tasks fail with "This device can't run
+tasks that need administrator rights."
+
+To allow the server afterwards, open **Settings**, **Server** in the app and
+click **Allow**. An administrator confirms, sees the server's address and key,
+and clicks **Yes**. In an elevated prompt this does the same:
+
+```powershell
+& "$env:ProgramFiles\NeoDesk Desktop\neodesk.exe" --allow-server
+```
+
+- The permission belongs to the server's key. A new address of the same
+  server keeps it, another server needs it again. Once a server is allowed,
+  changing its key or API address needs **Unlock** on the Server page.
+- The window says so when the server didn't prove that the key is its own. It
+  can prove it only over https with a certificate the computer trusts. On a
+  network without https, compare the key with the one your console gives you.
+- Until it is allowed, the server changes none of the settings that a person
+  has to unlock on that computer. And NeoDesk Desktop still asks before staff
+  connect, whatever the organization's policy says about
+  [staff who may connect without asking](/docs/console/unattended-access#session-approval-from-the-policy).
+- On Linux and macOS a server needs the same permission for its
+  [USB and drive rules](/docs/console/usb-and-drive-access). A Mac has the
+  same button, on Linux the Server page shows the command to run instead.
+- NeoDesk Headless has the same command and no window. Until it is allowed,
+  the server gets no terminal and no files there either.
+- A server set with a rollout token (`--enroll`) or by an installer with its
+  server built in is always allowed, because only an administrator can set it
+  that way.
+
 ## Resources
 
 A resource is a printer, a network drive, DNS servers, a VPN or a proxy that

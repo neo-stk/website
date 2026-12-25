@@ -29,6 +29,47 @@ Hat der Server keine Flottenfunktionen, sagt das ein Hinweis oben. Die
 Formulare öffnen sich trotzdem, damit du siehst, was sich einstellen lässt, und
 ein Workflow lässt sich weiter aufbauen und exportieren.
 
+## Einem Server einen Windows-Computer anvertrauen {#let-a-server-manage-a-windows-computer}
+
+Unter Windows laufen Aufgaben mit vollen Rechten. Deshalb muss ab Version
+1.7.1 der Apps ein Administrator des Computers den Server erst erlauben. Eine Installation oder
+ein Server, der mit Administratorrechten eingerichtet wird, bringt das mit.
+Stellt jemand ohne diese Rechte den Server in der App ein, funktionieren
+Sitzungen, und Aufgaben schlagen fehl. In der Ausgabe steht dann, dass das
+Gerät keine Aufgaben ausführen kann, die Administratorrechte brauchen.
+
+Um den Server nachträglich zu erlauben, öffne in der App **Einstellungen**,
+**Server** und klicke auf **Erlauben**. Ein Administrator bestätigt, sieht
+Adresse und Schlüssel des Servers und klickt auf **Ja**. In einer
+Eingabeaufforderung mit Administratorrechten geht dasselbe so:
+
+```powershell
+& "$env:ProgramFiles\NeoDesk Desktop\neodesk.exe" --allow-server
+```
+
+- Die Erlaubnis gehört zum Schlüssel des Servers. Eine neue Adresse desselben
+  Servers behält sie, ein anderer Server braucht sie neu. Ist ein Server
+  erlaubt, braucht ein anderer Schlüssel oder eine andere
+  API-Adresse **Entsperren** auf der Serverseite.
+- Hat der Server nicht nachgewiesen, dass der Schlüssel seiner ist, steht das im
+  Fenster. Nachweisen kann er es nur über https mit einem Zertifikat, dem der
+  Computer vertraut. Vergleiche in einem Netz ohne https den Schlüssel mit dem,
+  den dir deine Konsole nennt.
+- Bis er erlaubt ist, ändert der Server keine der Einstellungen, die man an dem
+  Computer erst entsperren muss. NeoDesk Desktop fragt dann auch immer nach,
+  bevor sich Mitarbeiter verbinden, egal was die Richtlinie der Organisation
+  zu [Mitarbeitern ohne Nachfrage](/docs/console/unattended-access#session-approval-from-the-policy)
+  sagt.
+- Unter Linux und macOS braucht ein Server dieselbe Erlaubnis für seine
+  [USB- und Laufwerksregeln](/docs/console/usb-and-drive-access). Ein Mac
+  hat denselben Knopf, unter Linux zeigt die Serverseite stattdessen den
+  Befehl dafür.
+- NeoDesk Headless hat denselben Befehl und kein Fenster. Bis der Server
+  erlaubt ist, bekommt er dort auch kein Terminal und keine Dateien.
+- Ein Server, der mit einem Rollout-Token (`--enroll`) oder von einem
+  Installationsprogramm mit eingebautem Server kommt, ist immer erlaubt, weil
+  ihn nur ein Administrator so einstellen kann.
+
 ## Ressourcen {#resources}
 
 Eine Ressource ist ein Drucker, ein Netzlaufwerk, DNS-Server, ein VPN oder ein
