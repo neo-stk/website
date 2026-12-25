@@ -350,16 +350,21 @@ a restart. This is off until you switch it on. It needs a Companion newer than
 ```
 
 There is no default account. Use one of its own for this, which nobody works
-with: all sessions share its home folder. Root works only when the service was
+with: all sessions share its home folder, and the end of a session also ends
+what the account started elsewhere meanwhile. Root works only when the service was
 installed with `--allow-root-shell`.
 
 Then open **Terminal** or **Files** in the device panel. You need the
 permission [Open a shell on devices](/docs/console/servers-without-a-desktop#permission).
 
-- **When somebody signs in**, the session ends with everything it started.
-  What was started with `sudo`, or handed to launchd, can go on.
+- **When somebody signs in**, or you close the terminal, the session ends with
+  what it started. Jobs you scheduled with cron, `at` or launchd run at their
+  next time. What was started with `sudo` or as another account, and detached
+  itself, goes on.
 - **Nobody signed in** also means nobody in the background. While somebody
   still has a session there after switching users, the Mac refuses and says so.
+  It also refuses while somebody is signed in over SSH as the sessions'
+  account.
 - **Protected folders:** the session has none of the permissions macOS gave the
   Companion. macOS may refuse it folders such as Desktop and Documents, also
   the account's own.

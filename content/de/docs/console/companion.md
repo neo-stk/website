@@ -380,18 +380,21 @@ Server neuer als 4.3.2, und beide erreichen sich über https.
 ```
 
 Ein Standardkonto gibt es nicht. Nimm dafür ein eigenes, mit dem niemand
-arbeitet: Alle Sitzungen teilen sich seinen Benutzerordner. Root geht nur, wenn
+arbeitet: Alle Sitzungen teilen sich seinen Benutzerordner, und das Ende einer
+Sitzung beendet auch, was das Konto inzwischen anderswo gestartet hat. Root geht nur, wenn
 der Dienst mit `--allow-root-shell` installiert wurde.
 
 Öffne dann **Terminal** oder **Dateien** im Gerätebereich. Du brauchst die
 Berechtigung [Shell auf Geräten öffnen](/docs/console/servers-without-a-desktop#permission).
 
-- **Meldet sich jemand an**, endet die Sitzung mit allem, was sie gestartet
-  hat. Was mit `sudo` gestartet oder an launchd übergeben wurde, kann
-  weiterlaufen.
+- **Meldet sich jemand an** oder schließt du das Terminal, endet die Sitzung
+  mit dem, was sie gestartet hat. Aufgaben, die du mit cron, `at` oder launchd
+  geplant hast, laufen zu ihrer nächsten Zeit. Was mit `sudo` oder unter einem
+  anderen Konto gestartet wurde und sich abgelöst hat, läuft weiter.
 - **Niemand angemeldet** heißt auch: niemand im Hintergrund. Hat nach einem
   Benutzerwechsel noch jemand eine Sitzung offen, lehnt der Mac ab und sagt
-  das.
+  das. Er lehnt auch ab, solange jemand über SSH mit dem Konto der Sitzungen
+  angemeldet ist.
 - **Geschützte Ordner:** Die Sitzung hat keine der Berechtigungen, die macOS
   dem Companion gegeben hat. macOS kann ihr Ordner wie Schreibtisch und
   Dokumente verweigern, auch die des Kontos selbst.
