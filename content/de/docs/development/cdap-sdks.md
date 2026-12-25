@@ -144,6 +144,8 @@ Lehnt das Modbus-Gerät oder die REST-API einen Schreibzugriff ab, beantwortet d
 
 Ein Webhook-Eintrag der REST-Bridge mit `alert_severity` (`critical`, `warning` oder `info`) fügt dem Manifest eine Warnung hinzu. Sobald ein passender Webhook das Widget des Eintrags gesetzt hat, erscheint die Warnung mit `alert_message` unter **Aktive Warnungen** und bleibt dort, bis sich die Bridge neu verbindet. Ihre `widget_id` muss mit einem Buchstaben oder `_` beginnen und darf nur Buchstaben, Ziffern, `_` und `.` enthalten.
 
+Die REST-Bridge nimmt einen Webhook nur von einem Absender an, der `http.webhook_secret` kennt, und startet ohne diesen Schlüssel nicht, solange die Konfiguration `webhooks` enthält. Erzeuge einen mit `openssl rand -hex 32`. Der Absender gibt ihn als `Authorization: Bearer <secret>` mit, als Passwort in der Adresse (`http://bridge:<secret>@192.0.2.10:8090/webhook`), oder er signiert den Inhalt in `X-Hub-Signature-256`, wie GitHub es macht. Die Bridge lauscht auf `http.webhook_host`, ohne Angabe auf `127.0.0.1`. Für Absender auf anderen Rechnern und in einem Container setze ihn auf die Adresse des Rechners oder auf `0.0.0.0`. Die Bridge spricht nur HTTP. Kommen die Webhooks durch ein Netz, dem du nicht vertraust, stelle einen Reverse Proxy mit HTTPS davor.
+
 Um eine Bridge zu starten, installiere das SDK und die Pakete der Bridge, kopiere die Beispielkonfiguration, setze darin `server`, `api_key` und `device_id` und starte das Skript damit:
 
 ```bash
