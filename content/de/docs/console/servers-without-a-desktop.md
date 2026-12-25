@@ -47,6 +47,12 @@ Die Pakete für ARM-Server enden auf `arm64.deb`, `aarch64.rpm` und
 `linux-aarch64.tar.gz`. NeoDesk Headless und das Paket von NeoDesk Desktop
 lassen sich nicht auf demselben Computer installieren.
 
+NeoDesk Headless ist auch in der signierten Paketquelle auf pkg.neode.sk.
+Richte sie wie für die Desktop-App ein, unter
+[Aus dem Paket-Repository installieren](/docs/getting-started/connect-a-client#install-from-the-package-repository),
+und installiere `neodesk-headless` statt `neodesk`. Der Server aktualisiert es
+dann mit apt oder dnf. Für openSUSE gibt es kein Headless-Paket.
+
 ### Windows Server {#windows-server}
 
 NeoDesk Headless läuft auf Windows Server 2019 und neuer, auch auf Server
@@ -80,12 +86,24 @@ des Kontos fragen.
 
 Die Geräteseite und die Geräteliste markieren eine NeoDesk-Headless-Installation,
 die älter als das neueste NeoDesk-Release ist, und verlinken hierher.
-Aktualisiere sie von Hand wie unten; sie aktualisiert sich nicht selbst.
 
-NeoDesk Headless aktualisiert sich nicht selbst, und die Paketquellen
-enthalten nur NeoDesk Desktop. Die Richtlinie **Updates automatisch
-installieren** gilt dafür nicht. Lade das neuere Paket herunter und installiere
-es wie beim ersten Mal:
+Ein Server, der aus der Paketquelle installiert ist, aktualisiert sich mit dem
+übrigen System. Das Paket heißt `neodesk-headless`:
+
+```sh
+# Debian, Ubuntu
+sudo apt upgrade
+
+# RHEL, Fedora, Rocky Linux, AlmaLinux
+sudo dnf upgrade
+```
+
+Die normalen Updates deines Systems erledigen das von selbst. Für openSUSE
+gibt es kein Headless-Paket.
+
+Ein Server, der aus einer heruntergeladenen Datei installiert ist,
+aktualisiert sich nicht selbst. Lade das neuere Paket herunter und installiere
+es über das alte:
 
 ```sh
 # Debian, Ubuntu
@@ -95,14 +113,20 @@ sudo apt install ./neodesk-headless_*_amd64.deb
 sudo dnf install ./neodesk-headless-*.x86_64.rpm
 ```
 
-Das portable Paket hat dafür sein `install.sh`. Starte danach den Dienst neu:
+Das portable Paket hat dafür sein `install.sh`; starte danach den Dienst neu:
 
 ```sh
 sudo systemctl restart neodesk
 ```
 
-Das Zip für Windows hat sein `install.ps1`. Der Server behält seine ID und
-bleibt verbunden. Der Dienst startet neu, dabei enden offene Terminals.
+Das Zip für Windows hat sein `install.ps1`. Die Richtlinie **Updates
+automatisch installieren** gilt nicht für NeoDesk Headless; sie ist für den
+eigenen Updater der Desktop-App.
+
+Jeder Weg behält die ID des Servers, seinen Beitritt, den Shell-Benutzer und
+die Einstellungen des Dienstes. Deb und rpm starten den Dienst neu, damit die
+neue Version läuft; dabei endet eine offene Terminal- oder Dateisitzung. Öffne
+sie in der Konsole erneut.
 
 ## Mit deinem Server verbinden {#join-it-to-your-server}
 

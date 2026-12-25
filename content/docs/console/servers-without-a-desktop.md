@@ -45,6 +45,12 @@ The packages for ARM servers end in `arm64.deb`, `aarch64.rpm` and
 `linux-aarch64.tar.gz`. NeoDesk Headless and the NeoDesk Desktop package
 can't be installed on the same computer.
 
+NeoDesk Headless is also in the signed package repository at pkg.neode.sk.
+Set it up as for the desktop app, under
+[Install from the package repository](/docs/getting-started/connect-a-client#install-from-the-package-repository),
+and install `neodesk-headless` in place of `neodesk`. The server then updates
+it with apt or dnf. openSUSE has no Headless package.
+
 ### Windows Server
 
 NeoDesk Headless runs on Windows Server 2019 and later, Server Core
@@ -77,12 +83,23 @@ credentials.
 
 The device page and the device list mark a NeoDesk Headless install that
 runs an older version than the newest NeoDesk release, with a link here.
-Update it by hand, as below; it doesn't update itself.
 
-NeoDesk Headless doesn't update itself, and the package repositories have
-only NeoDesk Desktop. The policy **Install updates automatically** doesn't
-apply to it. Download the newer package and install it the same way as the
-first time:
+A server installed from the package repository updates with the rest of the
+system. The package is `neodesk-headless`:
+
+```sh
+# Debian, Ubuntu
+sudo apt upgrade
+
+# RHEL, Fedora, Rocky Linux, AlmaLinux
+sudo dnf upgrade
+```
+
+The system's normal updates do the same on their own. openSUSE has no
+Headless package.
+
+A server installed from a downloaded file doesn't update itself. Download the
+newer package and install it over the old one:
 
 ```sh
 # Debian, Ubuntu
@@ -92,15 +109,20 @@ sudo apt install ./neodesk-headless_*_amd64.deb
 sudo dnf install ./neodesk-headless-*.x86_64.rpm
 ```
 
-The portable package has its `install.sh` for that. Restart the service after
-it:
+The portable package has its `install.sh`; restart the service after it:
 
 ```sh
 sudo systemctl restart neodesk
 ```
 
-The Windows zip has its `install.ps1`. The server keeps its ID and stays
-joined. The service restarts, which ends open terminals.
+The Windows zip has its `install.ps1`. The policy **Install updates
+automatically** doesn't apply to NeoDesk Headless; it is for the desktop
+app's own updater.
+
+Every way keeps the server's ID, its join, the shell user and the service's
+settings. The deb and rpm restart the service to run the new version, which
+ends a terminal or file session open at that moment; open it again from the
+console.
 
 ## Join it to your server
 
