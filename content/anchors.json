@@ -2344,7 +2344,8 @@
 		"example-with-a-generic-provider",
 		"test-it",
 		"single-sign-on-in-the-client",
-		"button-icon"
+		"button-icon",
+		"which-account-a-person-gets"
 	],
 	"people/organizations": [
 		"what-membership-does-and-does-not-do",
