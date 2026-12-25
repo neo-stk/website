@@ -98,12 +98,27 @@ sudo apt upgrade
 sudo dnf upgrade
 ```
 
-Die normalen Updates deines Systems erledigen das von selbst. Für openSUSE
-gibt es kein Headless-Paket.
+Für openSUSE gibt es kein Headless-Paket.
 
-Ein Server, der aus einer heruntergeladenen Datei installiert ist,
-aktualisiert sich nicht selbst. Lade das neuere Paket herunter und installiere
-es über das alte:
+Für unbeaufsichtigte Updates: Die Paketquelle ist eine Quelle, die die
+automatischen Updater nicht von selbst berücksichtigen. `unattended-upgrades`
+unter Debian und Ubuntu nimmt standardmäßig nur die Quellen der Distribution,
+und `dnf-automatic` ist aus. Damit `unattended-upgrades` NeoDesk einschließt,
+erlaube seinen Origin (die `Release`-Datei der Paketquelle trägt
+`Origin: NeoDesk`):
+
+```text
+Unattended-Upgrade::Origins-Pattern {
+  "origin=NeoDesk,codename=stable";
+};
+```
+
+Ein Server, der aus einer heruntergeladenen `.deb` oder `.rpm` installiert ist,
+nicht aus der Paketquelle, braucht nur einmal die
+[Paketquelle](/docs/getting-started/connect-a-client#install-from-the-package-repository)
+hinzugefügt; danach kommen seine Updates aus der Paketquelle wie bei jeder
+anderen Installation daraus. Ohne die Paketquelle installiere das neuere Paket
+von Hand über das alte:
 
 ```sh
 # Debian, Ubuntu

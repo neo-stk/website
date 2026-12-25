@@ -95,11 +95,26 @@ sudo apt upgrade
 sudo dnf upgrade
 ```
 
-The system's normal updates do the same on their own. openSUSE has no
-Headless package.
+openSUSE has no Headless package.
 
-A server installed from a downloaded file doesn't update itself. Download the
-newer package and install it over the old one:
+For unattended updates, the repository is a source the automatic updaters don't
+pick up on their own: `unattended-upgrades` on Debian and Ubuntu takes only the
+distribution's own sources by default, and `dnf-automatic` is off. To let
+`unattended-upgrades` include NeoDesk, allow its origin (the repository's
+`Release` file carries `Origin: NeoDesk`):
+
+```text
+Unattended-Upgrade::Origins-Pattern {
+  "origin=NeoDesk,codename=stable";
+};
+```
+
+A server installed from a downloaded `.deb` or `.rpm`, not from the repository,
+only needs the
+[package repository](/docs/getting-started/connect-a-client#install-from-the-package-repository)
+added once; after that its updates come from the repository like any other
+install from it. Without the repository, install the newer package over the old
+one by hand:
 
 ```sh
 # Debian, Ubuntu
