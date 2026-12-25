@@ -1211,7 +1211,8 @@
 		"pilot-groups",
 		"next-to-neodesk-desktop",
 		"fleet-tasks",
-		"manage-a-mac"
+		"manage-a-mac",
+		"terminal-and-files-while-nobody-is-signed-in"
 	],
 	"console/companion/using-the-app": [
 		"open-the-app",

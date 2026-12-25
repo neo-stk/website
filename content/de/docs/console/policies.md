@@ -69,6 +69,7 @@ Das Filterfeld über den Gruppen findet eine Einstellung über ihren Namen.
 | Sicherheit | **Mitarbeiter, die sich ohne Nachfrage verbinden dürfen** | Eine Liste von Benutzernamen von Konten, einer pro Zeile |
 | Sicherheit | **Personen können die App entfernen** | An oder aus |
 | Sicherheit | **Shell auf Geräten ohne Desktop** | An oder aus, siehe [Server ohne Desktop](/docs/console/servers-without-a-desktop#policy) |
+| Sicherheit | **Terminal und Dateien, während an einem Mac niemand angemeldet ist** | An oder aus, nicht gesetzt ist aus, siehe [NeoDesk Companion](/docs/console/companion#terminal-and-files-while-nobody-is-signed-in) |
 | Sicherheit | **Anmeldung für Shell und Dateien** | **Konsolenkonto** oder **Gerätepasswort** |
 | Netzwerk | **Immer über einen Relay-Server verbinden** | An oder aus |
 | Netzwerk | **Erlaubte Relay-Server** | Eine Liste von Hostnamen oder Adressen, bei Bedarf mit Port |
@@ -104,6 +105,9 @@ Version, und dass RustDesk-Apps von rustdesk.com die Richtlinie nicht lesen.
   verbinden dürfen** und **Personen können die App entfernen** an, ab
   Version 0.0.15 auch die **Funktionen** und **Erlaubte IP-Bereiche**. Er
   fragt alle fünf Minuten nach seiner Richtlinie.
+  Ein verwalteter Mac wendet auch
+  [Terminal und Dateien, während an einem Mac niemand angemeldet ist](/docs/console/companion#terminal-and-files-while-nobody-is-signed-in)
+  an.
 - NeoDesk Desktop wendet **Freigabe von Sitzungen** und
   **Mitarbeiter, die sich ohne Nachfrage verbinden dürfen** an, ab Version
   1.6.0-rc.2 auch die **Funktionen** und **Erlaubte IP-Bereiche**, nur wenn

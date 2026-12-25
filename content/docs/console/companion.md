@@ -272,7 +272,9 @@ With the service, staff can also connect when nobody is signed in.
 A Mac is managed once an administrator of it has let your server manage it.
 From then on it takes [tasks](#fleet-tasks) that need administrator rights, a
 [Wazuh agent](/docs/operations/wazuh/agents), and can be
-[isolated and locked](/docs/operations/wazuh/response). Its sessions come
+[isolated and locked](/docs/operations/wazuh/response). It can also open a
+[terminal and files while nobody is signed in](#terminal-and-files-while-nobody-is-signed-in).
+Its sessions come
 through your relay, and someone at the Mac still clicks **Allow** for each.
 This needs the Companion 1.7.1 and server 4.3.2, or newer.
 
@@ -325,6 +327,52 @@ What doesn't update by itself:
 - Releases your server imported before it offered updates. The Companions
   update from the next release it imports.
 - A Companion on macOS without its background service.
+
+### Terminal and files while nobody is signed in
+
+A [managed Mac](#manage-a-mac) can open a terminal and its files while nobody
+is signed in, for example to repair a Mac that waits at the login window after
+a restart. This is off until you switch it on. It needs a Companion newer than
+1.7.1 and a server newer than 4.3.2, and both reach each other over https.
+
+1. Put the Mac into an organization, and switch on **Terminal and files while
+   nobody is signed in to a Mac** under
+   [Policies](/docs/console/policies), **Security**. When the Mac is in several
+   organizations, each of them has to switch it on.
+2. Name the account the sessions run as: in the device panel, **Actions**,
+   **Shell user**, or when you install the service, with `--shell-user`. Put
+   in your server's address for `<server-address>`, its key for `<key>` and the
+   account for `<account>`:
+
+```sh
+"/Applications/NeoDesk Companion.app/Contents/MacOS/NeoDesk Companion" --install-service \
+  server=<server-address> key=<key> api=https://<server-address> --shell-user <account>
+```
+
+There is no default account. Use one of its own for this, which nobody works
+with: all sessions share its home folder, and the end of a session also ends
+what the account started elsewhere meanwhile. Root works only when the service was
+installed with `--allow-root-shell`.
+
+Then open **Terminal** or **Files** in the device panel. You need the
+permission [Open a shell on devices](/docs/console/servers-without-a-desktop#permission).
+
+- **When somebody signs in**, or you close the terminal, the session ends with
+  what it started. Jobs you scheduled with cron, `at` or launchd run at their
+  next time. What was started with `sudo` or as another account, and detached
+  itself, goes on.
+- **Nobody signed in** also means nobody in the background. While somebody
+  still has a session there after switching users, the Mac refuses and says so.
+  It also refuses while somebody is signed in over SSH as the sessions'
+  account.
+- **Protected folders:** the session has none of the permissions macOS gave the
+  Companion. macOS may refuse it folders such as Desktop and Documents, also
+  the account's own.
+- **FileVault:** after a restart nothing answers until somebody unlocks the
+  disk at the Mac.
+- **The record** is the console's audit log, with the entries of
+  [servers without a desktop](/docs/console/servers-without-a-desktop#in-the-audit-log).
+  macOS's own auditing has no events of these sessions.
 
 ## Unattended access
 

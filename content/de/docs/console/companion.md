@@ -296,6 +296,8 @@ Ein Mac ist verwaltet, sobald ein Administrator des Macs das deinem Server
 erlaubt hat. Ab dann nimmt er [Aufgaben](#fleet-tasks) mit
 Administratorrechten und einen [Wazuh-Agenten](/docs/operations/wazuh/agents)
 an und lässt sich [isolieren und sperren](/docs/operations/wazuh/response).
+Er kann auch
+[Terminal und Dateien öffnen, während niemand angemeldet ist](#terminal-and-files-while-nobody-is-signed-in).
 Seine Sitzungen kommen über dein Relay, und jemand am Mac klickt weiterhin für
 jede auf **Erlauben**. Das geht ab Companion 1.7.1 und Server 4.3.2.
 
@@ -354,6 +356,53 @@ Was sich nicht selbst aktualisiert:
 - Releases, die dein Server importiert hat, bevor er Updates anbot. Die
   Companions aktualisieren sich ab dem nächsten Release, das er importiert.
 - Ein Companion unter macOS ohne seinen Hintergrunddienst.
+
+### Terminal und Dateien, während niemand angemeldet ist {#terminal-and-files-while-nobody-is-signed-in}
+
+Ein [verwalteter Mac](#manage-a-mac) kann ein Terminal und seine Dateien
+öffnen, während niemand angemeldet ist, zum Beispiel um einen Mac zu
+reparieren, der nach einem Neustart am Anmeldefenster wartet. Das ist aus, bis
+du es einschaltest. Du brauchst einen Companion neuer als 1.7.1 und einen
+Server neuer als 4.3.2, und beide erreichen sich über https.
+
+1. Nimm den Mac in eine Organisation auf und schalte unter
+   [Richtlinien](/docs/console/policies), **Sicherheit** die Einstellung
+   **Terminal und Dateien, während an einem Mac niemand angemeldet ist** ein.
+   Ist der Mac in mehreren Organisationen, muss jede sie einschalten.
+2. Nenne das Konto, unter dem die Sitzungen laufen: im Gerätebereich unter
+   **Aktionen**, **Shell-Benutzer**, oder beim Installieren des Dienstes mit
+   `--shell-user`. Setze für `<server-address>` die Adresse deines Servers ein,
+   für `<key>` seinen Schlüssel und für `<account>` das Konto:
+
+```sh
+"/Applications/NeoDesk Companion.app/Contents/MacOS/NeoDesk Companion" --install-service \
+  server=<server-address> key=<key> api=https://<server-address> --shell-user <account>
+```
+
+Ein Standardkonto gibt es nicht. Nimm dafür ein eigenes, mit dem niemand
+arbeitet: Alle Sitzungen teilen sich seinen Benutzerordner, und das Ende einer
+Sitzung beendet auch, was das Konto inzwischen anderswo gestartet hat. Root geht nur, wenn
+der Dienst mit `--allow-root-shell` installiert wurde.
+
+Öffne dann **Terminal** oder **Dateien** im Gerätebereich. Du brauchst die
+Berechtigung [Shell auf Geräten öffnen](/docs/console/servers-without-a-desktop#permission).
+
+- **Meldet sich jemand an** oder schließt du das Terminal, endet die Sitzung
+  mit dem, was sie gestartet hat. Aufgaben, die du mit cron, `at` oder launchd
+  geplant hast, laufen zu ihrer nächsten Zeit. Was mit `sudo` oder unter einem
+  anderen Konto gestartet wurde und sich abgelöst hat, läuft weiter.
+- **Niemand angemeldet** heißt auch: niemand im Hintergrund. Hat nach einem
+  Benutzerwechsel noch jemand eine Sitzung offen, lehnt der Mac ab und sagt
+  das. Er lehnt auch ab, solange jemand über SSH mit dem Konto der Sitzungen
+  angemeldet ist.
+- **Geschützte Ordner:** Die Sitzung hat keine der Berechtigungen, die macOS
+  dem Companion gegeben hat. macOS kann ihr Ordner wie Schreibtisch und
+  Dokumente verweigern, auch die des Kontos selbst.
+- **FileVault:** Nach einem Neustart antwortet nichts, bis jemand am Mac die
+  Festplatte entsperrt.
+- **Das Protokoll** ist das Audit-Protokoll der Konsole, mit den Einträgen von
+  [Servern ohne Desktop](/docs/console/servers-without-a-desktop#in-the-audit-log).
+  Die Überwachung von macOS selbst hat keine Ereignisse zu diesen Sitzungen.
 
 ## Unbeaufsichtigter Zugriff {#unattended-access}
 
