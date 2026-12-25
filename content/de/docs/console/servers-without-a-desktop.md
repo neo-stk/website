@@ -104,8 +104,8 @@ Für unbeaufsichtigte Updates: Die Paketquelle ist eine Quelle, die die
 automatischen Updater nicht von selbst berücksichtigen. `unattended-upgrades`
 unter Debian und Ubuntu nimmt standardmäßig nur die Quellen der Distribution,
 und `dnf-automatic` ist aus. Damit `unattended-upgrades` NeoDesk einschließt,
-erlaube seinen Origin (die `Release`-Datei der Paketquelle trägt
-`Origin: NeoDesk`):
+erlaube seinen Origin in einer Datei wie `/etc/apt/apt.conf.d/52neodesk` (die
+`Release`-Datei der Paketquelle trägt `Origin: NeoDesk`):
 
 ```text
 Unattended-Upgrade::Origins-Pattern {

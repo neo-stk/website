@@ -100,8 +100,9 @@ openSUSE has no Headless package.
 For unattended updates, the repository is a source the automatic updaters don't
 pick up on their own: `unattended-upgrades` on Debian and Ubuntu takes only the
 distribution's own sources by default, and `dnf-automatic` is off. To let
-`unattended-upgrades` include NeoDesk, allow its origin (the repository's
-`Release` file carries `Origin: NeoDesk`):
+`unattended-upgrades` include NeoDesk, allow its origin in a file such as
+`/etc/apt/apt.conf.d/52neodesk` (the repository's `Release` file carries
+`Origin: NeoDesk`):
 
 ```text
 Unattended-Upgrade::Origins-Pattern {
