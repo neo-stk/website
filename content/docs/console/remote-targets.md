@@ -58,7 +58,7 @@ With **TLS encryption** on **Required**, the server refuses an RDP computer that
 
 ## In the Viewer
 
-An RDP or VNC session shows the screen and passes the mouse and the keyboard. An RDP screen takes the size of the browser window, a VNC screen keeps its own size and is scaled to fit. An RDP session uses the keyboard layout of the browser's language.
+An RDP or VNC session shows the screen and passes the mouse and the keyboard. An RDP screen takes the size of the browser window, a VNC screen keeps its own size and is scaled to fit. An RDP session uses the keyboard layout of the browser's language. Windows keeps the layout a session started with, so after a change of the browser's language sign out of the Windows session and connect again.
 
 Text you paste onto the screen goes to the computer's clipboard, and text copied on the computer reaches this computer's clipboard when the browser allows it. VNC passes only Western European characters through the clipboard; others arrive as a question mark. **Type text** and **Ctrl+Alt+Del** under **Keyboard** work. There is no sound, no file transfer and no choice of screens. Of the display settings, only **Disable clipboard** under **Settings** has an effect; **View only** works as in other sessions.
 

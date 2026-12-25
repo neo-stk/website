@@ -57,7 +57,7 @@ Steht **TLS-Verschlüsselung** auf **Erforderlich**, lehnt der Server einen RDP-
 
 ## Im Viewer {#in-the-viewer}
 
-Eine RDP- oder VNC-Sitzung zeigt den Bildschirm und gibt Maus und Tastatur weiter. Ein RDP-Bildschirm nimmt die Größe des Browserfensters an, ein VNC-Bildschirm behält seine eigene und wird eingepasst. Eine RDP-Sitzung benutzt das Tastaturlayout der Browsersprache.
+Eine RDP- oder VNC-Sitzung zeigt den Bildschirm und gibt Maus und Tastatur weiter. Ein RDP-Bildschirm nimmt die Größe des Browserfensters an, ein VNC-Bildschirm behält seine eigene und wird eingepasst. Eine RDP-Sitzung benutzt das Tastaturlayout der Browsersprache. Windows behält das Layout, mit dem eine Sitzung begonnen hat. Melde dich nach einem Wechsel der Browsersprache deshalb in Windows ab und verbinde dich neu.
 
 Text, den du auf dem Bildschirm einfügst, geht in die Zwischenablage des Computers, und Text, der auf dem Computer kopiert wird, kommt in die Zwischenablage dieses Computers, wenn der Browser es erlaubt. VNC gibt über die Zwischenablage nur westeuropäische Zeichen weiter, andere kommen als Fragezeichen an. **Text eintippen** und **Ctrl+Alt+Del** unter **Tastatur** funktionieren. Es gibt keinen Ton, keine Dateiübertragung und keine Auswahl des Bildschirms. Von den Anzeige-Einstellungen wirkt nur **Zwischenablage abschalten** unter **Einstellungen**; **Nur ansehen** funktioniert wie in anderen Sitzungen.
 
