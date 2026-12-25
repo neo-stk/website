@@ -59,7 +59,7 @@ A sign-in always starts at the console. A sign-in the provider starts by itself 
 
 The metadata address may be on a private network, where providers often are. The console never fetches it from the server itself or from a cloud metadata address, follows no redirects, and reads at most 1 MB.
 
-Roles from groups follow the same rules as OIDC: the role starts at the **Default role**, a group in the map can only raise it, and with a map filled in the role is set again at every sign-in. See [Roles from groups](/docs/people/oidc#roles-from-groups). Group names must match letter for letter. Entra ID sends group object IDs unless you set it to send names.
+Roles from groups follow the same rules as OIDC: the role of a matching group counts, even when the **Default role** has more rights, and with a map filled in the role is set again at every sign-in. See [Roles from groups](/docs/people/oidc#roles-from-groups). Group names must match letter for letter. Entra ID sends group object IDs unless you set it to send names.
 
 ::: warning
 **Super admin** and **Administrator** have every permission. With one of them in **Default role**, everyone your provider lets through gets full control of the server.
