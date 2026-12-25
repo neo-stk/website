@@ -1497,9 +1497,16 @@ const TYPES: Record<string, string> = {
 };
 
 function serve(port: number) {
+	// This computer only; SERVE_HOST=0.0.0.0 lets others in
+	const host = process.env.SERVE_HOST || '127.0.0.1';
 	http
 		.createServer((req, res) => {
-			const url = decodeURIComponent(new URL(req.url ?? '/', 'http://x').pathname);
+			let url: string;
+			try {
+				url = decodeURIComponent(new URL(req.url ?? '/', 'http://x').pathname);
+			} catch {
+				return res.writeHead(400).end();
+			}
 			let file = path.join(DIST, url);
 			if (!file.startsWith(DIST)) return res.writeHead(403).end();
 			if (fs.existsSync(file) && fs.statSync(file).isDirectory()) {
@@ -1513,7 +1520,7 @@ function serve(port: number) {
 			res.writeHead(200, { 'Content-Type': TYPES[path.extname(file)] ?? 'application/octet-stream' });
 			res.end(fs.readFileSync(file));
 		})
-		.listen(port, () => console.log(`http://localhost:${port}`));
+		.listen(port, host, () => console.log(`http://localhost:${port}`));
 }
 
 const ok = await build();
