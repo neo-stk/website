@@ -54,12 +54,11 @@ Builds für eingehende Verbindungen und Schnellhilfe-Sitzungen nehmen keine
 Aufgaben an. Aktualisiere ältere verwaltete Companions, bevor du ihnen Aufgaben
 zuweist.
 
-Der Windows-Dienst führt Aufgaben als LocalSystem aus. Ein verwalteter
-Companion unter macOS führt Skripte mit den Rechten der angemeldeten Person
-aus und nimmt Compliance-Scans an. Installationen, Aktualisierungen,
-Neustarts und das Kopieren von Dateien schlagen fehl. In der Aufgabenausgabe
-siehst du, dass das Gerät keine Aufgaben mit Administratorrechten ausführen
-kann. Ein verwalteter Companion unter Linux läuft normalerweise mit den
+Der Windows-Dienst führt Aufgaben als LocalSystem aus. Auf einem Mac, den
+dein Server [verwaltet](#manage-a-mac), führt der Hintergrunddienst des
+Companions Installationen, Aktualisierungen, Neustarts und das Kopieren von
+Dateien als root aus. Skripte und Compliance-Scans laufen im Companion mit den
+Rechten der angemeldeten Person. Ein verwalteter Companion unter Linux läuft normalerweise mit den
 Rechten der angemeldeten Person. Bei einer Standardinstallation läuft NeoDesk
 Headless als root.
 
@@ -141,11 +140,11 @@ Installationsbefehl einer Win32-App in Intune, in einem Skript deines
 RMM-Werkzeugs oder in einem Computer-Startskript per Gruppenrichtlinie:
 
 ```powershell
-msiexec /i neodesk-companion.msi /qn SERVER=<id-server> KEY=<server-key> API=<api-address> TOKEN=<rollout-token> GROUP=<folder-id>
+msiexec /i neodesk-companion.msi /qn SERVER=<id-server> KEY=<key> API=<api-address> TOKEN=<rollout-token> GROUP=<folder-id>
 ```
 
 Setz die Werte vom Tab ein: `SERVER` für `<id-server>`, `KEY` für
-`<server-key>`, `API` für `<api-address>`, deinen Token für
+`<key>`, `API` für `<api-address>`, deinen Token für
 `<rollout-token>` und die ID des Ordners für `<folder-id>`. Oder kopiere den
 ganzen Befehl aus **Installationsbefehl**. Lass `GROUP` weg, wenn der Token
 einen Ordner hat. Setze einen Wert nur dann
@@ -290,6 +289,47 @@ du stattdessen das hier als root aus, ohne Passwort:
 Der Dienst sucht dann auf deinem Server nach einem Update, mit denselben
 Prüfungen. Mit dem Dienst können sich deine Mitarbeitenden auch verbinden,
 wenn niemand angemeldet ist.
+
+### Einen Mac verwalten {#manage-a-mac}
+
+Ein Mac ist verwaltet, sobald ein Administrator des Macs das deinem Server
+erlaubt hat. Ab dann nimmt er [Aufgaben](#fleet-tasks) mit
+Administratorrechten und einen [Wazuh-Agenten](/docs/operations/wazuh/agents)
+an und lässt sich [isolieren und sperren](/docs/operations/wazuh/response).
+Seine Sitzungen kommen über dein Relay, und jemand am Mac klickt weiterhin für
+jede auf **Erlauben**. Das geht ab Companion 1.7.1 und Server 4.3.2.
+
+- In der App: Installiere den Dienst, wenn der Companion deinem Server
+  beigetreten ist. Die Passwortabfrage nennt deinen Server. Hat der Companion
+  seinen Dienst schon, sagt er, dass deine IT den Mac noch nicht verwalten
+  kann; **Erlauben** öffnet dieselbe Abfrage. Dafür braucht die API eine
+  https-Adresse.
+- Mit einem Werkzeug zur Geräteverwaltung nennst du den Server als root, mit der
+  Adresse deines Servers statt `<server-address>` und seinem Schlüssel statt
+  `<key>`:
+
+```sh
+"/Applications/NeoDesk Companion.app/Contents/MacOS/NeoDesk Companion" --install-service \
+  server=<server-address> key=<key> api=https://<server-address>
+```
+
+Genehmige danach den Hintergrunddienst des Macs in der Konsole, einmal pro Mac.
+Bis dahin warten Aufgaben mit Administratorrechten. Steht der Mac selbst noch
+unter **Geräte**, **Warten auf Beitritt**, genehmigst du seinen Dienst mit ihm
+zusammen. Für Macs, die schon in der Konsole sind, hat diese Seite eine Zeile
+mit **Genehmigen…**: Sie listet die Macs mit ihren Seriennummern auf und
+genehmigt die angehakten. Die Seite des Geräts zeigt dieselbe Anfrage, und dort
+nimmst du die Genehmigung auch zurück. Auf der Kommandozeile geht das mit
+`neodesk enrollment service-keys` und
+`neodesk enrollment service-keys-approve`.
+
+Ein Companion, den du selbst gebaut hast, ist nicht von NeoDesk signiert: Die
+Passwortabfrage sagt das, und jede neue Version braucht einen Administrator.
+
+Ein Companion, den dein Server mit eingebauten Einstellungen kompiliert hat,
+braucht keine Argumente. Der Mac gehört dann zu diesem Server: Seine
+Servereinstellungen stehen fest, bis ein Administrator den Dienst
+deinstalliert.
 
 Companions, die dein Server mit seinen Einstellungen eingebaut kompiliert
 (eingebetteter Modus des

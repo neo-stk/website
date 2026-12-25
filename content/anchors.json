@@ -1212,7 +1212,8 @@
 		"updates",
 		"pilot-groups",
 		"next-to-neodesk-desktop",
-		"fleet-tasks"
+		"fleet-tasks",
+		"manage-a-mac"
 	],
 	"console/companion/using-the-app": [
 		"open-the-app",

@@ -45,27 +45,30 @@ Everything else is blocked both ways, and connections opened before are cut. Whi
 
 The device must confirm the isolation: if it gets no answer from the server that carries the isolation within 10 minutes, it undoes it, and the section says it may have rolled back. Once confirmed, the isolation holds even when the server can't be reached. NeoDesk refuses to isolate when it doesn't know its own public address. A device that runs this NeoDesk server or a Wazuh manager is isolated only after you tick a box. Virtual machines on a plain bridge and macvlan or ipvlan containers on the device aren't isolated.
 
-On Windows NeoDesk uses Windows Firewall rules in the group "NeoDesk isolation" and refuses when the firewall service doesn't run or a profile is off. On Linux it uses its own nftables table, loaded again at boot before the network starts.
+On Windows NeoDesk uses Windows Firewall rules in the group "NeoDesk isolation" and refuses when the firewall service doesn't run or a profile is off. On Linux it uses its own nftables table, loaded again at boot before the network starts. On a Mac it uses rules of its own in the system's packet filter (pf) and refuses when another product's rules come first; after a restart they are back once the Companion's service runs, a few seconds after the network.
+
+When the firewall is switched off during an isolation, the section says that the isolation failed, and why. The device keeps trying and isolates itself again once the firewall is back on.
 
 ### The way out on the device
 
 An administrator of the device can release a block and an isolation there, for example when the device has lost its way to the server:
 
 ```bash
-neodesk --release-response            # Linux and macOS as root, Windows in an elevated prompt
+neodesk --release-response            # Linux as root, Windows in an elevated prompt
+sudo "/Applications/NeoDesk Companion.app/Contents/MacOS/NeoDesk Companion" --release-response   # macOS
 ```
 
 The device writes this to the [device audit file](/docs/operations/device-audit-file) and reports it to the server, which shows "An administrator on the device released the isolation". While a block or an isolation is in force, the device's server settings and **Pause** can be changed only by an administrator of the device, and such a change releases both first. Uninstalling the app removes the rules too.
 
 ### Which device can do what
 
-| Action | Windows | Linux, NeoDesk Headless | Linux and macOS desktops |
-|---|---|---|---|
-| End sessions | Yes | Yes | Yes |
-| Block new sessions | On the device and the server | On the device and the server | The server only |
-| Lock screen | Yes | Yes | No |
-| Send message | Yes | No | Linux, with zenity or kdialog |
-| Isolate | Yes | Yes, with nftables | No |
+| Action | Windows | Linux, NeoDesk Headless | [Managed Mac](/docs/console/companion#manage-a-mac) | NeoDesk Desktop on Linux and macOS |
+|---|---|---|---|---|
+| End sessions | Yes | Yes | Yes | Yes |
+| Block new sessions | On the device and the server | On the device and the server | The server only; every session comes through it | The server only |
+| Lock screen | Yes | Yes | Yes | No |
+| Send message | Yes | No | Yes | Yes, on Linux with zenity or kdialog |
+| Isolate | Yes | Yes, with nftables | Yes | No |
 
 The app on the device needs a version that has the response actions. The section names the actions a device can't take.
 

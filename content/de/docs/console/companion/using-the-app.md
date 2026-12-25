@@ -11,9 +11,8 @@ musst du nichts.
 
 Wenn deine Firma diesen Computer über den Companion verwaltet, kann dein
 Support-Team [geplante Aufgaben](/docs/console/fleet-tasks) schicken, ohne eine
-Support-Sitzung zu öffnen. Auf einem Mac kann der Companion Skripte mit
-deinen Benutzerrechten ausführen und Compliance-Scans durchführen. Aufgaben
-mit Administratorrechten schlagen fehl und dein Support-Team sieht den Grund.
+Support-Sitzung zu öffnen. Auf einem Mac muss ein Administrator das einmal mit
+seinem Passwort erlauben; Aufgaben können dann auch Software installieren.
 
 ## Die App öffnen {#open-the-app}
 
