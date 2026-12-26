@@ -14,6 +14,7 @@
 // The light theme's code blue (#1f6feb on #f4f6f6, 4.27:1) is a known gap the
 // accessibility statement names; axe's reports of exactly that pair are left out.
 import fs from 'node:fs';
+import { contrast } from './src/brand-shared.ts';
 import { finish, launch, report, require, serveDist, urls } from './test/browser.ts';
 
 const AXE = fs.readFileSync(process.env.AXE_FILE || require.resolve('axe-core/axe.min.js'), 'utf8');
@@ -43,17 +44,8 @@ async function open(address: string, o: Open = {}): Promise<{ context: Context; 
 }
 
 /** Contrast of two colours given as [r, g, b] */
-function ratio(a: number[], b: number[]) {
-	const lum = (c: number[]) => {
-		const [r, g, bl] = c.map((v) => {
-			const s = v / 255;
-			return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
-		});
-		return 0.2126 * r + 0.7152 * g + 0.0722 * bl;
-	};
-	const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p);
-	return (x + 0.05) / (y + 0.05);
-}
+const ratio = (a: number[], b: number[]) => contrast(hex(a), hex(b));
+const hex = (rgb: number[]) => `#${rgb.map((v) => v.toString(16).padStart(2, '0')).join('')}`;
 
 /**
  * The colour an element's text has on screen and the colour behind it: its text colour
