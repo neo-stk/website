@@ -11,14 +11,14 @@ import type { StateBlock, StateCore, Token, RendererRule } from 'markdown-it';
 import hljs from 'highlight.js';
 import sharp from 'sharp';
 import config from './site.config.ts';
-import { docsIndexPage, allPagesPage, brandPage, downloadPage, pricingPage, sitePage, docPage, sectionPage, notFoundPage, contactSheetPage, hreflangLinks, socialTags } from './src/layout.ts';
+import { docsIndexPage, allPagesPage, brandPage, downloadPage, pricingPage, sitePage, docPage, sectionPage, notFoundPage, contactSheetPage, hreflangLinks, socialTags, chromeOf } from './src/layout.ts';
 import { esc } from './src/html.ts';
 import { siteHeader, siteFooter } from './src/chrome.ts';
 import { makeUrls } from './src/urls.ts';
 import { brandPages, hasBrand, brandProblems, BRAND_SLUGS, brandPath } from './src/brand.ts';
 import { DOWNLOAD, downloadMain, clientSoftware, repoCommands } from './src/download.ts';
 import { PRICING, pricingMain } from './src/pricing.ts';
-import { SITE_PAGES, hasSitePages, sitePages, sitePageTitles } from './src/pages.ts';
+import { SITE_PAGES, hasSitePages, sitePages } from './src/pages.ts';
 import type { SitePageSlug } from './src/pages.ts';
 import { iconSvg } from './src/icons.ts';
 import { pickRelease, parseSums, toClientRelease } from './src/client-release.ts';
@@ -1235,19 +1235,8 @@ async function build() {
 			mainEntity: answers.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: answerText(x.a) } }))
 		};
 		const { tabs, panels } = installMarkup(locale, h, site.t);
-		const chrome = {
-			config,
-			t: site.t,
-			locale,
-			home: `${locale.prefix}/`,
-			docs: url(`${locale.prefix}/docs/`),
-			brand: `${locale.prefix}/brand/`,
-			download: `${locale.prefix}/download/`,
-			pricing: `${locale.prefix}/pricing/`,
-			pages: Object.fromEntries(SITE_PAGES.map((slug) => [slug, { href: `${locale.prefix}/${slug}/`, title: sitePageTitles(locale.code)[slug] }])) as Record<SitePageSlug, { href: string; title: string }>,
-			languages: versions('/').filter((l) => l.code !== locale.code).map((l) => ({ locale: l, href: `${l.prefix}/` })),
-			path: '/'
-		};
+		// Links to the www host's own pages; those into the docs get the docs' address below
+		const chrome = chromeOf({ config, t: site.t, locale, versions }, '/', (p) => p);
 		const page = homeTemplate
 			.replace('{{CHROME_CSS}}', chromeCss.trim())
 			.replace('{{CHROME_JS}}', chromeJs.trim())
