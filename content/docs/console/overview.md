@@ -73,6 +73,7 @@ This list shows what needs someone right now. Each line appears only while there
 - **Join requests**: how many devices wait for approval. It opens [Waiting to join](/docs/console/enrollment). Only accounts that may approve devices see this line.
 - **Help requests**: how many help requests are open. It opens [Help requests](/docs/console/help-requests) under **Requests**. It needs the permissions to see devices and to use chat.
 - **Banned devices**: how many devices are banned. It opens the device list with the **Banned** filter on.
+- **Accounts without a mail address**: how many accounts need one before they can sign in with single sign-on. It appears only when the identity provider sends no user name, once the first person has tried to sign in, and only for accounts that may edit people. See [Which account a person gets](/docs/people/oidc#which-account-a-person-gets).
 
 When nothing is waiting, the list says "Nothing needs attention. The ID and relay servers are running."
 
