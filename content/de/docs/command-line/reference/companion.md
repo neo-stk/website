@@ -1,6 +1,6 @@
 ---
 title: neodesk companion
-description: 13 Befehle. NeoDesk Companion: Releases, Vorlagen, Installationsdateien und die stille Installation.
+description: 16 Befehle. NeoDesk Companion: Releases, Vorlagen, Installationsdateien und die stille Installation.
 order: 15
 quoted: true
 ---
@@ -30,6 +30,42 @@ neodesk companion auto-import-set [flags]
 ```
 
 Needs enrollment.manage; changes something: needs a token with read and write access. Calls `PUT /api/companion-releases/auto-import`.
+
+## neodesk companion available
+
+List the NeoDesk Companion releases the import source offers, newest first.
+
+The releases the configured source offers (GitHub, an import folder, or an HTTPS mirror), each marked whether it is imported already.
+
+```text quoted
+neodesk companion available [flags]
+```
+
+Needs enrollment.manage; only reads. Calls `GET /api/companion-releases/available`.
+
+## neodesk companion import-source
+
+Show where NeoDesk Companion releases are imported from.
+
+Requires an administrator. The raw mirror URL is never shown, only whether one is set and its host.
+
+```text quoted
+neodesk companion import-source [flags]
+```
+
+Needs enrollment.manage; only reads. Calls `GET /api/companion-releases/source`.
+
+## neodesk companion import-source-set
+
+Set where NeoDesk Companion releases are imported from: github, an import folder, or an https mirror.
+
+Requires an administrator. Give the request body with -f key=value (text) or --data JSON. source is github, folder, or https; url is the https mirror base. A folder import reads from NEODESK_COMPANION_RELEASE_DIR, or the data folder's companion-import, so there is nothing more to set here. A mirror URL must be https and pass the outgoing-address guard.
+
+```text quoted
+neodesk companion import-source-set [flags]
+```
+
+Needs enrollment.manage; changes something: needs a token with read and write access. Calls `PUT /api/companion-releases/source`.
 
 ## neodesk companion installers
 
@@ -63,9 +99,9 @@ Needs enrollment.manage; only reads. Calls `GET /api/companion-releases`.
 
 ## neodesk companion releases-sync
 
-Import the newest NeoDesk Companion release from GitHub; the command line waits until it is imported (at most 30 minutes; it goes on in the server).
+Import a NeoDesk Companion release from the configured source; the command line waits until it is imported (at most 30 minutes; it goes on in the server).
 
-The server checks the newest release's tag at once: a release it has already, or one that isn't newer, is refused right away, and so is an import while another one runs. Then it downloads and checks the release's files after its answer, which takes minutes on a slow line; the command waits for the end in companion auto-import and exits with a failure when the import failed. Through MCP the tool answers at once with running: true; companion auto-import shows importing while it runs and last_result, last_import and last_error after.
+Imports from the configured source (GitHub, an import folder, or an https mirror). With no body it takes the newest release; an optional tag in the body (-f tag=companion-v... or --data '{"tag":"companion-v..."}') imports that release instead, which may be older than the cache. The server checks the tag at once: a release it has already is refused right away, and so is an import while another one runs. Then it downloads and checks the release's files after its answer, which takes minutes on a slow line; the command waits for the end in companion auto-import and exits with a failure when the import failed. Through MCP the tool answers at once with running: true; companion auto-import shows importing while it runs and last_result, last_import and last_error after.
 
 ```text quoted
 neodesk companion releases-sync [flags]
@@ -85,9 +121,9 @@ Needs enrollment.manage; only reads. Calls `GET /api/companion-releases/rollout`
 
 ## neodesk companion rollout-set
 
-Assign a Companion, pin a signed release, promote Pilot, or authorize a rollback.
+Assign a Companion, pin a signed release, promote Pilot, authorize a rollback, or require approval before updates.
 
-Requires an administrator. Supply the action and its parameters as a JSON body.
+Requires an administrator. Supply the action and its parameters as a JSON body. The approval action takes on (true or false): turning it on makes ungrouped Companions follow the Production pin and pins Production to the newest imported release.
 
 ```text quoted
 neodesk companion rollout-set [flags]

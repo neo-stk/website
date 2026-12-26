@@ -544,7 +544,7 @@ Needs device.view; only reads. Calls `GET /api/devices/{id}/connection-sessions`
 
 ## neodesk devices shell
 
-Show who a device without a desktop runs its shell as, and where that comes from.
+Show who a device without a desktop, or a managed Mac nobody is signed in on, runs its shell as.
 
 ```text quoted
 neodesk devices shell <id> [flags]

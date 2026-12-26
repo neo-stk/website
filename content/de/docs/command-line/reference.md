@@ -6,7 +6,7 @@ fold: true
 quoted: true
 ---
 
-Die Referenz aller Befehle der Kommandozeile neodesk, erzeugt aus der Befehlstabelle des Servers: 842 Befehle in 69 Gruppen. Jede Gruppe hat eine Seite mit ihren Befehlen, deren Argumenten und Flags, der Berechtigung, die jeder braucht, und der Route der Konsole, die er aufruft.
+Die Referenz aller Befehle der Kommandozeile neodesk, erzeugt aus der Befehlstabelle des Servers: 849 Befehle in 69 Gruppen. Jede Gruppe hat eine Seite mit ihren Befehlen, deren Argumenten und Flags, der Berechtigung, die jeder braucht, und der Route der Konsole, die er aufruft.
 
 Der Text unten und auf den Seiten der Gruppen steht auf Englisch, so wie die Kommandozeile selbst ihn mit `--help` zeigt.
 
@@ -53,7 +53,7 @@ For an AI agent, `neodesk mcp` serves the commands as MCP tools: read only, with
 | [cdap-studio](/docs/command-line/reference/cdap-studio) | CDAP Studio flows | 10 |
 | [chat](/docs/command-line/reference/chat) | Chat search and files | 27 |
 | [client-branding](/docs/command-line/reference/client-branding) | Name, logo and links NeoDesk Desktop and the Companion show | 2 |
-| [companion](/docs/command-line/reference/companion) | NeoDesk Companion: releases, templates, installer files and the silent install | 13 |
+| [companion](/docs/command-line/reference/companion) | NeoDesk Companion: releases, templates, installer files and the silent install | 16 |
 | [cross-platform](/docs/command-line/reference/cross-platform) | What each device platform supports | 3 |
 | [dashboard](/docs/command-line/reference/dashboard) | The numbers on the dashboard and the server status | 6 |
 | [dataguard](/docs/command-line/reference/dataguard) | Data guard policies and the events devices report | 7 |
@@ -63,7 +63,7 @@ For an AI agent, `neodesk mcp` serves the commands as MCP tools: read only, with
 | [device-groups](/docs/command-line/reference/device-groups) | Device groups (manual and by tag) | 3 |
 | [device-tokens](/docs/command-line/reference/device-tokens) | Tokens that let a new device join without approval | 7 |
 | [devices](/docs/command-line/reference/devices) | Devices: list, details, notes, tags, bans, connection settings | 55 |
-| [enrollment](/docs/command-line/reference/enrollment) | Who may join, and devices waiting for approval | 7 |
+| [enrollment](/docs/command-line/reference/enrollment) | Who may join, and devices waiting for approval | 11 |
 | [fleet](/docs/command-line/reference/fleet) | Fleet tasks, workflows, compliance and resources | 26 |
 | [folders](/docs/command-line/reference/folders) | Folders that sort devices | 6 |
 | [generator](/docs/command-line/reference/generator) | The NeoDesk Companion generator: bundles and builds | 18 |

@@ -823,7 +823,7 @@ Needs user.security; changes something: needs a token with read and write access
 
 Change an account: name, role, email, groups, disabled. Give only what changes.
 
-A new email address waits for its confirmation: see users resend-email-change and users cancel-email-change. Accounts from LDAP or single sign-on keep the address their provider gives.
+A new email address waits for its confirmation: see users resend-email-change and users cancel-email-change. Accounts from LDAP or SAML keep the address their provider gives. For an account OpenID Connect or SCIM made, give the address the person signs in with; giving the one it has confirms it.
 
 ```text quoted
 neodesk users update <id> [flags]

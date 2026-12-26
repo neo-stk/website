@@ -9,7 +9,7 @@ icon: menu_book
 
 The command line of NeoDesk: every action of the web console, on top of API tokens.
 
-This reference is made from the server's command table: 842 commands in 69 groups. Each group has a page with its commands, their arguments and flags, the permission each needs and the console route it calls.
+This reference is made from the server's command table: 849 commands in 69 groups. Each group has a page with its commands, their arguments and flags, the permission each needs and the console route it calls.
 
 ```bash quoted
 neodesk <group> <action> [arguments] [flags]
@@ -52,7 +52,7 @@ For an AI agent, `neodesk mcp` serves the commands as MCP tools: read only, with
 | [cdap-studio](/docs/command-line/reference/cdap-studio) | CDAP Studio flows | 10 |
 | [chat](/docs/command-line/reference/chat) | Chat search and files | 27 |
 | [client-branding](/docs/command-line/reference/client-branding) | Name, logo and links NeoDesk Desktop and the Companion show | 2 |
-| [companion](/docs/command-line/reference/companion) | NeoDesk Companion: releases, templates, installer files and the silent install | 13 |
+| [companion](/docs/command-line/reference/companion) | NeoDesk Companion: releases, templates, installer files and the silent install | 16 |
 | [cross-platform](/docs/command-line/reference/cross-platform) | What each device platform supports | 3 |
 | [dashboard](/docs/command-line/reference/dashboard) | The numbers on the dashboard and the server status | 6 |
 | [dataguard](/docs/command-line/reference/dataguard) | Data guard policies and the events devices report | 7 |
@@ -62,7 +62,7 @@ For an AI agent, `neodesk mcp` serves the commands as MCP tools: read only, with
 | [device-groups](/docs/command-line/reference/device-groups) | Device groups (manual and by tag) | 3 |
 | [device-tokens](/docs/command-line/reference/device-tokens) | Tokens that let a new device join without approval | 7 |
 | [devices](/docs/command-line/reference/devices) | Devices: list, details, notes, tags, bans, connection settings | 55 |
-| [enrollment](/docs/command-line/reference/enrollment) | Who may join, and devices waiting for approval | 7 |
+| [enrollment](/docs/command-line/reference/enrollment) | Who may join, and devices waiting for approval | 11 |
 | [fleet](/docs/command-line/reference/fleet) | Fleet tasks, workflows, compliance and resources | 26 |
 | [folders](/docs/command-line/reference/folders) | Folders that sort devices | 6 |
 | [generator](/docs/command-line/reference/generator) | The NeoDesk Companion generator: bundles and builds | 18 |

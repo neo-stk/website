@@ -23,6 +23,10 @@ neodesk invites approve-key <id> [flags]
 |---|---|
 | `<id>` | The device's ID |
 
+| Flag | What it is |
+|---|---|
+| `--service-key SERVICE_KEY` | the fingerprint of the key its background service waits with, to approve that as well |
+
 Needs enrollment.approve; changes something: needs a token with read and write access. Calls `POST /api/onboard/devices/{id}/approve-key`.
 
 ```bash quoted

@@ -6400,8 +6400,8 @@
    },
    "put": {
     "operationId": "chatSettingsSet",
-    "summary": "Change the chat's mail (-F mail_after_minutes=15, 0 is off; -F mail_preview=false) and chat with computers (-F computers=false turns it off; left out keeps it)",
-    "description": "mail_after_minutes and mail_preview are always written: left out they are 0 and false. computers left out keeps its setting. Writes an audit entry; turning computers off or on tells the open chats.",
+    "summary": "Change the chat's mail (-F mail_after_minutes=15, 0 is off; -F mail_preview=false) and chat with computers (-F computers=false turns it off)",
+    "description": "A setting that is left out stays as it is. Writes an audit entry; turning computers off or on tells the open chats.",
     "tags": [
      "chat"
     ],
@@ -6416,16 +6416,13 @@
           "type": "integer",
           "description": "0 is never",
           "minimum": 0,
-          "maximum": 10080,
-          "default": 0
+          "maximum": 10080
          },
          "mail_preview": {
-          "type": "boolean",
-          "default": false
+          "type": "boolean"
          },
          "computers": {
-          "type": "boolean",
-          "description": "Left out keeps it"
+          "type": "boolean"
          }
         }
        }
@@ -7490,7 +7487,7 @@
    "post": {
     "operationId": "pairingActivate",
     "summary": "Approve a waiting NeoDesk Companion under a name",
-    "description": "A Companion that waits for approval is approved under the name; a device the server knows already gets the name. With folder_id the device goes into that folder, which must be open to the account. A known device must be one the account sees. A refusal of the server API is answered with 502 and its answer.",
+    "description": "A Companion that waits for approval is approved under the name; a device the server knows already gets the name. With folder_id the device goes into that folder, which must be open to the account, as must the one the device is in now. A known device must be one the account sees. A refusal of the server API is answered with 502 and its answer.",
     "tags": [
      "pairing"
     ],
@@ -7649,6 +7646,82 @@
     },
     "x-permission": "enrollment.manage",
     "x-command": "neodesk companion releases"
+   }
+  },
+  "/api/companion-releases/available": {
+   "get": {
+    "operationId": "companionReleasesAvailable",
+    "summary": "List the NeoDesk Companion releases the import source offers",
+    "description": "The releases the configured source offers (GitHub, an import folder, or an HTTPS mirror), newest first, each marked whether it is imported already.",
+    "tags": [
+     "companion"
+    ],
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "success": {
+           "const": true
+          },
+          "releases": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "tag": {
+              "type": "string"
+             },
+             "version": {
+              "type": "string"
+             },
+             "prerelease": {
+              "type": "boolean"
+             },
+             "imported": {
+              "type": "boolean",
+              "description": "The release is in the local cache already"
+             }
+            },
+            "required": [
+             "tag",
+             "version",
+             "prerelease",
+             "imported"
+            ]
+           }
+          }
+         },
+         "required": [
+          "success",
+          "releases"
+         ]
+        }
+       }
+      }
+     },
+     "401": {
+      "$ref": "#/components/responses/ConsoleUnauthorized"
+     },
+     "403": {
+      "$ref": "#/components/responses/ConsoleForbidden"
+     },
+     "502": {
+      "description": "The import source could not be reached",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ConsoleError"
+        }
+       }
+      }
+     }
+    },
+    "x-permission": "enrollment.manage",
+    "x-command": "neodesk companion available"
    }
   },
   "/api/companion-releases/auto-import": {
@@ -7915,11 +7988,133 @@
     "x-command": "neodesk companion auto-import-set"
    }
   },
+  "/api/companion-releases/source": {
+   "get": {
+    "operationId": "companionImportSource",
+    "summary": "Show where NeoDesk Companion releases are imported from",
+    "description": "Requires an administrator. GitHub, an import folder, or an HTTPS mirror. The raw mirror URL is never returned, only whether one is set and its host.",
+    "tags": [
+     "companion"
+    ],
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "success": {
+           "const": true
+          },
+          "source": {
+           "type": "string",
+           "enum": [
+            "github",
+            "folder",
+            "https"
+           ]
+          },
+          "path": {
+           "type": "string",
+           "description": "The folder's effective absolute path to copy releases into"
+          },
+          "url_set": {
+           "type": "boolean",
+           "description": "An HTTPS mirror URL is configured"
+          },
+          "url_host": {
+           "type": "string",
+           "description": "The mirror's host; the full URL is never returned"
+          },
+          "own_key": {
+           "type": "boolean",
+           "description": "The server signs with its own key; generic Companions still update from the official GitHub releases, so this source applies only to the server's own-key releases"
+          },
+          "require_approval": {
+           "type": "boolean",
+           "description": "Approval is required before ungrouped Companions update (read from the rollout settings row, no device walk)"
+          },
+          "approved_tag": {
+           "type": "string",
+           "description": "The release ungrouped Companions follow while approval is on (the Production pin's tag), empty when none is pinned"
+          }
+         },
+         "required": [
+          "success",
+          "source",
+          "path"
+         ]
+        }
+       }
+      }
+     },
+     "401": {
+      "$ref": "#/components/responses/ConsoleUnauthorized"
+     },
+     "403": {
+      "$ref": "#/components/responses/ConsoleForbidden"
+     }
+    },
+    "x-permission": "enrollment.manage",
+    "x-command": "neodesk companion import-source"
+   },
+   "put": {
+    "operationId": "companionImportSourceSet",
+    "summary": "Set where NeoDesk Companion releases are imported from",
+    "description": "Requires an administrator. Choose github, folder, or https. A mirror URL must be https and pass the outgoing-address guard.",
+    "tags": [
+     "companion"
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "required": [
+         "source"
+        ],
+        "properties": {
+         "source": {
+          "enum": [
+           "github",
+           "folder",
+           "https"
+          ]
+         },
+         "url": {
+          "type": "string",
+          "description": "The HTTPS mirror base URL"
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Updated import source"
+     },
+     "400": {
+      "$ref": "#/components/responses/ConsoleBadRequest"
+     },
+     "401": {
+      "$ref": "#/components/responses/ConsoleUnauthorized"
+     },
+     "403": {
+      "$ref": "#/components/responses/ConsoleForbidden"
+     }
+    },
+    "x-permission": "enrollment.manage",
+    "x-command": "neodesk companion import-source-set"
+   }
+  },
   "/api/companion-releases/rollout": {
    "get": {
     "operationId": "companionRollout",
     "summary": "Show Companion update groups, signed release pins and device results",
-    "description": "Requires an administrator. Returns Pilot and Production targets, group result counts, device assignments and the available signed release tags.",
+    "description": "Requires an administrator. Returns Pilot and Production targets, group result counts, device assignments, the available signed release tags, whether approval is required before ungrouped devices update (require_approval) and the approved release (approved_tag).",
     "tags": [
      "companion"
     ],
@@ -7939,8 +8134,8 @@
    },
    "put": {
     "operationId": "companionRolloutSet",
-    "summary": "Assign, pin, promote or roll back a Companion update group",
-    "description": "Requires an administrator. Assign uses device_id and group (an empty string restores automatic updating). Pin and rollback use group, tag and expected_tag. Promote uses the pilot tag and the expected production tag. For an unpinned group use an empty expected_tag.",
+    "summary": "Assign, pin, promote, roll back or require approval for Companion updates",
+    "description": "Requires an administrator. Assign uses device_id and group (an empty string restores automatic updating). Pin and rollback use group, tag and expected_tag. Promote uses the pilot tag and the expected production tag. For an unpinned group use an empty expected_tag. Approval uses on: turning it on makes ungrouped devices follow the Production pin and pins Production to the newest imported release.",
     "tags": [
      "companion"
     ],
@@ -7959,7 +8154,8 @@
            "assign",
            "pin",
            "promote",
-           "rollback"
+           "rollback",
+           "approval"
           ]
          },
          "device_id": {
@@ -7977,6 +8173,10 @@
          },
          "expected_tag": {
           "type": "string"
+         },
+         "on": {
+          "type": "boolean",
+          "description": "For the approval action: require approval before ungrouped devices update"
          }
         }
        }
@@ -8052,11 +8252,27 @@
   "/api/companion-releases/sync": {
    "post": {
     "operationId": "companionReleasesSync",
-    "summary": "Fetch the newest NeoDesk Companion release from GitHub",
-    "description": "Asks GitHub for the newest release and checks its tag, then answers 202 and downloads the release's files after the answer, checking the manifest's signature and the size and SHA-256 of every file. GET /api/companion-releases/auto-import says importing while it runs and its result after (last_result, last_import, last_error). One import runs at a time, by hand or the automatic one.",
+    "summary": "Fetch a NeoDesk Companion release from the import source",
+    "description": "Asks the configured source (GitHub, an import folder, or an HTTPS mirror) for the newest release and checks its tag, then answers 202 and downloads the release's files after the answer, checking the manifest's signature and the size and SHA-256 of every file. An optional tag imports that release instead of the newest, which may be older than the cache. GET /api/companion-releases/auto-import says importing while it runs and its result after (last_result, last_import, last_error). One import runs at a time, by hand or the automatic one.",
     "tags": [
      "companion"
     ],
+    "requestBody": {
+     "required": false,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "tag": {
+          "type": "string",
+          "description": "The release tag to import; empty or omitted imports the newest"
+         }
+        }
+       }
+      }
+     }
+    },
     "responses": {
      "202": {
       "description": "The import runs",
@@ -10316,6 +10532,13 @@
             "type": "string"
            },
            "description": "The linked devices deleted with it"
+          },
+          "cascade_failed": {
+           "type": "array",
+           "items": {
+            "type": "string"
+           },
+           "description": "Only when set: the linked devices that could not be deleted, or not blocked with revoke"
           }
          },
          "required": [
@@ -14402,6 +14625,16 @@
         }
        }
       }
+     },
+     "500": {
+      "description": "The server could not withdraw it, and it is still open",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ConsoleError"
+        }
+       }
+      }
      }
     },
     "security": [
@@ -14420,7 +14653,7 @@
   "/api/devices/{id}/shell": {
    "get": {
     "operationId": "devicesShell",
-    "summary": "Show who a device without a desktop runs its shell as, and where that comes from",
+    "summary": "Show who a device without a desktop, or a managed Mac nobody is signed in on, runs its shell as",
     "description": "The account the console set wins over the one the device was joined with. The console passes the server's refusal on as {\"success\": false, \"error\": code}.",
     "tags": [
      "devices"
@@ -14472,6 +14705,48 @@
           "root_allowed": {
            "type": "boolean",
            "description": "The device was joined to take root from the console"
+          },
+          "managed_mac": {
+           "type": "boolean",
+           "description": "A managed Mac whose approved background service opens terminal and file sessions while nobody is signed in. Left out for every other device"
+          },
+          "signed_out": {
+           "type": "object",
+           "description": "Whether the Mac's organizations let such sessions in (allow_shell_signed_out). Only with managed_mac",
+           "properties": {
+            "allowed": {
+             "type": "boolean",
+             "description": "Every organization of the Mac switched it on"
+            },
+            "blocked_by": {
+             "type": "array",
+             "description": "The organizations that didn't, when another one did and the account may see them",
+             "items": {
+              "type": "object",
+              "properties": {
+               "id": {
+                "type": "string"
+               },
+               "name": {
+                "type": "string"
+               }
+              },
+              "required": [
+               "id",
+               "name"
+              ]
+             }
+            },
+            "blocked_elsewhere": {
+             "type": "boolean",
+             "description": "An organization the account may not see is among them"
+            }
+           },
+           "required": [
+            "allowed",
+            "blocked_by",
+            "blocked_elsewhere"
+           ]
           },
           "may_shell": {
            "type": "boolean",
@@ -14592,6 +14867,48 @@
           },
           "root_allowed": {
            "type": "boolean"
+          },
+          "managed_mac": {
+           "type": "boolean",
+           "description": "A managed Mac whose approved background service opens terminal and file sessions while nobody is signed in. Left out for every other device"
+          },
+          "signed_out": {
+           "type": "object",
+           "description": "Whether the Mac's organizations let such sessions in (allow_shell_signed_out). Only with managed_mac",
+           "properties": {
+            "allowed": {
+             "type": "boolean",
+             "description": "Every organization of the Mac switched it on"
+            },
+            "blocked_by": {
+             "type": "array",
+             "description": "The organizations that didn't, when another one did and the account may see them",
+             "items": {
+              "type": "object",
+              "properties": {
+               "id": {
+                "type": "string"
+               },
+               "name": {
+                "type": "string"
+               }
+              },
+              "required": [
+               "id",
+               "name"
+              ]
+             }
+            },
+            "blocked_elsewhere": {
+             "type": "boolean",
+             "description": "An organization the account may not see is among them"
+            }
+           },
+           "required": [
+            "allowed",
+            "blocked_by",
+            "blocked_elsewhere"
+           ]
           }
          }
         }
@@ -15127,7 +15444,7 @@
    "put": {
     "operationId": "devicesTagsSet",
     "summary": "Replace a device's tags",
-    "description": "Tags are trimmed, empty ones dropped, and each cut to 50 characters.",
+    "description": "Tags are trimmed, empty ones dropped, and each cut to 50 characters. Tags with which a device leaves a tag group closed to the account answer 403.",
     "tags": [
      "devices"
     ],
@@ -15808,6 +16125,10 @@
            "type": "string"
           },
           "description": "Make the device a member of these manual device groups and of no other manual group the account sees; at most 100"
+         },
+         "service_key": {
+          "type": "string",
+          "description": "The fingerprint of the key its background service waits with (service_key of the list), to approve that as well"
          }
         }
        }
@@ -16669,6 +16990,16 @@
      },
      "403": {
       "$ref": "#/components/responses/ConsoleForbidden"
+     },
+     "500": {
+      "description": "The folders or their access lists could not be read",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ConsoleError"
+        }
+       }
+      }
      }
     },
     "x-permission": "device.view",
@@ -16970,7 +17301,7 @@
    "post": {
     "operationId": "foldersAddDevices",
     "summary": "Put devices into a folder (folder 0 takes them out of theirs)",
-    "description": "Every device must exist and be one the account may see, or none is moved.",
+    "description": "Every device must exist and be one the account may see, and the folder it is in now must be open to the account, or none is moved.",
     "tags": [
      "folders"
     ],
@@ -21349,7 +21680,7 @@
    "patch": {
     "operationId": "mailIntakeUpdate",
     "summary": "Change a mailbox",
-    "description": "Give the fields to change; a password sent as ******** stays as it is. Another host, user name or folder is read from its end again, like a new mailbox. Writes mail_intake_changed, mail_intake_enabled or mail_intake_disabled to the audit log when something changed.",
+    "description": "Give the fields to change; a password left out or sent as ******** stays as it is, but only while the host, port and user name stay and the certificate check is not turned off; else the password must be given. Another host, user name or folder is read from its end again, like a new mailbox. Writes mail_intake_changed, mail_intake_enabled or mail_intake_disabled to the audit log when something changed.",
     "tags": [
      "mail-intake"
     ],
@@ -22488,7 +22819,7 @@
    "patch": {
     "operationId": "integrationsUpdate",
     "summary": "Change a webhook or channel",
-    "description": "Give the fields to change; kind stays. A secret, header value or credential sent as ******** keeps the stored value. Switching it off cancels the deliveries still waiting; switching it on again clears its run of failures. Writes integration_changed, integration_enabled or integration_disabled to the audit log when something changed.",
+    "description": "Give the fields to change; kind stays. A secret, header value or credential left out or sent as ******** keeps the stored value. When the address or a channel's server changes to another scheme, host or port, header values and credentials must be given again. Switching it off cancels the deliveries still waiting; switching it on again clears its run of failures. Writes integration_changed, integration_enabled or integration_disabled to the audit log when something changed.",
     "tags": [
      "integrations"
     ],
@@ -27805,7 +28136,7 @@
    "put": {
     "operationId": "neopbxLinkSet",
     "summary": "Change the link to a NeoPBX phone system",
-    "description": "Members left out keep their value. The token is write-only: ******** keeps the stored one and \"\" removes it; an address on another host removes it too. The link can be on only with an address and a token.",
+    "description": "Members left out keep their value. The token is write-only: ******** keeps the stored one and \"\" removes it; an address with another scheme, host or port removes it too. The link can be on only with an address and a token.",
     "tags": [
      "neopbx"
     ],
@@ -31882,6 +32213,21 @@
       "description": "The device ID (see invites show, refused.device_id)"
      }
     ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "service_key": {
+          "type": "string",
+          "description": "The fingerprint of the key its background service waits with, to approve that as well"
+         }
+        }
+       }
+      }
+     }
+    },
     "responses": {
      "200": {
       "description": "Done",
@@ -31917,6 +32263,16 @@
        }
       }
      },
+     "409": {
+      "description": "service_key_changed: another key than the one with this fingerprint is there by now",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ConsoleError"
+        }
+       }
+      }
+     },
      "500": {
       "description": "server_error",
       "content": {
@@ -31939,6 +32295,220 @@
     ],
     "x-permission": "enrollment.approve",
     "x-command": "neodesk invites approve-key"
+   }
+  },
+  "/api/onboard/devices/{id}/service-key/refuse": {
+   "post": {
+    "operationId": "enrollmentServiceKeyRefuse",
+    "summary": "Refuse the key a Mac's background service waits with",
+    "description": "The key stays refused until somebody approves it after all. The tasks go on waiting.",
+    "tags": [
+     "enrollment"
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The device ID"
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "fingerprint": {
+          "type": "string",
+          "description": "The fingerprint that was shown"
+         }
+        },
+        "required": [
+         "fingerprint"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "success": {
+           "const": true
+          }
+         },
+         "required": [
+          "success"
+         ]
+        }
+       }
+      }
+     },
+     "401": {
+      "$ref": "#/components/responses/ConsoleUnauthorized"
+     },
+     "403": {
+      "$ref": "#/components/responses/ConsoleForbidden"
+     },
+     "404": {
+      "description": "no_service_key: the device has no such key",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ConsoleError"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "service_key_changed: another key than the one with this fingerprint is there by now",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ConsoleError"
+        }
+       }
+      }
+     },
+     "500": {
+      "description": "server_error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ConsoleError"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "apiToken": []
+     },
+     {
+      "consoleSession": [],
+      "csrfToken": []
+     }
+    ],
+    "x-permission": "enrollment.approve",
+    "x-command": "neodesk enrollment service-key-refuse"
+   }
+  },
+  "/api/onboard/devices/{id}/service-key/withdraw": {
+   "post": {
+    "operationId": "enrollmentServiceKeyWithdraw",
+    "summary": "Take back the approval of a Mac's background service",
+    "description": "The service gets no more tasks with administrator rights from its next request on. The tasks go on waiting.",
+    "tags": [
+     "enrollment"
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The device ID"
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "fingerprint": {
+          "type": "string",
+          "description": "The fingerprint that was shown"
+         }
+        },
+        "required": [
+         "fingerprint"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "success": {
+           "const": true
+          }
+         },
+         "required": [
+          "success"
+         ]
+        }
+       }
+      }
+     },
+     "401": {
+      "$ref": "#/components/responses/ConsoleUnauthorized"
+     },
+     "403": {
+      "$ref": "#/components/responses/ConsoleForbidden"
+     },
+     "404": {
+      "description": "no_service_key: the device has no such key",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ConsoleError"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "service_key_changed: another key than the one with this fingerprint is there by now",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ConsoleError"
+        }
+       }
+      }
+     },
+     "500": {
+      "description": "server_error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ConsoleError"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "apiToken": []
+     },
+     {
+      "consoleSession": [],
+      "csrfToken": []
+     }
+    ],
+    "x-permission": "enrollment.approve",
+    "x-command": "neodesk enrollment service-key-withdraw"
    }
   },
   "/api/onboard/invites": {
@@ -36644,7 +37214,7 @@
    "get": {
     "operationId": "fleetComplianceDevice",
     "summary": "Show a device's last compliance scan",
-    "description": "checks and software are empty before the first scan.",
+    "description": "checks is empty before the first scan. software is the list of the last scan, or the one the device reported since.",
     "tags": [
      "fleet"
     ],
@@ -37016,16 +37586,25 @@
                "applied": {
                 "type": "integer",
                 "description": "Of those, the devices that applied their current list"
+               },
+               "can_edit": {
+                "type": "boolean",
+                "description": "Whether the account may change or delete it: false when it goes to a device outside the account's device scope"
                }
               }
              }
             ]
            }
+          },
+          "limited": {
+           "type": "boolean",
+           "description": "The account has a device scope: it gives resources only to devices it names (scope device)"
           }
          },
          "required": [
           "success",
-          "resources"
+          "resources",
+          "limited"
          ]
         }
        }
@@ -37061,7 +37640,7 @@
    "post": {
     "operationId": "fleetResourceCreate",
     "summary": "Add a resource to an organization",
-    "description": "Sends every device of the organization whose resource list changed its new list. The caller must be a member of the organization, unless a super admin or global admin.",
+    "description": "Sends every device of the organization whose resource list changed its new list. An account with a device scope names the devices that get the resource (scope device), each in its device scope; anything else is refused with 403. The caller must be a member of the organization, unless a super admin or global admin.",
     "tags": [
      "fleet"
     ],
@@ -37210,7 +37789,7 @@
    "delete": {
     "operationId": "fleetResourceDelete",
     "summary": "Delete a resource of an organization",
-    "description": "The devices that had it are sent their new list. The caller must be a member of the organization, unless a super admin or global admin.",
+    "description": "The devices that had it are sent their new list. An account with a device scope deletes only a resource that goes to none outside its device scope, else the answer is 403. The caller must be a member of the organization, unless a super admin or global admin.",
     "tags": [
      "fleet"
     ],
@@ -37291,7 +37870,7 @@
    "put": {
     "operationId": "fleetResourceSet",
     "summary": "Change a resource of an organization",
-    "description": "Changes the fields the body has and sends the devices whose resource list changed their new list. The caller must be a member of the organization, unless a super admin or global admin.",
+    "description": "Changes the fields the body has and sends the devices whose resource list changed their new list. An account with a device scope changes only a resource that goes to none outside its device scope, and names the devices that get it (scope device); anything else is refused with 403. The caller must be a member of the organization, unless a super admin or global admin.",
     "tags": [
      "fleet"
     ],
@@ -41228,7 +41807,7 @@
         "properties": {
          "key": {
           "type": "string",
-          "description": "Not one of the retired connection_policy, allow_file_transfer, allow_clipboard and max_session_duration_min"
+          "description": "Not one of the retired connection_policy, allow_file_transfer, allow_clipboard and max_session_duration_min, and no key that starts with policy_"
          },
          "value": {
           "type": "string"
@@ -41253,7 +41832,7 @@
       }
      },
      "400": {
-      "description": "No key, a retired key, or an id a path can't take",
+      "description": "No key, a retired key, the key of a policy, or an id a path can't take",
       "content": {
        "application/json": {
         "schema": {
@@ -46374,7 +46953,7 @@
    "get": {
     "operationId": "auditEvents",
     "summary": "List security events: sign-ins, refusals, changes to access",
-    "description": "The server API's audit events, as it answers them.",
+    "description": "The server API's audit events, as it answers them. An account limited to some devices gets the events about its devices and about itself, also in total.",
     "tags": [
      "audit"
     ],
@@ -46425,6 +47004,10 @@
           },
           "count": {
            "type": "integer"
+          },
+          "limited": {
+           "type": "boolean",
+           "description": "true when the account is limited to some devices and gets only the events it may read; left out otherwise"
           },
           "events": {
            "type": [
@@ -48201,7 +48784,7 @@
       "$ref": "#/components/responses/ConsoleNotFound"
      },
      "409": {
-      "description": "The token is revoked, is a rollout token, or is tied to another device",
+      "description": "The token is revoked or expired, is a rollout token, or is tied to another device",
       "content": {
        "application/json": {
         "schema": {
@@ -54870,6 +55453,10 @@
              ],
              "description": "What is wrong with the server's .device_vault_key: unreadable, or differs when another running server of the installation has another one. Left out while nothing is wrong. Only supplied with server.config."
             },
+            "signon_accounts_waiting_count": {
+             "type": "integer",
+             "description": "How many accounts need an email address before they can sign in with single sign-on, of those you may change. Left out while there are none. Only supplied with user.edit."
+            },
             "wazuh_agent_sync": {
              "type": "boolean",
              "description": "Present and true when the account can read connection coverage and a Wazuh connection syncs agents."
@@ -55564,7 +56151,7 @@
    "get": {
     "operationId": "auditSearch",
     "summary": "Search the whole audit log by text, kind and date range, newest first",
-    "description": "Searches every entry the log keeps. total is how many entries match, all how many the log holds.",
+    "description": "Searches every entry the log keeps. total is how many entries match, all how many the log holds. An account limited to some devices gets the entries about its devices and about itself, also in total and all, and an entry's id is then its number among those that match.",
     "tags": [
      "audit"
     ],
@@ -55707,6 +56294,10 @@
             },
             "all": {
              "type": "integer"
+            },
+            "limited": {
+             "type": "boolean",
+             "description": "true when the account is limited to some devices and gets only the entries it may read; left out otherwise"
             }
            },
            "required": [
@@ -56292,6 +56883,16 @@
      },
      "403": {
       "$ref": "#/components/responses/ConsoleForbidden"
+     },
+     "502": {
+      "description": "The server API could not read a saved value",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ConsoleError"
+        }
+       }
+      }
      }
     },
     "x-permission": "server.config",
@@ -58352,6 +58953,16 @@
      },
      "403": {
       "$ref": "#/components/responses/ConsoleForbidden"
+     },
+     "502": {
+      "description": "The server API could not read a saved value",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ConsoleError"
+        }
+       }
+      }
      }
     },
     "x-permission": "server.config",
@@ -60226,6 +60837,16 @@
      },
      "403": {
       "$ref": "#/components/responses/ConsoleForbidden"
+     },
+     "502": {
+      "description": "The server API could not read the mode",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ConsoleError"
+        }
+       }
+      }
      }
     },
     "x-permission": "server.config",
@@ -60354,6 +60975,16 @@
           "success",
           "error"
          ]
+        }
+       }
+      }
+     },
+     "502": {
+      "description": "A save without a mode could not read the mode; nothing was saved",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ConsoleError"
         }
        }
       }
@@ -60935,6 +61566,16 @@
      },
      "403": {
       "$ref": "#/components/responses/ConsoleForbidden"
+     },
+     "502": {
+      "description": "The server API could not read a saved value",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ConsoleError"
+        }
+       }
+      }
      }
     },
     "x-permission": "server.config",
@@ -61403,7 +62044,7 @@
    "put": {
     "operationId": "settingsLdapSet",
     "summary": "Set the LDAP sign-in settings (give them as --data JSON)",
-    "description": "Passes the settings on to the server API, which changes only the settings the body names: a setting left out keeps its stored value. A missing or masked bind password keeps the stored one; an empty one clears it. Switched on, the settings must be usable for a sign-in. Logs the change in the audit log.",
+    "description": "Passes the settings on to the server API, which changes only the settings the body names: a setting left out keeps its stored value. A missing or masked bind password keeps the stored one; an empty one clears it. A new host, port or bind_dn, and a connection that checks the server less than before, need the password again: 400 with the field bind_password. When the new settings send no password, the stored one is cleared. Switched on, the settings must be usable for a sign-in. Logs the change in the audit log.",
     "tags": [
      "settings"
     ],
@@ -61565,7 +62206,7 @@
    "post": {
     "operationId": "settingsLdapTest",
     "summary": "Test the LDAP settings",
-    "description": "The server API connects and binds with the settings of the body; a masked or empty password stands for the stored one. A failed test answers 200 with success false.",
+    "description": "The server API connects and binds with the settings of the body; a masked or empty password stands for the stored one, but only for the stored host, port and bind_dn. With the mask, others are refused with the field bind_password. A failed test answers 200 with success false.",
     "tags": [
      "settings"
     ],
@@ -62311,7 +62952,7 @@
    "put": {
     "operationId": "settingsOidcSet",
     "summary": "Set the single sign-on (OIDC) settings (give them as --data JSON)",
-    "description": "Passes the settings on to the server API, which changes only the settings the body names: a setting left out keeps its stored value. A missing or masked client_secret keeps the stored one; an empty one clears it. Switched on, it needs a redirect_url with the path of the callback, and settings a sign-in can use. Logs the change in the audit log.",
+    "description": "Passes the settings on to the server API, which changes only the settings the body names: a setting left out keeps its stored value. A missing or masked client_secret keeps the stored one; an empty one clears it. Another issuer_url or token_url needs the secret again: 400 with the field client_secret. Switched on, it needs a redirect_url with the path of the callback, and settings a sign-in can use. Logs the change in the audit log.",
     "tags": [
      "settings"
     ],
@@ -62619,6 +63260,16 @@
      },
      "403": {
       "$ref": "#/components/responses/ConsoleForbidden"
+     },
+     "502": {
+      "description": "The server API could not read a saved value",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ConsoleError"
+        }
+       }
+      }
      }
     },
     "x-permission": "server.config",
@@ -64215,6 +64866,16 @@
      },
      "403": {
       "$ref": "#/components/responses/ConsoleForbidden"
+     },
+     "502": {
+      "description": "The server API could not read a saved value",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ConsoleError"
+        }
+       }
+      }
      }
     },
     "x-permission": "server.config",
@@ -69434,7 +70095,7 @@
    "post": {
     "operationId": "tagsDelete",
     "summary": "Remove a tag from every device the account may see",
-    "description": "The tag groups the account may see that select by the tag lose their filter.",
+    "description": "The tag groups the account may see that select by the tag lose their filter. A device that would leave a tag group closed to the account keeps its tags and is listed in failed_devices.",
     "tags": [
      "tags"
     ],
@@ -69531,7 +70192,7 @@
    "post": {
     "operationId": "tagsRename",
     "summary": "Rename a tag on every device the account may see",
-    "description": "The tag groups the account may see that select by the tag get the new name too.",
+    "description": "The tag groups the account may see that select by the tag get the new name too. A device that would leave a tag group closed to the account keeps its tags and is listed in failed_devices.",
     "tags": [
      "tags"
     ],
@@ -74771,7 +75432,7 @@
    "put": {
     "operationId": "accountSetProfile",
     "summary": "Change the account's own profile: name, email, phone, picture, time zone, Formats and Clock",
-    "description": "Give only what changes; a field left out keeps its value, and a body with none of them changes nothing. Text fields are cut to 200 characters, null saves \"\". A new email address needs the account's password (or its sign-in code) and waits for a confirmation mail; when that is refused, the other fields are saved anyway and the answer is the refusal with saved naming them. Only the console calls it, in a signed-in session: an API token can't change its account's profile.",
+    "description": "Give only what changes; a field left out keeps its value, and a body with none of them changes nothing. Text fields are cut to 200 characters, null saves \"\". A new email address, or none, needs the account's password (or its sign-in code), and a new one waits for a confirmation mail; when that is refused, the other fields are saved anyway and the answer is the refusal with saved naming them. Only the console calls it, in a signed-in session: an API token can't change its account's profile.",
     "tags": [
      "account"
     ],
@@ -75242,7 +75903,7 @@
    "patch": {
     "operationId": "usersUpdate",
     "summary": "Change an account: name, role, email, groups, disabled. Give only what changes",
-    "description": "Only an account whose role you could give, or your own. A new name or role ends every session of the account and revokes its access tokens; a new password does too, but keeps your own session when you change your own. Disabling ends its sessions and access tokens; turning off two-factor sign-in deletes its secret and recovery codes. Your own groups, folders, devices and strategy you can change only when you could give your own role. A new email address waits for its confirmation; accounts from LDAP or single sign-on keep the address their provider gives. When the mail server refuses the confirmation mail, the other fields are saved all the same and the answer is the error.",
+    "description": "Only an account whose role you could give, or your own. A new name or role ends every session of the account and revokes its access tokens; a new password does too, but keeps your own session when you change your own. Disabling ends its sessions and access tokens; turning off two-factor sign-in deletes its secret and recovery codes. Your own groups, folders, devices and strategy you can change only when you could give your own role. A new email address waits for its confirmation; accounts from LDAP or SAML keep the address their provider gives. You can change the address of an account OpenID Connect or SCIM made, but not your own; giving the address it has confirms it. When the mail server refuses the confirmation mail, the other fields are saved all the same and the answer is the error.",
     "tags": [
      "users"
     ],
@@ -80420,6 +81081,16 @@
      },
      "403": {
       "$ref": "#/components/responses/ServerForbidden"
+     },
+     "500": {
+      "description": "The stored settings could not be read",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ServerError"
+        }
+       }
+      }
      }
     },
     "x-permission": "server.config",
@@ -80435,7 +81106,7 @@
    "put": {
     "operationId": "serverPutAuthLdapConfig",
     "summary": "Save the LDAP settings",
-    "description": "The body replaces the settings. Without bind_password, or with the mask \u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022, the stored password stays; \"\" clears it. Without allow_signup it stays as it is. Settings that are on are checked first: a broken filter or role map line is refused with its field.",
+    "description": "The body replaces the settings. Without bind_password, or with the mask \u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022, the stored password stays; \"\" clears it. A new host, port or bind_dn, and a connection that checks the server less than before, need the password again: 400 with the field bind_password. When the new settings send no password, the stored one is cleared. Without allow_signup it stays as it is. Settings that are on are checked first: a broken filter or role map line is refused with its field.",
     "tags": [
      "server single sign-on"
     ],
@@ -80563,6 +81234,16 @@
      },
      "403": {
       "$ref": "#/components/responses/ServerForbidden"
+     },
+     "500": {
+      "description": "The stored settings could not be read or the new ones not be stored; nothing changed",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ServerError"
+        }
+       }
+      }
      }
     },
     "x-permission": "server.config",
@@ -80599,7 +81280,7 @@
    "post": {
     "operationId": "serverPostAuthLdapTest",
     "summary": "Test LDAP settings against the directory without saving them",
-    "description": "The body is the settings to test. Without a password, or with the mask, the stored one is used, but only for the stored host and bind DN. A failed test answers 200 with success false.",
+    "description": "The body is the settings to test. Without a password, or with the mask, the stored one is used, but only for the stored host, port and bind DN; with the mask, others are refused with the field bind_password. A failed test answers 200 with success false.",
     "tags": [
      "server single sign-on"
     ],
@@ -80832,6 +81513,18 @@
             "partial_token": {
              "type": "string",
              "description": "For POST /api/auth/login/2fa, valid for 5 minutes"
+            },
+            "username": {
+             "type": "string",
+             "description": "The account the code is asked of; a directory may name it other than it was typed"
+            },
+            "auth_provider": {
+             "type": "string",
+             "enum": [
+              "local",
+              "ldap",
+              "oidc"
+             ]
             }
            },
            "required": [
@@ -80858,7 +81551,42 @@
       }
      },
      "403": {
-      "description": "The account is disabled, or must set up two-factor sign-in or a new password in the web console; code says which",
+      "description": "The account is disabled, or must set up two-factor sign-in, choose a new password or use a passkey in the web console; code says which",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "error": {
+           "type": "string"
+          },
+          "code": {
+           "type": "string",
+           "description": "Such as account_disabled or passkey_required"
+          },
+          "username": {
+           "type": "string",
+           "description": "With passkey_required: the account that signs in with a passkey; a directory may name it other than it was typed"
+          },
+          "auth_provider": {
+           "type": "string",
+           "enum": [
+            "local",
+            "ldap",
+            "oidc"
+           ],
+           "description": "With passkey_required"
+          }
+         },
+         "required": [
+          "error"
+         ]
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Too many sign-in attempts",
       "content": {
        "application/json": {
         "schema": {
@@ -80867,8 +81595,8 @@
        }
       }
      },
-     "429": {
-      "description": "Too many sign-in attempts",
+     "503": {
+      "description": "The sign-in rules could not be read from the database, so nobody is signed in; try again (code sign_in_rules_unavailable)",
       "content": {
        "application/json": {
         "schema": {
@@ -81225,6 +81953,16 @@
      },
      "403": {
       "$ref": "#/components/responses/ServerForbidden"
+     },
+     "500": {
+      "description": "The stored settings could not be read",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ServerError"
+        }
+       }
+      }
      }
     },
     "x-permission": "server.config",
@@ -81240,7 +81978,7 @@
    "put": {
     "operationId": "serverPutAuthOidcConfig",
     "summary": "Save the single sign-on (OpenID Connect) settings",
-    "description": "The body replaces the settings: a field left out is cleared, the client secret too unless the body has the mask \u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022. An issuer that is no address or that the server may not reach, missing endpoints without auto_discovery and unknown roles are refused with their field.",
+    "description": "The body replaces the settings: a field left out is cleared, the client secret too unless the body has the mask \u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022. An issuer that is no address or that the server may not reach, missing endpoints without auto_discovery and unknown roles are refused with their field. Another issuer_url or token_url needs the secret again: 400 with the field client_secret.",
     "tags": [
      "server single sign-on"
     ],
@@ -81366,6 +82104,16 @@
      },
      "403": {
       "$ref": "#/components/responses/ServerForbidden"
+     },
+     "500": {
+      "description": "The stored settings could not be read or the new ones not be stored; nothing changed",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ServerError"
+        }
+       }
+      }
      }
     },
     "x-permission": "server.config",
@@ -83829,7 +84577,7 @@
    "get": {
     "operationId": "serverGetCdapAlerts",
     "summary": "List the CDAP alerts that are firing",
-    "description": "The list is not narrowed to the devices the caller sees.",
+    "description": "Lists the firing alerts of the devices the caller sees.",
     "tags": [
      "server cdap"
     ],
@@ -84237,7 +84985,7 @@
    "get": {
     "operationId": "serverGetCdapDevices",
     "summary": "List the connected CDAP devices",
-    "description": "Lists every connected device; the list is not narrowed to the devices the caller sees.",
+    "description": "Lists the connected devices the caller sees.",
     "tags": [
      "server cdap"
     ],
@@ -85315,7 +86063,7 @@
    "get": {
     "operationId": "serverGetChatContacts",
     "summary": "List whom a device can chat with",
-    "description": "Gives the devices it shares a chat group with and every account that has chat.support or chat.team, with the messages from each it has not read. With panel after the slash it gives every device; the console narrows that list to the account's device scope. The route itself does not check the scope.",
+    "description": "Gives the devices it shares a chat group with and every account that has chat.support or chat.team, with the messages from each it has not read. With panel after the slash it gives all devices in place of those of its groups. The list holds only the devices the caller sees, and none for a caller without chat.support.",
     "tags": [
      "server chat"
     ],
@@ -85392,7 +86140,14 @@
       "$ref": "#/components/responses/ServerUnauthorized"
      },
      "403": {
-      "$ref": "#/components/responses/ServerForbidden"
+      "description": "The role lacks the permission, or the device is outside the caller's scope",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ServerError"
+        }
+       }
+      }
      }
     },
     "x-permission": "chat.support or chat.team",
@@ -85409,7 +86164,7 @@
       "name": "rest",
       "in": "path",
       "required": true,
-      "description": "The device ID, or panel for every device; the route takes the rest of the path",
+      "description": "The device ID, or panel for all devices the caller sees; the route takes the rest of the path",
       "schema": {
        "type": "string"
       }
@@ -85440,7 +86195,7 @@
    "post": {
     "operationId": "serverPostChatGroups",
     "summary": "Make a chat group",
-    "description": "A caller other than the console itself is recorded as the creator. Only the creator or a super admin may change or delete the group.",
+    "description": "The members are people and devices the caller sees. A caller other than the console itself is recorded as the creator. Only the creator or a super admin may change or delete the group.",
     "tags": [
      "server chat"
     ],
@@ -85500,10 +86255,17 @@
       "$ref": "#/components/responses/ServerUnauthorized"
      },
      "403": {
-      "$ref": "#/components/responses/ServerForbidden"
+      "description": "The role lacks the permission, or a member is a device outside the caller's scope",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ServerError"
+        }
+       }
+      }
      }
     },
-    "x-permission": "chat.support or chat.team",
+    "x-permission": "chat.team",
     "security": [
      {
       "serverApiKey": []
@@ -85594,7 +86356,7 @@
       }
      }
     },
-    "x-permission": "chat.support or chat.team",
+    "x-permission": "chat.team",
     "security": [
      {
       "serverApiKey": []
@@ -85618,7 +86380,7 @@
    "get": {
     "operationId": "serverGetChatGroups",
     "summary": "List the chat groups of a member",
-    "description": "The member is looked for anywhere in a group's member list, so a part of an ID matches too.",
+    "description": "Gives the groups of the member that the caller is in too, as a member or the creator. A part of the member's ID matches as well.",
     "tags": [
      "server chat"
     ],
@@ -85661,7 +86423,7 @@
       "$ref": "#/components/responses/ServerForbidden"
      }
     },
-    "x-permission": "chat.support or chat.team",
+    "x-permission": "chat.team",
     "security": [
      {
       "serverApiKey": []
@@ -85685,7 +86447,7 @@
    "put": {
     "operationId": "serverPutChatGroups",
     "summary": "Rename a chat group or change its members",
-    "description": "Writes both fields: a field left out becomes empty. Only the creator or a super admin may change it.",
+    "description": "Writes both fields: a field left out becomes empty. Only the creator or a super admin may change it, and a new member that is a device must be one the caller sees.",
     "tags": [
      "server chat"
     ],
@@ -85744,7 +86506,7 @@
       "$ref": "#/components/responses/ServerUnauthorized"
      },
      "403": {
-      "description": "The role lacks the permission, or the caller is neither the group's creator nor a super admin",
+      "description": "The role lacks the permission, the caller is neither the group's creator nor a super admin, or a new member is a device outside the caller's scope",
       "content": {
        "text/plain": {
         "schema": {
@@ -85764,7 +86526,7 @@
       }
      }
     },
-    "x-permission": "chat.support or chat.team",
+    "x-permission": "chat.team",
     "security": [
      {
       "serverApiKey": []
@@ -85809,7 +86571,7 @@
    "get": {
     "operationId": "serverGetChatHistory",
     "summary": "Show the messages of a chat conversation",
-    "description": "Gives the newest messages, oldest first. The route checks neither the device scope nor group membership.",
+    "description": "Gives the newest messages, oldest first. A device's conversation needs chat.support and a device in the caller's scope, a direct, group or team conversation chat.team and the caller among its people.",
     "tags": [
      "server chat"
     ],
@@ -85883,7 +86645,24 @@
       "$ref": "#/components/responses/ServerUnauthorized"
      },
      "403": {
-      "$ref": "#/components/responses/ServerForbidden"
+      "description": "The role lacks the permission the conversation needs, the device is outside the caller's scope, or the caller is not in the conversation",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ServerError"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "There is no such group",
+      "content": {
+       "text/plain": {
+        "schema": {
+         "$ref": "#/components/schemas/ServerError"
+        }
+       }
+      }
      }
     },
     "x-permission": "chat.support or chat.team",
@@ -85920,7 +86699,7 @@
    "post": {
     "operationId": "serverPostChatMessages",
     "summary": "Save a chat message and send it to a computer",
-    "description": "Stores the message and tells the console. With to_id the message also goes to that computer over CDAP when it is connected; a failed delivery does not fail the call. A caller other than the console itself writes as itself: from_id and from_name become its user name.",
+    "description": "Stores the message and tells the console. With to_id the message also goes to that computer over CDAP when it is connected; a failed delivery does not fail the call. A device's conversation needs chat.support and a device in the caller's scope, a direct, group or team conversation chat.team and the caller among its people. The same goes for to_id, which may also name any person as operator:<name>. A caller other than the console itself writes as itself: from_id and from_name become its user name.",
     "tags": [
      "server chat"
     ],
@@ -85985,7 +86764,24 @@
       "$ref": "#/components/responses/ServerUnauthorized"
      },
      "403": {
-      "$ref": "#/components/responses/ServerForbidden"
+      "description": "The role lacks the permission the conversation needs, the device is outside the caller's scope, or the caller is not in the conversation",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ServerError"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "There is no such group",
+      "content": {
+       "text/plain": {
+        "schema": {
+         "$ref": "#/components/schemas/ServerError"
+        }
+       }
+      }
      }
     },
     "x-permission": "chat.support or chat.team",
@@ -86022,7 +86818,7 @@
    "post": {
     "operationId": "serverPostChatRead",
     "summary": "Mark the messages of a conversation as read",
-    "description": "Marks every unread message in the conversation that someone else sent. A group conversation must be a group that exists, a device's conversation a device in the caller's organization and scope. A caller other than the console itself reads as itself.",
+    "description": "Marks every unread message in the conversation that someone else sent. A group conversation must be a group that exists. A device's conversation needs chat.support and a device in the caller's scope, a direct, group or team conversation chat.team and the caller among its people. A caller other than the console itself reads as itself.",
     "tags": [
      "server chat"
     ],
@@ -86082,7 +86878,7 @@
       "$ref": "#/components/responses/ServerUnauthorized"
      },
      "403": {
-      "description": "The role lacks the permission, or the device is outside the caller's organization or scope",
+      "description": "The role lacks the permission the conversation needs, the device is outside the caller's scope, or the caller is not in the conversation",
       "content": {
        "application/json": {
         "schema": {
@@ -86136,7 +86932,7 @@
    "get": {
     "operationId": "serverGetChatUnread",
     "summary": "Count the unread chat messages of a device",
-    "description": "Counts the unread messages in its conversation or sent to it that it did not send itself. The route does not check the device scope.",
+    "description": "Counts the unread messages in its conversation or sent to it that it did not send itself. The device must be in the caller's scope.",
     "tags": [
      "server chat"
     ],
@@ -86177,7 +86973,14 @@
       "$ref": "#/components/responses/ServerUnauthorized"
      },
      "403": {
-      "$ref": "#/components/responses/ServerForbidden"
+      "description": "The role lacks chat.support, or the device is outside the caller's scope",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ServerError"
+        }
+       }
+      }
      }
     },
     "x-permission": "chat.support or chat.team",
@@ -86294,7 +87097,7 @@
    "put": {
     "operationId": "serverPutConfigKey",
     "summary": "Store one server setting by its key",
-    "description": "Writes the value to the server_config table as it is, with no check of the key's meaning, and logs the change in the audit log. Keys that hold a secret answer 403. A setting takes effect only where the server reads it again.",
+    "description": "Writes the value to the server_config table as it is, with no check of the key's meaning, and logs the change in the audit log. Keys that hold a secret answer 403. The ldap. and oidc. settings answer 400: /auth/ldap/config and /auth/oidc/config store them. A setting takes effect only where the server reads it again.",
     "tags": [
      "server settings"
     ],
@@ -88849,7 +89652,7 @@
    "get": {
     "operationId": "serverGetFleetComplianceDeviceId",
     "summary": "Show a device's last compliance scan",
-    "description": "checks and software are empty before the first scan.",
+    "description": "checks is empty before the first scan. software is the list of the last scan, or the one the device reported since.",
     "tags": [
      "server fleet"
     ],
@@ -89281,16 +90084,25 @@
                "applied": {
                 "type": "integer",
                 "description": "Of those, the devices that applied their current list"
+               },
+               "can_edit": {
+                "type": "boolean",
+                "description": "Whether the account may change or delete it: false when it goes to a device outside the account's device scope"
                }
               }
              }
             ]
            }
+          },
+          "limited": {
+           "type": "boolean",
+           "description": "The account has a device scope: it gives resources only to devices it names (scope device)"
           }
          },
          "required": [
           "success",
-          "resources"
+          "resources",
+          "limited"
          ]
         }
        }
@@ -89333,7 +90145,7 @@
    "post": {
     "operationId": "serverPostFleetResourcesOrgId",
     "summary": "Add a resource to an organization",
-    "description": "Sends every device of the organization whose resource list changed its new list. The caller must be a member of the organization, unless a super admin or global admin.",
+    "description": "Sends every device of the organization whose resource list changed its new list. An account with a device scope names the devices that get the resource (scope device), each in its device scope; anything else is refused with 403. The caller must be a member of the organization, unless a super admin or global admin.",
     "tags": [
      "server fleet"
     ],
@@ -89499,7 +90311,7 @@
    "delete": {
     "operationId": "serverDeleteFleetResourcesOrgIdResourceId",
     "summary": "Delete a resource of an organization",
-    "description": "The devices that had it are sent their new list. The caller must be a member of the organization, unless a super admin or global admin.",
+    "description": "The devices that had it are sent their new list. An account with a device scope deletes only a resource that goes to none outside its device scope, else the answer is 403. The caller must be a member of the organization, unless a super admin or global admin.",
     "tags": [
      "server fleet"
     ],
@@ -89577,7 +90389,7 @@
    "put": {
     "operationId": "serverPutFleetResourcesOrgIdResourceId",
     "summary": "Change a resource of an organization",
-    "description": "Changes the fields the body has and sends the devices whose resource list changed their new list. The caller must be a member of the organization, unless a super admin or global admin.",
+    "description": "Changes the fields the body has and sends the devices whose resource list changed their new list. An account with a device scope changes only a resource that goes to none outside its device scope, and names the devices that get it (scope device); anything else is refused with 403. The caller must be a member of the organization, unless a super admin or global admin.",
     "tags": [
      "server fleet"
     ],
@@ -92528,7 +93340,7 @@
    "get": {
     "operationId": "serverGetHelpRequests",
     "summary": "List help requests the computers raised",
-    "description": "Newest first. A caller of an organization sees only its organization's requests; one of no organization sees all.",
+    "description": "Newest first. The list holds the requests of the devices the caller sees; a caller of an organization gets its organization's. For a caller that does not see every device it looks through the 500 newest requests.",
     "tags": [
      "server help requests"
     ],
@@ -92607,7 +93419,7 @@
    "post": {
     "operationId": "serverPostHelpRequests",
     "summary": "Raise a help request for a device",
-    "description": "Makes a pending request in the device's organization and tells the console. The console uses it for older clients that send their help request to it; computers raise theirs over CDAP.",
+    "description": "Makes a pending request in the device's organization and tells the console. The device must be in the caller's scope. The console uses it for older clients that send their help request to it; computers raise theirs over CDAP.",
     "tags": [
      "server help requests"
     ],
@@ -92662,7 +93474,14 @@
       "$ref": "#/components/responses/ServerUnauthorized"
      },
      "403": {
-      "$ref": "#/components/responses/ServerForbidden"
+      "description": "The role lacks the permission, or the device is outside the caller's scope",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ServerError"
+        }
+       }
+      }
      }
     },
     "x-permission": "chat.support",
@@ -92738,7 +93557,7 @@
       "$ref": "#/components/responses/ServerUnauthorized"
      },
      "403": {
-      "description": "The role lacks the permission, or the request belongs to another organization",
+      "description": "The role lacks the permission, or the request is of another organization or of a device outside the caller's scope",
       "content": {
        "text/plain": {
         "schema": {
@@ -92832,7 +93651,7 @@
       "$ref": "#/components/responses/ServerUnauthorized"
      },
      "403": {
-      "description": "The role lacks the permission, or the request belongs to another organization",
+      "description": "The role lacks the permission, or the request is of another organization or of a device outside the caller's scope",
       "content": {
        "text/plain": {
         "schema": {
@@ -92936,7 +93755,7 @@
       "$ref": "#/components/responses/ServerUnauthorized"
      },
      "403": {
-      "description": "The role lacks the permission, or the request belongs to another organization",
+      "description": "The role lacks the permission, or the request is of another organization or of a device outside the caller's scope",
       "content": {
        "text/plain": {
         "schema": {
@@ -93359,7 +94178,7 @@
       }
      },
      "403": {
-      "description": "The account is disabled, or must set up a second factor or change its password first",
+      "description": "The account is disabled, or must set up a second factor, change its password or use a passkey first",
       "content": {
        "application/json": {
         "schema": {
@@ -93371,6 +94190,19 @@
           "code": {
            "type": "string",
            "description": "Such as account_disabled"
+          },
+          "username": {
+           "type": "string",
+           "description": "With code passkey_required: the account that signs in with a passkey; a directory may name it other than it was typed"
+          },
+          "auth_provider": {
+           "type": "string",
+           "enum": [
+            "local",
+            "ldap",
+            "oidc"
+           ],
+           "description": "With code passkey_required"
           }
          },
          "required": [
@@ -93382,6 +94214,16 @@
      },
      "429": {
       "description": "Too many sign-in attempts",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ServerError"
+        }
+       }
+      }
+     },
+     "503": {
+      "description": "The sign-in rules could not be read from the database, so nobody is signed in; try again (code sign_in_rules_unavailable)",
       "content": {
        "application/json": {
         "schema": {
@@ -98296,7 +99138,7 @@
    "put": {
     "operationId": "serverPutOrgIdSettings",
     "summary": "Store one setting of an organization",
-    "description": "Nothing checks the key against a list, nor that the organization exists. Super admins and global admins reach every organization; anyone else only one they are a member of, or the organization of their organization sign-in (403 \"Not a member of this organization\").",
+    "description": "Nothing checks the key against a list, nor that the organization exists. The policies have their own route. Super admins and global admins reach every organization; anyone else only one they are a member of, or the organization of their organization sign-in (403 \"Not a member of this organization\").",
     "tags": [
      "server organizations"
     ],
@@ -98320,7 +99162,7 @@
         "properties": {
          "key": {
           "type": "string",
-          "description": "Not one of the retired connection_policy, allow_file_transfer, allow_clipboard and max_session_duration_min"
+          "description": "Not one of the retired connection_policy, allow_file_transfer, allow_clipboard and max_session_duration_min, and no key that starts with policy_"
          },
          "value": {
           "type": "string"
@@ -98345,7 +99187,7 @@
       }
      },
      "400": {
-      "description": "No key, or a retired key (\"this setting is no longer stored\")",
+      "description": "No key, a retired key (\"this setting is no longer stored\"), or the key of a policy",
       "content": {
        "application/json": {
         "schema": {
@@ -100060,7 +100902,7 @@
       "$ref": "#/components/responses/ServerUnauthorized"
      },
      "403": {
-      "description": "The device is not in your scope, or the folder is not open to you",
+      "description": "The device is not in your scope, or the folder or the one the device is in now is not open to you",
       "content": {
        "application/json": {
         "schema": {
@@ -101371,6 +102213,13 @@
             "type": "string"
            },
            "description": "Only when set: the linked devices deleted with it"
+          },
+          "cascade_failed": {
+           "type": "array",
+           "items": {
+            "type": "string"
+           },
+           "description": "Only when set: the linked devices that could not be deleted, or not blocked with revoke"
           }
          },
          "required": [
@@ -101464,7 +102313,7 @@
    "patch": {
     "operationId": "serverPatchPeersId",
     "summary": "Change a device's note, user, tags, display name or link",
-    "description": "Give only what changes. An account limited to an organization or to device groups gets 403 for a device outside them.",
+    "description": "Give only what changes. An account limited to an organization or to device groups gets 403 for a device outside them. Tags with which a device leaves a tag group closed to the account answer 403.",
     "tags": [
      "server devices"
     ],
@@ -103074,6 +103923,16 @@
         }
        }
       }
+     },
+     "500": {
+      "description": "The server could not withdraw it, and it is still open",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ServerError"
+        }
+       }
+      }
      }
     },
     "x-permission": "device.view, and device.respond or device.isolate for the action",
@@ -103582,6 +104441,10 @@
           "policies": {
            "type": "object",
            "description": "The policy groups by name"
+          },
+          "policies_incomplete": {
+           "type": "boolean",
+           "description": "True when a policy group could not be read and is missing here; left out otherwise"
           }
          },
          "required": [
@@ -103980,7 +104843,7 @@
    ],
    "get": {
     "operationId": "serverGetPeersIdShell",
-    "summary": "Show who a device without a desktop runs its shell as, and where that comes from",
+    "summary": "Show who a device without a desktop, or a managed Mac nobody is signed in on, runs its shell as",
     "description": "An account limited to an organization or to device groups gets 403 for a device outside them.",
     "tags": [
      "server devices"
@@ -104032,6 +104895,48 @@
           "root_allowed": {
            "type": "boolean",
            "description": "The device was joined to take root from the console"
+          },
+          "managed_mac": {
+           "type": "boolean",
+           "description": "A managed Mac whose approved background service opens terminal and file sessions while nobody is signed in. Left out for every other device"
+          },
+          "signed_out": {
+           "type": "object",
+           "description": "Whether the Mac's organizations let such sessions in (allow_shell_signed_out). Only with managed_mac",
+           "properties": {
+            "allowed": {
+             "type": "boolean",
+             "description": "Every organization of the Mac switched it on"
+            },
+            "blocked_by": {
+             "type": "array",
+             "description": "The organizations that didn't, when another one did and the account may see them",
+             "items": {
+              "type": "object",
+              "properties": {
+               "id": {
+                "type": "string"
+               },
+               "name": {
+                "type": "string"
+               }
+              },
+              "required": [
+               "id",
+               "name"
+              ]
+             }
+            },
+            "blocked_elsewhere": {
+             "type": "boolean",
+             "description": "An organization the account may not see is among them"
+            }
+           },
+           "required": [
+            "allowed",
+            "blocked_by",
+            "blocked_elsewhere"
+           ]
           }
          },
          "required": [
@@ -104142,6 +105047,48 @@
           },
           "root_allowed": {
            "type": "boolean"
+          },
+          "managed_mac": {
+           "type": "boolean",
+           "description": "A managed Mac whose approved background service opens terminal and file sessions while nobody is signed in. Left out for every other device"
+          },
+          "signed_out": {
+           "type": "object",
+           "description": "Whether the Mac's organizations let such sessions in (allow_shell_signed_out). Only with managed_mac",
+           "properties": {
+            "allowed": {
+             "type": "boolean",
+             "description": "Every organization of the Mac switched it on"
+            },
+            "blocked_by": {
+             "type": "array",
+             "description": "The organizations that didn't, when another one did and the account may see them",
+             "items": {
+              "type": "object",
+              "properties": {
+               "id": {
+                "type": "string"
+               },
+               "name": {
+                "type": "string"
+               }
+              },
+              "required": [
+               "id",
+               "name"
+              ]
+             }
+            },
+            "blocked_elsewhere": {
+             "type": "boolean",
+             "description": "An organization the account may not see is among them"
+            }
+           },
+           "required": [
+            "allowed",
+            "blocked_by",
+            "blocked_elsewhere"
+           ]
           }
          }
         }
@@ -104340,7 +105287,7 @@
    "put": {
     "operationId": "serverPutPeersIdTags",
     "summary": "Replace a device's tags",
-    "description": "An account limited to an organization or to device groups gets 403 for a device outside them.",
+    "description": "An account limited to an organization or to device groups gets 403 for a device outside them. Tags with which a device leaves a tag group closed to the account answer 403.",
     "tags": [
      "server devices"
     ],
@@ -105082,7 +106029,7 @@
    "get": {
     "operationId": "serverGetRemoteTargets",
     "summary": "List remote targets",
-    "description": "The route does not check the caller's organization or device scope.",
+    "description": "Lists the targets of the caller's organization and device scope.",
     "tags": [
      "server remote targets"
     ],
@@ -105511,7 +106458,6 @@
    "delete": {
     "operationId": "serverDeleteRemoteTargetsId",
     "summary": "Delete a remote target",
-    "description": "The route does not check the caller's organization or device scope.",
     "tags": [
      "server remote targets"
     ],
@@ -105550,7 +106496,14 @@
       "$ref": "#/components/responses/ServerUnauthorized"
      },
      "403": {
-      "$ref": "#/components/responses/ServerForbidden"
+      "description": "The role lacks the permission, or the target is outside the caller's organization or scope",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ServerError"
+        }
+       }
+      }
      },
      "404": {
       "description": "No such remote target, or it could not be deleted",
@@ -105576,7 +106529,6 @@
    "get": {
     "operationId": "serverGetRemoteTargetsId",
     "summary": "Show one remote target",
-    "description": "The route does not check the caller's organization or device scope.",
     "tags": [
      "server remote targets"
     ],
@@ -105606,7 +106558,14 @@
       "$ref": "#/components/responses/ServerUnauthorized"
      },
      "403": {
-      "$ref": "#/components/responses/ServerForbidden"
+      "description": "The role lacks the permission, or the target is outside the caller's organization or scope",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ServerError"
+        }
+       }
+      }
      },
      "404": {
       "description": "No such remote target",
@@ -105632,7 +106591,7 @@
    "patch": {
     "operationId": "serverPatchRemoteTargetsId",
     "summary": "Change a remote target",
-    "description": "Fields that are missing or empty keep their value, except platform, which a change without it clears. The route does not check the caller's organization or device scope.",
+    "description": "Fields that are missing or empty keep their value, except platform, which a change without it clears.",
     "tags": [
      "server remote targets"
     ],
@@ -105738,7 +106697,14 @@
       "$ref": "#/components/responses/ServerUnauthorized"
      },
      "403": {
-      "$ref": "#/components/responses/ServerForbidden"
+      "description": "The role lacks the permission, or the target is outside the caller's organization or scope",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ServerError"
+        }
+       }
+      }
      },
      "404": {
       "description": "No such remote target",
@@ -105853,7 +106819,14 @@
       "$ref": "#/components/responses/ServerUnauthorized"
      },
      "403": {
-      "$ref": "#/components/responses/ServerForbidden"
+      "description": "The role lacks the permission, or the target is outside the caller's organization or scope",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ServerError"
+        }
+       }
+      }
      },
      "404": {
       "description": "No such remote target",
@@ -105940,7 +106913,14 @@
       "$ref": "#/components/responses/ServerUnauthorized"
      },
      "403": {
-      "$ref": "#/components/responses/ServerForbidden"
+      "description": "The role lacks the permission, or the target is outside the caller's organization or scope",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ServerError"
+        }
+       }
+      }
      },
      "404": {
       "description": "No such remote target",
@@ -106011,7 +106991,14 @@
       "$ref": "#/components/responses/ServerUnauthorized"
      },
      "403": {
-      "$ref": "#/components/responses/ServerForbidden"
+      "description": "The role lacks the permission, or the target is outside the caller's organization or scope",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ServerError"
+        }
+       }
+      }
      },
      "404": {
       "description": "No such remote target",
@@ -106109,7 +107096,14 @@
       "$ref": "#/components/responses/ServerUnauthorized"
      },
      "403": {
-      "$ref": "#/components/responses/ServerForbidden"
+      "description": "The role lacks the permission, or the target is outside the caller's organization or scope",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ServerError"
+        }
+       }
+      }
      },
      "404": {
       "description": "No such remote target",
@@ -106166,7 +107160,7 @@
    "get": {
     "operationId": "serverGetRemoteTargetsIdTunnel",
     "summary": "Open a session to a remote target",
-    "description": "Opens a WebSocket that speaks the Guacamole protocol to guacd. The server fills in host, port and the saved sign-in of the target in the connect instruction; the browser never sees them. The query can only narrow the session. A target with a trusted fingerprint is checked first.",
+    "description": "Opens a WebSocket that speaks the Guacamole protocol to guacd. The server fills in host, port and the saved sign-in of the target in the connect instruction; the browser never sees them. The query and the client features turned off for the caller's account can only narrow the session. A target with a trusted fingerprint is checked first.",
     "tags": [
      "server remote targets"
     ],
@@ -106225,7 +107219,14 @@
       "$ref": "#/components/responses/ServerUnauthorized"
      },
      "403": {
-      "$ref": "#/components/responses/ServerForbidden"
+      "description": "The role lacks the permission, or the target is outside the caller's organization or scope",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ServerError"
+        }
+       }
+      }
      },
      "404": {
       "description": "No such remote target, or it is turned off",
@@ -108871,7 +109872,7 @@
       }
      },
      "400": {
-      "description": "Invalid JSON, a negative max_uses, an unknown kind, rollout limits, or a folder or organization that does not exist",
+      "description": "Invalid JSON, a negative max_uses or expires_in_seconds, an unknown kind, rollout limits, or a folder or organization that does not exist",
       "content": {
        "text/plain": {
         "schema": {
@@ -109018,7 +110019,7 @@
       }
      },
      "400": {
-      "description": "Invalid JSON, a count outside 1 to 100, a negative max_uses, or a folder or organization that does not exist",
+      "description": "Invalid JSON, a count outside 1 to 100, a negative max_uses or expires_in_seconds, or a folder or organization that does not exist",
       "content": {
        "text/plain": {
         "schema": {
@@ -109672,7 +110673,7 @@
    "get": {
     "operationId": "serverGetUserGroup",
     "summary": "Show the user groups as the RustDesk client reads them",
-    "description": "name and guid are the first group's; without groups, and for a pro account, they are Default and default.",
+    "description": "Names the groups the account is in; name and guid are the first one's. For an account in no group, a member of an organization, a pro account and an API key they are Default and default.",
     "tags": [
      "server user groups"
     ],
@@ -111851,7 +112852,7 @@
    "post": {
     "operationId": "deviceFieldsBulk",
     "summary": "Set or clear one field on many devices",
-    "description": "Every device must be one the account sees. Devices outside the field's organization are skipped and listed. One audit entry per changed value.",
+    "description": "Every device must be one the account sees. Devices outside the field's organization are skipped and listed. One audit entry per changed value. Values with which a device leaves a field group closed to the account answer 403.",
     "tags": [
      "device-fields"
     ],
@@ -114342,7 +115343,7 @@
    "put": {
     "operationId": "deviceFieldsSetOnDevice",
     "summary": "Set or clear a device's field values",
-    "description": "Every value is checked first; one that doesn't fit changes nothing. A required field can't be cleared. One audit entry per changed value (a restricted field's without the values).",
+    "description": "Every value is checked first; one that doesn't fit changes nothing. A required field can't be cleared. One audit entry per changed value (a restricted field's without the values). Values with which a device leaves a field group closed to the account answer 403.",
     "tags": [
      "device-fields"
     ],
@@ -115463,7 +116464,7 @@
    "post": {
     "operationId": "deviceFieldsImport",
     "summary": "Import device field values from a CSV file; try it with dry_run first",
-    "description": "The file: id (or device_id), then one column per field key; a comma, a semicolon or a tab between cells; at most 2 MB and 10,000 lines. An empty cell leaves the value as it is, a cell with just - clears it, a choice field's several values are separated by ;. A dry run changes nothing and answers the plan. The import works the plan out again and sets what it lists, in one transaction: it refuses columns that are no field the account sees (device_field_unknown_field, the same for a field it may not see), lines with problems unless skip_bad_rows=true, and a plan_id that doesn't match (409 device_field_import_changed). One audit entry per changed value (a restricted field's without the values).",
+    "description": "The file: id (or device_id), then one column per field key; a comma, a semicolon or a tab between cells; at most 2 MB and 10,000 lines. An empty cell leaves the value as it is, a cell with just - clears it, a choice field's several values are separated by ;. A dry run changes nothing and answers the plan. The import works the plan out again and sets what it lists, in one transaction: it refuses columns that are no field the account sees (device_field_unknown_field, the same for a field it may not see), lines with problems unless skip_bad_rows=true, and a plan_id that doesn't match (409 device_field_import_changed). One audit entry per changed value (a restricted field's without the values). Values with which a device leaves a field group closed to the account answer 403.",
     "tags": [
      "device-fields"
     ],
@@ -115732,6 +116733,204 @@
     ],
     "x-permission": "enrollment.manage",
     "x-command": "neodesk device-tokens field-presets"
+   }
+  },
+  "/api/onboard/service-keys": {
+   "get": {
+    "operationId": "enrollmentServiceKeys",
+    "summary": "List the keys Macs' background services wait with",
+    "description": "A Mac runs tasks with administrator rights in its background service, which has a key of its own. Until somebody approves that key, those tasks wait. A Mac that waits for approval itself isn't listed: approving it can take both.",
+    "tags": [
+     "enrollment"
+    ],
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "success": {
+           "const": true
+          },
+          "keys": {
+           "type": "array",
+           "items": {
+            "allOf": [
+             {
+              "$ref": "#/components/schemas/ServiceKey"
+             },
+             {
+              "type": "object",
+              "properties": {
+               "device_id": {
+                "type": "string"
+               },
+               "changed": {
+                "type": "boolean",
+                "description": "It took the place of another key that waited"
+               },
+               "replaces": {
+                "type": "boolean",
+                "description": "Another key of the device is approved, and approving this one takes its place"
+               }
+              },
+              "required": [
+               "device_id"
+              ]
+             }
+            ]
+           }
+          }
+         },
+         "required": [
+          "success",
+          "keys"
+         ]
+        }
+       }
+      }
+     },
+     "401": {
+      "$ref": "#/components/responses/ConsoleUnauthorized"
+     },
+     "403": {
+      "$ref": "#/components/responses/ConsoleForbidden"
+     },
+     "500": {
+      "description": "server_error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ConsoleError"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "apiToken": []
+     },
+     {
+      "consoleSession": [],
+      "csrfToken": []
+     }
+    ],
+    "x-permission": "enrollment.approve",
+    "x-command": "neodesk enrollment service-keys"
+   }
+  },
+  "/api/onboard/service-keys/approve": {
+   "post": {
+    "operationId": "enrollmentServiceKeysApprove",
+    "summary": "Approve the keys of one or more Macs' background services",
+    "description": "Each key is named by its device ID and the fingerprint that was shown. One that has changed since stays unapproved, and the answer says so.",
+    "tags": [
+     "enrollment"
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "keys": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 1000,
+          "items": {
+           "type": "string"
+          },
+          "description": "<device ID>=<fingerprint>"
+         }
+        },
+        "required": [
+         "keys"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "success": {
+           "type": "boolean",
+           "description": "Every key was approved"
+          },
+          "results": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "device_id": {
+              "type": "string"
+             },
+             "error": {
+              "type": "string",
+              "description": "Why it wasn't approved: no_service_key, service_key_changed or server_error"
+             }
+            },
+            "required": [
+             "device_id"
+            ]
+           }
+          }
+         },
+         "required": [
+          "success",
+          "results"
+         ]
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "keys_required",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ConsoleError"
+        }
+       }
+      }
+     },
+     "401": {
+      "$ref": "#/components/responses/ConsoleUnauthorized"
+     },
+     "403": {
+      "$ref": "#/components/responses/ConsoleForbidden"
+     },
+     "500": {
+      "description": "server_error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ConsoleError"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "apiToken": []
+     },
+     {
+      "consoleSession": [],
+      "csrfToken": []
+     }
+    ],
+    "x-permission": "enrollment.approve",
+    "x-command": "neodesk enrollment service-keys-approve"
    }
   }
  },
@@ -117138,6 +118337,10 @@
        "unknown"
       ]
      },
+     "target": {
+      "type": "string",
+      "description": "Where a tunnel (kind port_forward) leads as the device sees it: host and port, such as 127.0.0.1:3389. Empty for every other kind and when the device didn't say it."
+     },
      "recording_id": {
       "type": "string",
       "description": "Id of the session's recording, empty for none."
@@ -117153,6 +118356,7 @@
      "kind",
      "relay",
      "unattended",
+     "target",
      "recording_id"
     ]
    },
@@ -117215,6 +118419,15 @@
        "unknown"
       ]
      },
+     "target": {
+      "type": "string",
+      "description": "Where a tunnel (kind port_forward) leads as the device sees it: host and port, such as 127.0.0.1:3389. Empty for every other kind and when the device didn't say it."
+     },
+     "connections": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "How many connections a tunnel (kind port_forward) carried; left out for every other kind and when the device didn't say it."
+     },
      "recording_id": {
       "type": "string",
       "description": "Id of the session's recording, empty for none."
@@ -117245,6 +118458,7 @@
      "kind",
      "relay",
      "unattended",
+     "target",
      "recording_id",
      "duration_seconds",
      "reason"
@@ -117334,7 +118548,8 @@
        "terminal_login_backoff",
        "terminal_login_concurrency",
        "session_scope_violation",
-       "id_not_allowed"
+       "id_not_allowed",
+       "ip_blocked"
       ]
      },
      "details": {
@@ -117993,23 +119208,30 @@
     "properties": {
      "audit": {
       "type": "object",
-      "description": "The sealed audit entry.",
+      "description": "The sealed audit entry, or an entry of the server's own events, which has no place in the audit chain.",
       "properties": {
        "id": {
         "type": "integer",
         "description": "Id of the entry."
        },
+       "log": {
+        "type": "string",
+        "description": "server_events for an entry of the server's own events; left out for the audit log's.",
+        "enum": [
+         "server_events"
+        ]
+       },
        "seq": {
         "type": "integer",
-        "description": "Its number in the audit chain."
+        "description": "Its number in the audit chain; left out for an entry of the server's own events."
        },
        "hash": {
         "type": "string",
-        "description": "Hash of the entry in the chain, hex."
+        "description": "Hash of the entry in the chain, hex; left out for an entry of the server's own events."
        },
        "prev_hash": {
         "type": "string",
-        "description": "Hash of the entry before it, hex."
+        "description": "Hash of the entry before it, hex; empty for an entry of the server's own events."
        },
        "action": {
         "type": "string",
@@ -118067,8 +119289,6 @@
       },
       "required": [
        "id",
-       "seq",
-       "hash",
        "prev_hash",
        "action",
        "details",
@@ -118229,23 +119449,30 @@
     "properties": {
      "audit": {
       "type": "object",
-      "description": "The sealed audit entry.",
+      "description": "The sealed audit entry, or an entry of the server's own events, which has no place in the audit chain.",
       "properties": {
        "id": {
         "type": "integer",
         "description": "Id of the entry."
        },
+       "log": {
+        "type": "string",
+        "description": "server_events for an entry of the server's own events; left out for the audit log's.",
+        "enum": [
+         "server_events"
+        ]
+       },
        "seq": {
         "type": "integer",
-        "description": "Its number in the audit chain."
+        "description": "Its number in the audit chain; left out for an entry of the server's own events."
        },
        "hash": {
         "type": "string",
-        "description": "Hash of the entry in the chain, hex."
+        "description": "Hash of the entry in the chain, hex; left out for an entry of the server's own events."
        },
        "prev_hash": {
         "type": "string",
-        "description": "Hash of the entry before it, hex."
+        "description": "Hash of the entry before it, hex; empty for an entry of the server's own events."
        },
        "action": {
         "type": "string",
@@ -118303,8 +119530,6 @@
       },
       "required": [
        "id",
-       "seq",
-       "hash",
        "prev_hash",
        "action",
        "details",
@@ -118643,23 +119868,30 @@
     "properties": {
      "audit": {
       "type": "object",
-      "description": "The sealed audit entry.",
+      "description": "The sealed audit entry, or an entry of the server's own events, which has no place in the audit chain.",
       "properties": {
        "id": {
         "type": "integer",
         "description": "Id of the entry."
        },
+       "log": {
+        "type": "string",
+        "description": "server_events for an entry of the server's own events; left out for the audit log's.",
+        "enum": [
+         "server_events"
+        ]
+       },
        "seq": {
         "type": "integer",
-        "description": "Its number in the audit chain."
+        "description": "Its number in the audit chain; left out for an entry of the server's own events."
        },
        "hash": {
         "type": "string",
-        "description": "Hash of the entry in the chain, hex."
+        "description": "Hash of the entry in the chain, hex; left out for an entry of the server's own events."
        },
        "prev_hash": {
         "type": "string",
-        "description": "Hash of the entry before it, hex."
+        "description": "Hash of the entry before it, hex; empty for an entry of the server's own events."
        },
        "action": {
         "type": "string",
@@ -118717,8 +119949,6 @@
       },
       "required": [
        "id",
-       "seq",
-       "hash",
        "prev_hash",
        "action",
        "details",
@@ -118781,23 +120011,30 @@
     "properties": {
      "audit": {
       "type": "object",
-      "description": "The sealed audit entry.",
+      "description": "The sealed audit entry, or an entry of the server's own events, which has no place in the audit chain.",
       "properties": {
        "id": {
         "type": "integer",
         "description": "Id of the entry."
        },
+       "log": {
+        "type": "string",
+        "description": "server_events for an entry of the server's own events; left out for the audit log's.",
+        "enum": [
+         "server_events"
+        ]
+       },
        "seq": {
         "type": "integer",
-        "description": "Its number in the audit chain."
+        "description": "Its number in the audit chain; left out for an entry of the server's own events."
        },
        "hash": {
         "type": "string",
-        "description": "Hash of the entry in the chain, hex."
+        "description": "Hash of the entry in the chain, hex; left out for an entry of the server's own events."
        },
        "prev_hash": {
         "type": "string",
-        "description": "Hash of the entry before it, hex."
+        "description": "Hash of the entry before it, hex; empty for an entry of the server's own events."
        },
        "action": {
         "type": "string",
@@ -118855,8 +120092,6 @@
       },
       "required": [
        "id",
-       "seq",
-       "hash",
        "prev_hash",
        "action",
        "details",
@@ -119133,7 +120368,17 @@
           "session_ended_by_admin",
           "user_disabled",
           "user_enabled",
-          "impersonation_started"
+          "impersonation_started",
+          "two_factor_reset",
+          "recovery_codes_invalidated",
+          "temporary_password_set",
+          "password_change_required",
+          "password_change_requirement_removed",
+          "two_factor_required",
+          "two_factor_requirement_removed",
+          "passkey_added",
+          "passkey_removed",
+          "passkey_removed_by_admin"
          ]
         },
         "at": {
@@ -123325,6 +124570,23 @@
       "type": "boolean",
       "description": "Only when true: the server couldn't read the block and isolation (of this device, or of every device in a list), so the device may be blocked or isolated, and the console refuses its tools"
      },
+     "headless_outdated": {
+      "type": "boolean",
+      "description": "Only when true: a NeoDesk Headless install whose version is older than the newest client release"
+     },
+     "headless_latest": {
+      "type": "string",
+      "description": "Only on an outdated Headless install: the newest client version"
+     },
+     "app_missing": {
+      "type": "boolean",
+      "description": "Only when true: the NeoDesk app was deleted from the computer while its background service keeps running (a Mac)"
+     },
+     "app_missing_since": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When app_missing was first seen"
+     },
      "blocked": {
       "type": "string",
       "description": "Only when set: device_revoked or device_blocked, the ID is on the blocklist"
@@ -123332,6 +124594,9 @@
      "key_request": {
       "type": "object",
       "description": "Only when set: a new key the device brought to an invite, for an administrator to approve"
+     },
+     "service_key": {
+      "$ref": "#/components/schemas/DeviceServiceKey"
      },
      "remote_target": {
       "type": "boolean",
@@ -125812,6 +127077,13 @@
        "type": "string"
       },
       "description": "IP addresses or ranges such as 192.168.1.0/24"
+     },
+     "ip_blocklist": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "IP addresses or ranges that may not connect, also when ip_allowlist holds them"
      }
     }
    },
@@ -125872,6 +127144,10 @@
      "allow_shell": {
       "type": "boolean",
       "description": "false: devices without a desktop turn their shell off. Left out allows it"
+     },
+     "allow_shell_signed_out": {
+      "type": "boolean",
+      "description": "true: accounts with device.shell open a terminal and send files on managed Macs where nobody is signed in. Left out keeps it off. On a Mac of several organizations every one of them has to switch it on"
      },
      "shell_login": {
       "type": "string",
@@ -127634,6 +128910,15 @@
      "response_state_unreadable": {
       "type": "boolean",
       "description": "Only when true: the server couldn't read the block and isolation (of this device, or of every device in a list), so the device may be blocked or isolated, and the console refuses its tools"
+     },
+     "app_missing": {
+      "type": "boolean",
+      "description": "Only when true: the NeoDesk app was deleted from the computer while its background service keeps running (a Mac)"
+     },
+     "app_missing_since": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When app_missing was first seen"
      },
      "blocked": {
       "type": "string",
@@ -134286,6 +135571,10 @@
      "agents_sync": {
       "type": "boolean",
       "description": "Whether the connection's agents sync is on: without it install, manage and upgrade are refused (agents_sync_off)"
+     },
+     "former_server": {
+      "type": "boolean",
+      "description": "true when a NeoDesk server the device was on before manages the agent that runs there: install takes it over, remove takes it away from the device and deletes nothing in this connection's Wazuh; left out otherwise"
      }
     },
     "required": [
@@ -138182,6 +139471,94 @@
      "ids",
      "message"
     ]
+   },
+   "ServiceKey": {
+    "type": "object",
+    "description": "The key of the background service of a Mac. The service takes tasks with administrator rights only once somebody approved it.",
+    "properties": {
+     "fingerprint": {
+      "type": "string",
+      "description": "The first 8 bytes of the key in hex, to compare with what the computer has"
+     },
+     "name": {
+      "type": "string",
+      "description": "The computer's name"
+     },
+     "model": {
+      "type": "string",
+      "description": "The model, such as Mac14,2"
+     },
+     "serial": {
+      "type": "string",
+      "description": "The serial number"
+     },
+     "system": {
+      "type": "string",
+      "description": "The macOS version"
+     },
+     "ip": {
+      "type": "string",
+      "description": "The address the request came from"
+     },
+     "requested_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When it asked"
+     }
+    }
+   },
+   "DeviceServiceKey": {
+    "type": "object",
+    "description": "Only when set: the key of the background service of a Mac, approved or not",
+    "properties": {
+     "approved": {
+      "allOf": [
+       {
+        "$ref": "#/components/schemas/ServiceKey"
+       },
+       {
+        "type": "object",
+        "properties": {
+         "approved_at": {
+          "type": "string",
+          "format": "date-time"
+         },
+         "signed_out_shell": {
+          "type": "boolean",
+          "description": "The service opens terminal and file sessions while nobody is signed in. Left out when it doesn't"
+         },
+         "approved_by": {
+          "type": "string"
+         }
+        }
+       }
+      ]
+     },
+     "request": {
+      "allOf": [
+       {
+        "$ref": "#/components/schemas/ServiceKey"
+       },
+       {
+        "type": "object",
+        "properties": {
+         "changed": {
+          "type": "boolean",
+          "description": "It took the place of another key that waited"
+         },
+         "replaces": {
+          "type": "boolean",
+          "description": "Another key of the device is approved, and approving this one takes its place"
+         },
+         "refused": {
+          "type": "boolean",
+          "description": "Somebody refused it or took its approval back"
+         }
+        }
+       }
+      ]
+     }
+    }
    }
   },
   "responses": {
@@ -138492,6 +139869,14 @@
   },
   {
    "route": "POST /api/onboard/devices/{id}/key-request/approve",
+   "reason": "Only the console calls it, inside the server process; from outside it answers 404."
+  },
+  {
+   "route": "POST /api/onboard/devices/{id}/service-key/{verb}",
+   "reason": "Only the console calls it, inside the server process; from outside it answers 404."
+  },
+  {
+   "route": "GET /api/onboard/service-keys",
    "reason": "Only the console calls it, inside the server process; from outside it answers 404."
   },
   {
