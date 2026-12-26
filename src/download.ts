@@ -16,7 +16,7 @@ import type { ServerVmRelease, VmFormat } from './server-release.ts';
 type Kinds = Record<FileKind | 'linuxPortable' | 'macPortable', { title: string; text: string }>;
 import { detectSystem, recommendationOf, RECOMMENDATIONS } from './detect.ts';
 import { formatBytes, formatDate, dayKey } from './format.ts';
-import { stringsOf } from './i18n.ts';
+import { fill, stringsOf } from './i18n.ts';
 
 const esc = (s: unknown) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -413,9 +413,6 @@ export interface DownloadLinks {
 	/** The abuse page, in the page's language */
 	abuse: string;
 }
-
-const fill = (s: string, v: Record<string, string>) => s.replace(/\{(\w+)\}/g, (m, k: string) => v[k] ?? m);
-
 
 /** The suite of pkg.neode.sk the page's commands use: testing while the client has no final release */
 const suiteOf = (r: ClientRelease) => (r.prerelease ? 'testing' : 'stable');
