@@ -551,12 +551,12 @@ export function contactSheetPage(shared: Shared & { items: PreviewItem[]; templa
     <p class="lead">Every page's link preview, 1200 by 630 pixels, with the title the page gives it. ${shared.items.length} images.</p>
     <div class="og-grid">
 ${shared.items.map(figure).join('\n')}
-    </div>
+    </div>${shared.templates.length ? `
     <h2>Templates no page uses yet</h2>
-    <p>These show sample text. A page uses one with <code>og: comparison</code>, <code>og: use-case</code> or <code>og: release</code> in its front matter.</p>
+    <p>These show sample text. A page uses one with <code>og: comparison</code> or <code>og: use-case</code> in its front matter.</p>
     <div class="og-grid">
 ${shared.templates.map(figure).join('\n')}
-    </div>`;
+    </div>` : ''}`;
 	return frame({ ...shared, title: 'Link preview images', description: 'Every link preview image of the site with the title it shows.', path: '/og/', current: '', main, noindex: true });
 }
 

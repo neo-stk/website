@@ -226,11 +226,9 @@ The templates:
 - `comparison`: "NeoDesk vs" and the product, as text. A page asks for it with
   `og: comparison` and `product: <name>` in its front matter.
 - `use-case`: `og: use-case`; it looks like `docs`.
-- `release`: the version large, then the title. `og: release`, and
-  `release: <version>` for another version than the current one.
 
-A title takes at most three lines (two under the first line in `comparison`
-and `release`), as even as they go, at the largest size that fits. A second
+A title takes at most three lines (two under the first line in
+`comparison`), as even as they go, at the largest size that fits. A second
 line counts as 15 % smaller, a third as 20 % smaller again, and a word broken
 after its hyphen as 20 % smaller, so a title stays on fewer lines, and a
 word whole, when that costs little size. A word breaks after a hyphen only

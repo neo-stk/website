@@ -383,7 +383,6 @@ function loadPages(dir: string, locale: Locale, version: string): Page[] {
 			product: data.product,
 			logo: data.logo,
 			icon: data.icon,
-			release: data.release,
 			seoTitle: data.seoTitle,
 			related: data.related ? data.related.split(',').map((s) => s.trim()).filter(Boolean) : undefined,
 			howto: data.howto ? data.howto.split(',').map((s) => s.trim()).filter(Boolean) : undefined,
@@ -1012,7 +1011,7 @@ async function build() {
 	// from the same list.
 	const previews: { path: string; title: string; data: OgData }[] = [];
 	const preview = (p: string, title: string, data: OgData) => previews.push({ path: p, title, data });
-	const TEMPLATES: OgTemplate[] = ['docs', 'comparison', 'use-case', 'release'];
+	const TEMPLATES: OgTemplate[] = ['docs', 'comparison', 'use-case'];
 	for (const site of sites) {
 		const { locale, t } = site;
 		const h = homeStringsOf(locale.code);
@@ -1030,8 +1029,7 @@ async function build() {
 			if (template === 'comparison' && !page.product) problems.push(`${page.rel}: og: comparison needs product: in the front matter`);
 			preview(`${locale.prefix}/docs/${page.slug}/`, page.title, {
 				template,
-				title: template === 'comparison' ? (page.product ?? page.title) : page.title,
-				version: template === 'release' ? (page.release ?? version) : undefined
+				title: template === 'comparison' ? (page.product ?? page.title) : page.title
 			});
 		}
 	}
@@ -1149,8 +1147,7 @@ async function build() {
 	// The templates no page uses yet, with sample text, for the contact sheet only
 	const samples: [OgTemplate, OgData][] = [
 		['comparison', { template: 'comparison', title: 'Example product' }],
-		['use-case', { template: 'use-case', title: 'Sample title of a use case page, long enough to wrap' }],
-		['release', { template: 'release', title: 'Sample release title', version }]
+		['use-case', { template: 'use-case', title: 'Sample title of a use case page, long enough to wrap' }]
 	];
 	const templates: PreviewItem[] = samples
 		.filter(([name]) => !previews.some((p) => p.data.template === name))
