@@ -27,7 +27,7 @@ interface Box {
 }
 interface Annotation {
 	/** mask covers the target, for a secret such as a QR code */
-	type: 'box' | 'arrow' | 'mask';
+	type: 'box' | 'mask';
 	target: string;
 	label: string;
 	side?: 'above' | 'below' | 'left';
@@ -121,8 +121,8 @@ async function runStep(page: PwPage, step: Step) {
 	}
 }
 
-// Draws the annotations on top of the page: a box around the target, or an
-// arrow pointing at it, each with a short label, or a mask that hides it.
+// Draws the annotations on top of the page: a box around the target with a
+// short label, or a mask that hides it.
 function draw({ items, theme }: { items: Item[]; theme: string }) {
 	const color = theme === 'dark' ? '#a3e635' : '#4d8f06';
 	const ink = theme === 'dark' ? '#141616' : '#ffffff';
@@ -147,7 +147,7 @@ function draw({ items, theme }: { items: Item[]; theme: string }) {
 			el.textContent = text;
 			el.style.cssText = `position:absolute;left:${b.x}px;top:${b.y}px;width:${b.width}px;height:${b.height}px;display:flex;align-items:center;justify-content:center;text-align:center;background:${theme === 'dark' ? '#2a2e2e' : '#e4e7e7'};color:${theme === 'dark' ? '#c9cfcf' : '#4a5252'};font:600 14px/1.2 "IBM Plex Sans",system-ui,sans-serif;border-radius:6px`;
 			layer.appendChild(el);
-		} else if (type === 'box') {
+		} else {
 			const pad = 6;
 			const el = document.createElement('div');
 			el.style.cssText = `position:absolute;left:${b.x - pad}px;top:${b.y - pad}px;width:${b.width + 2 * pad}px;height:${b.height + 2 * pad}px;border:3px solid ${color};border-radius:12px;box-sizing:border-box`;
@@ -160,18 +160,6 @@ function draw({ items, theme }: { items: Item[]; theme: string }) {
 			} else {
 				label(text, b.x - pad, side === 'above' ? b.y - pad - 40 : b.y + b.height + pad + 8);
 			}
-		} else {
-			// The label sits away from the target; the arrow runs from it to the target's edge
-			const below = side !== 'above';
-			const tx = b.x + b.width / 2, ty = below ? b.y + b.height + 4 : b.y - 4;
-			const r = label(text, tx - 160, below ? ty + 90 : ty - 120);
-			const sx = Math.min(Math.max(tx, r.left + 20), r.right - 20), sy = below ? r.top - 4 : r.bottom + 4;
-			const ns = 'http://www.w3.org/2000/svg';
-			const svg = document.createElementNS(ns, 'svg');
-			svg.setAttribute('width', String(vw)); svg.setAttribute('height', String(vh));
-			svg.style.cssText = 'position:absolute;left:0;top:0;overflow:visible';
-			svg.innerHTML = `<defs><marker id="nd-head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${color}"/></marker></defs><line x1="${sx}" y1="${sy}" x2="${tx}" y2="${ty}" stroke="${color}" stroke-width="4" stroke-linecap="round" marker-end="url(#nd-head)"/>`;
-			layer.insertBefore(svg, layer.firstChild);
 		}
 	}
 }
