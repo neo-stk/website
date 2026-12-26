@@ -7,17 +7,6 @@ import type { GitHubRelease } from './client-release.ts';
 export type VmFormat = 'qcow2' | 'ova' | 'vhdx.zip' | 'raw.xz';
 export const VM_FORMATS: readonly VmFormat[] = ['qcow2', 'ova', 'vhdx.zip', 'raw.xz'];
 
-export interface ServerVmFile {
-	name: string;
-	format: VmFormat;
-	/** Bytes */
-	size: number;
-	/** The asset's address on GitHub */
-	url: string;
-	/** From SHA256SUMS or GitHub's digest; empty when neither provides one */
-	sha256: string;
-}
-
 export interface ServerVmAsset {
 	name: string;
 	/** Bytes */
@@ -26,6 +15,10 @@ export interface ServerVmAsset {
 	url: string;
 	/** From SHA256SUMS or GitHub's digest; empty when neither provides one */
 	sha256: string;
+}
+
+export interface ServerVmFile extends ServerVmAsset {
+	format: VmFormat;
 }
 
 export interface ServerVmRelease {

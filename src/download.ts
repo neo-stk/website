@@ -582,9 +582,8 @@ ${after(esc(d.phoneHere))}
           <div class="dl-picks">${(['windows', 'macos', 'linux'] as const).map((os) => `<a class="dl-pick" href="${r ? `#${os}` : esc(links.releases)}">${esc(d.os[os])}</a>`).join('')}</div>
           <p class="dl-after">${esc(r ? d.pickNote : d.noRelease)}</p>
         </div>`;
-	const releaseLine = r
-		? `        <p class="dl-release">${r.prerelease ? `<span class="dl-badge">${esc(d.candidate)}</span> ` : ''}${esc(fill(d.releaseLine, { version: r.version, date: formatDate(r.published, code) }))} <a href="${esc(r.page)}" rel="noopener">${esc(d.releaseNotes)}</a></p>`
-		: '';
+	const versionLine = (rel: Pick<ClientRelease, 'version' | 'prerelease' | 'published' | 'page'>, line: string) =>
+		`      <p class="dl-release">${rel.prerelease ? `<span class="dl-badge">${esc(d.candidate)}</span> ` : ''}${esc(fill(line, { version: rel.version, date: formatDate(rel.published, code) }))} <a href="${esc(rel.page)}" rel="noopener">${esc(d.releaseNotes)}</a></p>`;
 
 	/* ---- the scam notice ---- */
 	const scam = `    <section class="dl-scam" aria-labelledby="scam-title">
@@ -697,15 +696,13 @@ ${fileList({ ...r, files: r.headless }, 'headless-', { ...d.kinds, ...d.headless
 	const c = offer.companion?.main ?? null;
 	const cp = offer.companion?.preview ?? null;
 	const companionKinds: Kinds = { ...d.kinds, ...d.companionKinds };
-	const companionLine = (rel: ClientRelease, line: string) =>
-		`      <p class="dl-release">${rel.prerelease ? `<span class="dl-badge">${esc(d.candidate)}</span> ` : ''}${esc(fill(line, { version: rel.version, date: formatDate(rel.published, code) }))} <a href="${esc(rel.page)}" rel="noopener">${esc(d.releaseNotes)}</a></p>`;
 	const companion = `  <section class="dl-all dl-companion" id="companion" aria-labelledby="companion-title">
       <div class="dl-all-head">
         <div>
           <h2 id="companion-title">${esc(d.companionTitle)}</h2>
           <p class="dl-lead">${esc(d.companionLead)}</p>
           <p>${fill(d.companionHow, { quick: links.docs('/docs/console/quick-support'), silent: links.docs('/docs/console/companion#install-it-silently') })}</p>
-${c ? companionLine(c, d.releaseLine) : `          <p>${esc(d.companionNone)}</p>`}
+${c ? versionLine(c, d.releaseLine) : `          <p>${esc(d.companionNone)}</p>`}
         </div>
         <figure class="dl-companion-shot">
 ${(['dark', 'light'] as const).map((t) => `          <picture class="only-${t}"><source type="image/webp" srcset="/img/companion-${t}.webp"><img src="/img/companion-${t}.png" width="440" height="640" alt="${esc(d.companionAlt)}" loading="lazy" decoding="async"></picture>`).join('\n')}
@@ -716,7 +713,7 @@ ${c?.sums ? `      <p class="dl-companion-check">${fill(d.companionCheck, { sums
 ${
 	cp
 		? `      <details class="dl-preview-files"><summary>${esc(d.previewFiles)}: ${esc(cp.version)}</summary>
-${companionLine(cp, d.previewText)}
+${versionLine(cp, d.previewText)}
 ${fileList(cp, 'companion-preview-', companionKinds, {}, `${d.companionTitle} ${cp.version}`)}
       </details>`
 		: ''
@@ -733,9 +730,6 @@ ${fileList(cp, 'companion-preview-', companionKinds, {}, `${d.companionTitle} ${
 				...(serverVm.packages ? [fileRow(d.vmPackages.title, '.packages.txt', d.vmPackages.text, [{ ...serverVm.packages, label: d.vmPackages.action }])] : [])
 			].join('\n')
 		: '';
-	const vmReleaseLine = serverVm
-		? `          <p class="dl-release">${serverVm.prerelease ? `<span class="dl-badge">${esc(d.candidate)}</span> ` : ''}${esc(fill(d.releaseLine, { version: serverVm.version, date: formatDate(serverVm.published, code) }))} <a href="${esc(serverVm.page)}" rel="noopener">${esc(d.releaseNotes)}</a></p>`
-		: '';
 	const vmCheck = serverVm?.sums
 		? `      <p class="dl-vm-check">${fill(serverVm.sumsSig ? d.vmCheck : d.vmCheckNoSig, { sums: esc(serverVm.sums), sig: esc(serverVm.sumsSig), verify: vmVerify })}</p>`
 		: '';
@@ -747,7 +741,7 @@ ${fileList(cp, 'companion-preview-', companionKinds, {}, `${d.companionTitle} ${
 ${
 	serverVm
 		? `          <p>${fill(d.vmHow, { docs: vmGuide })}</p>
-${vmReleaseLine}`
+${versionLine(serverVm, d.releaseLine)}`
 		: `          <p>${fill(d.vmPending, { docs: vmGuide, releases: esc(serverReleasesUrl) })}</p>`
 }
         </div>
@@ -792,7 +786,7 @@ ${vmCheck}`
         <div class="dl-rec" id="dl-rec">
 ${neutral}
 ${blocks.join('\n')}
-${releaseLine}
+${r ? versionLine(r, d.releaseLine) : ''}
           <p class="dl-vh" role="status" id="dl-said"></p>
 ${r ? `          <dialog class="dl-window" id="dl-window" aria-labelledby="dl-window-title">
             <h2 id="dl-window-title">${esc(d.windowTitle)}</h2>
