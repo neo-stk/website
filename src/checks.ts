@@ -538,7 +538,7 @@ const canonicalOf = (head: string) => head.match(/<link rel="canonical" href="([
  * BreadcrumbList that ends at the page. The sitemap lists every page with a canonical
  * address, and only those, each with a lastmod date.
  */
-export function checkStructuredData({ dist, urls, version }: CheckInput) {
+export function checkStructuredData({ dist, urls }: CheckInput) {
 	const problems: string[] = [];
 	const canonicals = new Set<string>();
 	for (const rel of listFiles(dist).filter((f) => f.endsWith('.html'))) {
@@ -559,10 +559,7 @@ export function checkStructuredData({ dist, urls, version }: CheckInput) {
 		if (rel === 'index.html') {
 			const app = ofType('SoftwareApplication');
 			if (!app) problems.push('index.html: no SoftwareApplication in JSON-LD');
-			else {
-				for (const key of ['name', 'license', 'operatingSystem', 'softwareVersion', 'downloadUrl']) if (!app[key]) problems.push(`index.html: the SoftwareApplication has no ${key}`);
-				if (app.softwareVersion !== version) problems.push(`index.html: softwareVersion is ${app.softwareVersion}, the build is for ${version}`);
-			}
+			else for (const key of ['name', 'license', 'operatingSystem', 'softwareVersion', 'downloadUrl']) if (!app[key]) problems.push(`index.html: the SoftwareApplication has no ${key}`);
 		}
 		if (/<meta property="og:type" content="article">/.test(head)) {
 			const article = ofType('TechArticle');

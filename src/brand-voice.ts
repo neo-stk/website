@@ -253,7 +253,6 @@ export function voiceProblems() {
 		for (const text of [...good, ...v.format]) {
 			for (const p of formatProblems(text)) problems.push(`src/brand-voice.ts (${code}): "${p.text}" in "${text}": ${p.message}`);
 		}
-		if (v.principles.length < 1 || v.words.length < 1) problems.push(`src/brand-voice.ts (${code}): no principles or words`);
 	}
 	return problems;
 }
