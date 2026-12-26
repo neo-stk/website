@@ -7,7 +7,8 @@
 // owner's artwork, copied unchanged; the wrong uses are drawn with CSS on the
 // real files, never by editing them.
 
-import { esc, brandNav, GUIDE, BRAND_SLUGS, brandPath } from './brand-shared.ts';
+import { esc } from './html.ts';
+import { brandNav, GUIDE, BRAND_SLUGS, brandPath } from './brand-shared.ts';
 import type { BrandPage, BrandSlug } from './brand-shared.ts';
 import { coloursPage } from './brand-colours.ts';
 import { fontsPage } from './brand-fonts.ts';

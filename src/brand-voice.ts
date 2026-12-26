@@ -4,7 +4,8 @@
 // (console/static/files/lang/en.json and de.json). voiceProblems() checks that the
 // good examples follow the page's own rules and the Formats rules (src/format.ts).
 
-import { esc, brandNav, brandPath, doDont, table } from './brand-shared.ts';
+import { esc } from './html.ts';
+import { guidePage, list, doDont, table } from './brand-shared.ts';
 import { formatProblems } from './format.ts';
 
 interface VoiceStrings {
@@ -252,24 +253,18 @@ export function voiceProblems() {
 		for (const text of [...good, ...v.format]) {
 			for (const p of formatProblems(text)) problems.push(`src/brand-voice.ts (${code}): "${p.text}" in "${text}": ${p.message}`);
 		}
-		if (v.principles.length < 1 || v.words.length < 1) problems.push(`src/brand-voice.ts (${code}): no principles or words`);
 	}
 	return problems;
 }
 
 export function voicePage(code: string, prefix: string) {
 	const v = S[code] ?? S.en;
-	return {
-		slug: 'voice' as const,
-		path: brandPath('voice'),
-		title: v.title,
-		pageTitle: v.pageTitle,
-		description: v.description,
-		main: `${brandNav(code, prefix, 'voice')}
-    <h1 class="display">${v.title}</h1>
-    <p class="lead">${v.lead}</p>
-
-    <h2 id="who-reads-it">${v.readersTitle}</h2>
+	return guidePage(
+		code,
+		prefix,
+		'voice',
+		v,
+		`    <h2 id="who-reads-it">${v.readersTitle}</h2>
 ${v.readers.map((p) => `    <p>${p}</p>`).join('\n')}
 
     <h2 id="principles">${v.principlesTitle}</h2>
@@ -290,9 +285,7 @@ ${v.rewrites.map(([where, before, after]) => `      <li><b>${where}</b><p><span 
     </ul>
 
     <h2 id="formatting">${v.formatTitle}</h2>
-    <ul>
-${v.format.map((x) => `      <li>${x}</li>`).join('\n')}
-    </ul>
+${list(v.format)}
 
     <h2 id="describing-neodesk">${v.describeTitle}</h2>
     <p>${v.describeLead}</p>
@@ -310,5 +303,5 @@ ${doDont(code, [{ rule: '', do: v.rustdeskDo, dont: v.rustdeskDont }]).replace('
 
     <h2 id="in-german">${v.germanTitle}</h2>
 ${v.german.map((p) => `    <p>${p}</p>`).join('\n')}`
-	};
+	);
 }

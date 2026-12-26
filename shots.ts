@@ -12,6 +12,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import { signIn, callApi } from './shots/session.ts';
 
 // Playwright is not a dependency of the site, so its objects are typed loosely here
 type Browser = any;
@@ -26,7 +27,7 @@ interface Box {
 }
 interface Annotation {
 	/** mask covers the target, for a secret such as a QR code */
-	type: 'box' | 'arrow' | 'mask';
+	type: 'box' | 'mask';
 	target: string;
 	label: string;
 	side?: 'above' | 'below' | 'left';
@@ -72,28 +73,10 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright') as {
 const config = JSON.parse(fs.readFileSync(path.join(root, 'shots.json'), 'utf8')) as ShotsConfig;
 const OUT = path.join(root, 'content/screenshots');
 const BASE = (process.env.ND_URL || config.base).replace(/\/$/, '');
-const USER = process.env.ND_ADMIN_USER || 'admin';
-const PASSWORD = process.env.ND_ADMIN_PASSWORD_FILE
-	? fs.readFileSync(process.env.ND_ADMIN_PASSWORD_FILE, 'utf8').trim()
-	: process.env.ND_ADMIN_PASSWORD || '';
-if (!PASSWORD) {
-	console.error('Set ND_ADMIN_PASSWORD_FILE (or ND_ADMIN_PASSWORD) to the console password of ' + USER);
-	process.exit(2);
-}
 
 const only = process.argv.slice(2);
 const shots = only.length ? config.shots.filter((s) => only.includes(s.name)) : config.shots;
 for (const name of only) if (!config.shots.some((s) => s.name === name)) console.warn(`no shot named ${name}`);
-
-async function signIn(context: Context) {
-	const page = await context.newPage();
-	await page.goto(BASE + '/login');
-	await page.locator('#username').fill(USER);
-	await page.locator('input[type=password]').first().fill(PASSWORD);
-	await page.locator('button[type=submit]').first().click();
-	await page.waitForURL((url: URL) => !url.pathname.startsWith('/login'), { timeout: 15000 });
-	await page.close();
-}
 
 // A fill value "env:NAME" is the environment variable NAME, so a password
 // for a shot never goes into shots.json
@@ -138,8 +121,8 @@ async function runStep(page: PwPage, step: Step) {
 	}
 }
 
-// Draws the annotations on top of the page: a box around the target, or an
-// arrow pointing at it, each with a short label, or a mask that hides it.
+// Draws the annotations on top of the page: a box around the target with a
+// short label, or a mask that hides it.
 function draw({ items, theme }: { items: Item[]; theme: string }) {
 	const color = theme === 'dark' ? '#a3e635' : '#4d8f06';
 	const ink = theme === 'dark' ? '#141616' : '#ffffff';
@@ -164,7 +147,7 @@ function draw({ items, theme }: { items: Item[]; theme: string }) {
 			el.textContent = text;
 			el.style.cssText = `position:absolute;left:${b.x}px;top:${b.y}px;width:${b.width}px;height:${b.height}px;display:flex;align-items:center;justify-content:center;text-align:center;background:${theme === 'dark' ? '#2a2e2e' : '#e4e7e7'};color:${theme === 'dark' ? '#c9cfcf' : '#4a5252'};font:600 14px/1.2 "IBM Plex Sans",system-ui,sans-serif;border-radius:6px`;
 			layer.appendChild(el);
-		} else if (type === 'box') {
+		} else {
 			const pad = 6;
 			const el = document.createElement('div');
 			el.style.cssText = `position:absolute;left:${b.x - pad}px;top:${b.y - pad}px;width:${b.width + 2 * pad}px;height:${b.height + 2 * pad}px;border:3px solid ${color};border-radius:12px;box-sizing:border-box`;
@@ -177,46 +160,21 @@ function draw({ items, theme }: { items: Item[]; theme: string }) {
 			} else {
 				label(text, b.x - pad, side === 'above' ? b.y - pad - 40 : b.y + b.height + pad + 8);
 			}
-		} else {
-			// The label sits away from the target; the arrow runs from it to the target's edge
-			const below = side !== 'above';
-			const tx = b.x + b.width / 2, ty = below ? b.y + b.height + 4 : b.y - 4;
-			const r = label(text, tx - 160, below ? ty + 90 : ty - 120);
-			const sx = Math.min(Math.max(tx, r.left + 20), r.right - 20), sy = below ? r.top - 4 : r.bottom + 4;
-			const ns = 'http://www.w3.org/2000/svg';
-			const svg = document.createElementNS(ns, 'svg');
-			svg.setAttribute('width', String(vw)); svg.setAttribute('height', String(vh));
-			svg.style.cssText = 'position:absolute;left:0;top:0;overflow:visible';
-			svg.innerHTML = `<defs><marker id="nd-head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${color}"/></marker></defs><line x1="${sx}" y1="${sy}" x2="${tx}" y2="${ty}" stroke="${color}" stroke-width="4" stroke-linecap="round" marker-end="url(#nd-head)"/>`;
-			layer.insertBefore(svg, layer.firstChild);
 		}
 	}
 }
 
-// Sends the shot's API requests from a page of the console, so they take the
-// browser's session, its CSRF token and its host resolver rules
-async function callApi(context: Context, calls: [string, string, unknown?][]) {
-	const page = await context.newPage();
-	await page.goto(BASE + '/api/auth/login-page');
-	const failed = await page.evaluate(async (calls: [string, string, unknown?][]) => {
-		const { csrf_token: csrfToken } = await (await fetch('/api/auth/login-page')).json();
-		for (const [method, p, body] of calls) {
-			const res = await fetch(p, {
-				method,
-				headers: { 'X-CSRF-Token': csrfToken, 'Content-Type': 'application/json' },
-				body: method === 'GET' ? undefined : JSON.stringify(body ?? {})
-			});
-			if (!res.ok) return `${method} ${p}: ${res.status} ${(await res.text()).slice(0, 200)}`;
-		}
-		return '';
-	}, calls);
-	await page.close();
-	if (failed) throw new Error(failed);
-}
-
 async function take(contexts: Record<number, Context>, shot: Shot, theme: string) {
 	const context = contexts[shot.scale ?? config.scale];
-	if (shot.api?.length) await callApi(context, shot.api);
+	if (shot.api?.length) {
+		const page = await context.newPage();
+		try {
+			await page.goto(BASE + '/api/auth/login-page');
+			await callApi(page, shot.api);
+		} finally {
+			await page.close();
+		}
+	}
 	const page = await context.newPage();
 	if (shot.viewport) await page.setViewportSize(shot.viewport);
 	if (shot.init) await page.addInitScript(shot.init);
@@ -270,7 +228,9 @@ try {
 		for (const scale of new Set([config.scale, ...shots.map((s) => s.scale ?? config.scale)])) {
 			const options = { viewport: config.viewport, deviceScaleFactor: scale, colorScheme: theme, locale: 'en-GB', timezoneId: 'Europe/Berlin', ignoreHTTPSErrors: !!rules };
 			signedIn[scale] = await browser.newContext(options);
-			await signIn(signedIn[scale]);
+			const page = await signedIn[scale].newPage();
+			await signIn(page, BASE);
+			await page.close();
 			anonymous[scale] = await browser.newContext(options);
 		}
 		for (const shot of shots) {

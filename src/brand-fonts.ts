@@ -2,7 +2,7 @@
 // weights and sizes, and where it goes. The console's type scale is the one in
 // web-ui/src/lib/styles/tokens.css; the headline settings are the website's.
 
-import { brandNav, brandPath, table } from './brand-shared.ts';
+import { guidePage, list, table } from './brand-shared.ts';
 
 interface FontStrings {
 	title: string;
@@ -211,17 +211,12 @@ const DIGITS = '0 1 2 3 4 5 6 7 8 9';
 export function fontsPage(code: string, prefix: string) {
 	const f = S[code] ?? S.en;
 	const h = f.head;
-	return {
-		slug: 'fonts' as const,
-		path: brandPath('fonts'),
-		title: f.title,
-		pageTitle: f.pageTitle,
-		description: f.description,
-		main: `${brandNav(code, prefix, 'fonts')}
-    <h1 class="display">${f.title}</h1>
-    <p class="lead">${f.lead}</p>
-
-    <h2 id="funnel-display">${f.display.title}</h2>
+	return guidePage(
+		code,
+		prefix,
+		'fonts',
+		f,
+		`    <h2 id="funnel-display">${f.display.title}</h2>
     <p>${f.display.lead}</p>
     <div class="type-specimen">
       <p class="type-display-big" lang="${code}">${f.display.headline}</p>
@@ -244,12 +239,11 @@ ${f.sans.weights.map(([w, name, use]) => `      <li><span class="type-weight-sam
     </ul>
     <h3 id="sizes-in-the-console">${f.sans.scaleTitle}</h3>
     <p>${f.sans.scaleLead}</p>
-    <div class="table-wrap"><table class="type-scale">
-      <thead><tr><th>${h.size}</th><th>${h.token}</th><th>${h.sample}</th><th>${h.use}</th></tr></thead>
-      <tbody>
-${f.sans.scale.map(([size, token, use]) => `        <tr><td>${size}</td><td><code>${token}</code></td><td><span style="font-size:${size.replace(' ', '')};font-weight:${/xl|md/.test(token) ? 600 : 400}">${f.sans.scaleSample}</span></td><td>${use}</td></tr>`).join('\n')}
-      </tbody>
-    </table></div>
+${table(
+	[h.size, h.token, h.sample, h.use],
+	f.sans.scale.map(([size, token, use]) => [size, `<code>${token}</code>`, `<span style="font-size:${size.replace(' ', '')};font-weight:${/xl|md/.test(token) ? 600 : 400}">${f.sans.scaleSample}</span>`, use]),
+	'type-scale'
+)}
     <p>${f.sans.siteNote}</p>
     <p class="type-apart" aria-hidden="true">I l 1</p>
     <p>${f.sans.apart}</p>
@@ -273,14 +267,12 @@ ${f.mono.samples.map(([sample, what]) => `      <li><code>${sample}</code><span>
     </div>
 
     <h2 id="rules">${f.rulesTitle}</h2>
-    <ul>
-${f.rules.map((x) => `      <li>${x}</li>`).join('\n')}
-    </ul>
+${list(f.rules)}
 
     <h2 id="where-to-get-them">${f.filesTitle}</h2>
     <p>${f.licence}</p>
     <ul class="rows">
 ${f.files.map(([name, source, href]) => `      <li><b>${name}</b><p><a href="${href}" rel="noopener">${source}</a></p></li>`).join('\n')}
     </ul>`
-	};
+	);
 }

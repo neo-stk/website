@@ -2,21 +2,11 @@
 // picked from the newest published release of neo-stk/neodesk (v<version>). When the
 // newest release has no VM image assets yet, toServerVmRelease returns null and the
 // download page shows a fallback note until a release ships with them.
+import { checkedSum, digestOf } from './client-release.ts';
 import type { GitHubRelease } from './client-release.ts';
 
 export type VmFormat = 'qcow2' | 'ova' | 'vhdx.zip' | 'raw.xz';
 export const VM_FORMATS: readonly VmFormat[] = ['qcow2', 'ova', 'vhdx.zip', 'raw.xz'];
-
-export interface ServerVmFile {
-	name: string;
-	format: VmFormat;
-	/** Bytes */
-	size: number;
-	/** The asset's address on GitHub */
-	url: string;
-	/** From SHA256SUMS or GitHub's digest; empty when neither provides one */
-	sha256: string;
-}
 
 export interface ServerVmAsset {
 	name: string;
@@ -28,8 +18,11 @@ export interface ServerVmAsset {
 	sha256: string;
 }
 
+export interface ServerVmFile extends ServerVmAsset {
+	format: VmFormat;
+}
+
 export interface ServerVmRelease {
-	tag: string;
 	/** The version without the leading "v" */
 	version: string;
 	prerelease: boolean;
@@ -75,12 +68,7 @@ export const hasVmAssets = (r: GitHubRelease) => r.assets.some((a) => vmFormatOf
  * against GitHub's own digest. Returns null when the release carries no VM image files.
  */
 export function toServerVmRelease(r: GitHubRelease, sums: Map<string, string>, problems: string[]): ServerVmRelease | null {
-	const hashOf = (a: GitHubRelease['assets'][number]) => {
-		const fromSums = sums.get(a.name) ?? '';
-		const digest = a.digest?.replace(/^sha256:/, '').toLowerCase() ?? '';
-		if (fromSums && digest && fromSums !== digest) problems.push(`${r.tag_name}: ${a.name} has ${fromSums} in SHA256SUMS, but GitHub computed ${digest}`);
-		return fromSums || digest;
-	};
+	const hashOf = (a: GitHubRelease['assets'][number]) => checkedSum(r, a, sums, problems) || digestOf(a);
 	const byFormat = new Map<VmFormat, ServerVmFile>();
 	let packages: ServerVmAsset | null = null;
 	for (const a of r.assets) {
@@ -98,7 +86,6 @@ export function toServerVmRelease(r: GitHubRelease, sums: Map<string, string>, p
 	const sumsAsset = r.assets.find((a) => a.name === 'SHA256SUMS');
 	const sumsSigAsset = r.assets.find((a) => a.name === 'SHA256SUMS.sig');
 	return {
-		tag: r.tag_name,
 		version: r.tag_name.match(SERVER_TAG)?.[1] ?? r.tag_name.replace(/^v/, ''),
 		prerelease: r.prerelease,
 		published: r.published_at ?? '',

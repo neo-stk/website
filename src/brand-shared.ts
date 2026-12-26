@@ -1,10 +1,9 @@
-// What the brand guide's pages share: escaping, colour swatches, contrast ratios,
+// What the brand guide's pages share: colour swatches, contrast ratios,
 // the guide's own navigation, and the frame that shows one example in the dark
 // and the light theme side by side.
 
 import { formatNumber } from './format.ts';
-
-export const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+import { esc } from './html.ts';
 
 /** The guide's pages, in the order of its navigation. '' is /brand/ itself. */
 export const BRAND_SLUGS = ['', 'colours', 'fonts', 'elements', 'graphics', 'voice'] as const;
@@ -54,6 +53,22 @@ export function brandNav(code: string, prefix: string, current: BrandSlug) {
 	return `    <nav class="brand-nav" aria-label="${esc(g.nav)}">${links}</nav>`;
 }
 
+/** A page of the guide: its navigation, its title and lead, and the content under them. */
+export function guidePage<S extends BrandSlug>(code: string, prefix: string, slug: S, text: { title: string; pageTitle: string; description: string; lead: string }, content: string) {
+	return {
+		slug,
+		path: brandPath(slug),
+		title: text.title,
+		pageTitle: text.pageTitle,
+		description: text.description,
+		main: `${brandNav(code, prefix, slug)}
+    <h1 class="display">${text.title}</h1>
+    <p class="lead">${text.lead}</p>
+
+${content}`
+	};
+}
+
 /* ---------- colours ---------- */
 
 export const swatch = (hex: string) => `<span class="swatch" style="background:${hex}"></span><code>${hex}</code>`;
@@ -101,6 +116,11 @@ export function doDont(code: string, items: { rule: string; do: string; dont: st
 ${items.map((v) => `      <li><b>${v.rule}</b>${v.note ? `<p>${v.note}</p>` : ''}<p><span class="ok">${g.doLabel}:</span> ${esc(v.do)}</p><p><span class="no">${g.dontLabel}:</span> ${esc(v.dont)}</p></li>`).join('\n')}
     </ul>`;
 }
+
+/** A list of items, which are HTML. */
+export const list = (items: string[], cls = '') => `    <ul${cls ? ` class="${cls}"` : ''}>
+${items.map((x) => `      <li>${x}</li>`).join('\n')}
+    </ul>`;
 
 /** A plain table: a head row and rows of cells, which are HTML. */
 export function table(head: string[], rows: string[][], cls = '') {

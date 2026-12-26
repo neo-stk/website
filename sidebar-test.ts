@@ -8,25 +8,10 @@
 // the address it was built for (SITE_URL and DOCS_URL, as for the build), and answers
 // every request from those files, so nothing goes to the network. It needs Playwright
 // with Chromium: PLAYWRIGHT_MODULE, or the playwright package installed next to this file.
-import fs from 'node:fs';
-import path from 'node:path';
-import { createRequire } from 'node:module';
-import { fileURLToPath } from 'node:url';
-import config from './site.config.ts';
-import { makeUrls } from './src/urls.ts';
-
-const root = path.dirname(fileURLToPath(import.meta.url));
-const DIST = process.env.DIST_DIR ? path.resolve(process.env.DIST_DIR) : path.join(root, 'dist');
-const SITE_URL = (process.env.SITE_URL || config.url).replace(/\/$/, '');
-const DOCS_URL = process.env.DOCS_URL || (SITE_URL === config.url ? config.docsUrl : `${SITE_URL}/docs`);
-const urls = makeUrls(SITE_URL, DOCS_URL);
-
-const TYPES: Record<string, string> = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.gz': 'application/gzip', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.woff2': 'font/woff2' };
+import { finish, launch, report, serveDist, urls } from './test/browser.ts';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type Page = any;
-const require = createRequire(import.meta.url);
-const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright') as { chromium: { launch(): Promise<any> } };
 
 /** What one frame showed: where the current entry is on the screen */
 interface Frame {
@@ -63,21 +48,14 @@ const WATCH = `(() => {
 	requestAnimationFrame(tick);
 })();`;
 
-const browser = await chromium.launch();
+const browser = await launch<any>();
 /** slow: how many times slower the processor is; fonts: how many ms late the fonts come */
 async function open(address: string, { width = 1400, slow = 1, fonts = 0 } = {}): Promise<{ context: any; page: Page }> {
 	const context = await browser.newContext({ viewport: { width, height: 800 } });
 	const page = await context.newPage();
 	if (slow > 1) await (await context.newCDPSession(page)).send('Emulation.setCPUThrottlingRate', { rate: slow });
 	await page.addInitScript(WATCH);
-	await page.route('**/*', async (route: any) => {
-		const file = urls.fileOfUrl(route.request().url());
-		const full = file && path.join(DIST, file);
-		if (fonts && full?.endsWith('.woff2')) await new Promise((r) => setTimeout(r, fonts));
-		if (full && fs.existsSync(full) && fs.statSync(full).isFile()) await route.fulfill({ path: full, contentType: TYPES[path.extname(full)] ?? 'application/octet-stream' });
-		else if (file) await route.fulfill({ status: 404, body: 'not found' });
-		else await route.abort();
-	});
+	await serveDist(page, fonts);
 	await page.goto(urls.url(address));
 	await settle(page);
 	return { context, page };
@@ -90,12 +68,6 @@ async function settle(page: Page): Promise<void> {
 		for (let i = 0; i < 3; i++) await new Promise((r) => requestAnimationFrame(() => setTimeout(r)));
 	});
 }
-
-let failed = 0;
-const report = (ok: boolean, what: string, detail = '') => {
-	if (!ok) failed++;
-	console.log(`${ok ? 'ok  ' : 'FAIL'} ${what}${ok || !detail ? '' : `\n     ${detail}`}`);
-};
 
 const entry = (address: string) => `#sidebar a[href="${urls.url(address)}"]`;
 /** The frames of the page that is open, each place the current entry was drawn in once */
@@ -173,9 +145,5 @@ for (const [how, conditions] of [['', {}], [' on a slow machine', { slow: 12 }],
 	await context.close();
 }
 
-await browser.close();
-if (failed) {
-	console.error(`${failed} check${failed === 1 ? '' : 's'} failed`);
-	process.exit(1);
-}
+await finish(browser);
 console.log('The sidebar stays in place.');

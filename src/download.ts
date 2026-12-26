@@ -11,13 +11,13 @@
 // download opens a window with the steps that follow; where the browser has no
 // <dialog>, the steps stay under the button.
 import type { ClientFile, ClientOffer, ClientRelease, ClientOs, ClientArch, FileKind } from './client-release.ts';
-import type { ServerVmRelease, VmFormat } from './server-release.ts';
+import type { ServerVmAsset, ServerVmRelease, VmFormat } from './server-release.ts';
 
 type Kinds = Record<FileKind | 'linuxPortable' | 'macPortable', { title: string; text: string }>;
 import { detectSystem, recommendationOf, RECOMMENDATIONS } from './detect.ts';
 import { formatBytes, formatDate, dayKey } from './format.ts';
-
-const esc = (s: unknown) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+import { fill, stringsOf } from './i18n.ts';
+import { esc } from './html.ts';
 
 export interface DownloadStrings {
 	/** The h1 */
@@ -131,10 +131,7 @@ export interface DownloadStrings {
 	admin: { title: string; text: string }[];
 	helpTitle: string;
 	help: string;
-	copy: string;
 	copyCode: string;
-	copied: string;
-	copyFailed: string;
 }
 
 export const DOWNLOAD: Record<string, DownloadStrings> = {
@@ -266,10 +263,7 @@ export const DOWNLOAD: Record<string, DownloadStrings> = {
 		],
 		helpTitle: 'Help',
 		help: 'Ask on the <a href="{discord}" rel="noopener">NeoDesk Discord</a> or in the <a href="{discussions}" rel="noopener">discussions on GitHub</a>.',
-		copy: 'Copy',
-		copyCode: 'Copy these commands',
-		copied: 'Copied',
-		copyFailed: "Couldn't copy"
+		copyCode: 'Copy these commands'
 	},
 	de: {
 		title: 'NeoDesk herunterladen',
@@ -399,10 +393,7 @@ export const DOWNLOAD: Record<string, DownloadStrings> = {
 		],
 		helpTitle: 'Hilfe',
 		help: 'Frag auf dem <a href="{discord}" rel="noopener">NeoDesk-Discord</a> oder in den <a href="{discussions}" rel="noopener">Diskussionen auf GitHub</a>.',
-		copy: 'Kopieren',
-		copyCode: 'Diese Befehle kopieren',
-		copied: 'Kopiert',
-		copyFailed: 'Kopieren fehlgeschlagen'
+		copyCode: 'Diese Befehle kopieren'
 	}
 };
 
@@ -421,9 +412,6 @@ export interface DownloadLinks {
 	/** The abuse page, in the page's language */
 	abuse: string;
 }
-
-const fill = (s: string, v: Record<string, string>) => s.replace(/\{(\w+)\}/g, (m, k: string) => v[k] ?? m);
-
 
 /** The suite of pkg.neode.sk the page's commands use: testing while the client has no final release */
 const suiteOf = (r: ClientRelease) => (r.prerelease ? 'testing' : 'stable');
@@ -522,9 +510,10 @@ win.addEventListener('click', function (e) { if (e.target === win) win.close(); 
 /** The main content of the download page in one language. */
 export function downloadMain(code: string, offer: ClientOffer, links: DownloadLinks, serverVm: ServerVmRelease | null = null) {
 	const d = DOWNLOAD[code] ?? DOWNLOAD.en;
+	const t = stringsOf(code);
 	const r = offer.main;
 	const archOf = (f: ClientFile) => (f.os === 'macos' ? d.macArch : d.arch)[f.arch];
-	const size = (f: ClientFile) => formatBytes(f.size, code);
+	const size = (f: { size: number }) => formatBytes(f.size, code);
 	const find = (rel: ClientRelease | null, os: ClientOs, kind: FileKind, arch: ClientArch) => rel?.files.find((f) => f.os === os && f.kind === kind && f.arch === arch);
 	const extOf = (f: ClientFile) => (f.name.endsWith('.tar.gz') ? '.tar.gz' : f.name.slice(f.name.lastIndexOf('.')));
 
@@ -593,9 +582,8 @@ ${after(esc(d.phoneHere))}
           <div class="dl-picks">${(['windows', 'macos', 'linux'] as const).map((os) => `<a class="dl-pick" href="${r ? `#${os}` : esc(links.releases)}">${esc(d.os[os])}</a>`).join('')}</div>
           <p class="dl-after">${esc(r ? d.pickNote : d.noRelease)}</p>
         </div>`;
-	const releaseLine = r
-		? `        <p class="dl-release">${r.prerelease ? `<span class="dl-badge">${esc(d.candidate)}</span> ` : ''}${esc(fill(d.releaseLine, { version: r.version, date: formatDate(r.published, code) }))} <a href="${esc(r.page)}" rel="noopener">${esc(d.releaseNotes)}</a></p>`
-		: '';
+	const versionLine = (rel: Pick<ClientRelease, 'version' | 'prerelease' | 'published' | 'page'>, line: string) =>
+		`      <p class="dl-release">${rel.prerelease ? `<span class="dl-badge">${esc(d.candidate)}</span> ` : ''}${esc(fill(line, { version: rel.version, date: formatDate(rel.published, code) }))} <a href="${esc(rel.page)}" rel="noopener">${esc(d.releaseNotes)}</a></p>`;
 
 	/* ---- the scam notice ---- */
 	const scam = `    <section class="dl-scam" aria-labelledby="scam-title">
@@ -615,6 +603,14 @@ ${d.scamAfter.map((s) => `          <li>${s}</li>`).join('\n')}
     </section>`;
 
 	/* ---- every file, by system, a row per kind with a link per processor ---- */
+	/** One row: a file's name and text, a link per download with its label, and their checksums */
+	const fileRow = (title: string, ext: string, text: string, files: (ServerVmAsset & { label: string })[]) => {
+		const sums = files.filter((f) => f.sha256);
+		return `          <li class="dl-row">
+            <div class="dl-row-text"><h4>${esc(title)} <span class="dl-ext">${esc(ext)}</span></h4><p>${esc(text)}</p></div>
+            <div class="dl-row-get">${files.map((f) => `<a class="dl-get" href="${esc(f.url)}">${esc(f.label)} <span>${size(f)}</span><span class="dl-vh">, ${esc(f.name)}</span></a>`).join('')}</div>
+${sums.length ? `            <details class="dl-sha"><summary>${esc(d.sha)}</summary>${sums.map((f) => `<p><span>${esc(f.label)}</span><code>${esc(f.sha256)}</code></p>`).join('')}</details>\n` : ''}          </li>`;
+	};
 	const KINDS: Record<ClientOs, FileKind[]> = { windows: ['exe', 'msi', 'portable'], macos: ['dmg', 'portable'], linux: ['deb', 'rpm', 'suse', 'portable'] };
 	/** label: said before each system's name to screen readers, so the sections of the Companion and of a preview are landmarks of their own */
 	const fileList = (rel: ClientRelease, idPrefix: string, kinds: Kinds = d.kinds, notes: Partial<Record<ClientOs, string>> = d.osNote, label = '') =>
@@ -625,11 +621,7 @@ ${d.scamAfter.map((s) => `          <li>${s}</li>`).join('\n')}
 						const files = (os === 'macos' ? (['arm64', 'x64'] as const) : (['x64', 'arm64'] as const)).map((a) => find(rel, os, kind, a)).filter((f): f is ClientFile => !!f);
 						if (!files.length) return '';
 						const k = kind === 'portable' ? (os === 'macos' ? kinds.macPortable : os === 'linux' ? kinds.linuxPortable : kinds.portable) : kinds[kind];
-						const sums = files.filter((f) => f.sha256);
-						return `          <li class="dl-row">
-            <div class="dl-row-text"><h4>${esc(k.title)} <span class="dl-ext">${esc(extOf(files[0]))}</span></h4><p>${esc(k.text)}</p></div>
-            <div class="dl-row-get">${files.map((f) => `<a class="dl-get" href="${esc(f.url)}">${esc(archOf(f))} <span>${size(f)}</span><span class="dl-vh">, ${esc(f.name)}</span></a>`).join('')}</div>
-${sums.length ? `            <details class="dl-sha"><summary>${esc(d.sha)}</summary>${sums.map((f) => `<p><span>${esc(archOf(f))}</span><code>${f.sha256}</code></p>`).join('')}</details>\n` : ''}          </li>`;
+						return fileRow(k.title, extOf(files[0]), k.text, files.map((f) => ({ ...f, label: archOf(f) })));
 					})
 					.filter(Boolean)
 					.join('\n');
@@ -645,7 +637,7 @@ ${rows}
 			.join('\n');
 
 	const codeBlock = (lines: string[], label: string) =>
-		`<div class="code"><button type="button" class="copy" aria-label="${esc(d.copyCode)}" data-copied="${esc(d.copied)}" data-failed="${esc(d.copyFailed)}">${esc(d.copy)}</button><pre aria-label="${esc(label)}"><code>${lines.map(esc).join('\n')}</code></pre></div>`;
+		`<div class="code"><button type="button" class="copy" aria-label="${esc(d.copyCode)}" data-copied="${esc(t.copied)}" data-failed="${esc(t.copyFailed)}">${esc(t.copy)}</button><pre aria-label="${esc(label)}"><code>${lines.map(esc).join('\n')}</code></pre></div>`;
 	const repo = r
 		? `      <section class="dl-os dl-repo" id="repository" aria-labelledby="repository-title">
         <h3 id="repository-title">${esc(d.repoTitle)}</h3>
@@ -704,15 +696,13 @@ ${fileList({ ...r, files: r.headless }, 'headless-', { ...d.kinds, ...d.headless
 	const c = offer.companion?.main ?? null;
 	const cp = offer.companion?.preview ?? null;
 	const companionKinds: Kinds = { ...d.kinds, ...d.companionKinds };
-	const companionLine = (rel: ClientRelease, line: string) =>
-		`      <p class="dl-release">${rel.prerelease ? `<span class="dl-badge">${esc(d.candidate)}</span> ` : ''}${esc(fill(line, { version: rel.version, date: formatDate(rel.published, code) }))} <a href="${esc(rel.page)}" rel="noopener">${esc(d.releaseNotes)}</a></p>`;
 	const companion = `  <section class="dl-all dl-companion" id="companion" aria-labelledby="companion-title">
       <div class="dl-all-head">
         <div>
           <h2 id="companion-title">${esc(d.companionTitle)}</h2>
           <p class="dl-lead">${esc(d.companionLead)}</p>
           <p>${fill(d.companionHow, { quick: links.docs('/docs/console/quick-support'), silent: links.docs('/docs/console/companion#install-it-silently') })}</p>
-${c ? companionLine(c, d.releaseLine) : `          <p>${esc(d.companionNone)}</p>`}
+${c ? versionLine(c, d.releaseLine) : `          <p>${esc(d.companionNone)}</p>`}
         </div>
         <figure class="dl-companion-shot">
 ${(['dark', 'light'] as const).map((t) => `          <picture class="only-${t}"><source type="image/webp" srcset="/img/companion-${t}.webp"><img src="/img/companion-${t}.png" width="440" height="640" alt="${esc(d.companionAlt)}" loading="lazy" decoding="async"></picture>`).join('\n')}
@@ -723,7 +713,7 @@ ${c?.sums ? `      <p class="dl-companion-check">${fill(d.companionCheck, { sums
 ${
 	cp
 		? `      <details class="dl-preview-files"><summary>${esc(d.previewFiles)}: ${esc(cp.version)}</summary>
-${companionLine(cp, d.previewText)}
+${versionLine(cp, d.previewText)}
 ${fileList(cp, 'companion-preview-', companionKinds, {}, `${d.companionTitle} ${cp.version}`)}
       </details>`
 		: ''
@@ -734,19 +724,11 @@ ${fileList(cp, 'companion-preview-', companionKinds, {}, `${d.companionTitle} ${
 	const vmGuide = links.docs('/docs/getting-started/vm-image');
 	const vmVerify = links.docs('/docs/getting-started/vm-image#check-the-download');
 	const serverReleasesUrl = links.serverReleases ?? 'https://github.com/neo-stk/neodesk/releases';
-	const vmRow = (title: string, ext: string, text: string, action: string, file: { name: string; size: number; url: string; sha256: string }) =>
-		`          <li class="dl-row">
-            <div class="dl-row-text"><h4>${esc(title)} <span class="dl-ext">${esc(ext)}</span></h4><p>${esc(text)}</p></div>
-            <div class="dl-row-get"><a class="dl-get" href="${esc(file.url)}">${esc(action)} <span>${formatBytes(file.size, code)}</span><span class="dl-vh">, ${esc(file.name)}</span></a></div>
-${file.sha256 ? `            <details class="dl-sha"><summary>${esc(d.sha)}</summary><p><span>${esc(action)}</span><code>${esc(file.sha256)}</code></p></details>\n` : ''}          </li>`;
 	const vmRows = serverVm
 		? [
-				...serverVm.files.map((f) => vmRow(d.vmFormats[f.format].title, `.${f.format}`, d.vmFormats[f.format].text, d.vmArch, f)),
-				...(serverVm.packages ? [vmRow(d.vmPackages.title, '.packages.txt', d.vmPackages.text, d.vmPackages.action, serverVm.packages)] : [])
+				...serverVm.files.map((f) => fileRow(d.vmFormats[f.format].title, `.${f.format}`, d.vmFormats[f.format].text, [{ ...f, label: d.vmArch }])),
+				...(serverVm.packages ? [fileRow(d.vmPackages.title, '.packages.txt', d.vmPackages.text, [{ ...serverVm.packages, label: d.vmPackages.action }])] : [])
 			].join('\n')
-		: '';
-	const vmReleaseLine = serverVm
-		? `          <p class="dl-release">${serverVm.prerelease ? `<span class="dl-badge">${esc(d.candidate)}</span> ` : ''}${esc(fill(d.releaseLine, { version: serverVm.version, date: formatDate(serverVm.published, code) }))} <a href="${esc(serverVm.page)}" rel="noopener">${esc(d.releaseNotes)}</a></p>`
 		: '';
 	const vmCheck = serverVm?.sums
 		? `      <p class="dl-vm-check">${fill(serverVm.sumsSig ? d.vmCheck : d.vmCheckNoSig, { sums: esc(serverVm.sums), sig: esc(serverVm.sumsSig), verify: vmVerify })}</p>`
@@ -759,7 +741,7 @@ ${file.sha256 ? `            <details class="dl-sha"><summary>${esc(d.sha)}</sum
 ${
 	serverVm
 		? `          <p>${fill(d.vmHow, { docs: vmGuide })}</p>
-${vmReleaseLine}`
+${versionLine(serverVm, d.releaseLine)}`
 		: `          <p>${fill(d.vmPending, { docs: vmGuide, releases: esc(serverReleasesUrl) })}</p>`
 }
         </div>
@@ -804,7 +786,7 @@ ${vmCheck}`
         <div class="dl-rec" id="dl-rec">
 ${neutral}
 ${blocks.join('\n')}
-${releaseLine}
+${r ? versionLine(r, d.releaseLine) : ''}
           <p class="dl-vh" role="status" id="dl-said"></p>
 ${r ? `          <dialog class="dl-window" id="dl-window" aria-labelledby="dl-window-title">
             <h2 id="dl-window-title">${esc(d.windowTitle)}</h2>

@@ -12,56 +12,15 @@
 
   /* ---- Copy buttons ----
      A copy shows "Copied" on the button and says it in a status for screen readers;
-     a copy the browser refuses says so the same way. */
-  var copyStatus = doc.createElement('p');
-  copyStatus.className = 'vh';
-  copyStatus.setAttribute('role', 'status');
-  doc.body.appendChild(copyStatus);
-  function sayCopy(text) {
-    // Emptied first, so the same words are said again on the next copy
-    copyStatus.textContent = '';
-    setTimeout(function () { copyStatus.textContent = text; }, 50);
-  }
-  function copyText(text, done, failed) {
-    function fallback() {
-      var ta = doc.createElement('textarea');
-      var ok = false;
-      ta.value = text;
-      ta.setAttribute('readonly', '');
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      doc.body.appendChild(ta);
-      ta.select();
-      try { ok = doc.execCommand('copy'); } catch (e) { /* nothing more to try */ }
-      doc.body.removeChild(ta);
-      if (ok) done();
-      else if (failed) failed();
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback);
-    else fallback();
-  }
-  // Shows a word on a copy button for a moment; its aria-label follows, so its name holds what it shows
-  function flash(btn, text) {
-    var label = btn.getAttribute('data-label') || btn.textContent;
-    var aria = btn.hasAttribute('data-aria') ? btn.getAttribute('data-aria') : btn.getAttribute('aria-label');
-    btn.setAttribute('data-label', label);
-    if (aria !== null) btn.setAttribute('data-aria', aria);
-    btn.textContent = text;
-    if (aria !== null) btn.setAttribute('aria-label', text);
-    sayCopy(text);
-    clearTimeout(btn._t);
-    btn._t = setTimeout(function () {
-      btn.textContent = label;
-      if (aria !== null) btn.setAttribute('aria-label', aria);
-    }, 1600);
-  }
+     a copy the browser refuses says so the same way (src/chrome.js). */
+  var copy = window.NeoDeskCopy;
   doc.addEventListener('click', function (e) {
     var btn = e.target.closest && e.target.closest('.copy');
     if (!btn) return;
-    copyText($('code', btn.parentNode).textContent, function () {
-      flash(btn, btn.getAttribute('data-copied') || 'Copied');
+    copy.text($('code', btn.parentNode).textContent, function () {
+      copy.flash(btn, btn.getAttribute('data-copied') || 'Copied');
     }, function () {
-      flash(btn, btn.getAttribute('data-failed') || "Couldn't copy");
+      copy.flash(btn, btn.getAttribute('data-failed') || "Couldn't copy");
     });
   });
 
@@ -72,9 +31,9 @@
     var link = e.target.closest && e.target.closest('.prose a.anchor');
     if (!link || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
-    copyText(link.href, function () {
+    copy.text(link.href, function () {
       link.classList.add('is-copied');
-      sayCopy(link.getAttribute('data-copied') || 'Link copied');
+      copy.say(link.getAttribute('data-copied') || 'Link copied');
       clearTimeout(link._t);
       link._t = setTimeout(function () { link.classList.remove('is-copied'); }, 1600);
     }, function () { location.href = link.href; });
@@ -91,9 +50,9 @@
       if (!r.ok) throw new Error(r.status);
       return r.text();
     }).then(function (text) {
-      copyText(text, function () {
+      copy.text(text, function () {
         link.textContent = link.getAttribute('data-copied') || label;
-        sayCopy(link.textContent);
+        copy.say(link.textContent);
         clearTimeout(link._t);
         link._t = setTimeout(function () { link.textContent = label; }, 1600);
       }, function () { location.href = link.href; });
@@ -177,9 +136,7 @@
     stops[to].focus();
   });
   doc.addEventListener('keydown', function (e) {
-    if (e.key !== 'Escape') return;
-    if (siteMenu && siteMenu.open) { siteMenu.open = false; $('summary', siteMenu).focus(); }
-    if (menu && menu.getAttribute('aria-expanded') === 'true') { setMenu(false); menu.focus(); }
+    if (e.key === 'Escape' && menu && menu.getAttribute('aria-expanded') === 'true') { setMenu(false); menu.focus(); }
   });
 
   /* ---- The sidebar stays where it is from page to page ----

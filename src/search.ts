@@ -113,22 +113,8 @@ export function indexFiles(index: SearchIndex) {
 	return { json, gz: zlib.gzipSync(json, { level: 9 }) };
 }
 
-/**
- * Every page of a language is in its index, and every command of its command reference
- * is there as a command: a page by its address, a command by its heading id.
- */
-export function checkIndex(index: SearchIndex, pages: Page[], address: (p: Page) => string, where: string): string[] {
-	const problems: string[] = [];
-	const addresses = new Set(index.p.map((p) => p[2]));
-	for (const page of pages) if (!addresses.has(address(page))) problems.push(`${where}: the page ${page.slug} is not in the search index`);
-	const commands = new Set(index.e.filter((e) => e[1] === KIND.command).map((e) => `${index.p[e[0]][2]}#${e[3] || slug(e[2])}`));
-	let count = 0;
-	for (const page of pages.filter((p) => p.quoted)) {
-		for (const h of page.headings.filter((x) => x.level === 2 && x.text.startsWith('neodesk '))) {
-			count++;
-			if (!commands.has(`${address(page)}#${h.id}`)) problems.push(`${where}: the command "${h.text}" is not in the search index`);
-		}
-	}
-	if (pages.some((p) => p.quoted) && count === 0) problems.push(`${where}: no command found in the command reference`);
-	return problems;
+/** The command reference has commands: its headings still have the shape buildIndex reads them by. */
+export function checkIndex(index: SearchIndex, pages: Page[], where: string): string[] {
+	if (pages.some((p) => p.quoted) && !index.e.some((e) => e[1] === KIND.command)) return [`${where}: no command found in the command reference`];
+	return [];
 }

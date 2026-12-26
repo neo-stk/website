@@ -11,13 +11,14 @@ import type { StateBlock, StateCore, Token, RendererRule } from 'markdown-it';
 import hljs from 'highlight.js';
 import sharp from 'sharp';
 import config from './site.config.ts';
-import { docsIndexPage, allPagesPage, brandPage, downloadPage, pricingPage, sitePage, docPage, sectionPage, notFoundPage, contactSheetPage, hreflangLinks, socialTags, esc } from './src/layout.ts';
+import { docsIndexPage, allPagesPage, brandPage, downloadPage, pricingPage, sitePage, docPage, sectionPage, notFoundPage, contactSheetPage, hreflangLinks, socialTags, chromeOf } from './src/layout.ts';
+import { esc } from './src/html.ts';
 import { siteHeader, siteFooter } from './src/chrome.ts';
 import { makeUrls } from './src/urls.ts';
 import { brandPages, hasBrand, brandProblems, BRAND_SLUGS, brandPath } from './src/brand.ts';
 import { DOWNLOAD, downloadMain, clientSoftware, repoCommands } from './src/download.ts';
 import { PRICING, pricingMain } from './src/pricing.ts';
-import { SITE_PAGES, hasSitePages, sitePages, sitePageTitles } from './src/pages.ts';
+import { SITE_PAGES, hasSitePages, sitePages } from './src/pages.ts';
 import type { SitePageSlug } from './src/pages.ts';
 import { iconSvg } from './src/icons.ts';
 import { pickRelease, parseSums, toClientRelease } from './src/client-release.ts';
@@ -87,7 +88,6 @@ function write(rel: string, data: string | Buffer) {
 }
 /** The page at a renamed page's old address: it sends the visitor to the new address at once, with the hash */
 function redirectPage(lang: string, to: string, title: string, note: string) {
-	const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 	const link = `<a href="${esc(to)}">${esc(title)}</a>`;
 	return `<!doctype html>
 <html lang="${lang}">
@@ -106,35 +106,17 @@ function redirectPage(lang: string, to: string, title: string, note: string) {
 </html>
 `;
 }
-function copyDir(from: string, to: string) {
-	if (!fs.existsSync(from)) return;
-	fs.mkdirSync(to, { recursive: true });
-	for (const e of fs.readdirSync(from, { withFileTypes: true })) {
-		if (e.isDirectory()) copyDir(path.join(from, e.name), path.join(to, e.name));
-		else fs.copyFileSync(path.join(from, e.name), path.join(to, e.name));
-	}
-}
 const hashOf = (data: string | Buffer) => crypto.createHash('sha256').update(data).digest('hex').slice(0, 10);
 /**
- * A lossless WebP copy of a PNG: the same pixels in about a third of the bytes. Cached by
- * the PNG's content, so a build converts only new or changed images.
+ * A WebP copy of a PNG: lossless, the same pixels in about a third of the bytes, or with a
+ * width at that width and quality 88, for the home page's first screen. Cached by the PNG's
+ * content, so a build converts only new or changed images.
  */
-async function webpOf(file: string): Promise<Buffer> {
+async function webpOf(file: string, width?: number): Promise<Buffer> {
 	const data = fs.readFileSync(file);
-	const cached = path.join(CACHE, 'webp', `${hashOf(data)}.webp`);
+	const cached = path.join(CACHE, 'webp', `${hashOf(data)}${width ? `-q88-${width}` : ''}.webp`);
 	if (fs.existsSync(cached)) return fs.readFileSync(cached);
-	const out = await sharp(data).webp({ lossless: true, effort: 4 }).toBuffer();
-	fs.mkdirSync(path.dirname(cached), { recursive: true });
-	fs.writeFileSync(cached, out);
-	return out;
-}
-
-/** A screenshot of the home page's first screen as a WebP at quality 88, at a width; cached like webpOf. */
-async function heroWebp(file: string, width: number): Promise<Buffer> {
-	const data = fs.readFileSync(file);
-	const cached = path.join(CACHE, 'webp', `${hashOf(data)}-q88-${width}.webp`);
-	if (fs.existsSync(cached)) return fs.readFileSync(cached);
-	const out = await sharp(data).resize({ width }).webp({ quality: 88, effort: 5 }).toBuffer();
+	const out = await (width ? sharp(data).resize({ width }).webp({ quality: 88, effort: 5 }) : sharp(data).webp({ lossless: true, effort: 4 })).toBuffer();
 	fs.mkdirSync(path.dirname(cached), { recursive: true });
 	fs.writeFileSync(cached, out);
 	return out;
@@ -192,6 +174,24 @@ function slugger() {
 	};
 }
 
+/** An answer of GitHub's API, asked with GITHUB_TOKEN when it is set */
+async function github<T>(address: string): Promise<T> {
+	const headers: Record<string, string> = { accept: 'application/vnd.github+json' };
+	if (process.env.GITHUB_TOKEN) headers.authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
+	const res = await fetch(address, { headers, signal: AbortSignal.timeout(8000) });
+	if (!res.ok) throw new Error(`${res.status}`);
+	return (await res.json()) as T;
+}
+
+/** The hashes of a release's SHA256SUMS by file name; none when the release has no such file */
+async function sumsOf(release: GitHubRelease): Promise<Map<string, string>> {
+	const asset = release.assets.find((a) => a.name === 'SHA256SUMS');
+	if (!asset) return new Map();
+	const res = await fetch(asset.browser_download_url, { signal: AbortSignal.timeout(15000) });
+	if (!res.ok) throw new Error(`${res.status}`);
+	return parseSums(await res.text());
+}
+
 /**
  * The newest published server release (pre-releases included) and, when that release
  * carries VM image files, its VM downloads with hashes from SHA256SUMS.
@@ -203,30 +203,15 @@ async function serverInfo(): Promise<{ version: string; vm: ServerVmRelease | nu
 	const fromFile = process.env.ND_SERVER_RELEASES;
 	if (forcedVersion && !fromFile) return { version: forcedVersion, vm: null };
 	try {
-		const headers: Record<string, string> = { accept: 'application/vnd.github+json' };
-		if (process.env.GITHUB_TOKEN) headers.authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
-		let releases: GitHubRelease[];
-		if (fromFile) releases = JSON.parse(read(path.resolve(fromFile))) as GitHubRelease[];
-		else {
-			const res = await fetch(config.versionUrl, { headers, signal: AbortSignal.timeout(8000) });
-			if (!res.ok) throw new Error(`${res.status}`);
-			releases = (await res.json()) as GitHubRelease[];
-		}
+		const releases = fromFile ? (JSON.parse(read(path.resolve(fromFile))) as GitHubRelease[]) : await github<GitHubRelease[]>(config.versionUrl);
 		const picked = pickServerRelease(releases, forcedVersion || undefined);
 		const version = forcedVersion || (picked ? picked.tag_name.slice(1) : config.version);
 		if (!picked || !hasVmAssets(picked)) return { version, vm: null };
-		const sumsAsset = picked.assets.find((a) => a.name === 'SHA256SUMS');
-		let sums = new Map<string, string>();
-		if (sumsAsset) {
-			try {
-				const res = await fetch(sumsAsset.browser_download_url, { signal: AbortSignal.timeout(15000) });
-				if (!res.ok) throw new Error(`${res.status}`);
-				sums = parseSums(await res.text());
-			} catch (e) {
-				// The release itself was read: it keeps its version, and its files the hashes GitHub computed
-				console.warn(`Could not read ${sumsAsset.browser_download_url} (${(e as Error).message}); the VM images show the hashes GitHub computed.`);
-			}
-		}
+		const sums = await sumsOf(picked).catch((e: Error) => {
+			// The release itself was read: it keeps its version, and its files the hashes GitHub computed
+			console.warn(`Could not read SHA256SUMS of ${picked.tag_name} (${e.message}); the VM images show the hashes GitHub computed.`);
+			return new Map<string, string>();
+		});
 		return { version, vm: toServerVmRelease(picked, sums, problems) };
 	} catch {
 		/* offline: use the version in the config */
@@ -246,11 +231,7 @@ async function repoStars(): Promise<number | undefined> {
 	const given = process.env.ND_STARS?.trim();
 	if (given) return /^\d+$/.test(given) ? Number(given) : undefined;
 	try {
-		const headers: Record<string, string> = { accept: 'application/vnd.github+json' };
-		if (process.env.GITHUB_TOKEN) headers.authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
-		const res = await fetch(config.repo.replace('https://github.com/', 'https://api.github.com/repos/'), { headers, signal: AbortSignal.timeout(8000) });
-		if (!res.ok) throw new Error(`${res.status}`);
-		const stars = ((await res.json()) as { stargazers_count?: unknown }).stargazers_count;
+		const { stargazers_count: stars } = await github<{ stargazers_count?: unknown }>(config.repo.replace('https://github.com/', 'https://api.github.com/repos/'));
 		if (typeof stars !== 'number' || !Number.isInteger(stars) || stars < 0) throw new Error('no stargazers_count');
 		return stars;
 	} catch (e) {
@@ -271,33 +252,18 @@ async function repoStars(): Promise<number | undefined> {
 async function clientOffer(): Promise<ClientOffer> {
 	const file = at('src/client-release.json');
 	const recorded: ClientOffer = fs.existsSync(file) ? JSON.parse(read(file)) : { main: null, preview: null };
-	const headers: Record<string, string> = { accept: 'application/vnd.github+json' };
-	if (process.env.GITHUB_TOKEN) headers.authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
 	const fromFile = process.env.ND_CLIENT_RELEASES;
 	try {
-		let list: GitHubRelease[];
-		if (fromFile) list = JSON.parse(read(path.resolve(fromFile)));
-		else {
-			const res = await fetch(config.clientReleasesUrl, { headers, signal: AbortSignal.timeout(8000) });
-			if (!res.ok) throw new Error(`${res.status}`);
-			list = (await res.json()) as GitHubRelease[];
-		}
+		const list = fromFile ? (JSON.parse(read(path.resolve(fromFile))) as GitHubRelease[]) : await github<GitHubRelease[]>(config.clientReleasesUrl);
 		const releases = list.map((r) => ({ ...r, tag: r.tag_name, published: r.published_at }));
 		const picked = pickRelease(releases, 'desktop');
 		const companion = pickRelease(releases, 'companion');
 		const withSums = async (r: GitHubRelease | null) => {
 			if (!r) return null;
-			const sumsAsset = r.assets.find((a) => a.name === 'SHA256SUMS');
-			let sums = new Map<string, string>();
-			if (sumsAsset) {
-				try {
-					const res = await fetch(sumsAsset.browser_download_url, { signal: AbortSignal.timeout(15000) });
-					if (!res.ok) throw new Error(`${res.status}`);
-					sums = parseSums(await res.text());
-				} catch (e) {
-					if (!fromFile) throw e;
-				}
-			}
+			const sums = await sumsOf(r).catch((e) => {
+				if (!fromFile) throw e;
+				return new Map<string, string>();
+			});
 			return toClientRelease(r, sums, problems);
 		};
 		const offer: ClientOffer = {
@@ -387,7 +353,6 @@ function loadPages(dir: string, locale: Locale, version: string): Page[] {
 			}
 		}
 		pages.push({
-			file,
 			rel,
 			locale: locale.code,
 			slug,
@@ -400,7 +365,6 @@ function loadPages(dir: string, locale: Locale, version: string): Page[] {
 			product: data.product,
 			logo: data.logo,
 			icon: data.icon,
-			release: data.release,
 			seoTitle: data.seoTitle,
 			related: data.related ? data.related.split(',').map((s) => s.trim()).filter(Boolean) : undefined,
 			howto: data.howto ? data.howto.split(',').map((s) => s.trim()).filter(Boolean) : undefined,
@@ -465,7 +429,6 @@ function addApiReference(pages: Page[], locale: Locale) {
 	const updated = updatedOf(OPENAPI);
 	for (const m of made) {
 		pages.push({
-			file: OPENAPI,
 			rel,
 			locale: locale.code,
 			slug: m.slug,
@@ -558,8 +521,6 @@ function makeMarkdown(page: Page, usedShots: Set<string>, t: Strings, linkTo: (h
 		if (close >= end) return false;
 		if (silent) return true;
 		const token = state.push('note_open', 'div', 1);
-		token.attrSet('class', `note note-${open[1]}`);
-		token.attrSet('role', 'note');
 		token.meta = open[1];
 		token.map = [start, close + 1];
 		const oldMax = state.lineMax;
@@ -782,7 +743,7 @@ const pageList = (items: Page[], prefix = '') =>
 /* ---------- the home page's install tabs ---------- */
 
 /** The tabs, notes and terminal panels of the home page's install section, from src/install.ts. */
-function installMarkup(locale: Locale, h: HomeStrings) {
+function installMarkup(locale: Locale, h: HomeStrings, t: Strings) {
 	const tabs = `        <div class="tabs" role="tablist" aria-label="${esc(h.installOn)}" hidden>\n${INSTALLS.map(
 		(m, i) =>
 			`          <button type="button" role="tab" id="tab-${m.id}" aria-controls="install-${m.id}" aria-selected="${i === 0}"${i ? ' tabindex="-1"' : ''} data-os="${m.id}">${esc(m.tab)}</button>`
@@ -793,7 +754,7 @@ function installMarkup(locale: Locale, h: HomeStrings) {
 	).join('\n');
 	const panels = INSTALLS.map(
 		(m) => `        <div class="term" role="tabpanel" id="install-${m.id}" aria-labelledby="tab-${m.id}" data-os="${m.id}">
-          <div class="term-bar"><span class="term-os">${esc(m.tab)}</span><button type="button" class="term-copy" aria-label="${esc(fill(h.copyCommands, { os: m.tab }))}">${esc(h.copy)}</button></div>
+          <div class="term-bar"><span class="term-os">${esc(m.tab)}</span><button type="button" class="term-copy" aria-label="${esc(fill(h.copyCommands, { os: m.tab }))}">${esc(t.copy)}</button></div>
           <pre class="term-lines">${m.lines.map((l) => `<code>${esc(l)}</code>`).join('\n')}</pre>
         </div>`
 	).join('\n');
@@ -817,7 +778,7 @@ function llmsTxt({ bundles, fullBytes, titleOf, answers }: { bundles: { label: s
 	const installs = INSTALLS.filter((i) => i.oneLine)
 		.map((i) => `- ${i.oneLine}. See [${titleOf(i.docs)}](${url(`${i.docs}.md`)}).\n\n  \`\`\`${i.lang}\n  ${i.lines[0]}\n  \`\`\``)
 		.join('\n\n');
-	const tools = AGENT_TOOLS.filter((t) => t.available).map((t) => `- ${t.name}: ${t.summary} See [the docs](${url(`${t.docs}.md`)}).`);
+	const tools = AGENT_TOOLS.map((t) => `- ${t.name}: ${t.summary} See [the docs](${url(`${t.docs}.md`)}).`);
 	return [
 		`# ${config.name}`,
 		`> ${config.summary}`,
@@ -923,10 +884,7 @@ async function build() {
 	const versions = (p: string) => available.get(p) ?? [];
 	// What the site's small pages (src/pages.ts) link to and show, in one language
 	const pageContext = (locale: Locale) => ({
-		docs: (p: string) => {
-			const [page, hash] = p.split('#');
-			return `${url(linkIn(locale)(page))}${hash ? `#${hash}` : ''}`;
-		},
+		docs: (p: string) => url(linkIn(locale)(p)),
 		page: (slug: SitePageSlug | 'download') => url(`${locale.prefix}/${slug}/`),
 		repo: config.repo,
 		clientRepo: config.clientRepo,
@@ -942,7 +900,7 @@ async function build() {
 	};
 
 	fs.rmSync(DIST, { recursive: true, force: true });
-	copyDir(at('public'), DIST);
+	fs.cpSync(at('public'), DIST, { recursive: true });
 	// Every logo file in one archive, the same bytes for the same files
 	const brandZip = zipFolder(at('public/brand/files'), 'neodesk-logo');
 	write('brand/neodesk-logo.zip', brandZip);
@@ -1035,7 +993,7 @@ async function build() {
 	// from the same list.
 	const previews: { path: string; title: string; data: OgData }[] = [];
 	const preview = (p: string, title: string, data: OgData) => previews.push({ path: p, title, data });
-	const TEMPLATES: OgTemplate[] = ['docs', 'comparison', 'use-case', 'release'];
+	const TEMPLATES: OgTemplate[] = ['docs', 'comparison', 'use-case'];
 	for (const site of sites) {
 		const { locale, t } = site;
 		const h = homeStringsOf(locale.code);
@@ -1053,8 +1011,7 @@ async function build() {
 			if (template === 'comparison' && !page.product) problems.push(`${page.rel}: og: comparison needs product: in the front matter`);
 			preview(`${locale.prefix}/docs/${page.slug}/`, page.title, {
 				template,
-				title: template === 'comparison' ? (page.product ?? page.title) : page.title,
-				version: template === 'release' ? (page.release ?? version) : undefined
+				title: template === 'comparison' ? (page.product ?? page.title) : page.title
 			});
 		}
 	}
@@ -1094,7 +1051,7 @@ async function build() {
 		write(out('docs/search.json'), files.json);
 		write(out('docs/search.json.gz'), files.gz);
 		searchSizes.push(`${locale.label} ${index.p.length} pages, ${index.e.length} entries, ${formatBytes(files.json.length, 'en')} (${formatBytes(files.gz.length, 'en')} gzipped)`);
-		problems.push(...checkIndex(index, site.reading, addressOf, `${out('docs/search.json')}`));
+		problems.push(...checkIndex(index, site.reading, out('docs/search.json')));
 		// Every page in one list: the search without scripts
 		write(out('docs/all/index.html'), allPagesPage(shared));
 		write(
@@ -1116,15 +1073,11 @@ async function build() {
 		const dl = DOWNLOAD[locale.code];
 		if (!dl) problems.push(`src/download.ts: no download page text for ${locale.label}`);
 		else {
-			const docsLink = (p: string) => {
-				const [page, hash] = p.split('#');
-				return `${url(linkTo(page))}${hash ? `#${hash}` : ''}`;
-			};
 			const main = downloadMain(
 				locale.code,
 				client,
 				{
-					docs: docsLink,
+					docs: pageContext(locale).docs,
 					server: `${url(`${locale.prefix}/`)}#server`,
 					discord: config.discord,
 					discussions: `${config.repo}/discussions`,
@@ -1176,8 +1129,7 @@ async function build() {
 	// The templates no page uses yet, with sample text, for the contact sheet only
 	const samples: [OgTemplate, OgData][] = [
 		['comparison', { template: 'comparison', title: 'Example product' }],
-		['use-case', { template: 'use-case', title: 'Sample title of a use case page, long enough to wrap' }],
-		['release', { template: 'release', title: 'Sample release title', version }]
+		['use-case', { template: 'use-case', title: 'Sample title of a use case page, long enough to wrap' }]
 	];
 	const templates: PreviewItem[] = samples
 		.filter(([name]) => !previews.some((p) => p.data.template === name))
@@ -1219,8 +1171,8 @@ async function build() {
 	for (const f of fs.readdirSync(at('public/img')).filter((f) => /^hero-.+\.png$/.test(f))) {
 		const name = f.replace(/\.png$/, '');
 		const { width } = pngSize(at('public/img', f));
-		write(`img/${name}.webp`, await heroWebp(at('public/img', f), width));
-		write(`img/${name}-half.webp`, await heroWebp(at('public/img', f), Math.round(width / 2)));
+		write(`img/${name}.webp`, await webpOf(at('public/img', f), width));
+		write(`img/${name}-half.webp`, await webpOf(at('public/img', f), Math.round(width / 2)));
 	}
 
 	// The home page of every language: the layout from src/home.html, the words from src/home.ts
@@ -1232,22 +1184,20 @@ async function build() {
 	for (const site of sites) {
 		const { locale } = site;
 		const h = homeStringsOf(locale.code);
+		const words = { ...site.t, ...h } as unknown as Record<string, string>;
 		const home = { siteUrl: SITE_URL, urls, versions, locale, t: site.t };
 		// Which ports comes from the default language's table, how the protocol is written from this language's
 		const protocols = protocolsOf(site.pages.find((p) => p.slug === PORTS_PAGE)?.body ?? '');
-		const portList = ports
-			// Plain TCP goes without saying; a port that also takes UDP says so
-			.map((p) => `<span class="mono lime">${esc(p.port)}</span>${/UDP/.test(p.protocol) ? ` (${esc(protocols.get(p.port) ?? p.protocol)})` : ''}`)
-			.join(', ')
-			.replace(/, ([^,]*)$/, ` ${h.and} $1`);
 		const portsText = ports
+			// Plain TCP goes without saying; a port that also takes UDP says so
 			.map((p) => `${p.port}${/UDP/.test(p.protocol) ? ` (${protocols.get(p.port) ?? p.protocol})` : ''}`)
 			.join(', ')
 			.replace(/, ([^,]*)$/, ` ${h.and} $1`);
+		const portList = esc(portsText).replace(/\d+/g, '<span class="mono lime">$&</span>');
 		// Short answers to what people ask, shown under "Questions" and as FAQPage data
 		const answers = answersOf(locale.code, portsText, version);
 		if (locale.default) llmsAnswers = answers;
-		const answerHref = (p: string) => (p.startsWith('/') ? url(linkIn(locale)(p.split('#')[0]) + (p.includes('#') ? `#${p.split('#')[1]}` : '')) : p);
+		const answerHref = (p: string) => (p.startsWith('/') ? url(linkIn(locale)(p)) : p);
 		const questions = answers
 			.map((x, i) => `        <div class="faq-item">\n          <h3 id="q${i + 1}">${esc(x.q)}</h3>\n          <p>${answerHtml(x.a, answerHref)}</p>\n        </div>`)
 			.join('\n');
@@ -1284,26 +1234,15 @@ async function build() {
 			inLanguage: locale.code,
 			mainEntity: answers.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: answerText(x.a) } }))
 		};
-		const { tabs, panels } = installMarkup(locale, h);
-		const chrome = {
-			config,
-			t: site.t,
-			locale,
-			home: `${locale.prefix}/`,
-			docs: url(`${locale.prefix}/docs/`),
-			brand: `${locale.prefix}/brand/`,
-			download: `${locale.prefix}/download/`,
-			pricing: `${locale.prefix}/pricing/`,
-			pages: Object.fromEntries(SITE_PAGES.map((slug) => [slug, { href: `${locale.prefix}/${slug}/`, title: sitePageTitles(locale.code)[slug] }])) as Record<SitePageSlug, { href: string; title: string }>,
-			languages: versions('/').filter((l) => l.code !== locale.code).map((l) => ({ locale: l, href: `${l.prefix}/` })),
-			path: '/'
-		};
+		const { tabs, panels } = installMarkup(locale, h, site.t);
+		// Links to the www host's own pages; those into the docs get the docs' address below
+		const chrome = chromeOf({ config, t: site.t, locale, versions }, '/', (p) => p);
 		const page = homeTemplate
 			.replace('{{CHROME_CSS}}', chromeCss.trim())
 			.replace('{{CHROME_JS}}', chromeJs.trim())
 			.replace('{{HEADER}}', siteHeader(chrome))
 			.replace('{{FOOTER}}', siteFooter(chrome))
-			.replace(/\{\{t:(\w+)\}\}/g, (m, key: keyof HomeStrings) => h[key] ?? m)
+			.replace(/\{\{t:(\w+)\}\}/g, (m, key: string) => words[key] ?? m)
 			.replace('{{CLIENT_PORTS}}', portList)
 			.replace('{{INSTALL_TABS}}', tabs)
 			.replace('{{INSTALL_PANELS}}', panels)
@@ -1360,7 +1299,7 @@ async function build() {
 		}
 	}
 	for (const tool of AGENT_TOOLS) {
-		if (tool.available && !(tool.docs && main.pages.some((p) => `/docs/${p.slug}` === tool.docs))) problems.push(`src/agents.ts: ${tool.id} is available, but its docs page "${tool.docs ?? ''}" does not exist`);
+		if (!main.pages.some((p) => `/docs/${p.slug}` === tool.docs)) problems.push(`src/agents.ts: the docs page "${tool.docs}" of ${tool.id} does not exist`);
 	}
 	write(
 		'llms.txt',
@@ -1433,7 +1372,7 @@ async function build() {
 		...checkMarkdownLinks(checked),
 		...checkSeo(checked),
 		...checkPreviews(checked),
-		...checkLlms(checked, AGENT_TOOLS.filter((t) => !t.available).map((t) => t.name.replace(/`/g, '')))
+		...checkLlms(checked)
 	);
 
 	// The old addresses of renamed pages, written after the checks because they are no pages

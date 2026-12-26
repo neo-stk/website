@@ -5,7 +5,8 @@
 // docs.css under "Design previews". The values follow web-ui/src/lib/styles/tokens.css
 // and the components in web-ui/src/lib/ui of the server repository.
 
-import { esc, pair } from './brand-shared.ts';
+import { esc } from './html.ts';
+import { pair } from './brand-shared.ts';
 import { hasIcon, iconSvg } from './icons.ts';
 
 /** A glyph from src/icons at the console's 20 px */
@@ -18,6 +19,8 @@ const LOGO: Duo[] = [['#58a6ff', '#1f6feb'], ['#a3e635', '#4d8f06'], ['#3fd0c4',
 const OS: Duo[] = [['#4cc2ff', '#0067c0'], ['#3ddc84', '#1a7f37'], ['#d9ad3c', '#8f6d00'], ['#9aa4a8', '#68717a'], ['#f28b82', '#c5221f']];
 const AVATAR: Duo[] = [['#79b8ff', '#1858b8'], ['#f0a070', '#974614'], ['#4fd1c5', '#08655f'], ['#b9a4f5', '#6a4bb5'], ['#eb9cc4', '#9a3d6b'], ['#a9bcc4', '#4a5a62']];
 const AWAY: Duo = ['#e3b341', '#aa8000'];
+/** The console's frame: token names and sizes, the same in every language */
+const FRAME = { sidebar: '--rail-w and --nav-w, 76 px and 204 px', topbar: '--topbar-h, 52 px', page: '--page-pad, 40 px', measure: '--measure, 640 px' };
 
 interface Strings {
 	series: string;
@@ -27,13 +30,12 @@ interface Strings {
 	initials: string[];
 	pangram: string;
 	shape: { radius: string; radiusSm: string; float: string; focus: string; save: string; tag: string };
-	controls: { button: string; small: string; field: string; check: string; row: string; rowText: string };
+	controls: { button: string; small: string; check: string; row: string; rowText: string };
 	buttons: { save: string; cancel: string; filter: string; del: string; remove: string; link: string; approve: string; retry: string; close: string; more: string; copy: string; expand: string; actions: string; menu: string[]; segments: string[]; tabs: string[] };
 	forms: { name: string; nameValue: string; nameHint: string; nameEffect: string; port: string; portError: string; check: string; checkHint: string; radio: string; radios: string[]; search: string; changes: string; save: string };
 	lists: { head: string[]; rows: [string, string, string, string][]; facts: [string, string][]; rowsTitle: string; list: [string, string][] };
 	status: { tones: [string, string][]; presence: [string, string][]; tags: string[]; meter: string; meterValue: string; people: string[] };
 	messages: { notice: string; noticeTitle: string; warning: string; toastTitle: string; toast: string; undo: string; dialogTitle: string; dialogText: string; cancel: string; confirm: string };
-	frame: { sidebar: string; topbar: string; page: string; measure: string };
 	widths: { dialog: string; sheet: string; sizes: [string, number][] };
 }
 
@@ -46,7 +48,7 @@ const STRINGS: Record<string, Strings> = {
 		initials: ['DA', 'MK', 'LS', 'JB', 'RT', 'EN'],
 		pangram: 'Reception PC is waiting for approval',
 		shape: { radius: '--radius, 4 px', radiusSm: '--radius, 4 px', float: '--float-line', focus: '--focus-ring', save: 'Save', tag: 'Berlin' },
-		controls: { button: '--control-h, 36 px', small: '--control-h-sm, 30 px', field: 'A field, 36 px', check: '--check-size, 16 px', row: '--row-h, 44 px', rowText: 'Reception PC' },
+		controls: { button: '--control-h, 36 px', small: '--control-h-sm, 30 px', check: '--check-size, 16 px', row: '--row-h, 44 px', rowText: 'Reception PC' },
 		buttons: {
 			save: 'Save', cancel: 'Cancel', filter: 'Filter', del: 'Delete', remove: 'Remove device', link: 'Show all devices',
 			approve: 'Approve', retry: 'Try again', close: 'Close', more: 'More actions', copy: 'Copy', expand: 'Show more',
@@ -88,7 +90,6 @@ const STRINGS: Record<string, Strings> = {
 			cancel: 'Cancel',
 			confirm: 'Remove device'
 		},
-		frame: { sidebar: '--rail-w and --nav-w, 76 px and 204 px', topbar: '--topbar-h, 52 px', page: '--page-pad, 40 px', measure: '--measure, 640 px' },
 		widths: { dialog: 'Dialog', sheet: 'Sheet', sizes: [['small', 400], ['default', 520], ['large', 760], ['', 560], ['wide', 720]] }
 	},
 	de: {
@@ -99,7 +100,7 @@ const STRINGS: Record<string, Strings> = {
 		initials: ['DA', 'MK', 'LS', 'JB', 'RT', 'EN'],
 		pangram: 'Empfangs-PC wartet auf Freigabe',
 		shape: { radius: '--radius, 4 px', radiusSm: '--radius, 4 px', float: '--float-line', focus: '--focus-ring', save: 'Speichern', tag: 'Berlin' },
-		controls: { button: '--control-h, 36 px', small: '--control-h-sm, 30 px', field: 'Ein Feld, 36 px', check: '--check-size, 16 px', row: '--row-h, 44 px', rowText: 'Empfangs-PC' },
+		controls: { button: '--control-h, 36 px', small: '--control-h-sm, 30 px', check: '--check-size, 16 px', row: '--row-h, 44 px', rowText: 'Empfangs-PC' },
 		buttons: {
 			save: 'Speichern', cancel: 'Abbrechen', filter: 'Filtern', del: 'Löschen', remove: 'Gerät entfernen', link: 'Alle Geräte anzeigen',
 			approve: 'Freigeben', retry: 'Erneut versuchen', close: 'Schließen', more: 'Weitere Aktionen', copy: 'Kopieren', expand: 'Mehr anzeigen',
@@ -141,7 +142,6 @@ const STRINGS: Record<string, Strings> = {
 			cancel: 'Abbrechen',
 			confirm: 'Gerät entfernen'
 		},
-		frame: { sidebar: '--rail-w and --nav-w, 76 px and 204 px', topbar: '--topbar-h, 52 px', page: '--page-pad, 40 px', measure: '--measure, 640 px' },
 		widths: { dialog: 'Dialog', sheet: 'Sheet', sizes: [['small', 400], ['default', 520], ['large', 760], ['', 560], ['wide', 720]] }
 	}
 };
@@ -263,12 +263,12 @@ const PREVIEWS: Record<string, (code: string, s: Strings) => string> = {
 		);
 	},
 
-	frame: (code, s) =>
+	frame: (code) =>
 		pair(
 			code,
 			() => `<div class="dp-frame" aria-hidden="true">
-          <div class="dp-frame-side">${s.frame.sidebar.split(', ').map(caption).join('')}</div>
-          <div class="dp-frame-main"><div class="dp-frame-top">${caption(s.frame.topbar)}</div><div class="dp-frame-page">${caption(s.frame.page)}<div class="dp-frame-text">${caption(s.frame.measure)}</div></div></div>
+          <div class="dp-frame-side">${FRAME.sidebar.split(', ').map(caption).join('')}</div>
+          <div class="dp-frame-main"><div class="dp-frame-top">${caption(FRAME.topbar)}</div><div class="dp-frame-page">${caption(FRAME.page)}<div class="dp-frame-text">${caption(FRAME.measure)}</div></div></div>
         </div>`
 		),
 

@@ -14,26 +14,14 @@
 // The light theme's code blue (#1f6feb on #f4f6f6, 4.27:1) is a known gap the
 // accessibility statement names; axe's reports of exactly that pair are left out.
 import fs from 'node:fs';
-import path from 'node:path';
-import { createRequire } from 'node:module';
-import { fileURLToPath } from 'node:url';
-import config from './site.config.ts';
-import { makeUrls } from './src/urls.ts';
+import { contrast } from './src/brand-shared.ts';
+import { finish, launch, report, require, serveDist, urls } from './test/browser.ts';
 
-const root = path.dirname(fileURLToPath(import.meta.url));
-const DIST = process.env.DIST_DIR ? path.resolve(process.env.DIST_DIR) : path.join(root, 'dist');
-const SITE_URL = (process.env.SITE_URL || config.url).replace(/\/$/, '');
-const DOCS_URL = process.env.DOCS_URL || (SITE_URL === config.url ? config.docsUrl : `${SITE_URL}/docs`);
-const urls = makeUrls(SITE_URL, DOCS_URL);
-const require = createRequire(import.meta.url);
 const AXE = fs.readFileSync(process.env.AXE_FILE || require.resolve('axe-core/axe.min.js'), 'utf8');
-
-const TYPES: Record<string, string> = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.gz': 'application/gzip', '.md': 'text/markdown; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.woff2': 'font/woff2' };
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type Page = any;
 type Context = any;
-const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright') as { chromium: { launch(): Promise<any> } };
 
 interface Open {
 	width?: number;
@@ -43,42 +31,21 @@ interface Open {
 	forced?: boolean;
 	init?: string;
 }
-const browser = await chromium.launch();
+const browser = await launch<any>();
 async function open(address: string, o: Open = {}): Promise<{ context: Context; page: Page }> {
 	const context = await browser.newContext({ viewport: { width: o.width ?? 1280, height: o.height ?? 900 }, colorScheme: o.scheme ?? 'light', javaScriptEnabled: o.js ?? true, forcedColors: o.forced ? 'active' : 'none', reducedMotion: 'reduce' });
 	await context.grantPermissions(['clipboard-read', 'clipboard-write']);
 	const page = await context.newPage();
 	if (o.init) await page.addInitScript(o.init);
-	await page.route('**/*', async (route: any) => {
-		const file = urls.fileOfUrl(route.request().url());
-		const full = file && path.join(DIST, file);
-		if (full && fs.existsSync(full) && fs.statSync(full).isFile()) await route.fulfill({ path: full, contentType: TYPES[path.extname(full)] ?? 'application/octet-stream' });
-		else if (file) await route.fulfill({ status: 404, body: 'not found' });
-		else await route.abort();
-	});
+	await serveDist(page);
 	await page.goto(urls.url(address));
 	await page.evaluate(() => document.fonts.ready);
 	return { context, page };
 }
 
-let failed = 0;
-const report = (ok: boolean, what: string, detail = '') => {
-	if (!ok) failed++;
-	console.log(`${ok ? 'ok  ' : 'FAIL'} ${what}${ok || !detail ? '' : `\n     ${detail.replace(/\n/g, '\n     ')}`}`);
-};
-
 /** Contrast of two colours given as [r, g, b] */
-function ratio(a: number[], b: number[]) {
-	const lum = (c: number[]) => {
-		const [r, g, bl] = c.map((v) => {
-			const s = v / 255;
-			return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
-		});
-		return 0.2126 * r + 0.7152 * g + 0.0722 * bl;
-	};
-	const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p);
-	return (x + 0.05) / (y + 0.05);
-}
+const ratio = (a: number[], b: number[]) => contrast(hex(a), hex(b));
+const hex = (rgb: number[]) => `#${rgb.map((v) => v.toString(16).padStart(2, '0')).join('')}`;
 
 /**
  * The colour an element's text has on screen and the colour behind it: its text colour
@@ -540,8 +507,4 @@ for (const [name, run] of Object.entries(CHECKS)) {
 		report(false, `${name}: the check itself failed`, String((e as Error).stack ?? e).slice(0, 600));
 	}
 }
-await browser.close();
-if (failed) {
-	console.error(`${failed} checks failed`);
-	process.exit(1);
-}
+await finish(browser);

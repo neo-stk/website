@@ -83,10 +83,8 @@ export const productOf = (tag: string): Product | null => (DESKTOP_TAG.test(tag)
 
 /** Orders two tags of the same app by their version, a pre-release before its final release (semver) */
 export function compareTags(a: string, b: string): number {
-	const pa0 = productOf(a);
-	const pb0 = productOf(b);
-	const ma = pa0 ? versionOf(a, pa0)?.match(VERSION) : null;
-	const mb = pb0 ? versionOf(b, pb0)?.match(VERSION) : null;
+	const ma = versionOf(a, productOf(a) ?? 'desktop')?.match(VERSION);
+	const mb = versionOf(b, productOf(b) ?? 'desktop')?.match(VERSION);
 	if (!ma || !mb) return 0;
 	for (let i = 1; i <= 3; i++) if (Number(ma[i]) !== Number(mb[i])) return Number(ma[i]) - Number(mb[i]);
 	if (!ma[4] || !mb[4]) return ma[4] ? -1 : mb[4] ? 1 : 0;
@@ -200,32 +198,30 @@ export interface GitHubRelease {
 	assets: { name: string; size: number; browser_download_url: string; digest?: string | null }[];
 }
 
+/** The hash GitHub computed for a file, or '' */
+export const digestOf = (a: GitHubRelease['assets'][number]) => a.digest?.replace(/^sha256:/, '').toLowerCase() ?? '';
+
 /**
- * A GitHub release as the page's release, with the hashes of its SHA256SUMS. A file whose
- * hash in SHA256SUMS differs from the one GitHub computed is a problem: the build stops.
+ * A file's hash in SHA256SUMS, or '' when it has none there. One that differs from the hash
+ * GitHub computed is a problem: the build stops.
  */
+export function checkedSum(r: GitHubRelease, a: GitHubRelease['assets'][number], sums: Map<string, string>, problems: string[]): string {
+	const sum = sums.get(a.name) ?? '';
+	const digest = digestOf(a);
+	if (sum && digest && sum !== digest) problems.push(`${r.tag_name}: ${a.name} has ${sum} in SHA256SUMS, but GitHub computed ${digest}`);
+	return sum;
+}
+
+/** A GitHub release as the page's release, with the hashes of its SHA256SUMS. */
 export function toClientRelease(r: GitHubRelease, sums: Map<string, string>, problems: string[]): ClientRelease {
 	const product = productOf(r.tag_name) ?? 'desktop';
-	const files: ClientFile[] = [];
-	for (const a of r.assets) {
-		const what = fileOf(a.name, product);
-		if (!what) continue;
-		const sha256 = sums.get(a.name) ?? '';
-		const digest = a.digest?.replace(/^sha256:/, '').toLowerCase();
-		if (sha256 && digest && sha256 !== digest) problems.push(`${r.tag_name}: ${a.name} has ${sha256} in SHA256SUMS, but GitHub computed ${digest}`);
-		files.push({ name: a.name, ...what, size: a.size, url: a.browser_download_url, sha256 });
-	}
-	const headless: ClientFile[] = [];
-	if (product === 'desktop') {
-		for (const a of r.assets) {
-			const what = headlessFileOf(a.name);
-			if (!what) continue;
-			const sha256 = sums.get(a.name) ?? '';
-			const digest = a.digest?.replace(/^sha256:/, '').toLowerCase();
-			if (sha256 && digest && sha256 !== digest) problems.push(`${r.tag_name}: ${a.name} has ${sha256} in SHA256SUMS, but GitHub computed ${digest}`);
-			headless.push({ name: a.name, ...what, size: a.size, url: a.browser_download_url, sha256 });
-		}
-	}
+	const filesBy = (whatIs: (name: string) => Pick<ClientFile, 'os' | 'arch' | 'kind'> | null): ClientFile[] =>
+		r.assets.flatMap((a) => {
+			const what = whatIs(a.name);
+			return what ? [{ name: a.name, ...what, size: a.size, url: a.browser_download_url, sha256: checkedSum(r, a, sums, problems) }] : [];
+		});
+	const files = filesBy((name) => fileOf(name, product));
+	const headless = product === 'desktop' ? filesBy(headlessFileOf) : [];
 	const sumsAsset = r.assets.find((a) => a.name === 'SHA256SUMS');
 	return {
 		tag: r.tag_name,

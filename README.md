@@ -14,8 +14,6 @@ npm run serve          # builds, then serves dist/ on http://localhost:4173 (SER
 npm run typecheck      # checks the types with tsc; it writes nothing
 ```
 
-`node build.mjs` still works and runs `build.ts`.
-
 The build stops with a list of problems when a check fails. See
 [Checks](#checks) for what it looks at.
 
@@ -226,11 +224,9 @@ The templates:
 - `comparison`: "NeoDesk vs" and the product, as text. A page asks for it with
   `og: comparison` and `product: <name>` in its front matter.
 - `use-case`: `og: use-case`; it looks like `docs`.
-- `release`: the version large, then the title. `og: release`, and
-  `release: <version>` for another version than the current one.
 
-A title takes at most three lines (two under the first line in `comparison`
-and `release`), as even as they go, at the largest size that fits. A second
+A title takes at most three lines (two under the first line in
+`comparison`), as even as they go, at the largest size that fits. A second
 line counts as 15 % smaller, a third as 20 % smaller again, and a word broken
 after its hyphen as 20 % smaller, so a title stays on fewer lines, and a
 word whole, when that costs little size. A word breaks after a hyphen only
@@ -353,8 +349,7 @@ Where a page quotes a console message, it quotes it as the console words it.
   (`/llms-getting-started.txt` and so on), and `/llms.txt`, which lists all of
   them with their sizes and every page. `/llms.txt` starts with a section for
   AI agents: the one-line installs from `src/install.ts` and the agent tools
-  from `src/agents.ts`. A tool there stays out of every published file while its
-  `available` is false; set it to true, with a `docs` page, once it ships.
+  from `src/agents.ts`, each with its docs page.
 - `sitemap.xml`, `robots.txt`, `404.html` and `de/404.html` for each host.
 
 ## Checks
@@ -442,8 +437,7 @@ The build checks the pages as it reads them and the files it wrote to
   h1, a plain link to the page's own `.md` copy, which must exist. With
   scripts a click copies the Markdown; without them the link opens it.
 - Files for AI tools: llms.txt starts with "For AI agents", lists every
-  `llms-*.txt` with its size (`src/format.ts`), every page is in exactly one section file,
-  and no agent tool that is not available is named anywhere.
+  `llms-*.txt` with its size (`src/format.ts`), and every page is in exactly one section file.
 - Commands (`src/commands.ts`): every block has a language, no block has a
   shell prompt (`$ `, `PS C:\>`), a command the text asks the reader to run is
   in a block of its own, and placeholders follow the rule under [Code](#code).
@@ -451,8 +445,8 @@ The build checks the pages as it reads them and the files it wrote to
 
 ## Testing search
 
-The build stops when a page, or a command of the command reference, is not in
-its language's search index. `npm run test:search` types sample queries into
+The build stops when a language's search index has no command of the command
+reference. `npm run test:search` types sample queries into
 the search of the built site in a headless Chromium and checks that the
 expected page comes first, in English and German, and that a right-click on
 the logo opens the brand page. It answers every request from

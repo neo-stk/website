@@ -3,16 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
-
-/** Every file under a folder, as [path inside the archive, data], sorted. */
-function filesOf(dir: string, prefix: string): [string, Buffer][] {
-	return fs
-		.readdirSync(dir, { withFileTypes: true })
-		.sort((a, b) => a.name.localeCompare(b.name))
-		.flatMap((e): [string, Buffer][] =>
-			e.isDirectory() ? filesOf(path.join(dir, e.name), `${prefix}${e.name}/`) : [[`${prefix}${e.name}`, fs.readFileSync(path.join(dir, e.name))]]
-		);
-}
+import { listFiles } from './checks.ts';
 
 /** A ZIP archive of a folder; `root` is the folder name inside the archive. */
 export function zipFolder(dir: string, root: string): Buffer {
@@ -22,8 +13,9 @@ export function zipFolder(dir: string, root: string): Buffer {
 	const local: Buffer[] = [];
 	const central: Buffer[] = [];
 	let offset = 0;
-	for (const [name, data] of filesOf(dir, `${root}/`)) {
-		const nameBuf = Buffer.from(name, 'utf8');
+	for (const file of listFiles(dir).sort((a, b) => a.localeCompare(b))) {
+		const data = fs.readFileSync(path.join(dir, file));
+		const nameBuf = Buffer.from(`${root}/${file}`, 'utf8');
 		const deflated = zlib.deflateRawSync(data, { level: 9 });
 		const stored = deflated.length >= data.length;
 		const body = stored ? data : deflated;

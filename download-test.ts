@@ -10,17 +10,10 @@
 // in src/client-release.json.
 import fs from 'node:fs';
 import path from 'node:path';
-import { createRequire } from 'node:module';
-import { fileURLToPath } from 'node:url';
-import config from './site.config.ts';
-import { makeUrls } from './src/urls.ts';
+import { finish, launch, report, root, serveDist, urls } from './test/browser.ts';
+import type { Route } from './test/browser.ts';
 import type { ClientOffer } from './src/client-release.ts';
 
-const root = path.dirname(fileURLToPath(import.meta.url));
-const DIST = process.env.DIST_DIR ? path.resolve(process.env.DIST_DIR) : path.join(root, 'dist');
-const SITE_URL = (process.env.SITE_URL || config.url).replace(/\/$/, '');
-const DOCS_URL = process.env.DOCS_URL || (SITE_URL === config.url ? config.docsUrl : `${SITE_URL}/docs`);
-const urls = makeUrls(SITE_URL, DOCS_URL);
 const offer = JSON.parse(fs.readFileSync(path.join(root, 'src/client-release.json'), 'utf8')) as ClientOffer;
 const release = offer.main;
 if (!release) {
@@ -33,8 +26,6 @@ if (!companion) {
 	process.exit(1);
 }
 const fileName = (os: string, kind: string, arch: string) => release.files.find((f) => f.os === os && f.kind === kind && f.arch === arch)!.name;
-
-const TYPES: Record<string, string> = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.woff2': 'font/woff2' };
 
 interface Hints {
 	platform: string;
@@ -54,11 +45,6 @@ const CASES: { name: string; ua: string; hints: Hints | null; touch: number; wan
 	{ name: 'Safari on an iPhone', ua: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1', hints: null, touch: 5, want: [], phone: true }
 ];
 
-interface Route {
-	request(): { url(): string };
-	fulfill(o: { status?: number; path?: string; body?: string; contentType?: string }): Promise<void>;
-	abort(): Promise<void>;
-}
 interface Page {
 	route(url: string, handler: (route: Route) => Promise<void>): Promise<void>;
 	addInitScript(script: string): Promise<void>;
@@ -75,20 +61,12 @@ interface Browser {
 	newContext(o: { userAgent?: string; viewport?: { width: number; height: number }; javaScriptEnabled?: boolean; hasTouch?: boolean; isMobile?: boolean }): Promise<Context>;
 	close(): Promise<void>;
 }
-const require = createRequire(import.meta.url);
-const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright') as { chromium: { launch(): Promise<Browser> } };
 
 async function open(browser: Browser, o: Parameters<Browser['newContext']>[0], init?: string, address = '/download/') {
 	const context = await browser.newContext(o);
 	const page = await context.newPage();
 	if (init) await page.addInitScript(init);
-	await page.route('**/*', async (route) => {
-		const file = urls.fileOfUrl(route.request().url());
-		const full = file && path.join(DIST, file);
-		if (full && fs.existsSync(full) && fs.statSync(full).isFile()) await route.fulfill({ path: full, contentType: TYPES[path.extname(full)] ?? 'application/octet-stream' });
-		else if (file) await route.fulfill({ status: 404, body: 'not found' });
-		else await route.abort();
-	});
+	await serveDist(page);
 	await page.goto(urls.url(address));
 	return { context, page };
 }
@@ -103,12 +81,7 @@ const emulate = (hints: Hints | null, touch: number) => `(() => {
 	Object.defineProperty(Navigator.prototype, 'maxTouchPoints', { configurable: true, get: () => ${touch} });
 })();`;
 
-const browser = await chromium.launch();
-let failed = 0;
-const report = (ok: boolean, what: string, detail = '') => {
-	if (!ok) failed++;
-	console.log(`${ok ? 'ok  ' : 'FAIL'} ${what}${ok || !detail ? '' : `\n     ${detail}`}`);
-};
+const browser = await launch<Browser>();
 
 // The primary buttons for each emulated browser, and the one announcement
 for (const c of CASES) {
@@ -186,8 +159,4 @@ for (const [width, height, screens] of [[1280, 800, 1], [390, 844, 2]] as const)
 	await context.close();
 }
 
-await browser.close();
-if (failed) {
-	console.error(`${failed} checks failed`);
-	process.exit(1);
-}
+await finish(browser);

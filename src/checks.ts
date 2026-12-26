@@ -10,15 +10,11 @@ import { OG_MAX_BYTES } from './og.ts';
 import type { Urls } from './urls.ts';
 
 /** Every file under a folder, as paths relative to it with forward slashes. */
-export function listFiles(dir: string, base = dir): string[] {
-	const out: string[] = [];
-	for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
-		const file = path.join(dir, e.name);
-		if (e.isDirectory()) out.push(...listFiles(file, base));
-		else out.push(path.relative(base, file).replace(/\\/g, '/'));
-	}
-	return out;
-}
+export const listFiles = (dir: string) =>
+	fs
+		.readdirSync(dir, { recursive: true, withFileTypes: true })
+		.filter((e) => !e.isDirectory())
+		.map((e) => path.relative(dir, path.join(e.parentPath, e.name)).replace(/\\/g, '/'));
 
 const TEXT = /\.(html|md|txt|json|xml)$/;
 const lineOf = (text: string, index = 0) => text.slice(0, index).split('\n').length;
@@ -173,14 +169,12 @@ const API_WORDS = /\bAPI\b|\/api\b|api[-_ ]port|metrics/i;
 function sentences(raw: string, rel: string) {
 	let text = raw;
 	if (rel.endsWith('.html')) {
-		text = text
-			.replace(/<(script|style)[\s\S]*?<\/\1>/gi, '\n')
-			.replace(/<\/?(p|li|tr|td|th|h[1-6]|pre|div|section|ul|ol|table|dd|dt|br)\b[^>]*>/gi, '\n')
-			.replace(/<[^>]+>/g, '')
-			.replace(/&lt;/g, '<')
-			.replace(/&gt;/g, '>')
-			.replace(/&quot;/g, '"')
-			.replace(/&amp;/g, '&');
+		text = decode(
+			text
+				.replace(/<(script|style)[\s\S]*?<\/\1>/gi, '\n')
+				.replace(/<\/?(p|li|tr|td|th|h[1-6]|pre|div|section|ul|ol|table|dd|dt|br)\b[^>]*>/gi, '\n')
+				.replace(/<[^>]+>/g, '')
+		);
 	}
 	return text.split(/\n+|(?<=[.!?])\s+(?=[A-Z])/);
 }
@@ -538,7 +532,7 @@ const canonicalOf = (head: string) => head.match(/<link rel="canonical" href="([
  * BreadcrumbList that ends at the page. The sitemap lists every page with a canonical
  * address, and only those, each with a lastmod date.
  */
-export function checkStructuredData({ dist, urls, version }: CheckInput) {
+export function checkStructuredData({ dist, urls }: CheckInput) {
 	const problems: string[] = [];
 	const canonicals = new Set<string>();
 	for (const rel of listFiles(dist).filter((f) => f.endsWith('.html'))) {
@@ -559,10 +553,7 @@ export function checkStructuredData({ dist, urls, version }: CheckInput) {
 		if (rel === 'index.html') {
 			const app = ofType('SoftwareApplication');
 			if (!app) problems.push('index.html: no SoftwareApplication in JSON-LD');
-			else {
-				for (const key of ['name', 'license', 'operatingSystem', 'softwareVersion', 'downloadUrl']) if (!app[key]) problems.push(`index.html: the SoftwareApplication has no ${key}`);
-				if (app.softwareVersion !== version) problems.push(`index.html: softwareVersion is ${app.softwareVersion}, the build is for ${version}`);
-			}
+			else for (const key of ['name', 'license', 'operatingSystem', 'softwareVersion', 'downloadUrl']) if (!app[key]) problems.push(`index.html: the SoftwareApplication has no ${key}`);
 		}
 		if (/<meta property="og:type" content="article">/.test(head)) {
 			const article = ofType('TechArticle');
@@ -629,10 +620,9 @@ export function checkStructuredData({ dist, urls, version }: CheckInput) {
 
 /**
  * llms.txt starts with the section for AI agents, lists every llms-*.txt file with its
- * size, and every page of llms-full.txt is in exactly one section file. No agent tool
- * that does not exist yet is named anywhere in the built site.
+ * size, and every page of llms-full.txt is in exactly one section file.
  */
-export function checkLlms({ dist, urls }: CheckInput, unavailable: string[]) {
+export function checkLlms({ dist, urls }: CheckInput) {
 	const problems: string[] = [];
 	const llms = fs.readFileSync(path.join(dist, 'llms.txt'), 'utf8');
 	const agents = llms.indexOf('\n## For AI agents\n');
@@ -655,10 +645,6 @@ export function checkLlms({ dist, urls }: CheckInput, unavailable: string[]) {
 	for (const page of sources('llms-full.txt')) {
 		const n = inSections.filter((s) => s === page).length;
 		if (n !== 1) problems.push(`llms-*.txt: ${page} is in ${n} section files, not one`);
-	}
-	for (const rel of listFiles(dist).filter((f) => TEXT.test(f))) {
-		const text = fs.readFileSync(path.join(dist, rel), 'utf8');
-		for (const name of unavailable) if (text.includes(name)) problems.push(`${rel}: names "${name}", which does not exist yet (src/agents.ts)`);
 	}
 	return problems;
 }

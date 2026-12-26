@@ -1,15 +1,14 @@
 // The HTML around the docs: one frame, and the kinds of page inside it.
 import { SITE_PAGES, sitePageTitles } from './pages.ts';
-import type { SitePageSlug } from './pages.ts';
 import type { Page, Pager, Section, Shared } from './types.ts';
 import { DEFAULT_LOCALE, fill } from './i18n.ts';
 import type { Strings } from './i18n.ts';
 import { siteHeader, siteFooter } from './chrome.ts';
+import type { ChromeOptions } from './chrome.ts';
 import { plain } from './search.ts';
 import { iconSvg } from './icons.ts';
 import { formatBytes, formatDate } from './format.ts';
-
-export const esc = (s: unknown) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+import { esc } from './html.ts';
 
 const SEARCH_ICON =
 	'<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M12.8 12.8 17 17"/></svg>';
@@ -194,31 +193,35 @@ export function scrollRegions(html: string, t: Pick<Strings, 'codeBlock' | 'tabl
 	});
 }
 
+/** What the header and the footer of the page at `path` get; `address` makes the links' addresses from logical ones */
+export function chromeOf({ config, t, locale, versions }: Pick<Shared, 'config' | 't' | 'locale' | 'versions'>, path: string, address: (logical: string) => string): ChromeOptions {
+	const own = (p: string) => address(`${locale.prefix}${p}`);
+	return {
+		config,
+		t,
+		locale,
+		home: own('/'),
+		docs: own('/docs/'),
+		brand: own('/brand/'),
+		download: own('/download/'),
+		pricing: own('/pricing/'),
+		pages: Object.fromEntries(SITE_PAGES.map((slug) => [slug, { href: own(`/${slug}/`), title: sitePageTitles(locale.code)[slug] }])) as ChromeOptions['pages'],
+		languages: versions(path).filter((l) => l.code !== locale.code).map((l) => ({ locale: l, href: address(`${l.prefix}${path}`) })),
+		path
+	};
+}
+
 function frame(o: FrameOptions) {
 	const { config, assets, production, locale, t, title, description, current, toc = '', markdown, jsonLd, type = 'website', noindex = false } = o;
 	const main = scrollRegions(o.main, t);
 	const full = o.fullTitle ?? fill(t.pageTitle, { title, name: config.name });
 	const own = logical(o, o.path);
 	const canonical = o.urls.url(own);
-	const docsHome = inLocale(o, '/docs/');
 	// The search dialog is on the docs host's pages; elsewhere search is the link to all pages
 	const docsHost = o.urls.isDocsFile(o.urls.distOf(own.slice(1)));
 	// The docs add the button that opens the sidebar on narrow screens, and search
 	const tools = o.plain ? '' : `<button type="button" class="menu-button" aria-controls="sidebar" aria-expanded="false" aria-label="${esc(t.contents)}">${CONTENTS_ICON}</button>${searchButton(o)}`;
-	const chrome = {
-		config,
-		t,
-		locale,
-		home: inLocale(o, '/'),
-		docs: docsHome,
-		brand: inLocale(o, '/brand/'),
-		download: inLocale(o, '/download/'),
-		pricing: inLocale(o, '/pricing/'),
-		pages: Object.fromEntries(SITE_PAGES.map((slug) => [slug, { href: inLocale(o, `/${slug}/`), title: sitePageTitles(locale.code)[slug] }])) as Record<SitePageSlug, { href: string; title: string }>,
-		languages: noindex ? [] : o.versions(o.path).filter((l) => l.code !== locale.code).map((l) => ({ locale: l, href: o.urls.url(`${l.prefix}${o.path}`) })),
-		tools,
-		path: o.path
-	};
+	const chrome = { ...chromeOf(o, o.path, o.urls.url), ...(noindex ? { languages: [] } : {}), tools };
 	return `<!doctype html>
 <html lang="${locale.code}">
 <head>
@@ -552,12 +555,12 @@ export function contactSheetPage(shared: Shared & { items: PreviewItem[]; templa
     <p class="lead">Every page's link preview, 1200 by 630 pixels, with the title the page gives it. ${shared.items.length} images.</p>
     <div class="og-grid">
 ${shared.items.map(figure).join('\n')}
-    </div>
+    </div>${shared.templates.length ? `
     <h2>Templates no page uses yet</h2>
-    <p>These show sample text. A page uses one with <code>og: comparison</code>, <code>og: use-case</code> or <code>og: release</code> in its front matter.</p>
+    <p>These show sample text. A page uses one with <code>og: comparison</code> or <code>og: use-case</code> in its front matter.</p>
     <div class="og-grid">
 ${shared.templates.map(figure).join('\n')}
-    </div>`;
+    </div>` : ''}`;
 	return frame({ ...shared, title: 'Link preview images', description: 'Every link preview image of the site with the title it shows.', path: '/og/', current: '', main, noindex: true });
 }
 

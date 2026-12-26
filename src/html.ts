@@ -1,6 +1,6 @@
-// A small HTML parser for the checks: enough for the pages this build writes, no browser.
-// It builds a tree of elements and text, knows void and raw-text elements, and closes
-// open elements when it meets a closing tag further up.
+// Escaping text for HTML, and a small HTML parser for the checks: enough for the pages
+// this build writes, no browser. The parser builds a tree of elements and text, knows void
+// and raw-text elements, and closes open elements when it meets a closing tag further up.
 
 export interface El {
 	tag: string;
@@ -15,6 +15,8 @@ const VOID = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input'
 const RAW = new Set(['script', 'style', 'textarea', 'title']);
 // Closing tags that close a <p> or <li> left open, as browsers do
 const CLOSES_P = new Set(['p', 'div', 'ul', 'ol', 'table', 'pre', 'section', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'blockquote', 'nav', 'aside', 'main', 'header', 'footer', 'figure']);
+
+export const esc = (s: unknown) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 const ENTITIES: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', '#39': "'" };
 export const decode = (s: string) =>

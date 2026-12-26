@@ -6,8 +6,7 @@ import type { Strings, Locale } from './i18n.ts';
 import type { SiteConfig } from './types.ts';
 import type { SitePageSlug } from './pages.ts';
 import { formatNumber } from './format.ts';
-
-const esc = (s: unknown) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+import { esc } from './html.ts';
 
 export interface ChromeOptions {
 	config: SiteConfig;

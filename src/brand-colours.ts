@@ -4,7 +4,8 @@
 // ratios are worked out here, and colourProblems() stops the build when one of the
 // colours meant for text falls below what the page promises.
 
-import { esc, brandNav, brandPath, swatch, ratio, contrast, pair, table } from './brand-shared.ts';
+import { esc } from './html.ts';
+import { guidePage, list, swatch, ratio, contrast, pair, table } from './brand-shared.ts';
 
 /** The console's built-in palettes, by token. */
 export const CONSOLE = {
@@ -277,17 +278,12 @@ export function coloursPage(code: string, prefix: string) {
 	);
 	// The status tones as the console draws them
 	const tones = pair(code, () => `<ul class="ds-tone-list">${c.tones.map(([name], i) => `<li><span class="ds-status is-${['good', 'waiting', 'neutral', 'warning', 'danger'][i]}">${name}</span></li>`).join('')}</ul>`);
-	return {
-		slug: 'colours' as const,
-		path: brandPath('colours'),
-		title: c.title,
-		pageTitle: c.pageTitle,
-		description: c.description,
-		main: `${brandNav(code, prefix, 'colours')}
-    <h1 class="display">${c.title}</h1>
-    <p class="lead">${c.lead}</p>
-
-    <h2 id="logo-colours">${c.logoTitle}</h2>
+	return guidePage(
+		code,
+		prefix,
+		'colours',
+		c,
+		`    <h2 id="logo-colours">${c.logoTitle}</h2>
     <p>${c.logoLead}</p>
     <div class="brand-chips">${(Object.keys(LOGO_COLOURS) as (keyof typeof LOGO_COLOURS)[])
 			.filter((k) => k !== 'wordmark')
@@ -307,9 +303,7 @@ ${table(
 		c.text[k][1]
 	])
 )}
-    <ul>
-${c.meaningRules.map((x) => `      <li>${x}</li>`).join('\n')}
-    </ul>
+${list(c.meaningRules)}
 
     <h2 id="website-surfaces">${c.siteTitle}</h2>
     <p>${c.siteLead}</p>
@@ -356,8 +350,6 @@ ${table(
 ${table([h.part, h.dark, h.light], SERIES.map(([d, l], i) => [c.series[i], swatch(d), swatch(l)]))}
 
     <h2 id="rules">${c.rulesTitle}</h2>
-    <ul>
-${c.rules.map((x) => `      <li>${x}</li>`).join('\n')}
-    </ul>`
-	};
+${list(c.rules)}`
+	);
 }

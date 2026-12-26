@@ -7,18 +7,8 @@
 // those files, so nothing goes to the network. With LIVE=1 it uses the site at that
 // address instead, such as https://docs.neode.sk after a deploy. It needs Playwright with Chromium, like
 // shots.ts: PLAYWRIGHT_MODULE, or the playwright package installed next to this file.
-import fs from 'node:fs';
-import path from 'node:path';
-import { createRequire } from 'node:module';
-import { fileURLToPath } from 'node:url';
-import config from './site.config.ts';
-import { makeUrls } from './src/urls.ts';
-
-const root = path.dirname(fileURLToPath(import.meta.url));
-const DIST = process.env.DIST_DIR ? path.resolve(process.env.DIST_DIR) : path.join(root, 'dist');
-const SITE_URL = (process.env.SITE_URL || config.url).replace(/\/$/, '');
-const DOCS_URL = process.env.DOCS_URL || (SITE_URL === config.url ? config.docsUrl : `${SITE_URL}/docs`);
-const urls = makeUrls(SITE_URL, DOCS_URL);
+import { finish, launch, report, serveDist, urls } from './test/browser.ts';
+import type { Route } from './test/browser.ts';
 
 // What a reader types, and the page (with its heading) that must come first
 const CASES: Record<string, [string, string][]> = {
@@ -65,13 +55,6 @@ const CASES: Record<string, [string, string][]> = {
 	]
 };
 
-const TYPES: Record<string, string> = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.gz': 'application/gzip', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.woff2': 'font/woff2' };
-
-interface Route {
-	request(): { url(): string };
-	fulfill(o: { status?: number; path?: string; body?: string; contentType?: string }): Promise<void>;
-	abort(): Promise<void>;
-}
 interface Page {
 	route(url: string, handler: (route: Route) => Promise<void>): Promise<void>;
 	goto(url: string): Promise<unknown>;
@@ -88,21 +71,12 @@ interface Browser {
 	newPage(): Promise<Page>;
 	close(): Promise<void>;
 }
-const require = createRequire(import.meta.url);
-const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright') as { chromium: { launch(): Promise<Browser> } };
 
-const browser = await chromium.launch();
-let failed = 0;
+const browser = await launch<Browser>();
 for (const [start, cases] of Object.entries(CASES)) {
 	const page = await browser.newPage();
 	// LIVE=1 searches the site where it is served instead of the files in dist/
-	if (!process.env.LIVE) await page.route('**/*', async (route) => {
-		const file = urls.fileOfUrl(route.request().url());
-		const full = file && path.join(DIST, file);
-		if (full && fs.existsSync(full) && fs.statSync(full).isFile()) await route.fulfill({ path: full, contentType: TYPES[path.extname(full)] ?? 'application/octet-stream' });
-		else if (file) await route.fulfill({ status: 404, body: 'not found' });
-		else await route.abort();
-	});
+	if (!process.env.LIVE) await serveDist(page);
 	await page.goto(urls.url(start));
 	for (const [query, want] of cases) {
 		await page.keyboard.press('Control+K');
@@ -113,9 +87,7 @@ for (const [start, cases] of Object.entries(CASES)) {
 			/* nothing found: reported below */
 		}
 		const top = await page.evaluate(() => Array.from(document.querySelectorAll('#search-results [role="option"]')).slice(0, 3).map((o) => new URL(o.getAttribute('data-href')!, location.href).href));
-		const ok = top[0] === urls.url(want);
-		if (!ok) failed++;
-		console.log(`${ok ? 'ok  ' : 'FAIL'} ${start.startsWith('/de') ? 'de' : 'en'} "${query}" -> ${top[0] ?? 'nothing'}${ok ? '' : `\n     want ${urls.url(want)}\n     then ${top.slice(1).join(', ')}`}`);
+		report(top[0] === urls.url(want), `${start.startsWith('/de') ? 'de' : 'en'} "${query}" -> ${top[0] ?? 'nothing'}`, `want ${urls.url(want)}\nthen ${top.slice(1).join(', ')}`);
 		await page.fill('#search-input', '');
 		await page.keyboard.press('Escape');
 	}
@@ -134,13 +106,7 @@ for (const [start, cases] of Object.entries(CASES)) {
 		} catch {
 			/* reported below */
 		}
-		const ok = page.url() === want;
-		if (!ok) failed++;
-		console.log(`${ok ? 'ok  ' : 'FAIL'} ${start.startsWith('/de') ? 'de' : 'en'} logo ${way} -> ${page.url()}${ok ? '' : `\n     want ${want}`}`);
+		report(page.url() === want, `${start.startsWith('/de') ? 'de' : 'en'} logo ${way} -> ${page.url()}`, `want ${want}`);
 	}
 }
-await browser.close();
-if (failed) {
-	console.error(`${failed} checks failed`);
-	process.exit(1);
-}
+await finish(browser);

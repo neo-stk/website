@@ -25,15 +25,13 @@ const BLUE = '#58a6ff';
 const LIME = '#a3e635';
 const TEAL = '#3fd0c4';
 
-export type OgTemplate = 'landing' | 'docs' | 'comparison' | 'use-case' | 'release';
+export type OgTemplate = 'landing' | 'docs' | 'comparison' | 'use-case';
 
 /** What a page's image shows: the logo and the title in large type, nothing else. */
 export interface OgData {
 	template: OgTemplate;
 	/** The headline: a page title, or the product for a comparison */
 	title: string;
-	/** For the release template */
-	version?: string;
 }
 
 /** What the drawing depends on besides the text: this file, the fonts and the logo. */
@@ -98,8 +96,6 @@ const wrap = (words: string[], face: Face, size: number, max: number) => wrapPie
 export interface Fitted {
 	size: number;
 	lines: string[];
-	/** Whether words had to be left out */
-	cut: boolean;
 }
 
 /**
@@ -111,7 +107,7 @@ export function fit(text: string, face: Face, sizes: number[], max: number, maxL
 	const words = text.trim().split(/\s+/);
 	for (const size of sizes) {
 		const lines = wrap(words, face, size, max);
-		if (lines.length <= maxLines) return { size, lines, cut: false };
+		if (lines.length <= maxLines) return { size, lines };
 	}
 	const size = sizes[sizes.length - 1];
 	const lines = wrap(words, face, size, max).slice(0, maxLines);
@@ -120,7 +116,7 @@ export function fit(text: string, face: Face, sizes: number[], max: number, maxL
 	// Don't end on a word that leads into the cut-off part
 	while (last.length > 1 && LEADING.has(last[last.length - 1].toLowerCase())) last.pop();
 	lines[maxLines - 1] = `${last.join(' ').replace(/[,;:.]$/, '')}…`;
-	return { size, lines, cut: true };
+	return { size, lines };
 }
 
 /** Words a cut line should not end on, such as "the" in "the Docker images from a…", in English and German */
@@ -325,20 +321,6 @@ export function draw(d: OgData): Drawn {
 			const text =
 				displayText(lineStart(s), y, s, `<tspan fill="${BLUE}">NeoDesk</tspan><tspan fill="${MUTED}"> vs</tspan>`) +
 				textBlock(title.lines, DISPLAY, s, lineStart(s), y + LINE * s, LINE, TEXT);
-			return image(mark(900, 150, 400) + logo(LEFT, 64, 40), text, title, box, 2);
-		}
-		case 'release': {
-			// The version large, the title under it
-			const box = boxOf(760);
-			const version = d.version ?? '';
-			const vSize = fit(`NeoDesk ${version}`, DISPLAY, [120, 108, 96, 84], box.width, 1).size;
-			const title = fitTitle(d.title, DISPLAY, [72, 64, 56, 50, 44], box.width, 2);
-			// From the version's baseline to the title's first one
-			const gap = 0.3 * vSize + CAP * title.size;
-			const y = firstBaseline(box, CAP * vSize + gap + (title.lines.length - 1) * LINE * title.size, vSize);
-			const text =
-				displayText(lineStart(vSize), y, vSize, `<tspan fill="${TEXT}">NeoDesk </tspan><tspan fill="${BLUE}">${xml(version)}</tspan>`) +
-				textBlock(title.lines, DISPLAY, title.size, lineStart(title.size), y + gap, LINE, TEXT);
 			return image(mark(900, 150, 400) + logo(LEFT, 64, 40), text, title, box, 2);
 		}
 	}
