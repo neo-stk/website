@@ -1188,15 +1188,12 @@ async function build() {
 		const home = { siteUrl: SITE_URL, urls, versions, locale, t: site.t };
 		// Which ports comes from the default language's table, how the protocol is written from this language's
 		const protocols = protocolsOf(site.pages.find((p) => p.slug === PORTS_PAGE)?.body ?? '');
-		const portList = ports
-			// Plain TCP goes without saying; a port that also takes UDP says so
-			.map((p) => `<span class="mono lime">${esc(p.port)}</span>${/UDP/.test(p.protocol) ? ` (${esc(protocols.get(p.port) ?? p.protocol)})` : ''}`)
-			.join(', ')
-			.replace(/, ([^,]*)$/, ` ${h.and} $1`);
 		const portsText = ports
+			// Plain TCP goes without saying; a port that also takes UDP says so
 			.map((p) => `${p.port}${/UDP/.test(p.protocol) ? ` (${protocols.get(p.port) ?? p.protocol})` : ''}`)
 			.join(', ')
 			.replace(/, ([^,]*)$/, ` ${h.and} $1`);
+		const portList = esc(portsText).replace(/\d+/g, '<span class="mono lime">$&</span>');
 		// Short answers to what people ask, shown under "Questions" and as FAQPage data
 		const answers = answersOf(locale.code, portsText, version);
 		if (locale.default) llmsAnswers = answers;
