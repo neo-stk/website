@@ -15,7 +15,7 @@ case "${1:-}" in
     production) host=neode.sk ;;
     *) sed -n '2,6p' "$0"; exit 2 ;;
 esac
-SITE_URL="https://$host" node build.mjs
+SITE_URL="https://$host" node build.ts
 # /var/www belongs to root, so the folders are made and swapped with sudo
 tar -C dist -cf - . | ssh -o BatchMode=yes "$ssh_host" "
     set -e

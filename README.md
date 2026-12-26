@@ -14,8 +14,6 @@ npm run serve          # builds, then serves dist/ on http://localhost:4173 (SER
 npm run typecheck      # checks the types with tsc; it writes nothing
 ```
 
-`node build.mjs` still works and runs `build.ts`.
-
 The build stops with a list of problems when a check fails. See
 [Checks](#checks) for what it looks at.
 
