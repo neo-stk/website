@@ -114,6 +114,8 @@ kubectl -n neodesk exec deploy/neodesk -- neodesk-server signon-address <account
 
 Ohne `<address>` zeigt der Befehl die gespeicherte Adresse. Er funktioniert für Konten aus OpenID Connect und SCIM und beendet die Konsolensitzungen und App-Anmeldungen von `<account>`.
 
+Die [Übersicht](/docs/console/overview#needs-attention) und das Log des Servers bei seinem Start sagen, wie viele Konten noch eine Adresse brauchen, sobald sich die erste Person anmelden wollte.
+
 Haben viele Konten keine Adresse, etwa nach einem Update von einer Version vor 3.6.0, trage die Adressen einer ganzen Mail-Domain auf einmal ein. Beginne mit den Personen aus anderen Domains, einzeln mit dem Befehl oben. Führ dann denselben Befehl mit `--domain <domain> --dry-run` anstelle von Konto und Adresse aus. Er zeigt die Liste und ändert nichts. Ohne `--dry-run` trägt er die Adressen ein.
 
 Jedes Konto ohne Adresse bekommt seinen Namen und die Domain, zum Beispiel `anna@example.com`. Eine falsche lässt sich nur Konto für Konto ändern. Hat noch kein Konto eine Adresse in der Domain, andere aber schon, ändert der Befehl nichts, falls die Domain vertippt ist. Stimmt sie, hänge `--new-domain` an.

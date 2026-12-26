@@ -115,6 +115,8 @@ kubectl -n neodesk exec deploy/neodesk -- neodesk-server signon-address <account
 
 Without `<address>` the command prints the stored one. It works for accounts of OpenID Connect and SCIM and ends the console sessions and app sign-ins of `<account>`.
 
+The [overview](/docs/console/overview#needs-attention) and the server's log at its start say how many accounts still need an address. Both do so once the first person has tried to sign in.
+
 When many accounts have no address, for example after an update from a version before 3.6.0, enter the addresses of a whole mail domain at once. Start with the people at other domains, one by one with the command above. Then run the same command with `--domain <domain> --dry-run` instead of the account and the address. It shows the list and changes nothing. Without `--dry-run` it enters the addresses.
 
 Every account without an address gets its name and the domain, such as `anna@example.com`. A wrong one can only be changed one account at a time. If no account has an address at the domain yet but others do, the command changes nothing, in case the domain is mistyped. When it is right, add `--new-domain`.

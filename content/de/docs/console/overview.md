@@ -72,6 +72,7 @@ Diese Liste zeigt, worum sich gerade jemand kümmern muss. Jede Zeile erscheint 
 - **Beitrittsanfragen**: wie viele Geräte auf eine Genehmigung warten. Die Zeile öffnet [Warten auf Beitritt](/docs/console/enrollment). Nur Konten, die Geräte genehmigen dürfen, sehen sie.
 - **Hilfeanfragen**: wie viele Hilfeanfragen offen sind. Die Zeile öffnet [Hilfeanfragen](/docs/console/help-requests) unter **Anfragen**. Sie braucht die Berechtigungen, Geräte zu sehen und den Chat zu nutzen.
 - **Gesperrte Geräte**: wie viele Geräte gesperrt sind. Die Zeile öffnet die Geräteliste mit dem Filter **Gesperrt**.
+- **Konten ohne E-Mail-Adresse**: wie viele Konten eine brauchen, bevor sie sich mit Single Sign-on anmelden können. Die Zeile erscheint nur, wenn der Identitätsanbieter keinen Benutzernamen schickt, sobald sich die erste Person anmelden wollte, und nur für Konten, die Personen bearbeiten dürfen. Siehe [Welches Konto eine Person bekommt](/docs/people/oidc#which-account-a-person-gets).
 
 Wenn nichts wartet, steht in der Liste „Nichts erfordert Aufmerksamkeit. ID- und Relay-Server laufen.“
 
