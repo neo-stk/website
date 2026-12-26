@@ -2248,7 +2248,8 @@
 		"apps-and-server-versions",
 		"browser-updates-on-systemd-hosts",
 		"vm-image",
-		"update-from-420-or-older"
+		"update-from-420-or-older",
+		"update-from-433-or-older"
 	],
 	"operations/wazuh": [
 		"what-you-need",
