@@ -108,25 +108,15 @@ function redirectPage(lang: string, to: string, title: string, note: string) {
 }
 const hashOf = (data: string | Buffer) => crypto.createHash('sha256').update(data).digest('hex').slice(0, 10);
 /**
- * A lossless WebP copy of a PNG: the same pixels in about a third of the bytes. Cached by
- * the PNG's content, so a build converts only new or changed images.
+ * A WebP copy of a PNG: lossless, the same pixels in about a third of the bytes, or with a
+ * width at that width and quality 88, for the home page's first screen. Cached by the PNG's
+ * content, so a build converts only new or changed images.
  */
-async function webpOf(file: string): Promise<Buffer> {
+async function webpOf(file: string, width?: number): Promise<Buffer> {
 	const data = fs.readFileSync(file);
-	const cached = path.join(CACHE, 'webp', `${hashOf(data)}.webp`);
+	const cached = path.join(CACHE, 'webp', `${hashOf(data)}${width ? `-q88-${width}` : ''}.webp`);
 	if (fs.existsSync(cached)) return fs.readFileSync(cached);
-	const out = await sharp(data).webp({ lossless: true, effort: 4 }).toBuffer();
-	fs.mkdirSync(path.dirname(cached), { recursive: true });
-	fs.writeFileSync(cached, out);
-	return out;
-}
-
-/** A screenshot of the home page's first screen as a WebP at quality 88, at a width; cached like webpOf. */
-async function heroWebp(file: string, width: number): Promise<Buffer> {
-	const data = fs.readFileSync(file);
-	const cached = path.join(CACHE, 'webp', `${hashOf(data)}-q88-${width}.webp`);
-	if (fs.existsSync(cached)) return fs.readFileSync(cached);
-	const out = await sharp(data).resize({ width }).webp({ quality: 88, effort: 5 }).toBuffer();
+	const out = await (width ? sharp(data).resize({ width }).webp({ quality: 88, effort: 5 }) : sharp(data).webp({ lossless: true, effort: 4 })).toBuffer();
 	fs.mkdirSync(path.dirname(cached), { recursive: true });
 	fs.writeFileSync(cached, out);
 	return out;
@@ -1181,8 +1171,8 @@ async function build() {
 	for (const f of fs.readdirSync(at('public/img')).filter((f) => /^hero-.+\.png$/.test(f))) {
 		const name = f.replace(/\.png$/, '');
 		const { width } = pngSize(at('public/img', f));
-		write(`img/${name}.webp`, await heroWebp(at('public/img', f), width));
-		write(`img/${name}-half.webp`, await heroWebp(at('public/img', f), Math.round(width / 2)));
+		write(`img/${name}.webp`, await webpOf(at('public/img', f), width));
+		write(`img/${name}-half.webp`, await webpOf(at('public/img', f), Math.round(width / 2)));
 	}
 
 	// The home page of every language: the layout from src/home.html, the words from src/home.ts
