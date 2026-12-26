@@ -10,15 +10,11 @@ import { OG_MAX_BYTES } from './og.ts';
 import type { Urls } from './urls.ts';
 
 /** Every file under a folder, as paths relative to it with forward slashes. */
-export function listFiles(dir: string, base = dir): string[] {
-	const out: string[] = [];
-	for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
-		const file = path.join(dir, e.name);
-		if (e.isDirectory()) out.push(...listFiles(file, base));
-		else out.push(path.relative(base, file).replace(/\\/g, '/'));
-	}
-	return out;
-}
+export const listFiles = (dir: string) =>
+	fs
+		.readdirSync(dir, { recursive: true, withFileTypes: true })
+		.filter((e) => !e.isDirectory())
+		.map((e) => path.relative(dir, path.join(e.parentPath, e.name)).replace(/\\/g, '/'));
 
 const TEXT = /\.(html|md|txt|json|xml)$/;
 const lineOf = (text: string, index = 0) => text.slice(0, index).split('\n').length;
