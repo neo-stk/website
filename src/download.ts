@@ -11,7 +11,7 @@
 // download opens a window with the steps that follow; where the browser has no
 // <dialog>, the steps stay under the button.
 import type { ClientFile, ClientOffer, ClientRelease, ClientOs, ClientArch, FileKind } from './client-release.ts';
-import type { ServerVmRelease, VmFormat } from './server-release.ts';
+import type { ServerVmAsset, ServerVmRelease, VmFormat } from './server-release.ts';
 
 type Kinds = Record<FileKind | 'linuxPortable' | 'macPortable', { title: string; text: string }>;
 import { detectSystem, recommendationOf, RECOMMENDATIONS } from './detect.ts';
@@ -513,7 +513,7 @@ export function downloadMain(code: string, offer: ClientOffer, links: DownloadLi
 	const t = stringsOf(code);
 	const r = offer.main;
 	const archOf = (f: ClientFile) => (f.os === 'macos' ? d.macArch : d.arch)[f.arch];
-	const size = (f: ClientFile) => formatBytes(f.size, code);
+	const size = (f: { size: number }) => formatBytes(f.size, code);
 	const find = (rel: ClientRelease | null, os: ClientOs, kind: FileKind, arch: ClientArch) => rel?.files.find((f) => f.os === os && f.kind === kind && f.arch === arch);
 	const extOf = (f: ClientFile) => (f.name.endsWith('.tar.gz') ? '.tar.gz' : f.name.slice(f.name.lastIndexOf('.')));
 
@@ -604,6 +604,14 @@ ${d.scamAfter.map((s) => `          <li>${s}</li>`).join('\n')}
     </section>`;
 
 	/* ---- every file, by system, a row per kind with a link per processor ---- */
+	/** One row: a file's name and text, a link per download with its label, and their checksums */
+	const fileRow = (title: string, ext: string, text: string, files: (ServerVmAsset & { label: string })[]) => {
+		const sums = files.filter((f) => f.sha256);
+		return `          <li class="dl-row">
+            <div class="dl-row-text"><h4>${esc(title)} <span class="dl-ext">${esc(ext)}</span></h4><p>${esc(text)}</p></div>
+            <div class="dl-row-get">${files.map((f) => `<a class="dl-get" href="${esc(f.url)}">${esc(f.label)} <span>${size(f)}</span><span class="dl-vh">, ${esc(f.name)}</span></a>`).join('')}</div>
+${sums.length ? `            <details class="dl-sha"><summary>${esc(d.sha)}</summary>${sums.map((f) => `<p><span>${esc(f.label)}</span><code>${esc(f.sha256)}</code></p>`).join('')}</details>\n` : ''}          </li>`;
+	};
 	const KINDS: Record<ClientOs, FileKind[]> = { windows: ['exe', 'msi', 'portable'], macos: ['dmg', 'portable'], linux: ['deb', 'rpm', 'suse', 'portable'] };
 	/** label: said before each system's name to screen readers, so the sections of the Companion and of a preview are landmarks of their own */
 	const fileList = (rel: ClientRelease, idPrefix: string, kinds: Kinds = d.kinds, notes: Partial<Record<ClientOs, string>> = d.osNote, label = '') =>
@@ -614,11 +622,7 @@ ${d.scamAfter.map((s) => `          <li>${s}</li>`).join('\n')}
 						const files = (os === 'macos' ? (['arm64', 'x64'] as const) : (['x64', 'arm64'] as const)).map((a) => find(rel, os, kind, a)).filter((f): f is ClientFile => !!f);
 						if (!files.length) return '';
 						const k = kind === 'portable' ? (os === 'macos' ? kinds.macPortable : os === 'linux' ? kinds.linuxPortable : kinds.portable) : kinds[kind];
-						const sums = files.filter((f) => f.sha256);
-						return `          <li class="dl-row">
-            <div class="dl-row-text"><h4>${esc(k.title)} <span class="dl-ext">${esc(extOf(files[0]))}</span></h4><p>${esc(k.text)}</p></div>
-            <div class="dl-row-get">${files.map((f) => `<a class="dl-get" href="${esc(f.url)}">${esc(archOf(f))} <span>${size(f)}</span><span class="dl-vh">, ${esc(f.name)}</span></a>`).join('')}</div>
-${sums.length ? `            <details class="dl-sha"><summary>${esc(d.sha)}</summary>${sums.map((f) => `<p><span>${esc(archOf(f))}</span><code>${f.sha256}</code></p>`).join('')}</details>\n` : ''}          </li>`;
+						return fileRow(k.title, extOf(files[0]), k.text, files.map((f) => ({ ...f, label: archOf(f) })));
 					})
 					.filter(Boolean)
 					.join('\n');
@@ -723,15 +727,10 @@ ${fileList(cp, 'companion-preview-', companionKinds, {}, `${d.companionTitle} ${
 	const vmGuide = links.docs('/docs/getting-started/vm-image');
 	const vmVerify = links.docs('/docs/getting-started/vm-image#check-the-download');
 	const serverReleasesUrl = links.serverReleases ?? 'https://github.com/neo-stk/neodesk/releases';
-	const vmRow = (title: string, ext: string, text: string, action: string, file: { name: string; size: number; url: string; sha256: string }) =>
-		`          <li class="dl-row">
-            <div class="dl-row-text"><h4>${esc(title)} <span class="dl-ext">${esc(ext)}</span></h4><p>${esc(text)}</p></div>
-            <div class="dl-row-get"><a class="dl-get" href="${esc(file.url)}">${esc(action)} <span>${formatBytes(file.size, code)}</span><span class="dl-vh">, ${esc(file.name)}</span></a></div>
-${file.sha256 ? `            <details class="dl-sha"><summary>${esc(d.sha)}</summary><p><span>${esc(action)}</span><code>${esc(file.sha256)}</code></p></details>\n` : ''}          </li>`;
 	const vmRows = serverVm
 		? [
-				...serverVm.files.map((f) => vmRow(d.vmFormats[f.format].title, `.${f.format}`, d.vmFormats[f.format].text, d.vmArch, f)),
-				...(serverVm.packages ? [vmRow(d.vmPackages.title, '.packages.txt', d.vmPackages.text, d.vmPackages.action, serverVm.packages)] : [])
+				...serverVm.files.map((f) => fileRow(d.vmFormats[f.format].title, `.${f.format}`, d.vmFormats[f.format].text, [{ ...f, label: d.vmArch }])),
+				...(serverVm.packages ? [fileRow(d.vmPackages.title, '.packages.txt', d.vmPackages.text, [{ ...serverVm.packages, label: d.vmPackages.action }])] : [])
 			].join('\n')
 		: '';
 	const vmReleaseLine = serverVm
