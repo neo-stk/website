@@ -9,6 +9,27 @@ icon: update
 
 How you update depends on how you installed. A Docker install pulls a newer image, and installs set up with `install.sh` or `neodesk-docker.sh` on a systemd Linux host can update and use **Go back** from the browser. The Linux and Windows installers replace the server binary and keep your data and settings, the VM image updates NeoDesk and its appliance scripts and configuration in one click from the console (while Debian OS security packages update separately on a schedule), and the console's **Updates** page can run updates on all of those installs. All of them take their releases from neo-stk/neodesk on GitHub. Each release carries its installers and compose files, and an update takes the new installer from the release it installs.
 
+## Update from 4.3.3 or older
+
+4.3.4 closes security holes. Look at the points that fit your server before you update:
+
+- **Windows:** use the [update command](#windows) this time, not the console's **Updates** page. Versions up to 4.3.3 give the new version only 10 seconds to start, which is too short on many servers with Microsoft Defender.
+- **Single sign-on with OpenID Connect:** make sure that one administrator has a local account with a password. If your provider sends no user name, as Google does, every account needs an email address, see [Single sign-on](/docs/people/oidc).
+- **Your own agents** on the console's device API: on a server in Managed or Locked mode they need an approval or the enrollment token of an agent template. Tokens they got without one end with the update.
+- **RDP targets:** **TLS encryption** and **Trusted certificate fingerprint** take effect now, see [Remote targets](/docs/console/remote-targets).
+- **PostgreSQL:** take `pool_max_conns=20` out of `DATABASE_URL` after the update if you added it for 4.3.3.
+- **Clusters:** update all servers together.
+- **Computers with the RustDesk app** that you approved while they were switched off, and that haven't connected since, show **New key** on their page when they come back. Compare the address, the time and the fingerprint with the computer, then choose **Approve new key**. This lists the ones it can concern:
+
+  ```sql
+  SELECT id, hostname, ip, last_online FROM peers
+  WHERE soft_deleted = 0 AND (pk IS NULL OR length(pk) = 0)
+    AND (COALESCE(device_type, '') IN ('', 'rustdesk') OR device_type LIKE 'neodesk%')
+    AND NOT EXISTS (SELECT 1 FROM server_config WHERE key = 'device_public_key_' || peers.id);
+  ```
+
+  On PostgreSQL write `soft_deleted = FALSE`. Apps that only connect to others are in the list too and need nothing.
+
 ## Update from 4.2.0 or older
 
 These versions can't find updates by themselves, because NeoDesk moved on GitHub from `neodeskapp` to `neo-stk`. Update once like this; after that, updates work as usual again, also from the console.
