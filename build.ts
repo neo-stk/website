@@ -106,14 +106,6 @@ function redirectPage(lang: string, to: string, title: string, note: string) {
 </html>
 `;
 }
-function copyDir(from: string, to: string) {
-	if (!fs.existsSync(from)) return;
-	fs.mkdirSync(to, { recursive: true });
-	for (const e of fs.readdirSync(from, { withFileTypes: true })) {
-		if (e.isDirectory()) copyDir(path.join(from, e.name), path.join(to, e.name));
-		else fs.copyFileSync(path.join(from, e.name), path.join(to, e.name));
-	}
-}
 const hashOf = (data: string | Buffer) => crypto.createHash('sha256').update(data).digest('hex').slice(0, 10);
 /**
  * A lossless WebP copy of a PNG: the same pixels in about a third of the bytes. Cached by
@@ -918,7 +910,7 @@ async function build() {
 	};
 
 	fs.rmSync(DIST, { recursive: true, force: true });
-	copyDir(at('public'), DIST);
+	fs.cpSync(at('public'), DIST, { recursive: true });
 	// Every logo file in one archive, the same bytes for the same files
 	const brandZip = zipFolder(at('public/brand/files'), 'neodesk-logo');
 	write('brand/neodesk-logo.zip', brandZip);
