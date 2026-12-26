@@ -40,12 +40,17 @@ neodesk device-tokens create --name NAME [flags]
 | Flag | What it is |
 |---|---|
 | `--name NAME` | what it is for (required) |
-| `--max-uses N` | how many devices may use it (0: no limit) |
-| `--expires-in N` | seconds it lasts (0: never) |
+| `--kind device\|rollout` | device: works only for the first device that joins with it (the default); rollout: for many computers, needs --max-uses and --expires-in |
+| `--max-uses N` | how often the one device may join with it, for example again after a reinstall (0: no limit); with --kind rollout how many computers may join |
+| `--expires-in N` | seconds it lasts (0: no end); a rollout token needs one |
 | `--note NOTE` | a note |
 | `--field-presets JSON` | device field values every computer that joins with it gets, by key: {"customer":"Acme","tier":"Gold"}; null takes a preset away (needs device.fields_edit) |
 
 Needs enrollment.manage; changes something: needs a token with read and write access; the answer holds secrets or private content. Calls `POST /api/panel/tokens`.
+
+```bash quoted
+neodesk device-tokens create --name "Lab rollout" --kind rollout --max-uses 50 --expires-in 604800
+```
 
 ## neodesk device-tokens create-many
 
@@ -59,7 +64,7 @@ neodesk device-tokens create-many --count N [flags]
 |---|---|
 | `--count N` | how many (required) |
 | `--name-prefix NAME_PREFIX` | their names start with this |
-| `--max-uses N` | uses each |
+| `--max-uses N` | how often the one device of each token may join |
 | `--expires-in N` | seconds each lasts |
 
 Needs enrollment.manage; changes something: needs a token with read and write access; the answer holds secrets or private content. Calls `POST /api/panel/tokens/generate-bulk`.
@@ -125,7 +130,7 @@ neodesk device-tokens update <id> [flags]
 | Flag | What it is |
 |---|---|
 | `--name NAME` | new name |
-| `--max-uses N` | uses |
+| `--max-uses N` | how often its device may join; for a rollout token how many computers |
 | `--note NOTE` | note |
 | `--field-presets JSON` | device field values every computer that joins with it gets, by key: {"customer":"Acme","tier":"Gold"}; null takes a preset away (needs device.fields_edit) |
 
