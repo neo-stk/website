@@ -47,9 +47,9 @@ async function call(method: string, p: string, body?: unknown, headers: Record<s
 const api = (method: string, p: string, body?: unknown) => call(method, p, body);
 const unwrap = (d: any) => (d && typeof d === 'object' && 'data' in d ? d.data : d);
 
-async function signIn() {
+async function signIn(username = USER, password = PASSWORD) {
 	csrf = (await call('GET', '/api/auth/login-page')).csrf_token;
-	const r = await call('POST', '/api/auth/login', { username: USER, password: PASSWORD });
+	const r = await call('POST', '/api/auth/login', { username, password });
 	csrf = r.csrf_token || (await call('GET', '/api/auth/login-page')).csrf_token;
 }
 
@@ -98,11 +98,7 @@ step('NeoDesk Companion release', async () => {
 	} catch (err) {
 		if (!/: (502|409) /.test((err as Error).message)) throw err;
 	}
-	for (let i = 0; i < 60; i++) {
-		if (((await api('GET', '/api/companion-releases/rollout')).releases ?? []).length) return;
-		await new Promise((r) => setTimeout(r, 5000));
-	}
-	throw new Error('no NeoDesk Companion release after 5 minutes');
+	await until('NeoDesk Companion release', async () => (await api('GET', '/api/companion-releases/rollout')).releases?.length, 5);
 });
 
 const channels: Record<string, string> = {};
@@ -349,9 +345,7 @@ step('quick support feedback', async () => {
 		csrf = own.csrf;
 		await api('PATCH', `/api/users/${u.id}`, { password });
 		jar.clear();
-		csrf = (await call('GET', '/api/auth/login-page')).csrf_token;
-		const r = await call('POST', '/api/auth/login', { username, password });
-		csrf = r.csrf_token || (await call('GET', '/api/auth/login-page')).csrf_token;
+		await signIn(username, password);
 		helpers[username] = { jar: [...jar], csrf };
 	}
 	const app = (token: string, method: string, p: string, body?: unknown) => call(method, p, body, { Authorization: `Bearer ${token}` });
@@ -519,13 +513,14 @@ const inSite = (net: string, ip: string, name: string, env: string[], ...cmd: st
 	docker('run', '-d', '--name', `ndshots-${name}`, '--label', 'ndshots', '--network', `ndshots-${net}`, '--ip', ip,
 		'--add-host', `desk.fernhill-it.de:${NETS[net]}.250`, '-v', `${BIN}:/ndbin:ro`, '-v', 'ndshots-peers:/keys', '--tmpfs', '/data',
 		...env.flatMap((e) => ['-e', e]), 'node:22-bookworm-slim', ...cmd);
-async function until<T>(what: string, look: () => Promise<T | undefined | false>): Promise<T> {
+/** Looks up to 60 times, with a pause of some seconds in between */
+async function until<T>(what: string, look: () => Promise<T | undefined | false>, pause = 1): Promise<T> {
 	for (let i = 0; i < 60; i++) {
 		const got = await look();
 		if (got) return got;
-		await new Promise((r) => setTimeout(r, 1000));
+		await new Promise((r) => setTimeout(r, pause * 1000));
 	}
-	throw new Error(`${what}: not after a minute`);
+	throw new Error(`${what}: not after ${pause * 60} seconds`);
 }
 const siteList = async () => unwrap(await api('GET', '/api/sites')).sites as any[];
 const siteNamed = async (name: string) => (await siteList()).find((s) => s.name === name);
