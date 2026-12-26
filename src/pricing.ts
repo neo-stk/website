@@ -27,7 +27,6 @@ const START = DEVICE_STOPS.indexOf(250);
 /** The calculator's plan for a number of devices: the largest each plan is "for" */
 const HOBBY_MAX = 25;
 const BUSINESS_MAX = 1000;
-export const planFor = (devices: number): PlanId => (devices <= HOBBY_MAX ? 'hobby' : devices <= BUSINESS_MAX ? 'business' : 'enterprise');
 
 /**
  * A plan's price in the page's language: "0 €", "0.00 €" and "0.0000 €" in English, with a
@@ -267,7 +266,7 @@ export interface PricingLinks {
 
 /**
  * The calculator's script: the slider's position is a device count of DEVICE_STOPS, the
- * plan follows from the count as planFor says, and the sum is that plan's zero. The
+ * plan follows from the count, and the sum is that plan's zero. The
  * numbers are written in the page's Formats locale.
  */
 function calcScript() {
