@@ -73,6 +73,14 @@ Werten, beginne mit den vier Werten als JSON mit den Feldnamen `host`,
 Ende und kehre das Ergebnis um. Das Windows-Installationsskript unten macht
 genau das in PowerShell.
 
+### Windows: die Firewall-Regeln des Desktop-Installers {#windows-firewall-rules-for-the-desktop-installer}
+
+NeoDesk Desktop legt standardmäßig Regeln für die Windows-Firewall an. Gib
+`FIREWALLRULES=0` bei `msiexec /i neodesk-1.6.0-windows-x86_64.msi /qn` oder
+`neodesk-1.6.0-windows-x86_64.exe --silent-install` an, um sie wegzulassen.
+Mit `FIREWALLRULES=1` legst du die Regeln an. Lässt du die Option bei einem
+Update weg, bleibt die bisherige Einstellung erhalten.
+
 ### Windows: das Installationsskript {#windows-the-install-script}
 
 Öffne auf **Start** unter **Client-Einrichtung** das Menü **Mehr** und
