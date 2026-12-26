@@ -173,14 +173,12 @@ const API_WORDS = /\bAPI\b|\/api\b|api[-_ ]port|metrics/i;
 function sentences(raw: string, rel: string) {
 	let text = raw;
 	if (rel.endsWith('.html')) {
-		text = text
-			.replace(/<(script|style)[\s\S]*?<\/\1>/gi, '\n')
-			.replace(/<\/?(p|li|tr|td|th|h[1-6]|pre|div|section|ul|ol|table|dd|dt|br)\b[^>]*>/gi, '\n')
-			.replace(/<[^>]+>/g, '')
-			.replace(/&lt;/g, '<')
-			.replace(/&gt;/g, '>')
-			.replace(/&quot;/g, '"')
-			.replace(/&amp;/g, '&');
+		text = decode(
+			text
+				.replace(/<(script|style)[\s\S]*?<\/\1>/gi, '\n')
+				.replace(/<\/?(p|li|tr|td|th|h[1-6]|pre|div|section|ul|ol|table|dd|dt|br)\b[^>]*>/gi, '\n')
+				.replace(/<[^>]+>/g, '')
+		);
 	}
 	return text.split(/\n+|(?<=[.!?])\s+(?=[A-Z])/);
 }
