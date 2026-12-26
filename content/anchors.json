@@ -2051,7 +2051,8 @@
 		"a-linux-cold-backup",
 		"on-a-new-machine",
 		"scheduled-backups",
-		"backups-before-updates"
+		"backups-before-updates",
+		"check-a-backup-from-434-or-older"
 	],
 	"operations/backup/offsite-recovery": [
 		"what-you-need",
@@ -2256,7 +2257,8 @@
 		"browser-updates-on-systemd-hosts",
 		"vm-image",
 		"update-from-420-or-older",
-		"update-from-433-or-older"
+		"update-from-433-or-older",
+		"update-from-434-or-older"
 	],
 	"operations/wazuh": [
 		"what-you-need",

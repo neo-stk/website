@@ -82,7 +82,7 @@ Die Compose-Dateien, die systemd-Unit, `.device_vault_key` und `.integrations_ke
 
 Hake unter **Geplante Sicherungen** **Sicherungen nach Zeitplan erstellen** an und klicke in der Leiste unten auf **Änderungen speichern**. Der Server erstellt dann dasselbe Archiv selbst:
 
-- **Wie oft**: jede Stunde, alle 6, 12 oder 24 Stunden oder jede Woche. Tägliche und wöchentliche Sicherungen können zu einer **Uhrzeit** in der Zeitzone des Servers laufen; mit **Keine feste Uhrzeit** und bei den anderen Werten zählt die nächste Sicherung ab der letzten.
+- **Wie oft**: jede Stunde, alle 6, 12 oder 24 Stunden oder jede Woche. Tägliche und wöchentliche Sicherungen können zu einer **Uhrzeit** in der Zeitzone des Servers laufen; mit **Keine feste Uhrzeit** und bei den anderen Werten läuft die erste Sicherung innerhalb weniger Minuten, und die nächste zählt ab der letzten.
 - **Geplante Sicherungen behalten**: von 1 bis 365, 7, solange du nichts änderst. Nach jeder Sicherung werden die ältesten über dieser Zahl gelöscht.
 - **Wo speichern**: **Der NeoDesk-Datenordner** (`scheduled-backups` im Datenordner der Konsole) oder **Ein Ordner auf dem Server**, mit seinem vollständigen Pfad unter **Ordner auf dem Server**. **Ordner testen** prüft, ob der Server dort schreiben kann.
 
@@ -135,6 +135,27 @@ docker compose up -d
 Gib dann `/backups` als **Ordner auf dem Server** ein.
 
 Unter Windows funktioniert auch ein UNC-Pfad wie `\\<nas-address>\backups`, wenn das Konto, unter dem der Dienst läuft, dort schreiben darf.
+
+## Eine Sicherung aus 4.3.4 oder älter prüfen {#check-a-backup-from-434-or-older}
+
+Vollständigen Sicherungen der Versionen 3.6.0 bis 4.3.4 können Tabellen fehlen, auch Konten und Geräte, obwohl sie sich als vollständig melden. Das passierte, wenn PostgreSQL während der Sicherung neu startete oder nicht erreichbar war, und in jeder Sicherung, wenn sich eine Tabelle nicht lesen ließ. Ab 4.3.5 schlägt so eine Sicherung fehl und nennt den Grund. Erstelle nach dem Update eine neue und prüfe die älteren, die du behalten willst. Für `FILE` setzt du den Pfad der Sicherung ein:
+
+```sh
+# Linux
+tar -xzOf FILE console/data.json | tr '{' '\n' | grep -oE '"(audit_log|peers|users)":\[$'
+```
+
+```sh
+# Docker, alle geplanten Sicherungen, im Ordner mit docker-compose.yml
+docker compose exec -T -u neodesk neodesk sh -c 'cd /app/data/scheduled-backups && for f in *.tar.gz; do echo "$f" $(tar -xzOf $f console/data.json | tr "{" "\n" | grep -oE "\"(audit_log|peers|users)\":\[$"); done'
+```
+
+```powershell
+# Windows PowerShell
+tar -xzOf FILE console/data.json | Select-String '"(audit_log|peers|users)":\[\{' -AllMatches | % { $_.Matches.Value }
+```
+
+Eine vollständige Sicherung gibt `audit_log`, `peers` und `users` aus. Ohne Geräte fehlt auch `peers`. Der Befehl sieht sich drei von rund 200 Tabellen an.
 
 ## Kaltes Backup einer Docker-Installation {#cold-backup-of-a-docker-install}
 
