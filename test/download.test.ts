@@ -208,6 +208,11 @@ test('server release without VM assets returns null; with VM assets returns all 
 	toServerVmRelease(withVm, new Map([['neodesk-4.1.0-amd64.qcow2', 'd'.repeat(64)]]), mismatch);
 	assert.equal(mismatch.length, 1);
 
+	// SHA256SUMS could not be read: the hash GitHub computed
+	const unread: string[] = [];
+	assert.equal(toServerVmRelease(withVm, new Map(), unread)?.files[0].sha256, hash);
+	assert.deepEqual(unread, []);
+
 	const links = {
 		docs: (p: string) => p,
 		server: '/#server',

@@ -223,7 +223,8 @@ async function serverInfo(): Promise<{ version: string; vm: ServerVmRelease | nu
 				if (!res.ok) throw new Error(`${res.status}`);
 				sums = parseSums(await res.text());
 			} catch (e) {
-				if (!fromFile) throw e;
+				// The release itself was read: it keeps its version, and its files the hashes GitHub computed
+				console.warn(`Could not read ${sumsAsset.browser_download_url} (${(e as Error).message}); the VM images show the hashes GitHub computed.`);
 			}
 		}
 		return { version, vm: toServerVmRelease(picked, sums, problems) };
