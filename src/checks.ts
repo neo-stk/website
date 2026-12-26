@@ -629,10 +629,9 @@ export function checkStructuredData({ dist, urls, version }: CheckInput) {
 
 /**
  * llms.txt starts with the section for AI agents, lists every llms-*.txt file with its
- * size, and every page of llms-full.txt is in exactly one section file. No agent tool
- * that does not exist yet is named anywhere in the built site.
+ * size, and every page of llms-full.txt is in exactly one section file.
  */
-export function checkLlms({ dist, urls }: CheckInput, unavailable: string[]) {
+export function checkLlms({ dist, urls }: CheckInput) {
 	const problems: string[] = [];
 	const llms = fs.readFileSync(path.join(dist, 'llms.txt'), 'utf8');
 	const agents = llms.indexOf('\n## For AI agents\n');
@@ -655,10 +654,6 @@ export function checkLlms({ dist, urls }: CheckInput, unavailable: string[]) {
 	for (const page of sources('llms-full.txt')) {
 		const n = inSections.filter((s) => s === page).length;
 		if (n !== 1) problems.push(`llms-*.txt: ${page} is in ${n} section files, not one`);
-	}
-	for (const rel of listFiles(dist).filter((f) => TEXT.test(f))) {
-		const text = fs.readFileSync(path.join(dist, rel), 'utf8');
-		for (const name of unavailable) if (text.includes(name)) problems.push(`${rel}: names "${name}", which does not exist yet (src/agents.ts)`);
 	}
 	return problems;
 }

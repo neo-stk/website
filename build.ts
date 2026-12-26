@@ -817,7 +817,7 @@ function llmsTxt({ bundles, fullBytes, titleOf, answers }: { bundles: { label: s
 	const installs = INSTALLS.filter((i) => i.oneLine)
 		.map((i) => `- ${i.oneLine}. See [${titleOf(i.docs)}](${url(`${i.docs}.md`)}).\n\n  \`\`\`${i.lang}\n  ${i.lines[0]}\n  \`\`\``)
 		.join('\n\n');
-	const tools = AGENT_TOOLS.filter((t) => t.available).map((t) => `- ${t.name}: ${t.summary} See [the docs](${url(`${t.docs}.md`)}).`);
+	const tools = AGENT_TOOLS.map((t) => `- ${t.name}: ${t.summary} See [the docs](${url(`${t.docs}.md`)}).`);
 	return [
 		`# ${config.name}`,
 		`> ${config.summary}`,
@@ -1360,7 +1360,7 @@ async function build() {
 		}
 	}
 	for (const tool of AGENT_TOOLS) {
-		if (tool.available && !(tool.docs && main.pages.some((p) => `/docs/${p.slug}` === tool.docs))) problems.push(`src/agents.ts: ${tool.id} is available, but its docs page "${tool.docs ?? ''}" does not exist`);
+		if (!main.pages.some((p) => `/docs/${p.slug}` === tool.docs)) problems.push(`src/agents.ts: the docs page "${tool.docs}" of ${tool.id} does not exist`);
 	}
 	write(
 		'llms.txt',
@@ -1433,7 +1433,7 @@ async function build() {
 		...checkMarkdownLinks(checked),
 		...checkSeo(checked),
 		...checkPreviews(checked),
-		...checkLlms(checked, AGENT_TOOLS.filter((t) => !t.available).map((t) => t.name.replace(/`/g, '')))
+		...checkLlms(checked)
 	);
 
 	// The old addresses of renamed pages, written after the checks because they are no pages

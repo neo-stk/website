@@ -353,8 +353,7 @@ Where a page quotes a console message, it quotes it as the console words it.
   (`/llms-getting-started.txt` and so on), and `/llms.txt`, which lists all of
   them with their sizes and every page. `/llms.txt` starts with a section for
   AI agents: the one-line installs from `src/install.ts` and the agent tools
-  from `src/agents.ts`. A tool there stays out of every published file while its
-  `available` is false; set it to true, with a `docs` page, once it ships.
+  from `src/agents.ts`, each with its docs page.
 - `sitemap.xml`, `robots.txt`, `404.html` and `de/404.html` for each host.
 
 ## Checks
@@ -442,8 +441,7 @@ The build checks the pages as it reads them and the files it wrote to
   h1, a plain link to the page's own `.md` copy, which must exist. With
   scripts a click copies the Markdown; without them the link opens it.
 - Files for AI tools: llms.txt starts with "For AI agents", lists every
-  `llms-*.txt` with its size (`src/format.ts`), every page is in exactly one section file,
-  and no agent tool that is not available is named anywhere.
+  `llms-*.txt` with its size (`src/format.ts`), and every page is in exactly one section file.
 - Commands (`src/commands.ts`): every block has a language, no block has a
   shell prompt (`$ `, `PS C:\>`), a command the text asks the reader to run is
   in a block of its own, and placeholders follow the rule under [Code](#code).
