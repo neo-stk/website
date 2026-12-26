@@ -5,7 +5,7 @@
 // rest of the site. The example strings come from the console's design guide.
 
 import { esc } from './html.ts';
-import { guidePage, pair, table } from './brand-shared.ts';
+import { guidePage, list, pair, table } from './brand-shared.ts';
 
 const icon = (d: string, label = '') => `<svg class="ds-icon" viewBox="0 0 24 24" width="20" height="20"${label ? ` role="img" aria-label="${esc(label)}"` : ' aria-hidden="true"'}><path d="${d}"/></svg>`;
 const I = {
@@ -486,9 +486,7 @@ const S: Record<string, ElementStrings> = {
 	}
 };
 
-const rules = (list: string[]) => `    <ul class="ds-rules">
-${list.map((x) => `      <li>${x}</li>`).join('\n')}
-    </ul>`;
+const rules = (items: string[]) => list(items, 'ds-rules');
 
 export function elementsPage(code: string, prefix: string) {
 	const e = S[code] ?? S.en;
@@ -592,9 +590,7 @@ export function elementsPage(code: string, prefix: string) {
 		'elements',
 		e,
 		`    <h2 id="principles">${e.principlesTitle}</h2>
-    <ul>
-${e.principles.map((x) => `      <li>${x}</li>`).join('\n')}
-    </ul>
+${list(e.principles)}
 
     <h2 id="spacing-size-and-shape">${e.shapeTitle}</h2>
     <p>${e.shapeLead}</p>

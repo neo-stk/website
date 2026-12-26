@@ -3,7 +3,7 @@
 // BRAND.md; the example is drawn the way the home page draws its scenes, with the
 // mark's own geometry and a real screenshot from public/img.
 
-import { guidePage } from './brand-shared.ts';
+import { guidePage, list } from './brand-shared.ts';
 
 interface GraphicStrings {
 	title: string;
@@ -158,15 +158,11 @@ ${g.meanings.map(([what, means], i) => `      <li><span class="gx-key gx-key-${[
       ${shapes('gx-clip')}
       <div class="gx-scene-shot">${shot('devices', 'dark', g.exampleAlt)}${shot('devices', 'light', g.exampleAlt)}</div>
     </figure>
-    <ul>
-${g.shapeRules.map((x) => `      <li>${x}</li>`).join('\n')}
-    </ul>
+${list(g.shapeRules)}
 
     <h2 id="screenshots">${g.shotsTitle}</h2>
     <p>${g.shotsLead}</p>
-    <ul>
-${g.shotRules.map((x) => `      <li>${x}</li>`).join('\n')}
-    </ul>
+${list(g.shotRules)}
 
     <h2 id="link-previews">${g.previewsTitle}</h2>
     <p>${g.previewsLead}</p>
@@ -174,17 +170,13 @@ ${g.shotRules.map((x) => `      <li>${x}</li>`).join('\n')}
       <figure><img src="${og('index')}" width="1200" height="630" alt="${g.previewAlt[0]}" loading="lazy"></figure>
       <figure><img src="${og('brand')}" width="1200" height="630" alt="${g.previewAlt[1]}" loading="lazy"></figure>
     </div>
-    <ul>
-${g.previewRules.map((x) => `      <li>${x}</li>`).join('\n')}
-    </ul>
+${list(g.previewRules)}
 
     <h2 id="badges">${g.badgesTitle}</h2>
     <p>${g.badges}</p>
 
     <h2 id="what-neodesk-never-uses">${g.neverTitle}</h2>
     <p>${g.neverLead}</p>
-    <ul>
-${g.never.map((x) => `      <li>${x}</li>`).join('\n')}
-    </ul>`
+${list(g.never)}`
 	);
 }

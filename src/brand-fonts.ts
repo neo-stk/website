@@ -2,7 +2,7 @@
 // weights and sizes, and where it goes. The console's type scale is the one in
 // web-ui/src/lib/styles/tokens.css; the headline settings are the website's.
 
-import { guidePage, table } from './brand-shared.ts';
+import { guidePage, list, table } from './brand-shared.ts';
 
 interface FontStrings {
 	title: string;
@@ -268,9 +268,7 @@ ${f.mono.samples.map(([sample, what]) => `      <li><code>${sample}</code><span>
     </div>
 
     <h2 id="rules">${f.rulesTitle}</h2>
-    <ul>
-${f.rules.map((x) => `      <li>${x}</li>`).join('\n')}
-    </ul>
+${list(f.rules)}
 
     <h2 id="where-to-get-them">${f.filesTitle}</h2>
     <p>${f.licence}</p>

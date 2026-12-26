@@ -117,6 +117,11 @@ ${items.map((v) => `      <li><b>${v.rule}</b>${v.note ? `<p>${v.note}</p>` : ''
     </ul>`;
 }
 
+/** A list of items, which are HTML. */
+export const list = (items: string[], cls = '') => `    <ul${cls ? ` class="${cls}"` : ''}>
+${items.map((x) => `      <li>${x}</li>`).join('\n')}
+    </ul>`;
+
 /** A plain table: a head row and rows of cells, which are HTML. */
 export function table(head: string[], rows: string[][], cls = '') {
 	return `    <div class="table-wrap"><table${cls ? ` class="${cls}"` : ''}>

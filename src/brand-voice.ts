@@ -5,7 +5,7 @@
 // good examples follow the page's own rules and the Formats rules (src/format.ts).
 
 import { esc } from './html.ts';
-import { guidePage, doDont, table } from './brand-shared.ts';
+import { guidePage, list, doDont, table } from './brand-shared.ts';
 import { formatProblems } from './format.ts';
 
 interface VoiceStrings {
@@ -285,9 +285,7 @@ ${v.rewrites.map(([where, before, after]) => `      <li><b>${where}</b><p><span 
     </ul>
 
     <h2 id="formatting">${v.formatTitle}</h2>
-    <ul>
-${v.format.map((x) => `      <li>${x}</li>`).join('\n')}
-    </ul>
+${list(v.format)}
 
     <h2 id="describing-neodesk">${v.describeTitle}</h2>
     <p>${v.describeLead}</p>

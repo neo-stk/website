@@ -5,7 +5,7 @@
 // colours meant for text falls below what the page promises.
 
 import { esc } from './html.ts';
-import { guidePage, swatch, ratio, contrast, pair, table } from './brand-shared.ts';
+import { guidePage, list, swatch, ratio, contrast, pair, table } from './brand-shared.ts';
 
 /** The console's built-in palettes, by token. */
 export const CONSOLE = {
@@ -303,9 +303,7 @@ ${table(
 		c.text[k][1]
 	])
 )}
-    <ul>
-${c.meaningRules.map((x) => `      <li>${x}</li>`).join('\n')}
-    </ul>
+${list(c.meaningRules)}
 
     <h2 id="website-surfaces">${c.siteTitle}</h2>
     <p>${c.siteLead}</p>
@@ -352,8 +350,6 @@ ${table(
 ${table([h.part, h.dark, h.light], SERIES.map(([d, l], i) => [c.series[i], swatch(d), swatch(l)]))}
 
     <h2 id="rules">${c.rulesTitle}</h2>
-    <ul>
-${c.rules.map((x) => `      <li>${x}</li>`).join('\n')}
-    </ul>`
+${list(c.rules)}`
 	);
 }
