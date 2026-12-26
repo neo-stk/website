@@ -117,7 +117,7 @@ Docker, mit dem Skript oder der Compose-Datei installiert (im Ordner mit der Com
 
 ```bash
 cd /opt/neodesk/docker
-sudo docker compose exec -u neodesk neodesk neodesk-server password-sign-in on
+sudo docker compose exec -e DB_TYPE= -u neodesk neodesk neodesk-server password-sign-in on
 ```
 
 Linux:

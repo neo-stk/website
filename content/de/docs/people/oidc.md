@@ -90,7 +90,7 @@ Docker, mit dem Skript oder mit der Compose-Datei installiert (im Ordner mit der
 
 ```bash
 cd /opt/neodesk/docker
-sudo docker compose exec -u neodesk neodesk neodesk-server signon-address <account> <address>
+sudo docker compose exec -e DB_TYPE= -u neodesk neodesk neodesk-server signon-address <account> <address>
 ```
 
 Linux:
