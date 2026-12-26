@@ -3,7 +3,7 @@
 // policy in neo-stk/.github, the docs (Hardening, Security model, Privacy) and the
 // release data the build reads; what those don't say is not on the pages. The desktop
 // client's "Report abuse" entry opens https://neode.sk/abuse, so that address has to stay.
-import type { ClientOffer, ClientRelease } from './client-release.ts';
+import type { ClientOffer, ClientRelease, ProductOffer } from './client-release.ts';
 import { iconSvg } from './icons.ts';
 import { formatDate } from './format.ts';
 import { list } from './brand-shared.ts';
@@ -68,6 +68,19 @@ function en(c: SitePageContext): SitePage[] {
 	const advisory = `${c.repo}/security/advisories/new`;
 	const candidate = (version: string) => (/-rc\./.test(version) ? ' It is a release candidate, for testing.' : '');
 	const clientLine = (r: ClientRelease) => `Version ${esc(r.version)}, published ${formatDate(r.published, c.code)}.${r.prerelease ? ' It is a release candidate, for testing.' : ''}`;
+	/** One app's release: its version, download, notes and preview, and further rows */
+	const app = (name: string, offer: ProductOffer | undefined, download: string, downloadText: string, more: Row[] = []) =>
+		offer?.main
+			? [
+					p(clientLine(offer.main)),
+					rows([
+						['download', download, downloadText],
+						['receipt_long', out(offer.main.page, `Release notes of ${offer.main.version}`), 'What this version changes, on GitHub.'],
+						...(offer.preview ? [['rocket_launch', out(offer.preview.page, `Preview: ${offer.preview.version}`), `The next version, published ${formatDate(offer.preview.published, c.code)}, for testing.`] as Row] : []),
+						...more
+					])
+				]
+			: [p(`There is no published release of ${name} yet. See ${out(`${c.clientRepo}/releases`, 'the client releases on GitHub')}.`)];
 	return [
 		{
 			slug: 'support',
@@ -120,28 +133,9 @@ function en(c: SitePageContext): SitePage[] {
 					['package_2', out(`${c.repo}/releases`, 'All server releases'), 'Every release with its files, on GitHub.']
 				]),
 				h2('client', 'NeoDesk Desktop'),
-				...(c.client.main
-					? [
-							p(clientLine(c.client.main)),
-							rows([
-								['download', to(c.page('download'), 'Download'), 'The file for your computer, and every file with its checksum.'],
-								['receipt_long', out(c.client.main.page, `Release notes of ${c.client.main.version}`), 'What this version changes, on GitHub.'],
-								...(c.client.preview ? [['rocket_launch', out(c.client.preview.page, `Preview: ${c.client.preview.version}`), `The next version, published ${formatDate(c.client.preview.published, c.code)}, for testing.`] as Row] : []),
-								['package_2', out(`${c.clientRepo}/releases`, 'All client releases'), 'Every release with its files, on GitHub.']
-							])
-						]
-					: [p(`There is no published release of NeoDesk Desktop yet. See ${out(`${c.clientRepo}/releases`, 'the client releases on GitHub')}.`)]),
+				...app('NeoDesk Desktop', c.client, to(c.page('download'), 'Download'), 'The file for your computer, and every file with its checksum.', [['package_2', out(`${c.clientRepo}/releases`, 'All client releases'), 'Every release with its files, on GitHub.']]),
 				h2('companion', 'NeoDesk Companion'),
-				...(c.client.companion?.main
-					? [
-							p(clientLine(c.client.companion.main)),
-							rows([
-								['download', to(`${c.page('download')}#companion`, 'Download'), 'Every file of the Companion with its checksum.'],
-								['receipt_long', out(c.client.companion.main.page, `Release notes of ${c.client.companion.main.version}`), 'What this version changes, on GitHub.'],
-								...(c.client.companion.preview ? [['rocket_launch', out(c.client.companion.preview.page, `Preview: ${c.client.companion.preview.version}`), `The next version, published ${formatDate(c.client.companion.preview.published, c.code)}, for testing.`] as Row] : [])
-							])
-						]
-					: [p(`There is no published release of NeoDesk Companion yet. See ${out(`${c.clientRepo}/releases`, 'the client releases on GitHub')}.`)]),
+				...app('NeoDesk Companion', c.client.companion, to(`${c.page('download')}#companion`, 'Download'), 'Every file of the Companion with its checksum.'),
 				h2('how', 'How releases are made'),
 				p(`${to(c.docs('/docs/development/releasing'), 'Branches, versions and releases')} in the docs describes how a release is built, signed and published.`)
 			].join('\n')
