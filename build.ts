@@ -857,7 +857,6 @@ interface Site {
 
 async function build() {
 	const started = Date.now();
-	problems.length = 0;
 	const searchSizes: string[] = [];
 	const server = await serverInfo();
 	const version = server.version;
