@@ -335,19 +335,14 @@ step('quick support feedback', async () => {
 	const users = unwrap(await api('GET', '/api/users'));
 	const list: any[] = Array.isArray(users) ? users : users.users;
 	const own = { jar: [...jar], csrf };
-	const helpers: Record<string, { jar: [string, string][]; csrf: string }> = { admin: own };
-	for (const username of ['mara.jensen']) {
-		const u = list.find((x) => x.username === username);
-		if (!u) throw new Error(`no account ${username}`);
-		const password = `Shots-${crypto.randomUUID()}!x`;
-		jar.clear();
-		for (const [k, v] of own.jar) jar.set(k, v);
-		csrf = own.csrf;
-		await api('PATCH', `/api/users/${u.id}`, { password });
-		jar.clear();
-		await signIn(username, password);
-		helpers[username] = { jar: [...jar], csrf };
-	}
+	const mara = 'mara.jensen';
+	const u = list.find((x) => x.username === mara);
+	if (!u) throw new Error(`no account ${mara}`);
+	const password = `Shots-${crypto.randomUUID()}!x`;
+	await api('PATCH', `/api/users/${u.id}`, { password });
+	jar.clear();
+	await signIn(mara, password);
+	const helpers: Record<string, { jar: [string, string][]; csrf: string }> = { admin: own, [mara]: { jar: [...jar], csrf } };
 	const app = (token: string, method: string, p: string, body?: unknown) => call(method, p, body, { Authorization: `Bearer ${token}` });
 	const sessions: [string, string, string, string, number, boolean, string][] = [
 		['admin', 'Paul Richter', '438120557', 'warehouse-pc', 5, true, ''],
