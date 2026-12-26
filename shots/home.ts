@@ -58,15 +58,19 @@ async function besideMenu(page: any, top: number) {
 	return { x, y: top, width: vp.width - x, height: vp.height - top };
 }
 
+// The device list sorted by ID, so it starts at the same device every time
+async function sortedById(page: any) {
+	await page.locator('tbody tr').first().waitFor();
+	await page.locator('thead >> role=button[name=/^ID/]').click();
+}
+
 const PICS: Record<string, Pic> = {
 	'hero-console': {
 		viewport: { width: 1280, height: 730 },
 		scale: 2,
 		path: '/devices',
 		steps: async (page) => {
-			await page.locator('tbody tr').first().waitFor();
-			// Sorted by ID, so the list starts at the same device every time
-			await page.locator('thead >> role=button[name=/^ID/]').click();
+			await sortedById(page);
 			await page.waitForTimeout(1500);
 		},
 		clip: (page) => besideMenu(page, 0),
@@ -77,9 +81,7 @@ const PICS: Record<string, Pic> = {
 		scale: 2.5,
 		path: '/devices',
 		steps: async (page) => {
-			await page.locator('tbody tr').first().waitFor();
-			// Sorted by ID, so the list starts at the same device every time
-			await page.locator('thead >> role=button[name=/^ID/]').click();
+			await sortedById(page);
 			await page.waitForTimeout(1500);
 		},
 		clip: async (page) => {
@@ -95,9 +97,7 @@ const PICS: Record<string, Pic> = {
 		scale: 2,
 		path: '/devices',
 		steps: async (page) => {
-			await page.locator('tbody tr').first().waitFor();
-			// Sorted by ID, so the list starts at the same device every time
-			await page.locator('thead >> role=button[name=/^ID/]').click();
+			await sortedById(page);
 			await page.locator('tbody tr').first().click();
 			await page.locator('role=dialog').first().waitFor();
 			await page.waitForTimeout(1500);
