@@ -29,11 +29,13 @@ Hat der Server keine Flottenfunktionen, sagt das ein Hinweis oben. Die
 Formulare öffnen sich trotzdem, damit du siehst, was sich einstellen lässt, und
 ein Workflow lässt sich weiter aufbauen und exportieren.
 
-## Einem Server einen Windows-Computer anvertrauen {#let-a-server-manage-a-windows-computer}
+## Einem Server einen Computer anvertrauen {#let-a-server-manage-a-windows-computer}
 
-Unter Windows laufen Aufgaben mit vollen Rechten. Deshalb muss ab Version
-1.7.1 der Apps ein Administrator des Computers den Server erst erlauben. Eine Installation oder
-ein Server, der mit Administratorrechten eingerichtet wird, bringt das mit.
+Aufgaben laufen mit vollen Rechten. Deshalb muss ein Administrator des
+Computers den Server erst erlauben: auf einem installierten Windows-Computer
+ab Version 1.7.1 der Apps, unter Linux, macOS und bei NeoDesk ohne Installation
+ab 1.7.2. Eine Installation oder ein Server, der mit Administratorrechten
+eingerichtet wird, bringt das mit.
 Stellt jemand ohne diese Rechte den Server in der App ein, funktionieren
 Sitzungen, und Aufgaben schlagen fehl. In der Ausgabe steht dann, dass das
 Gerät keine Aufgaben ausführen kann, die Administratorrechte brauchen.
@@ -45,6 +47,12 @@ Eingabeaufforderung mit Administratorrechten geht dasselbe so:
 
 ```powershell
 & "$env:ProgramFiles\NeoDesk Desktop\neodesk.exe" --allow-server
+```
+
+Unter Linux zeigt die Serverseite statt des Knopfs den Befehl dafür:
+
+```bash
+sudo neodesk --allow-server
 ```
 
 - Die Erlaubnis gehört zum Schlüssel des Servers. Eine neue Adresse desselben
@@ -60,10 +68,13 @@ Eingabeaufforderung mit Administratorrechten geht dasselbe so:
   bevor sich Mitarbeiter verbinden, egal was die Richtlinie der Organisation
   zu [Mitarbeitern ohne Nachfrage](/docs/console/unattended-access#session-approval-from-the-policy)
   sagt.
-- Unter Linux und macOS braucht ein Server dieselbe Erlaubnis für seine
-  [USB- und Laufwerksregeln](/docs/console/usb-and-drive-access). Ein Mac
-  hat denselben Knopf, unter Linux zeigt die Serverseite stattdessen den
-  Befehl dafür.
+- Auf einem installierten Linux-Computer oder Mac gilt ein Server, der vor
+  Version 1.7.1 eingestellt wurde, als erlaubt. Die
+  [USB- und Laufwerksregeln](/docs/console/usb-and-drive-access) brauchen
+  dieselbe Erlaubnis.
+- Wo NeoDesk ohne seinen Dienst läuft (portabel, Flatpak, AppImage, ein Mac ohne
+  den Hintergrunddienst), fragen Mitarbeiter ab Version 1.7.2 vor jeder Sitzung,
+  und der Server kann kein neues Gerätepasswort setzen.
 - NeoDesk Headless hat denselben Befehl und kein Fenster. Bis der Server
   erlaubt ist, bekommt er dort auch kein Terminal und keine Dateien.
 - Ein Server, der mit einem Rollout-Token (`--enroll`) oder von einem
