@@ -449,8 +449,8 @@ The build checks the pages as it reads them and the files it wrote to
 
 ## Testing search
 
-The build stops when a page, or a command of the command reference, is not in
-its language's search index. `npm run test:search` types sample queries into
+The build stops when a language's search index has no command of the command
+reference. `npm run test:search` types sample queries into
 the search of the built site in a headless Chromium and checks that the
 expected page comes first, in English and German, and that a right-click on
 the logo opens the brand page. It answers every request from
