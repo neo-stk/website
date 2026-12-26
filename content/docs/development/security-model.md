@@ -39,6 +39,8 @@ On TCP, the ID server begins with a key exchange that RustDesk clients from 1.2 
 
 With key exchange version 1, which the server offers and NeoDesk Desktop from 1.6.0-rc.4, NeoDesk Companion from 0.0.18 and RustDesk clients from 1.5.0 pick, each direction has a key of its own, derived from the symmetric key and both connection keys with keyed BLAKE2b, so no key and nonce pair is used both ways. The server signs the version it offers, so nobody in between can talk a client down to the old scheme. A client that picks version 0 gets one key for both directions, as before. **Oldest key exchange** under **Settings**, **Device defaults**, **Joining rules** refuses clients below a version; see [Waiting to join](/docs/console/enrollment).
 
+Key exchange version 2 combines X25519 with ML-KEM-768 (FIPS 203) as in X-Wing, so a recorded connection stays closed unless both are broken. The server puts an ML-KEM key made for this connection into the parameters it signs; a client that knows it answers with a ciphertext and nothing of version 1. The signatures are still Ed25519: they protect a connection while it is set up, and a quantum computer that comes later can't change that. NeoDesk's own apps and the browser have version 2, RustDesk doesn't. The exact bytes are in [`docs/hybrid-encryption.md`](https://github.com/neo-stk/neodesk/blob/main/docs/hybrid-encryption.md).
+
 Because the Curve25519 key belongs to the connection, a leaked `id_ed25519` doesn't open recorded connections. A client that sends anything other than the key exchange first is served without encryption. Messages over UDP are never encrypted.
 
 ### TLS
@@ -53,7 +55,7 @@ The ID server's and the relay's WebSockets accept the origins in `WS_ALLOWED_ORI
 
 - **Who may start one.** For each connection request the ID server works out which registered device is asking, or refuses. See [Who may start a session](/docs/development/rustdesk-compatibility#who-may-start-a-session) for the order of the checks.
 - **The relay.** The ID server records the UUID of each relay session it authorizes, with the two devices, before either reaches the relay. The relay pairs only those UUIDs, once each; a UUID that was used can't be authorized again until it expires. These tickets live only in the process's memory, which is why the ID server and the relay can't run apart. After pairing the relay copies bytes between the two ends without reading them, and closes a pair that is silent for 30 seconds.
-- **The session.** The two clients encrypt the session between themselves; the relay has no key for it. With key exchange version 1 on both sides, each direction has its own key, as on the ID server connection.
+- **The session.** The two clients encrypt the session between themselves; the relay has no key for it. With key exchange version 1 or 2 on both sides, each direction has its own key, as on the ID server connection. Two NeoDesk apps, or the browser and a NeoDesk app, run version 2.
 - **The device's identity.** The controlling app checks the device's ID and key that the server signed. When a server key is set and that check fails, NeoDesk Desktop ends the connection instead of going on without encryption. A stock RustDesk device whose new key its server hasn't taken yet gets one refused attempt: it registers its key again, and the next attempt is encrypted.
 - **No unencrypted sessions.** An installed NeoDesk app (NeoDesk Desktop from 1.6.0-rc.4, NeoDesk Companion from 0.0.18) refuses every connection that can't be encrypted and tells the controller why. That includes direct IP access, which is never encrypted, so it doesn't reach an installed app. A NeoDesk app that runs without being installed still takes such a connection after NeoDesk Desktop asked the operator.
 - **NeoDesk Viewer**, which runs in the browser. It never presses Ctrl+C on the device by itself, and files come from the device only when the operator copies them there.
@@ -73,6 +75,14 @@ The passwords of a device's unattended access policy are bcrypt hashes.
 ### Two-factor codes
 
 Codes follow RFC 6238: HMAC-SHA1, 6 digits, 30-second steps, with a 20-byte secret. The console accepts only the code of the current step, and refuses a code from a step that already signed the account in. The API server, which RustDesk clients sign in through, also accepts the codes of the step before and after. The 8 recovery codes are shown once and stored as bcrypt hashes, and each works once.
+
+### Trusted devices {#trusted-devices}
+
+On a connection that asks for a two-factor code, the caller can tick **Trust this computer**. The computer keeps a key for that caller and lets a later connection from it skip the code: the caller signs this session with the key, and the signature covers the one session, so a recorded login is worth nothing on another. The feature is off until **Trusted computers** is turned on, and both the controlling and the controlled app need 1.7.1 or newer. A trust set up with an earlier version does not carry over, so it has to be set up once more after updating.
+
+A trust belongs to the person who gave it. On Linux and macOS the signed-in person keeps their own list, so two people on one computer are each asked for the code the first time they connect, and a trust one gives does not count in the other's session; at the login window, with no one signed in, the code is always asked. Removing the computer under **Manage trusted computers**, or forgetting it on the other side, ends the trust, and so does changing the permanent password, which ends every trust at once.
+
+NeoDesk Headless has no signed-in person, so it offers and counts a trust like Windows; changing the permanent password there ends them all.
 
 ### Passkeys {#passkeys}
 
