@@ -903,10 +903,7 @@ async function build() {
 	const versions = (p: string) => available.get(p) ?? [];
 	// What the site's small pages (src/pages.ts) link to and show, in one language
 	const pageContext = (locale: Locale) => ({
-		docs: (p: string) => {
-			const [page, hash] = p.split('#');
-			return `${url(linkIn(locale)(page))}${hash ? `#${hash}` : ''}`;
-		},
+		docs: (p: string) => url(linkIn(locale)(p)),
 		page: (slug: SitePageSlug | 'download') => url(`${locale.prefix}/${slug}/`),
 		repo: config.repo,
 		clientRepo: config.clientRepo,
@@ -1096,15 +1093,11 @@ async function build() {
 		const dl = DOWNLOAD[locale.code];
 		if (!dl) problems.push(`src/download.ts: no download page text for ${locale.label}`);
 		else {
-			const docsLink = (p: string) => {
-				const [page, hash] = p.split('#');
-				return `${url(linkTo(page))}${hash ? `#${hash}` : ''}`;
-			};
 			const main = downloadMain(
 				locale.code,
 				client,
 				{
-					docs: docsLink,
+					docs: pageContext(locale).docs,
 					server: `${url(`${locale.prefix}/`)}#server`,
 					discord: config.discord,
 					discussions: `${config.repo}/discussions`,
@@ -1228,7 +1221,7 @@ async function build() {
 		// Short answers to what people ask, shown under "Questions" and as FAQPage data
 		const answers = answersOf(locale.code, portsText, version);
 		if (locale.default) llmsAnswers = answers;
-		const answerHref = (p: string) => (p.startsWith('/') ? url(linkIn(locale)(p.split('#')[0]) + (p.includes('#') ? `#${p.split('#')[1]}` : '')) : p);
+		const answerHref = (p: string) => (p.startsWith('/') ? url(linkIn(locale)(p)) : p);
 		const questions = answers
 			.map((x, i) => `        <div class="faq-item">\n          <h3 id="q${i + 1}">${esc(x.q)}</h3>\n          <p>${answerHtml(x.a, answerHref)}</p>\n        </div>`)
 			.join('\n');
