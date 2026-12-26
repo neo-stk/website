@@ -2,7 +2,7 @@
 // weights and sizes, and where it goes. The console's type scale is the one in
 // web-ui/src/lib/styles/tokens.css; the headline settings are the website's.
 
-import { brandNav, brandPath, table } from './brand-shared.ts';
+import { guidePage, table } from './brand-shared.ts';
 
 interface FontStrings {
 	title: string;
@@ -211,17 +211,12 @@ const DIGITS = '0 1 2 3 4 5 6 7 8 9';
 export function fontsPage(code: string, prefix: string) {
 	const f = S[code] ?? S.en;
 	const h = f.head;
-	return {
-		slug: 'fonts' as const,
-		path: brandPath('fonts'),
-		title: f.title,
-		pageTitle: f.pageTitle,
-		description: f.description,
-		main: `${brandNav(code, prefix, 'fonts')}
-    <h1 class="display">${f.title}</h1>
-    <p class="lead">${f.lead}</p>
-
-    <h2 id="funnel-display">${f.display.title}</h2>
+	return guidePage(
+		code,
+		prefix,
+		'fonts',
+		f,
+		`    <h2 id="funnel-display">${f.display.title}</h2>
     <p>${f.display.lead}</p>
     <div class="type-specimen">
       <p class="type-display-big" lang="${code}">${f.display.headline}</p>
@@ -282,5 +277,5 @@ ${f.rules.map((x) => `      <li>${x}</li>`).join('\n')}
     <ul class="rows">
 ${f.files.map(([name, source, href]) => `      <li><b>${name}</b><p><a href="${href}" rel="noopener">${source}</a></p></li>`).join('\n')}
     </ul>`
-	};
+	);
 }

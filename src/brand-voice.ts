@@ -5,7 +5,7 @@
 // good examples follow the page's own rules and the Formats rules (src/format.ts).
 
 import { esc } from './html.ts';
-import { brandNav, brandPath, doDont, table } from './brand-shared.ts';
+import { guidePage, doDont, table } from './brand-shared.ts';
 import { formatProblems } from './format.ts';
 
 interface VoiceStrings {
@@ -259,17 +259,12 @@ export function voiceProblems() {
 
 export function voicePage(code: string, prefix: string) {
 	const v = S[code] ?? S.en;
-	return {
-		slug: 'voice' as const,
-		path: brandPath('voice'),
-		title: v.title,
-		pageTitle: v.pageTitle,
-		description: v.description,
-		main: `${brandNav(code, prefix, 'voice')}
-    <h1 class="display">${v.title}</h1>
-    <p class="lead">${v.lead}</p>
-
-    <h2 id="who-reads-it">${v.readersTitle}</h2>
+	return guidePage(
+		code,
+		prefix,
+		'voice',
+		v,
+		`    <h2 id="who-reads-it">${v.readersTitle}</h2>
 ${v.readers.map((p) => `    <p>${p}</p>`).join('\n')}
 
     <h2 id="principles">${v.principlesTitle}</h2>
@@ -310,5 +305,5 @@ ${doDont(code, [{ rule: '', do: v.rustdeskDo, dont: v.rustdeskDont }]).replace('
 
     <h2 id="in-german">${v.germanTitle}</h2>
 ${v.german.map((p) => `    <p>${p}</p>`).join('\n')}`
-	};
+	);
 }

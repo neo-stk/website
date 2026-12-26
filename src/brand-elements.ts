@@ -5,7 +5,7 @@
 // rest of the site. The example strings come from the console's design guide.
 
 import { esc } from './html.ts';
-import { brandNav, brandPath, pair, table } from './brand-shared.ts';
+import { guidePage, pair, table } from './brand-shared.ts';
 
 const icon = (d: string, label = '') => `<svg class="ds-icon" viewBox="0 0 24 24" width="20" height="20"${label ? ` role="img" aria-label="${esc(label)}"` : ' aria-hidden="true"'}><path d="${d}"/></svg>`;
 const I = {
@@ -586,17 +586,12 @@ export function elementsPage(code: string, prefix: string) {
 		'ds-pair-dim'
 	);
 
-	return {
-		slug: 'elements' as const,
-		path: brandPath('elements'),
-		title: e.title,
-		pageTitle: e.pageTitle,
-		description: e.description,
-		main: `${brandNav(code, prefix, 'elements')}
-    <h1 class="display">${e.title}</h1>
-    <p class="lead">${e.lead}</p>
-
-    <h2 id="principles">${e.principlesTitle}</h2>
+	return guidePage(
+		code,
+		prefix,
+		'elements',
+		e,
+		`    <h2 id="principles">${e.principlesTitle}</h2>
     <ul>
 ${e.principles.map((x) => `      <li>${x}</li>`).join('\n')}
     </ul>
@@ -652,5 +647,5 @@ ${floating}
 ${rules(fl.rules)}
     <h3 id="dialog-or-sheet">${fl.whenTitle}</h3>
 ${table(fl.whenHead, fl.when.map(([use, when]) => [`<b>${use}</b>`, when]))}`
-	};
+	);
 }

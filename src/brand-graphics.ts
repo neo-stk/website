@@ -3,7 +3,7 @@
 // BRAND.md; the example is drawn the way the home page draws its scenes, with the
 // mark's own geometry and a real screenshot from public/img.
 
-import { brandNav, brandPath } from './brand-shared.ts';
+import { guidePage } from './brand-shared.ts';
 
 interface GraphicStrings {
 	title: string;
@@ -144,17 +144,12 @@ const shot = (name: string, theme: 'dark' | 'light', alt: string) =>
 export function graphicsPage(code: string, prefix: string) {
 	const g = S[code] ?? S.en;
 	const og = (p: string) => `/og${prefix}/${p}.png`;
-	return {
-		slug: 'graphics' as const,
-		path: brandPath('graphics'),
-		title: g.title,
-		pageTitle: g.pageTitle,
-		description: g.description,
-		main: `${brandNav(code, prefix, 'graphics')}
-    <h1 class="display">${g.title}</h1>
-    <p class="lead">${g.lead}</p>
-
-    <h2 id="the-shapes">${g.shapesTitle}</h2>
+	return guidePage(
+		code,
+		prefix,
+		'graphics',
+		g,
+		`    <h2 id="the-shapes">${g.shapesTitle}</h2>
     <p>${g.shapesLead}</p>
     <ul class="gx-meanings">
 ${g.meanings.map(([what, means], i) => `      <li><span class="gx-key gx-key-${['sq', 'ci', 'ov'][i]}" aria-hidden="true"></span><span><b>${what}</b>: ${means}</span></li>`).join('\n')}
@@ -191,5 +186,5 @@ ${g.previewRules.map((x) => `      <li>${x}</li>`).join('\n')}
     <ul>
 ${g.never.map((x) => `      <li>${x}</li>`).join('\n')}
     </ul>`
-	};
+	);
 }

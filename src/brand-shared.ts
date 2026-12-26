@@ -53,6 +53,22 @@ export function brandNav(code: string, prefix: string, current: BrandSlug) {
 	return `    <nav class="brand-nav" aria-label="${esc(g.nav)}">${links}</nav>`;
 }
 
+/** A page of the guide: its navigation, its title and lead, and the content under them. */
+export function guidePage<S extends BrandSlug>(code: string, prefix: string, slug: S, text: { title: string; pageTitle: string; description: string; lead: string }, content: string) {
+	return {
+		slug,
+		path: brandPath(slug),
+		title: text.title,
+		pageTitle: text.pageTitle,
+		description: text.description,
+		main: `${brandNav(code, prefix, slug)}
+    <h1 class="display">${text.title}</h1>
+    <p class="lead">${text.lead}</p>
+
+${content}`
+	};
+}
+
 /* ---------- colours ---------- */
 
 export const swatch = (hex: string) => `<span class="swatch" style="background:${hex}"></span><code>${hex}</code>`;
