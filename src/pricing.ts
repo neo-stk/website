@@ -10,8 +10,7 @@
 import { formatNumber } from './format.ts';
 import { localeOf, fill } from './i18n.ts';
 import { iconSvg } from './icons.ts';
-
-const esc = (s: unknown) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+import { esc } from './html.ts';
 
 /** The plans in their order, each with the decimal places of its price and the brand colour of its number */
 export const PLANS = [

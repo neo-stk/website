@@ -17,8 +17,7 @@ type Kinds = Record<FileKind | 'linuxPortable' | 'macPortable', { title: string;
 import { detectSystem, recommendationOf, RECOMMENDATIONS } from './detect.ts';
 import { formatBytes, formatDate, dayKey } from './format.ts';
 import { fill, stringsOf } from './i18n.ts';
-
-const esc = (s: unknown) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+import { esc } from './html.ts';
 
 export interface DownloadStrings {
 	/** The h1 */

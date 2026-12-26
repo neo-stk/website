@@ -4,7 +4,8 @@
 // ratios are worked out here, and colourProblems() stops the build when one of the
 // colours meant for text falls below what the page promises.
 
-import { esc, brandNav, brandPath, swatch, ratio, contrast, pair, table } from './brand-shared.ts';
+import { esc } from './html.ts';
+import { brandNav, brandPath, swatch, ratio, contrast, pair, table } from './brand-shared.ts';
 
 /** The console's built-in palettes, by token. */
 export const CONSOLE = {

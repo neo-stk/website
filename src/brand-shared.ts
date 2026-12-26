@@ -1,10 +1,9 @@
-// What the brand guide's pages share: escaping, colour swatches, contrast ratios,
+// What the brand guide's pages share: colour swatches, contrast ratios,
 // the guide's own navigation, and the frame that shows one example in the dark
 // and the light theme side by side.
 
 import { formatNumber } from './format.ts';
-
-export const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+import { esc } from './html.ts';
 
 /** The guide's pages, in the order of its navigation. '' is /brand/ itself. */
 export const BRAND_SLUGS = ['', 'colours', 'fonts', 'elements', 'graphics', 'voice'] as const;

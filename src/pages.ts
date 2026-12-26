@@ -6,8 +6,7 @@
 import type { ClientOffer, ClientRelease } from './client-release.ts';
 import { iconSvg } from './icons.ts';
 import { formatDate } from './format.ts';
-
-const esc = (s: unknown) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+import { esc } from './html.ts';
 
 export const SITE_PAGES = ['support', 'releases', 'security', 'abuse', 'imprint', 'privacy'] as const;
 export type SitePageSlug = (typeof SITE_PAGES)[number];

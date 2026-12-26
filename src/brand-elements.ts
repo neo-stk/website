@@ -4,7 +4,8 @@
 // are in brand.css under "Interface elements", scoped to .ds so they don't reach the
 // rest of the site. The example strings come from the console's design guide.
 
-import { esc, brandNav, brandPath, pair, table } from './brand-shared.ts';
+import { esc } from './html.ts';
+import { brandNav, brandPath, pair, table } from './brand-shared.ts';
 
 const icon = (d: string, label = '') => `<svg class="ds-icon" viewBox="0 0 24 24" width="20" height="20"${label ? ` role="img" aria-label="${esc(label)}"` : ' aria-hidden="true"'}><path d="${d}"/></svg>`;
 const I = {

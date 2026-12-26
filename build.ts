@@ -11,7 +11,8 @@ import type { StateBlock, StateCore, Token, RendererRule } from 'markdown-it';
 import hljs from 'highlight.js';
 import sharp from 'sharp';
 import config from './site.config.ts';
-import { docsIndexPage, allPagesPage, brandPage, downloadPage, pricingPage, sitePage, docPage, sectionPage, notFoundPage, contactSheetPage, hreflangLinks, socialTags, esc } from './src/layout.ts';
+import { docsIndexPage, allPagesPage, brandPage, downloadPage, pricingPage, sitePage, docPage, sectionPage, notFoundPage, contactSheetPage, hreflangLinks, socialTags } from './src/layout.ts';
+import { esc } from './src/html.ts';
 import { siteHeader, siteFooter } from './src/chrome.ts';
 import { makeUrls } from './src/urls.ts';
 import { brandPages, hasBrand, brandProblems, BRAND_SLUGS, brandPath } from './src/brand.ts';
@@ -87,7 +88,6 @@ function write(rel: string, data: string | Buffer) {
 }
 /** The page at a renamed page's old address: it sends the visitor to the new address at once, with the hash */
 function redirectPage(lang: string, to: string, title: string, note: string) {
-	const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 	const link = `<a href="${esc(to)}">${esc(title)}</a>`;
 	return `<!doctype html>
 <html lang="${lang}">

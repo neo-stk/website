@@ -8,8 +8,7 @@ import { siteHeader, siteFooter } from './chrome.ts';
 import { plain } from './search.ts';
 import { iconSvg } from './icons.ts';
 import { formatBytes, formatDate } from './format.ts';
-
-export const esc = (s: unknown) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+import { esc } from './html.ts';
 
 const SEARCH_ICON =
 	'<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M12.8 12.8 17 17"/></svg>';

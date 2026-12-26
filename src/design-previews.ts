@@ -5,7 +5,8 @@
 // docs.css under "Design previews". The values follow web-ui/src/lib/styles/tokens.css
 // and the components in web-ui/src/lib/ui of the server repository.
 
-import { esc, pair } from './brand-shared.ts';
+import { esc } from './html.ts';
+import { pair } from './brand-shared.ts';
 import { hasIcon, iconSvg } from './icons.ts';
 
 /** A glyph from src/icons at the console's 20 px */

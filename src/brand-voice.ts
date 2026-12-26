@@ -4,7 +4,8 @@
 // (console/static/files/lang/en.json and de.json). voiceProblems() checks that the
 // good examples follow the page's own rules and the Formats rules (src/format.ts).
 
-import { esc, brandNav, brandPath, doDont, table } from './brand-shared.ts';
+import { esc } from './html.ts';
+import { brandNav, brandPath, doDont, table } from './brand-shared.ts';
 import { formatProblems } from './format.ts';
 
 interface VoiceStrings {
