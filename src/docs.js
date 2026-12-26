@@ -177,9 +177,7 @@
     stops[to].focus();
   });
   doc.addEventListener('keydown', function (e) {
-    if (e.key !== 'Escape') return;
-    if (siteMenu && siteMenu.open) { siteMenu.open = false; $('summary', siteMenu).focus(); }
-    if (menu && menu.getAttribute('aria-expanded') === 'true') { setMenu(false); menu.focus(); }
+    if (e.key === 'Escape' && menu && menu.getAttribute('aria-expanded') === 'true') { setMenu(false); menu.focus(); }
   });
 
   /* ---- The sidebar stays where it is from page to page ----

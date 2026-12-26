@@ -580,12 +580,6 @@ code, .mono { font-family: var(--mono); font-size: 0.92em; }
   });
   pick('docker', false);
 
-  /* The header's menu on narrow screens closes with Escape */
-  var siteMenu = document.querySelector('.top-menu');
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && siteMenu && siteMenu.open) { siteMenu.open = false; siteMenu.querySelector('summary').focus(); }
-  });
-
   /* The travelling mark. Every figure carries its own square and circle; on wide
      screens one fixed pair takes their place and moves from figure to figure as
      the page scrolls, and leans a little towards the pointer. Without it the

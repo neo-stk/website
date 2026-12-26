@@ -9,6 +9,12 @@
    button: data-star and data-stars name the count, data-format is the page's Formats
    locale. The rules for the number are starCount() in src/chrome.ts. */
 (function () {
+  /* The header's menu on narrow screens closes with Escape */
+  var menu = document.querySelector('.top-menu');
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && menu && menu.open) { menu.open = false; menu.querySelector('summary').focus(); }
+  });
+
   var spots = Array.prototype.slice.call(document.querySelectorAll('.top-stars'));
   if (!spots.length || !window.fetch) return;
 
