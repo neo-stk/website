@@ -4,17 +4,8 @@
 // are in brand.css under "Interface elements", scoped to .ds so they don't reach the
 // rest of the site. The example strings come from the console's design guide.
 
-import { esc } from './html.ts';
 import { guidePage, list, pair, table } from './brand-shared.ts';
-
-const icon = (d: string, label = '') => `<svg class="ds-icon" viewBox="0 0 24 24" width="20" height="20"${label ? ` role="img" aria-label="${esc(label)}"` : ' aria-hidden="true"'}><path d="${d}"/></svg>`;
-const I = {
-	chevron: 'M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z',
-	more: 'M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z',
-	close: 'M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z',
-	copy: 'M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z',
-	search: 'M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z'
-};
+import { glyph } from './design-previews.ts';
 
 interface ElementStrings {
 	title: string;
@@ -512,7 +503,7 @@ export function elementsPage(code: string, prefix: string) {
         <div class="ds-field"><label class="ds-label" for="ds-host-${x}">${f.hostLabel}</label><input class="ds-input is-host" id="ds-host-${x}" type="text" value="${f.hostValue}" aria-invalid="true" aria-describedby="ds-host-${x}-error"><p class="ds-hint ds-error" id="ds-host-${x}-error">${f.hostError}</p></div>
         <label class="ds-check"><input type="checkbox" checked><span class="ds-check-label">${f.check}</span><span class="ds-hint">${f.checkHint}</span></label>
         <fieldset class="ds-choices"><legend class="ds-label">${f.choiceLabel}</legend>${f.choices.map(([title, desc], i) => `<label class="ds-check"><input type="radio" name="ds-mode-${x}"${i === 1 ? ' checked' : ''}><span class="ds-check-label">${title}</span><span class="ds-hint">${desc}</span></label>`).join('')}</fieldset>
-        <div class="ds-search">${icon(I.search)}<input class="ds-input" type="search" aria-label="${f.search}" placeholder="${f.search}"></div>`
+        <div class="ds-search">${glyph('search')}<input class="ds-input" type="search" aria-label="${f.search}" placeholder="${f.search}"></div>`
 	);
 
 	const filters = pair(
@@ -533,7 +524,7 @@ export function elementsPage(code: string, prefix: string) {
 		code,
 		() => `<dl class="ds-facts">
           <dt>${v.facts.version}</dt><dd>1.4.2</dd>
-          <dt>${v.facts.id}</dt><dd><span class="ds-copy"><span class="ds-mono">900100001</span><button type="button" class="ds-icon-btn" aria-label="${v.copy}">${icon(I.copy)}</button></span></dd>
+          <dt>${v.facts.id}</dt><dd><span class="ds-copy"><span class="ds-mono">900100001</span><button type="button" class="ds-icon-btn" aria-label="${v.copy}">${glyph('content_copy')}</button></span></dd>
           <dt>${v.facts.address}</dt><dd><span class="ds-mono">10.0.9.14</span></dd>
           <dt>${v.facts.lastSeen}</dt><dd><time datetime="2026-11-25T14:05" title="${v.agoTitle}">${v.ago}</time></dd>
           <dt>${v.facts.owner}</dt><dd><span class="ds-empty" title="${v.none}">–</span></dd>
@@ -549,12 +540,12 @@ export function elementsPage(code: string, prefix: string) {
           <tbody>${t.rows
 				.map(
 					([id, name, tone, word, when], i) =>
-						`<tr><td><span class="ds-mono">${id}</span><span class="ds-sub">${name}</span></td><td><span class="ds-status is-${tone}">${word}</span></td><td>${when}</td><td class="ds-actions">${i === 0 ? `<button type="button" class="ds-btn ds-sm">${t.approve}</button>` : ''}<button type="button" class="ds-icon-btn" aria-label="${t.menuFor} ${name}">${icon(I.more)}</button></td></tr>`
+						`<tr><td><span class="ds-mono">${id}</span><span class="ds-sub">${name}</span></td><td><span class="ds-status is-${tone}">${word}</span></td><td>${when}</td><td class="ds-actions">${i === 0 ? `<button type="button" class="ds-btn ds-sm">${t.approve}</button>` : ''}<button type="button" class="ds-icon-btn" aria-label="${t.menuFor} ${name}">${glyph('more_vert')}</button></td></tr>`
 				)
 				.join('')}</tbody>
         </table></div>
         <p class="ds-list-title">${t.listTitle}</p>
-        <ul class="ds-list">${t.list.map(([title, sub]) => `<li><a class="ds-list-row" href="#tables-and-row-lists"><span class="ds-row-main"><span class="ds-row-title">${title}</span><span class="ds-sub">${sub}</span></span>${icon(I.chevron)}</a></li>`).join('')}</ul>`
+        <ul class="ds-list">${t.list.map(([title, sub]) => `<li><a class="ds-list-row" href="#tables-and-row-lists"><span class="ds-row-main"><span class="ds-row-title">${title}</span><span class="ds-sub">${sub}</span></span>${glyph('chevron_right')}</a></li>`).join('')}</ul>`
 	);
 
 	const notices = pair(
@@ -576,7 +567,7 @@ export function elementsPage(code: string, prefix: string) {
 		() => `<div class="ds-float-row">
           <div class="ds-menu" role="presentation">${fl.menu.map((m, i) => `${i === 2 ? '<span class="ds-menu-divider"></span>' : ''}<span class="ds-menu-item${i === 2 ? ' is-danger' : ''}">${m}</span>`).join('')}</div>
           <div class="ds-dialog" role="presentation">
-            <div class="ds-dialog-head"><p class="ds-dialog-title">${fl.dialogTitle}</p><span class="ds-icon-btn" aria-hidden="true">${icon(I.close)}</span></div>
+            <div class="ds-dialog-head"><p class="ds-dialog-title">${fl.dialogTitle}</p><span class="ds-icon-btn" aria-hidden="true">${glyph('close')}</span></div>
             <p>${fl.dialogText}</p>
             <div class="ds-dialog-foot"><span class="ds-btn">${fl.cancel}</span><span class="ds-btn ds-danger">${fl.confirm}</span></div>
           </div>
