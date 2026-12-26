@@ -192,6 +192,15 @@ function slugger() {
 	};
 }
 
+/** An answer of GitHub's API, asked with GITHUB_TOKEN when it is set */
+async function github<T>(address: string): Promise<T> {
+	const headers: Record<string, string> = { accept: 'application/vnd.github+json' };
+	if (process.env.GITHUB_TOKEN) headers.authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
+	const res = await fetch(address, { headers, signal: AbortSignal.timeout(8000) });
+	if (!res.ok) throw new Error(`${res.status}`);
+	return (await res.json()) as T;
+}
+
 /**
  * The newest published server release (pre-releases included) and, when that release
  * carries VM image files, its VM downloads with hashes from SHA256SUMS.
@@ -203,15 +212,7 @@ async function serverInfo(): Promise<{ version: string; vm: ServerVmRelease | nu
 	const fromFile = process.env.ND_SERVER_RELEASES;
 	if (forcedVersion && !fromFile) return { version: forcedVersion, vm: null };
 	try {
-		const headers: Record<string, string> = { accept: 'application/vnd.github+json' };
-		if (process.env.GITHUB_TOKEN) headers.authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
-		let releases: GitHubRelease[];
-		if (fromFile) releases = JSON.parse(read(path.resolve(fromFile))) as GitHubRelease[];
-		else {
-			const res = await fetch(config.versionUrl, { headers, signal: AbortSignal.timeout(8000) });
-			if (!res.ok) throw new Error(`${res.status}`);
-			releases = (await res.json()) as GitHubRelease[];
-		}
+		const releases = fromFile ? (JSON.parse(read(path.resolve(fromFile))) as GitHubRelease[]) : await github<GitHubRelease[]>(config.versionUrl);
 		const picked = pickServerRelease(releases, forcedVersion || undefined);
 		const version = forcedVersion || (picked ? picked.tag_name.slice(1) : config.version);
 		if (!picked || !hasVmAssets(picked)) return { version, vm: null };
@@ -246,11 +247,7 @@ async function repoStars(): Promise<number | undefined> {
 	const given = process.env.ND_STARS?.trim();
 	if (given) return /^\d+$/.test(given) ? Number(given) : undefined;
 	try {
-		const headers: Record<string, string> = { accept: 'application/vnd.github+json' };
-		if (process.env.GITHUB_TOKEN) headers.authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
-		const res = await fetch(config.repo.replace('https://github.com/', 'https://api.github.com/repos/'), { headers, signal: AbortSignal.timeout(8000) });
-		if (!res.ok) throw new Error(`${res.status}`);
-		const stars = ((await res.json()) as { stargazers_count?: unknown }).stargazers_count;
+		const { stargazers_count: stars } = await github<{ stargazers_count?: unknown }>(config.repo.replace('https://github.com/', 'https://api.github.com/repos/'));
 		if (typeof stars !== 'number' || !Number.isInteger(stars) || stars < 0) throw new Error('no stargazers_count');
 		return stars;
 	} catch (e) {
@@ -271,17 +268,9 @@ async function repoStars(): Promise<number | undefined> {
 async function clientOffer(): Promise<ClientOffer> {
 	const file = at('src/client-release.json');
 	const recorded: ClientOffer = fs.existsSync(file) ? JSON.parse(read(file)) : { main: null, preview: null };
-	const headers: Record<string, string> = { accept: 'application/vnd.github+json' };
-	if (process.env.GITHUB_TOKEN) headers.authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
 	const fromFile = process.env.ND_CLIENT_RELEASES;
 	try {
-		let list: GitHubRelease[];
-		if (fromFile) list = JSON.parse(read(path.resolve(fromFile)));
-		else {
-			const res = await fetch(config.clientReleasesUrl, { headers, signal: AbortSignal.timeout(8000) });
-			if (!res.ok) throw new Error(`${res.status}`);
-			list = (await res.json()) as GitHubRelease[];
-		}
+		const list = fromFile ? (JSON.parse(read(path.resolve(fromFile))) as GitHubRelease[]) : await github<GitHubRelease[]>(config.clientReleasesUrl);
 		const releases = list.map((r) => ({ ...r, tag: r.tag_name, published: r.published_at }));
 		const picked = pickRelease(releases, 'desktop');
 		const companion = pickRelease(releases, 'companion');
