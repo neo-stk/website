@@ -231,6 +231,9 @@
 	"command-line/reference/companion": [
 		"neodesk-companion-auto-import",
 		"neodesk-companion-auto-import-set",
+		"neodesk-companion-available",
+		"neodesk-companion-import-source",
+		"neodesk-companion-import-source-set",
 		"neodesk-companion-installers",
 		"neodesk-companion-release-signing",
 		"neodesk-companion-releases",
@@ -376,6 +379,10 @@
 		"neodesk-enrollment-mode-set",
 		"neodesk-enrollment-pending",
 		"neodesk-enrollment-reject",
+		"neodesk-enrollment-service-key-refuse",
+		"neodesk-enrollment-service-key-withdraw",
+		"neodesk-enrollment-service-keys",
+		"neodesk-enrollment-service-keys-approve",
 		"neodesk-enrollment-unreject"
 	],
 	"command-line/reference/fleet": [
