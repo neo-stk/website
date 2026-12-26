@@ -86,7 +86,6 @@ interface ElementStrings {
 		title: string;
 		lead: string;
 		head: [string, string, string, string];
-		actions: string;
 		approve: string;
 		rows: [string, string, string, string, string][];
 		count: string;
@@ -120,7 +119,6 @@ interface ElementStrings {
 		dialogText: string;
 		cancel: string;
 		confirm: string;
-		close: string;
 		menu: [string, string, string];
 		whenTitle: string;
 		whenHead: [string, string];
@@ -244,7 +242,6 @@ const S: Record<string, ElementStrings> = {
 			title: 'Tables and row lists',
 			lead: 'Tables for things people compare, row lists for things people open or act on. Rules separate the rows; there are no boxes around them.',
 			head: ['Device', 'Status', 'Asked', 'Actions'],
-			actions: 'Actions',
 			approve: 'Approve',
 			rows: [
 				['900100001', 'demo-reception-01', 'waiting', 'Waiting', '12 min ago'],
@@ -294,7 +291,6 @@ const S: Record<string, ElementStrings> = {
 			dialogText: 'Every client stops connecting until it gets the new key.',
 			cancel: 'Cancel',
 			confirm: 'Regenerate',
-			close: 'Close',
 			menu: ['Rename', 'Move to group', 'Delete'],
 			whenTitle: 'Dialog or sheet',
 			whenHead: ['Use', 'When'],
@@ -424,7 +420,6 @@ const S: Record<string, ElementStrings> = {
 			title: 'Tabellen und Zeilenlisten',
 			lead: 'Tabellen für das, was man vergleicht, Zeilenlisten für das, was man öffnet oder bearbeitet. Linien trennen die Zeilen; Kästen gibt es keine.',
 			head: ['Gerät', 'Status', 'Angefragt', 'Aktionen'],
-			actions: 'Aktionen',
 			approve: 'Genehmigen',
 			rows: [
 				['900100001', 'demo-reception-01', 'waiting', 'Wartet', 'vor 12 Min.'],
@@ -474,7 +469,6 @@ const S: Record<string, ElementStrings> = {
 			dialogText: 'Jeder Client verbindet sich nicht mehr, bis er den neuen Schlüssel hat.',
 			cancel: 'Abbrechen',
 			confirm: 'Neu erzeugen',
-			close: 'Schließen',
 			menu: ['Umbenennen', 'In Gruppe verschieben', 'Löschen'],
 			whenTitle: 'Dialog oder Seitenleiste',
 			whenHead: ['Element', 'Wann'],

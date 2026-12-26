@@ -28,7 +28,7 @@ interface Strings {
 	initials: string[];
 	pangram: string;
 	shape: { radius: string; radiusSm: string; float: string; focus: string; save: string; tag: string };
-	controls: { button: string; small: string; field: string; check: string; row: string; rowText: string };
+	controls: { button: string; small: string; check: string; row: string; rowText: string };
 	buttons: { save: string; cancel: string; filter: string; del: string; remove: string; link: string; approve: string; retry: string; close: string; more: string; copy: string; expand: string; actions: string; menu: string[]; segments: string[]; tabs: string[] };
 	forms: { name: string; nameValue: string; nameHint: string; nameEffect: string; port: string; portError: string; check: string; checkHint: string; radio: string; radios: string[]; search: string; changes: string; save: string };
 	lists: { head: string[]; rows: [string, string, string, string][]; facts: [string, string][]; rowsTitle: string; list: [string, string][] };
@@ -47,7 +47,7 @@ const STRINGS: Record<string, Strings> = {
 		initials: ['DA', 'MK', 'LS', 'JB', 'RT', 'EN'],
 		pangram: 'Reception PC is waiting for approval',
 		shape: { radius: '--radius, 4 px', radiusSm: '--radius, 4 px', float: '--float-line', focus: '--focus-ring', save: 'Save', tag: 'Berlin' },
-		controls: { button: '--control-h, 36 px', small: '--control-h-sm, 30 px', field: 'A field, 36 px', check: '--check-size, 16 px', row: '--row-h, 44 px', rowText: 'Reception PC' },
+		controls: { button: '--control-h, 36 px', small: '--control-h-sm, 30 px', check: '--check-size, 16 px', row: '--row-h, 44 px', rowText: 'Reception PC' },
 		buttons: {
 			save: 'Save', cancel: 'Cancel', filter: 'Filter', del: 'Delete', remove: 'Remove device', link: 'Show all devices',
 			approve: 'Approve', retry: 'Try again', close: 'Close', more: 'More actions', copy: 'Copy', expand: 'Show more',
@@ -100,7 +100,7 @@ const STRINGS: Record<string, Strings> = {
 		initials: ['DA', 'MK', 'LS', 'JB', 'RT', 'EN'],
 		pangram: 'Empfangs-PC wartet auf Freigabe',
 		shape: { radius: '--radius, 4 px', radiusSm: '--radius, 4 px', float: '--float-line', focus: '--focus-ring', save: 'Speichern', tag: 'Berlin' },
-		controls: { button: '--control-h, 36 px', small: '--control-h-sm, 30 px', field: 'Ein Feld, 36 px', check: '--check-size, 16 px', row: '--row-h, 44 px', rowText: 'Empfangs-PC' },
+		controls: { button: '--control-h, 36 px', small: '--control-h-sm, 30 px', check: '--check-size, 16 px', row: '--row-h, 44 px', rowText: 'Empfangs-PC' },
 		buttons: {
 			save: 'Speichern', cancel: 'Abbrechen', filter: 'Filtern', del: 'Löschen', remove: 'Gerät entfernen', link: 'Alle Geräte anzeigen',
 			approve: 'Freigeben', retry: 'Erneut versuchen', close: 'Schließen', more: 'Weitere Aktionen', copy: 'Kopieren', expand: 'Mehr anzeigen',
