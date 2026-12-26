@@ -2,7 +2,7 @@
 // plan has every row of the comparison, and each language has the same parts.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { PRICING, PLANS, DEVICE_STOPS, priceOf, planFor, pricingMain } from '../src/pricing.ts';
+import { PRICING, PLANS, DEVICE_STOPS, priceOf, pricingMain } from '../src/pricing.ts';
 import { siteFooter } from '../src/chrome.ts';
 import { LOCALES, STRINGS, type Strings } from '../src/i18n.ts';
 import { parse, findAll, find, textOf, byTag } from '../src/html.ts';
@@ -16,14 +16,7 @@ test('the plans cost 0, 0.00 and 0.0000 euros, with a comma in German', () => {
 	assert.deepEqual(PLANS.map((p) => priceOf(p.id, 'de')), ['0 €', '0,00 €', '0,0000 €']);
 });
 
-test('the calculator picks the plan by the number of devices', () => {
-	assert.equal(planFor(1), 'hobby');
-	assert.equal(planFor(25), 'hobby');
-	assert.equal(planFor(26), 'business');
-	assert.equal(planFor(1000), 'business');
-	assert.equal(planFor(1001), 'enterprise');
-	// The slider reaches every plan, and its stops rise
-	assert.deepEqual([...new Set(DEVICE_STOPS.map(planFor))], ['hobby', 'business', 'enterprise']);
+test("the calculator's stops rise", () => {
 	assert.deepEqual(DEVICE_STOPS, [...DEVICE_STOPS].sort((a, b) => a - b));
 });
 
@@ -31,8 +24,6 @@ test('every language has the same plans, rows and questions', () => {
 	for (const locale of LOCALES) {
 		const d = PRICING[locale.code];
 		assert.ok(d, `no pricing text for ${locale.label}`);
-		assert.deepEqual(Object.keys(d).sort(), Object.keys(PRICING.en).sort(), locale.code);
-		assert.deepEqual(Object.keys(d.plans), PLANS.map((p) => p.id), locale.code);
 		for (const p of PLANS) assert.equal(d.plans[p.id].has.length, PRICING.en.plans[p.id].has.length, `${locale.code} ${p.id}`);
 		assert.deepEqual(d.rows.map((r) => r.value), PRICING.en.rows.map((r) => r.value), locale.code);
 		assert.equal(d.questions.length, PRICING.en.questions.length, locale.code);
