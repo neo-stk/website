@@ -130,10 +130,10 @@ export function versionAnswer(code: string, version: string) {
 	const rc = /-rc\.\d+$/.test(version);
 	if (code === 'de')
 		return pre
-			? `NeoDesk ${version}, ${rc ? 'ein Release Candidate' : 'eine Vorabversion'}. Ein finales ${base} gibt es noch nicht, alle bisherigen Releases sind Vorabversionen.`
+			? `NeoDesk ${version}, ${rc ? 'ein Release Candidate' : 'eine Vorabversion'}. Ein finales ${base} gibt es noch nicht.`
 			: `NeoDesk ${version}, ein finales Release.`;
 	return pre
-		? `NeoDesk ${version}, ${rc ? 'a release candidate' : 'a pre-release'}. There is no final ${base} yet; every release so far is a pre-release.`
+		? `NeoDesk ${version}, ${rc ? 'a release candidate' : 'a pre-release'}. There is no final ${base} yet.`
 		: `NeoDesk ${version}, a final release.`;
 }
 
