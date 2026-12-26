@@ -26,8 +26,6 @@ export const LOCALES: Locale[] = [
 ];
 export const DEFAULT_LOCALE = LOCALES.find((l) => l.default)!;
 export const localeOf = (code: string) => LOCALES.find((l) => l.code === code) ?? DEFAULT_LOCALE;
-/** The locale an address in the built site belongs to, from its first folder. */
-export const localeOfPath = (urlPath: string) => LOCALES.find((l) => l.prefix && (urlPath === l.prefix || urlPath.startsWith(`${l.prefix}/`))) ?? DEFAULT_LOCALE;
 
 export interface Strings {
 	skip: string;

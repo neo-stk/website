@@ -387,7 +387,6 @@ function loadPages(dir: string, locale: Locale, version: string): Page[] {
 			}
 		}
 		pages.push({
-			file,
 			rel,
 			locale: locale.code,
 			slug,
@@ -465,7 +464,6 @@ function addApiReference(pages: Page[], locale: Locale) {
 	const updated = updatedOf(OPENAPI);
 	for (const m of made) {
 		pages.push({
-			file: OPENAPI,
 			rel,
 			locale: locale.code,
 			slug: m.slug,
@@ -558,8 +556,6 @@ function makeMarkdown(page: Page, usedShots: Set<string>, t: Strings, linkTo: (h
 		if (close >= end) return false;
 		if (silent) return true;
 		const token = state.push('note_open', 'div', 1);
-		token.attrSet('class', `note note-${open[1]}`);
-		token.attrSet('role', 'note');
 		token.meta = open[1];
 		token.map = [start, close + 1];
 		const oldMax = state.lineMax;

@@ -29,7 +29,6 @@ export interface ServerVmAsset {
 }
 
 export interface ServerVmRelease {
-	tag: string;
 	/** The version without the leading "v" */
 	version: string;
 	prerelease: boolean;
@@ -98,7 +97,6 @@ export function toServerVmRelease(r: GitHubRelease, sums: Map<string, string>, p
 	const sumsAsset = r.assets.find((a) => a.name === 'SHA256SUMS');
 	const sumsSigAsset = r.assets.find((a) => a.name === 'SHA256SUMS.sig');
 	return {
-		tag: r.tag_name,
 		version: r.tag_name.match(SERVER_TAG)?.[1] ?? r.tag_name.replace(/^v/, ''),
 		prerelease: r.prerelease,
 		published: r.published_at ?? '',
