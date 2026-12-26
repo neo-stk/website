@@ -16,15 +16,9 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import net from 'node:net';
 import path from 'node:path';
+import { USER, PASSWORD } from './session.ts';
 
 const BASE = (process.env.ND_URL || 'http://127.0.0.1:25080').replace(/\/$/, '');
-const PASSWORD = process.env.ND_ADMIN_PASSWORD_FILE
-	? fs.readFileSync(process.env.ND_ADMIN_PASSWORD_FILE, 'utf8').trim()
-	: process.env.ND_ADMIN_PASSWORD || '';
-if (!PASSWORD) {
-	console.error('Set ND_ADMIN_PASSWORD_FILE (or ND_ADMIN_PASSWORD)');
-	process.exit(2);
-}
 
 const jar = new Map<string, string>();
 let csrf = '';
@@ -55,7 +49,7 @@ const unwrap = (d: any) => (d && typeof d === 'object' && 'data' in d ? d.data :
 
 async function signIn() {
 	csrf = (await call('GET', '/api/auth/login-page')).csrf_token;
-	const r = await call('POST', '/api/auth/login', { username: process.env.ND_ADMIN_USER || 'admin', password: PASSWORD });
+	const r = await call('POST', '/api/auth/login', { username: USER, password: PASSWORD });
 	csrf = r.csrf_token || (await call('GET', '/api/auth/login-page')).csrf_token;
 }
 

@@ -21,6 +21,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import { signIn, callApi } from './session.ts';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(import.meta.url);
@@ -28,13 +29,6 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const sharp = require('sharp');
 const config = JSON.parse(fs.readFileSync(path.join(root, 'shots.json'), 'utf8'));
 const BASE = (process.env.ND_URL || config.base).replace(/\/$/, '');
-const PASSWORD = process.env.ND_ADMIN_PASSWORD_FILE
-	? fs.readFileSync(process.env.ND_ADMIN_PASSWORD_FILE, 'utf8').trim()
-	: process.env.ND_ADMIN_PASSWORD || '';
-if (!PASSWORD) {
-	console.error('Set ND_ADMIN_PASSWORD_FILE (or ND_ADMIN_PASSWORD)');
-	process.exit(2);
-}
 const OUT = path.join(root, 'public/img');
 
 interface Pic {
@@ -137,18 +131,8 @@ try {
 			if (only.length && !only.includes(name)) continue;
 			const context = await browser.newContext({ viewport: pic.viewport, deviceScaleFactor: pic.scale, colorScheme: theme, locale: 'en-US', timezoneId: 'Europe/Berlin', ignoreHTTPSErrors: !!rules });
 			const page = await context.newPage();
-			await page.goto(BASE + '/login');
-			await page.locator('#username').fill(process.env.ND_ADMIN_USER || 'admin');
-			await page.locator('input[type=password]').first().fill(PASSWORD);
-			await page.locator('button[type=submit]').first().click();
-			await page.waitForURL((u: URL) => !u.pathname.startsWith('/login'), { timeout: 15000 });
-			if (pic.api) {
-				// From the page, so the requests take the browser's host resolver rules
-				await page.evaluate(async (calls: [string, string][]) => {
-					const { csrf_token: csrfToken } = await (await fetch('/api/auth/login-page')).json();
-					for (const [method, p] of calls) await fetch(p, { method, headers: { 'X-CSRF-Token': csrfToken, 'Content-Type': 'application/json' }, body: '{}' });
-				}, pic.api);
-			}
+			await signIn(page, BASE);
+			if (pic.api) await callApi(page, pic.api);
 			await page.goto(BASE + pic.path);
 			await page.waitForLoadState('load');
 			await pic.steps(page);

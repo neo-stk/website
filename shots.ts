@@ -12,6 +12,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import { signIn, callApi } from './shots/session.ts';
 
 // Playwright is not a dependency of the site, so its objects are typed loosely here
 type Browser = any;
@@ -72,28 +73,10 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright') as {
 const config = JSON.parse(fs.readFileSync(path.join(root, 'shots.json'), 'utf8')) as ShotsConfig;
 const OUT = path.join(root, 'content/screenshots');
 const BASE = (process.env.ND_URL || config.base).replace(/\/$/, '');
-const USER = process.env.ND_ADMIN_USER || 'admin';
-const PASSWORD = process.env.ND_ADMIN_PASSWORD_FILE
-	? fs.readFileSync(process.env.ND_ADMIN_PASSWORD_FILE, 'utf8').trim()
-	: process.env.ND_ADMIN_PASSWORD || '';
-if (!PASSWORD) {
-	console.error('Set ND_ADMIN_PASSWORD_FILE (or ND_ADMIN_PASSWORD) to the console password of ' + USER);
-	process.exit(2);
-}
 
 const only = process.argv.slice(2);
 const shots = only.length ? config.shots.filter((s) => only.includes(s.name)) : config.shots;
 for (const name of only) if (!config.shots.some((s) => s.name === name)) console.warn(`no shot named ${name}`);
-
-async function signIn(context: Context) {
-	const page = await context.newPage();
-	await page.goto(BASE + '/login');
-	await page.locator('#username').fill(USER);
-	await page.locator('input[type=password]').first().fill(PASSWORD);
-	await page.locator('button[type=submit]').first().click();
-	await page.waitForURL((url: URL) => !url.pathname.startsWith('/login'), { timeout: 15000 });
-	await page.close();
-}
 
 // A fill value "env:NAME" is the environment variable NAME, so a password
 // for a shot never goes into shots.json
@@ -193,30 +176,17 @@ function draw({ items, theme }: { items: Item[]; theme: string }) {
 	}
 }
 
-// Sends the shot's API requests from a page of the console, so they take the
-// browser's session, its CSRF token and its host resolver rules
-async function callApi(context: Context, calls: [string, string, unknown?][]) {
-	const page = await context.newPage();
-	await page.goto(BASE + '/api/auth/login-page');
-	const failed = await page.evaluate(async (calls: [string, string, unknown?][]) => {
-		const { csrf_token: csrfToken } = await (await fetch('/api/auth/login-page')).json();
-		for (const [method, p, body] of calls) {
-			const res = await fetch(p, {
-				method,
-				headers: { 'X-CSRF-Token': csrfToken, 'Content-Type': 'application/json' },
-				body: method === 'GET' ? undefined : JSON.stringify(body ?? {})
-			});
-			if (!res.ok) return `${method} ${p}: ${res.status} ${(await res.text()).slice(0, 200)}`;
-		}
-		return '';
-	}, calls);
-	await page.close();
-	if (failed) throw new Error(failed);
-}
-
 async function take(contexts: Record<number, Context>, shot: Shot, theme: string) {
 	const context = contexts[shot.scale ?? config.scale];
-	if (shot.api?.length) await callApi(context, shot.api);
+	if (shot.api?.length) {
+		const page = await context.newPage();
+		try {
+			await page.goto(BASE + '/api/auth/login-page');
+			await callApi(page, shot.api);
+		} finally {
+			await page.close();
+		}
+	}
 	const page = await context.newPage();
 	if (shot.viewport) await page.setViewportSize(shot.viewport);
 	if (shot.init) await page.addInitScript(shot.init);
@@ -270,7 +240,9 @@ try {
 		for (const scale of new Set([config.scale, ...shots.map((s) => s.scale ?? config.scale)])) {
 			const options = { viewport: config.viewport, deviceScaleFactor: scale, colorScheme: theme, locale: 'en-GB', timezoneId: 'Europe/Berlin', ignoreHTTPSErrors: !!rules };
 			signedIn[scale] = await browser.newContext(options);
-			await signIn(signedIn[scale]);
+			const page = await signedIn[scale].newPage();
+			await signIn(page, BASE);
+			await page.close();
 			anonymous[scale] = await browser.newContext(options);
 		}
 		for (const shot of shots) {
