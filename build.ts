@@ -782,7 +782,7 @@ const pageList = (items: Page[], prefix = '') =>
 /* ---------- the home page's install tabs ---------- */
 
 /** The tabs, notes and terminal panels of the home page's install section, from src/install.ts. */
-function installMarkup(locale: Locale, h: HomeStrings) {
+function installMarkup(locale: Locale, h: HomeStrings, t: Strings) {
 	const tabs = `        <div class="tabs" role="tablist" aria-label="${esc(h.installOn)}" hidden>\n${INSTALLS.map(
 		(m, i) =>
 			`          <button type="button" role="tab" id="tab-${m.id}" aria-controls="install-${m.id}" aria-selected="${i === 0}"${i ? ' tabindex="-1"' : ''} data-os="${m.id}">${esc(m.tab)}</button>`
@@ -793,7 +793,7 @@ function installMarkup(locale: Locale, h: HomeStrings) {
 	).join('\n');
 	const panels = INSTALLS.map(
 		(m) => `        <div class="term" role="tabpanel" id="install-${m.id}" aria-labelledby="tab-${m.id}" data-os="${m.id}">
-          <div class="term-bar"><span class="term-os">${esc(m.tab)}</span><button type="button" class="term-copy" aria-label="${esc(fill(h.copyCommands, { os: m.tab }))}">${esc(h.copy)}</button></div>
+          <div class="term-bar"><span class="term-os">${esc(m.tab)}</span><button type="button" class="term-copy" aria-label="${esc(fill(h.copyCommands, { os: m.tab }))}">${esc(t.copy)}</button></div>
           <pre class="term-lines">${m.lines.map((l) => `<code>${esc(l)}</code>`).join('\n')}</pre>
         </div>`
 	).join('\n');
@@ -1232,6 +1232,7 @@ async function build() {
 	for (const site of sites) {
 		const { locale } = site;
 		const h = homeStringsOf(locale.code);
+		const words = { ...site.t, ...h } as unknown as Record<string, string>;
 		const home = { siteUrl: SITE_URL, urls, versions, locale, t: site.t };
 		// Which ports comes from the default language's table, how the protocol is written from this language's
 		const protocols = protocolsOf(site.pages.find((p) => p.slug === PORTS_PAGE)?.body ?? '');
@@ -1284,7 +1285,7 @@ async function build() {
 			inLanguage: locale.code,
 			mainEntity: answers.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: answerText(x.a) } }))
 		};
-		const { tabs, panels } = installMarkup(locale, h);
+		const { tabs, panels } = installMarkup(locale, h, site.t);
 		const chrome = {
 			config,
 			t: site.t,
@@ -1303,7 +1304,7 @@ async function build() {
 			.replace('{{CHROME_JS}}', chromeJs.trim())
 			.replace('{{HEADER}}', siteHeader(chrome))
 			.replace('{{FOOTER}}', siteFooter(chrome))
-			.replace(/\{\{t:(\w+)\}\}/g, (m, key: keyof HomeStrings) => h[key] ?? m)
+			.replace(/\{\{t:(\w+)\}\}/g, (m, key: string) => words[key] ?? m)
 			.replace('{{CLIENT_PORTS}}', portList)
 			.replace('{{INSTALL_TABS}}', tabs)
 			.replace('{{INSTALL_PANELS}}', panels)

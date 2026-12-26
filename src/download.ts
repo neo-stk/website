@@ -16,6 +16,7 @@ import type { ServerVmRelease, VmFormat } from './server-release.ts';
 type Kinds = Record<FileKind | 'linuxPortable' | 'macPortable', { title: string; text: string }>;
 import { detectSystem, recommendationOf, RECOMMENDATIONS } from './detect.ts';
 import { formatBytes, formatDate, dayKey } from './format.ts';
+import { stringsOf } from './i18n.ts';
 
 const esc = (s: unknown) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -131,10 +132,7 @@ export interface DownloadStrings {
 	admin: { title: string; text: string }[];
 	helpTitle: string;
 	help: string;
-	copy: string;
 	copyCode: string;
-	copied: string;
-	copyFailed: string;
 }
 
 export const DOWNLOAD: Record<string, DownloadStrings> = {
@@ -266,10 +264,7 @@ export const DOWNLOAD: Record<string, DownloadStrings> = {
 		],
 		helpTitle: 'Help',
 		help: 'Ask on the <a href="{discord}" rel="noopener">NeoDesk Discord</a> or in the <a href="{discussions}" rel="noopener">discussions on GitHub</a>.',
-		copy: 'Copy',
-		copyCode: 'Copy these commands',
-		copied: 'Copied',
-		copyFailed: "Couldn't copy"
+		copyCode: 'Copy these commands'
 	},
 	de: {
 		title: 'NeoDesk herunterladen',
@@ -399,10 +394,7 @@ export const DOWNLOAD: Record<string, DownloadStrings> = {
 		],
 		helpTitle: 'Hilfe',
 		help: 'Frag auf dem <a href="{discord}" rel="noopener">NeoDesk-Discord</a> oder in den <a href="{discussions}" rel="noopener">Diskussionen auf GitHub</a>.',
-		copy: 'Kopieren',
-		copyCode: 'Diese Befehle kopieren',
-		copied: 'Kopiert',
-		copyFailed: 'Kopieren fehlgeschlagen'
+		copyCode: 'Diese Befehle kopieren'
 	}
 };
 
@@ -522,6 +514,7 @@ win.addEventListener('click', function (e) { if (e.target === win) win.close(); 
 /** The main content of the download page in one language. */
 export function downloadMain(code: string, offer: ClientOffer, links: DownloadLinks, serverVm: ServerVmRelease | null = null) {
 	const d = DOWNLOAD[code] ?? DOWNLOAD.en;
+	const t = stringsOf(code);
 	const r = offer.main;
 	const archOf = (f: ClientFile) => (f.os === 'macos' ? d.macArch : d.arch)[f.arch];
 	const size = (f: ClientFile) => formatBytes(f.size, code);
@@ -645,7 +638,7 @@ ${rows}
 			.join('\n');
 
 	const codeBlock = (lines: string[], label: string) =>
-		`<div class="code"><button type="button" class="copy" aria-label="${esc(d.copyCode)}" data-copied="${esc(d.copied)}" data-failed="${esc(d.copyFailed)}">${esc(d.copy)}</button><pre aria-label="${esc(label)}"><code>${lines.map(esc).join('\n')}</code></pre></div>`;
+		`<div class="code"><button type="button" class="copy" aria-label="${esc(d.copyCode)}" data-copied="${esc(t.copied)}" data-failed="${esc(t.copyFailed)}">${esc(t.copy)}</button><pre aria-label="${esc(label)}"><code>${lines.map(esc).join('\n')}</code></pre></div>`;
 	const repo = r
 		? `      <section class="dl-os dl-repo" id="repository" aria-labelledby="repository-title">
         <h3 id="repository-title">${esc(d.repoTitle)}</h3>

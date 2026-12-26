@@ -1,7 +1,8 @@
 // The words of the home page in each language. src/home.html holds the layout, the
-// styles and the script, and names each of these with {{t:key}}. A value is HTML: it may
-// hold markup such as <span class="blue">, and must escape & and < itself. Links into
-// the site start with {{PREFIX}}, which becomes /de for German.
+// styles and the script, and names each of these with {{t:key}}; a key that is not here,
+// such as copy, comes from src/i18n.ts. A value is HTML: it may hold markup such as
+// <span class="blue">, and must escape & and < itself. Links into the site start with
+// {{PREFIX}}, which becomes /de for German.
 //
 // A language that has docs pages needs every key here, or the build fails.
 
@@ -61,12 +62,6 @@ export interface HomeStrings {
 	dataLead: string;
 	/** The heading over the short answers (src/answers.ts) */
 	questionsTitle: string;
-	/** The link that skips the header */
-	skip: string;
-	copy: string;
-	copied: string;
-	/** What the copy button says when the browser didn't let it copy */
-	copyFailed: string;
 	/** The install tabs, built from src/install.ts; {os} is the tab's name, {href} the docs page */
 	installOn: string;
 	docsPageHas: string;
@@ -117,10 +112,6 @@ export const HOME: Record<string, Partial<HomeStrings>> = {
 		dataTitle: 'Your data stays on <span class="blue">your server</span>',
 		dataLead: 'NeoDesk sends no analytics, crash reports or usage data. The code is AGPL-3.0. Read the <a class="teal" href="{{PREFIX}}/docs/project/privacy">privacy notes</a> and the <a class="teal" href="{{PREFIX}}/docs/project/license">license</a>.',
 		questionsTitle: 'Questions',
-		skip: 'Skip to the content',
-		copy: 'Copy',
-		copied: 'Copied',
-		copyFailed: "Couldn't copy",
 		installOn: 'Install on',
 		docsPageHas: '<a class="teal" href="{href}">The docs page</a> has every option.',
 		copyCommands: 'Copy the {os} install commands'
@@ -170,10 +161,6 @@ export const HOME: Record<string, Partial<HomeStrings>> = {
 		dataTitle: 'Deine Daten bleiben auf <span class="blue">deinem Server</span>',
 		dataLead: 'NeoDesk schickt keine Analysedaten, Absturzberichte oder Nutzungsdaten. Der Code steht unter der AGPL-3.0. Mehr dazu in den <a class="teal" href="{{PREFIX}}/docs/project/privacy">Hinweisen zum Datenschutz</a> und in der <a class="teal" href="{{PREFIX}}/docs/project/license">Lizenz</a>.',
 		questionsTitle: 'Fragen und Antworten',
-		skip: 'Zum Inhalt springen',
-		copy: 'Kopieren',
-		copied: 'Kopiert',
-		copyFailed: 'Kopieren fehlgeschlagen',
 		installOn: 'Installieren auf',
 		docsPageHas: '<a class="teal" href="{href}">Auf der Doku-Seite</a> stehen alle Optionen.',
 		copyCommands: 'Die Installationsbefehle für {os} kopieren'
