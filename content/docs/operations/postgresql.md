@@ -27,7 +27,7 @@ postgres://neodesk:<password>@<database-host>:5432/neodesk?sslmode=require
   openssl rand -hex 24
   ```
 
-- The parameters after `?` go to the PostgreSQL driver: `sslmode=disable` for a database on the same machine or network without TLS, `require` or `verify-full` for one elsewhere, and `pool_max_conns=20` to change the size of the connection pool.
+- The parameters after `?` go to the PostgreSQL driver: `sslmode=disable` for a database on the same machine or network without TLS, `require` or `verify-full` for one elsewhere, and `pool_max_conns=30` to change the size of the connection pool. Without it a server opens 10 to 20 connections, one per CPU in between. A cluster needs them for each server, and once more while it updates, below `max_connections` of PostgreSQL.
 - The server runs every database session in UTC, whatever the URL or the database says.
 
 Older env files name the database with `DB_URL` and `DB_TYPE`. The server still reads them while `DATABASE_URL` is empty. On Linux and Windows, `DB_TYPE=sqlite` keeps an install on SQLite even when `DATABASE_URL` names a PostgreSQL database, and the log says so; remove `DB_TYPE` when you switch.

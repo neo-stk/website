@@ -73,7 +73,7 @@ Docker, im Ordner mit der Compose-Datei (`/opt/neodesk/docker` beim Skript):
 
 ```bash
 cd /opt/neodesk/docker
-sudo docker compose exec -u neodesk neodesk neodesk-server console-allow-from clear
+sudo docker compose exec -e DB_TYPE= -u neodesk neodesk neodesk-server console-allow-from clear
 ```
 
 Linux:

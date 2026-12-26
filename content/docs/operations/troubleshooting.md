@@ -110,7 +110,7 @@ To choose the password yourself, and on an install with the compose file, type i
 
 ```bash
 read -rs NEWPASS
-printf '%s\n' "$NEWPASS" | docker compose exec -T -u neodesk neodesk neodesk-server reset-password admin
+printf '%s\n' "$NEWPASS" | docker compose exec -T -e DB_TYPE= -u neodesk neodesk neodesk-server reset-password admin
 ```
 
 On Linux, `sudo neodesk-setup --reset-password` sets the password from `ADMIN_PASSWORD`, or a random one, and shows it once. In the menu of `sudo neodesk-setup`, **Reset admin password** also lets you type one. The server's own command works too, run as the service account:
@@ -150,7 +150,7 @@ The password reset leaves two-factor sign-in as it is. When the only admin has l
 
   ```bash
   read -rs NEWPASS
-  printf '%s\n' "$NEWPASS" | docker compose exec -T -u neodesk neodesk neodesk-server reset-password --reset-two-factor admin
+  printf '%s\n' "$NEWPASS" | docker compose exec -T -e DB_TYPE= -u neodesk neodesk neodesk-server reset-password --reset-two-factor admin
   ```
 
 - Linux:

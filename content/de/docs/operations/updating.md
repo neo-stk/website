@@ -6,6 +6,27 @@ order: 5
 
 Wie du aktualisierst, hängt davon ab, wie du installiert hast. Eine Docker-Installation zieht ein neueres Image, und Installationen mit `install.sh` oder `neodesk-docker.sh` auf einem systemd-Linux-Host lassen sich im Browser aktualisieren und über **Zurück** ("Go back") wiederherstellen. Die Installer für Linux und Windows ersetzen das Binary des Servers und behalten deine Daten und Einstellungen, das VM-Image aktualisiert NeoDesk zusammen mit seinen Appliance-Skripten und der Konfiguration mit einem Klick in der Konsole (während Debian-Sicherheitsupdates des Betriebssystems getrennt nach Zeitplan laufen), und die Seite **Updates** der Konsole startet Updates für all diese Installationen. Alle beziehen ihre Releases von neo-stk/neodesk auf GitHub. Jedes Release bringt seine Installer und Compose-Dateien mit, und ein Update nimmt den neuen Installer aus dem Release, das es installiert.
 
+## Von 4.3.3 oder älter aktualisieren {#update-from-433-or-older}
+
+4.3.4 schließt Sicherheitslücken. Sieh dir vor dem Update die Punkte an, die zu deinem Server passen:
+
+- **Windows:** Nimm dieses Mal den [Update-Befehl](#windows), nicht die Seite **Updates** der Konsole. Versionen bis 4.3.3 geben der neuen Version nur 10 Sekunden zum Starten, und das reicht auf vielen Servern mit Microsoft Defender nicht.
+- **Single Sign-on mit OpenID Connect:** Achte darauf, dass ein Administrator ein lokales Konto mit Passwort hat. Wenn dein Anbieter keinen Benutzernamen mitschickt, wie Google, braucht jedes Konto eine E-Mail-Adresse, siehe [Single Sign-on](/docs/people/oidc).
+- **Eigene Agents** an der Geräte-API der Konsole: Auf einem Server im Modus Verwaltet oder Gesperrt brauchen sie eine Genehmigung oder das Enrollment-Token einer Agent-Vorlage. Tokens, die sie ohne beides bekommen haben, enden mit dem Update.
+- **RDP-Ziele:** **TLS-Verschlüsselung** und **Fingerabdruck des vertrauenswürdigen Zertifikats** wirken jetzt, siehe [Remote-Ziele](/docs/console/remote-targets).
+- **PostgreSQL:** Nimm `pool_max_conns=20` nach dem Update wieder aus `DATABASE_URL`, falls du es für 4.3.3 eingetragen hast.
+- **Cluster:** Aktualisiere alle Server zusammen.
+- **Computer mit der RustDesk-App**, die du genehmigt hast, während sie ausgeschaltet waren, und die seitdem nicht verbunden waren, zeigen auf ihrer Seite **Neuer Schlüssel**, wenn sie zurückkommen. Vergleiche Adresse, Zeit und Fingerabdruck mit dem Computer und wähle dann **Neuen Schlüssel genehmigen**. Diese Abfrage nennt die, die es betreffen kann:
+
+  ```sql
+  SELECT id, hostname, ip, last_online FROM peers
+  WHERE soft_deleted = 0 AND (pk IS NULL OR length(pk) = 0)
+    AND (COALESCE(device_type, '') IN ('', 'rustdesk') OR device_type LIKE 'neodesk%')
+    AND NOT EXISTS (SELECT 1 FROM server_config WHERE key = 'device_public_key_' || peers.id);
+  ```
+
+  Für PostgreSQL schreibst du `soft_deleted = FALSE`. Apps, die sich nur zu anderen verbinden, stehen auch in der Liste und brauchen nichts.
+
 ## Von 4.2.0 oder älter aktualisieren {#update-from-420-or-older}
 
 Diese Versionen finden Updates nicht von selbst, weil NeoDesk auf GitHub von `neodeskapp` zu `neo-stk` umgezogen ist. Aktualisiere einmal so; danach klappen Updates wieder wie gewohnt, auch aus der Konsole.

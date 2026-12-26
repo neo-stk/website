@@ -35,7 +35,7 @@ Der Anbieter muss die Konsole über HTTPS von dort erreichen, wo er läuft. Entr
 
 Andere Anbieter funktionieren genauso: eine SCIM-2.0-Basisadresse und ein Bearer-Token.
 
-Nutze in SCIM denselben Benutzernamen, den der Anbieter bei der Anmeldung schickt. Bei SAML muss das **Attribut für den Benutzernamen** (oder die NameID) denselben Wert liefern wie `userName` in SCIM, bei OIDC der Claim für den Benutzernamen.
+Nutze in SCIM denselben Benutzernamen, den der Anbieter bei der Anmeldung schickt. Bei SAML muss das **Attribut für den Benutzernamen** (oder die NameID) denselben Wert liefern wie `userName` in SCIM, bei OIDC der Claim für den Benutzernamen. Schickt ein OIDC-Anbieter keinen Benutzernamen, entscheidet die E-Mail-Adresse (siehe [Welches Konto eine Person bekommt](/docs/people/oidc#which-account-a-person-gets)).
 
 ## Was SCIM sieht und tut {#what-scim-sees-and-does}
 

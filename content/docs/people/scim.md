@@ -35,7 +35,7 @@ The provider has to reach the console over HTTPS from where it runs. Entra ID an
 
 Other providers work the same way: a SCIM 2.0 base address and a bearer token.
 
-Use the same user name in SCIM as the provider sends at sign-in. With SAML, the **Username attribute** (or the NameID) must give the same value as SCIM's `userName`; with OIDC, the user name claim.
+Use the same user name in SCIM as the provider sends at sign-in. With SAML, the **Username attribute** (or the NameID) must give the same value as SCIM's `userName`; with OIDC, the user name claim. When an OIDC provider sends no user name, the mail address decides (see [Which account a person gets](/docs/people/oidc#which-account-a-person-gets)).
 
 ## What SCIM sees and does
 

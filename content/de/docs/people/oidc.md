@@ -50,7 +50,7 @@ Die Einstellungen liegen in der Datenbank des Servers und gelten ohne Neustart a
 | **Benutzer automatisch erstellen** | Standardmäßig an: Die erste Anmeldung legt ein Konto an. Aus: Nur wer hier schon ein Single-Sign-on-Konto hat, kann sich anmelden. |
 | **Single Sign-on bevorzugen** | Die Anmeldeseite geht direkt zum Anbieter (siehe unten). Standardmäßig aus. |
 | **Benutzername-Claim** | Unter **Claims**. Der Claim, der zum Kontonamen wird. Standard `preferred_username`. |
-| **E-Mail-Claim** | Standard `email`. Wird bei jeder Anmeldung mit dem Konto gespeichert und in der Spalte **E-Mail** der Seite Personen angezeigt. Der Teil vor dem @ dient nur dann als Kontoname, wenn der Anbieter keinen Benutzername-Claim schickt und die Adresse als bestätigt meldet. |
+| **E-Mail-Claim** | Standard `email`. Wird bei jeder Anmeldung mit dem Konto gespeichert und in der Spalte **E-Mail** der Seite Personen angezeigt. Schickt der Anbieter keinen Benutzername-Claim, entscheidet eine bestätigte Adresse, welches Konto die Person bekommt (siehe [Welches Konto eine Person bekommt](#which-account-a-person-gets)). |
 | **Anzeigename-Claim** | Standard `name`. Wird bei jeder Anmeldung mit dem Konto gespeichert. |
 | **Gruppen-Claim** | Der Claim mit den Gruppen der Person. Standard `groups`. |
 | **Standardrolle** | Unter **Rollen**. Zur Wahl stehen alle Rollen des Servers, von **Super-Admin** bis **Pro-Lizenz (nur Client-API)**; siehe die [Rollentabelle](/docs/people/users-and-roles#roles). |
@@ -71,6 +71,52 @@ Stehen Gruppen in der Zuordnung, kommt die Rolle aus den Gruppen: Eine Person be
 Der Server speichert die Zuordnung als Text, als Einträge `group=role`, getrennt durch `|`, mit dem Namen der Rolle aus der [Rollentabelle](/docs/people/users-and-roles#roles). In dieser Form nimmt die API sie an.
 
 Ist eine Zuordnung ausgefüllt, wird die Rolle bei jeder Anmeldung neu gesetzt. Wessen Gruppen zu keinem Eintrag der Zuordnung passen, bekommt die **Standardrolle**. Wer beim Anbieter aus einer Gruppe entfernt wird, verliert deshalb bei der nächsten Anmeldung die Rolle dieser Gruppe. Eine Rolle, die du auf der Seite **Personen** wählst, gilt nur bis dahin. Ohne Zuordnung gilt die **Standardrolle** nur für neue Konten, und eine Rolle, die du auf der Seite Personen wählst, bleibt.
+
+## Welches Konto eine Person bekommt {#which-account-a-person-gets}
+
+Schickt der Anbieter den **Benutzername-Claim**, entscheidet dieser Name.
+
+Manche Anbieter schicken keinen, zum Beispiel Google. Dann entscheidet die E-Mail-Adresse, sofern der Anbieter sie als bestätigt meldet. Die Person bekommt das Single-Sign-on-Konto mit dieser Adresse, egal wie das Konto heißt. Ein neues Konto heißt wie die ganze Adresse.
+
+Der Server speichert die Adresse bei jeder Anmeldung mit dem Konto. Solange ein Konto keine hat, wird seine Anmeldung abgelehnt: „Ein Administrator muss dein Konto bestätigen, bevor du dich anmelden kannst.“ Zum Bestätigen öffne das Konto auf der Seite Personen und trage unter **E-Mail** die Adresse der Person ein. Ist der Mailversand eingerichtet, gilt die Änderung, sobald der Link in der Mail an die neue Adresse geöffnet wurde.
+
+Ändern sich Adressen, etwa durch einen neuen Nachnamen oder eine neue Mail-Domain, trage zuerst die neuen Adressen in die Konten ein und ändere sie danach beim Anbieter. Sonst bekommen die Personen ein neues, leeres Konto oder werden abgelehnt, wenn **Benutzer automatisch erstellen** aus ist. Hat eine Anmeldung schon ein neues Konto angelegt, lösche dieses und trage die neue Adresse in das alte ein.
+
+Mit [SCIM](/docs/people/scim) kann eine Person zwei Konten mit derselben Adresse haben: eins, das SCIM angelegt hat, und eins aus Single Sign-on. Sie meldet sich dann an dem aus Single Sign-on an. Ist eines der beiden deaktiviert, wird die Anmeldung abgelehnt. Behalte das Konto aus SCIM, denn darüber deaktiviert der Anbieter die Person. Zwei Konten aus Single Sign-on mit derselben Adresse werden ebenfalls abgelehnt.
+
+Kann sich niemand anmelden, der das tun könnte, oder läuft der Server ohne seine Konsole, trage die Adresse auf dem Server ein.
+
+Docker, mit dem Skript oder mit der Compose-Datei installiert (im Ordner mit der Compose-Datei, beim Skript `/opt/neodesk/docker`), mit dem Namen des Kontos für `<account>` und der E-Mail-Adresse der Person für `<address>`:
+
+```bash
+cd /opt/neodesk/docker
+sudo docker compose exec -e DB_TYPE= -u neodesk neodesk neodesk-server signon-address <account> <address>
+```
+
+Linux:
+
+```bash
+sudo -u neodesk env NEODESK_ENV_FILE=/opt/NeoDeskConsole/.env /opt/neodesk/neodesk-server signon-address <account> <address>
+```
+
+Windows, in PowerShell als Administrator, mit denselben Angaben für `<account>` und `<address>`:
+
+```powershell
+$env:NEODESK_ENV_FILE = 'C:\NeoDeskConsole\.env'
+& C:\NeoDesk\neodesk-server.exe signon-address <account> <address>
+```
+
+Kubernetes:
+
+```bash
+kubectl -n neodesk exec deploy/neodesk -- neodesk-server signon-address <account> <address>
+```
+
+Ohne `<address>` zeigt der Befehl die gespeicherte Adresse. Er funktioniert für Konten aus OpenID Connect und SCIM und beendet die Konsolensitzungen und App-Anmeldungen von `<account>`.
+
+Haben viele Konten keine Adresse, etwa nach einem Update von einer Version vor 3.6.0, trage die Adressen einer ganzen Mail-Domain auf einmal ein. Beginne mit den Personen aus anderen Domains, einzeln mit dem Befehl oben. Führ dann denselben Befehl mit `--domain <domain> --dry-run` anstelle von Konto und Adresse aus. Er zeigt die Liste und ändert nichts. Ohne `--dry-run` trägt er die Adressen ein.
+
+Jedes Konto ohne Adresse bekommt seinen Namen und die Domain, zum Beispiel `anna@example.com`. Eine falsche lässt sich nur Konto für Konto ändern. Hat noch kein Konto eine Adresse in der Domain, andere aber schon, ändert der Befehl nichts, falls die Domain vertippt ist. Stimmt sie, hänge `--new-domain` an.
 
 ## Was Personen sehen {#what-people-see}
 
@@ -144,5 +190,6 @@ Eine abgelehnte Anmeldung zeigt im Browser „Sign-in failed“ mit dem Grund, e
 | Bei der Anmeldung per Single Sign-on ist ein Fehler aufgetreten. | Der Server konnte die Anmeldung nicht beginnen oder nicht abschließen, zum Beispiel weil er den Anbieter nicht erreicht. |
 | Dieser Name gehört zu einem Konto, das sich mit einem Passwort oder über das Verzeichnis anmeldet, daher kann Single Sign-On Sie nicht anmelden. Wenden Sie sich an einen Administrator. | Es gibt schon ein Passwort- oder Verzeichniskonto mit demselben Namen. Single Sign-on übernimmt ein solches Konto nie. |
 | Dieses Konto ist deaktiviert. Wenden Sie sich an einen Administrator. | Das Konto ist auf der Seite Personen deaktiviert. |
+| Ein Administrator muss dein Konto bestätigen, bevor du dich anmelden kannst. | Das Konto hat keine E-Mail-Adresse oder eine andere, oder zwei Konten aus Single Sign-on haben sie. Welches es ist, steht im Log des Servers. Siehe [Welches Konto eine Person bekommt](#which-account-a-person-gets). |
 
 Schickt der Anbieter den Browser zurück, wartet die Konsole bis zu 30 Sekunden, bis der Server die Anmeldung beim Anbieter abgeschlossen hat. Kommt in dieser Zeit keine Antwort, zeigt der Browser eine Seite, auf der nur „OIDC callback proxy failed“ steht. Versuch es noch einmal; passiert das immer wieder, antwortet der Anbieter zu langsam.

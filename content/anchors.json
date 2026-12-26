@@ -2248,7 +2248,8 @@
 		"apps-and-server-versions",
 		"browser-updates-on-systemd-hosts",
 		"vm-image",
-		"update-from-420-or-older"
+		"update-from-420-or-older",
+		"update-from-433-or-older"
 	],
 	"operations/wazuh": [
 		"what-you-need",
@@ -2344,7 +2345,8 @@
 		"example-with-a-generic-provider",
 		"test-it",
 		"single-sign-on-in-the-client",
-		"button-icon"
+		"button-icon",
+		"which-account-a-person-gets"
 	],
 	"people/organizations": [
 		"what-membership-does-and-does-not-do",

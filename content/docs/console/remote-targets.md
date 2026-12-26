@@ -50,11 +50,17 @@ After **Save** the target shows in the device list like a device, and **Connect*
 
 With **Ask at every connection** the server keeps the username, and the Viewer asks for the password each time someone connects. With **Save on this server** the password is stored encrypted and filled in at each connection, so the Viewer connects without asking. **No password** sends none.
 
-With a fingerprint in **Trusted certificate fingerprint**, the server checks the computer's certificate before every session and refuses one with another fingerprint. Leave the field empty and the Viewer can ask instead: when the connection fails on a certificate whose fingerprint it receives, it shows **Untrusted certificate** with that fingerprint. **Trust certificate** saves the fingerprint on the target and connects again. Trusting a certificate needs permission to connect to RDP and VNC targets.
+The server checks the certificate of an RDP computer before every session. It lets the session start when the certificate has the fingerprint in **Trusted certificate fingerprint**, or, with an empty field, when a certificate authority the server knows has signed it for the target's host name. Windows signs its certificate itself, so the first connection usually shows **Untrusted certificate** with the fingerprint. Compare it with the one on the computer. **Trust certificate** saves it on the target and connects again. Trusting a certificate needs permission to connect to RDP and VNC targets. When the certificate changes later, the server refuses the session until someone clears or replaces the fingerprint on the target.
+
+The check happens just before guacd connects, so it doesn't stop somebody who can change the traffic between the server and the computer in that moment.
+
+With **TLS encryption** on **Required**, the server refuses an RDP computer that offers no TLS. **Off** connects without TLS and checks no certificate. A VNC session has no such certificate, so neither field changes it.
 
 ## In the Viewer
 
-An RDP or VNC session shows the screen and passes the mouse and the keyboard. Text you paste onto the screen goes to the computer's clipboard, and text copied on the computer reaches this computer's clipboard when the browser allows it. There is no sound, no file transfer and no choice of screens, and **Type text** isn't available. Of the display settings, only **Disable clipboard** under **Settings** has an effect; **View only** works as in other sessions.
+An RDP or VNC session shows the screen and passes the mouse and the keyboard. An RDP screen takes the size of the browser window, a VNC screen keeps its own size and is scaled to fit. An RDP session uses the keyboard layout of the browser's language. Windows keeps the layout a session started with, so after a change of the browser's language sign out of the Windows session and connect again.
+
+Text you paste onto the screen goes to the computer's clipboard, and text copied on the computer reaches this computer's clipboard when the browser allows it. VNC passes only Western European characters through the clipboard; others arrive as a question mark. **Type text** and **Ctrl+Alt+Del** under **Keyboard** work. There is no sound, no file transfer and no choice of screens. Of the display settings, only **Disable clipboard** under **Settings** has an effect; **View only** works as in other sessions.
 
 A person's **Client features** in [panel access](/docs/people/permissions#console-access) narrow the session. Without **Remote control** the session is view only, and without **Clipboard** nothing is copied in either direction.
 

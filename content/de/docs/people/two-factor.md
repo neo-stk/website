@@ -83,7 +83,7 @@ Docker mit der Compose-Datei. Tippe das Passwort nach dem ersten Befehl ein (es 
 
 ```bash
 read -rs NEWPASS
-printf '%s\n' "$NEWPASS" | docker compose exec -T -u neodesk neodesk neodesk-server reset-password --reset-two-factor admin
+printf '%s\n' "$NEWPASS" | docker compose exec -T -e DB_TYPE= -u neodesk neodesk neodesk-server reset-password --reset-two-factor admin
 ```
 
 Linux. Es zeigt das neue Passwort von `admin` einmal an:
