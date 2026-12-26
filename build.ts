@@ -201,6 +201,15 @@ async function github<T>(address: string): Promise<T> {
 	return (await res.json()) as T;
 }
 
+/** The hashes of a release's SHA256SUMS by file name; none when the release has no such file */
+async function sumsOf(release: GitHubRelease): Promise<Map<string, string>> {
+	const asset = release.assets.find((a) => a.name === 'SHA256SUMS');
+	if (!asset) return new Map();
+	const res = await fetch(asset.browser_download_url, { signal: AbortSignal.timeout(15000) });
+	if (!res.ok) throw new Error(`${res.status}`);
+	return parseSums(await res.text());
+}
+
 /**
  * The newest published server release (pre-releases included) and, when that release
  * carries VM image files, its VM downloads with hashes from SHA256SUMS.
@@ -216,18 +225,11 @@ async function serverInfo(): Promise<{ version: string; vm: ServerVmRelease | nu
 		const picked = pickServerRelease(releases, forcedVersion || undefined);
 		const version = forcedVersion || (picked ? picked.tag_name.slice(1) : config.version);
 		if (!picked || !hasVmAssets(picked)) return { version, vm: null };
-		const sumsAsset = picked.assets.find((a) => a.name === 'SHA256SUMS');
-		let sums = new Map<string, string>();
-		if (sumsAsset) {
-			try {
-				const res = await fetch(sumsAsset.browser_download_url, { signal: AbortSignal.timeout(15000) });
-				if (!res.ok) throw new Error(`${res.status}`);
-				sums = parseSums(await res.text());
-			} catch (e) {
-				// The release itself was read: it keeps its version, and its files the hashes GitHub computed
-				console.warn(`Could not read ${sumsAsset.browser_download_url} (${(e as Error).message}); the VM images show the hashes GitHub computed.`);
-			}
-		}
+		const sums = await sumsOf(picked).catch((e: Error) => {
+			// The release itself was read: it keeps its version, and its files the hashes GitHub computed
+			console.warn(`Could not read SHA256SUMS of ${picked.tag_name} (${e.message}); the VM images show the hashes GitHub computed.`);
+			return new Map<string, string>();
+		});
 		return { version, vm: toServerVmRelease(picked, sums, problems) };
 	} catch {
 		/* offline: use the version in the config */
@@ -276,17 +278,10 @@ async function clientOffer(): Promise<ClientOffer> {
 		const companion = pickRelease(releases, 'companion');
 		const withSums = async (r: GitHubRelease | null) => {
 			if (!r) return null;
-			const sumsAsset = r.assets.find((a) => a.name === 'SHA256SUMS');
-			let sums = new Map<string, string>();
-			if (sumsAsset) {
-				try {
-					const res = await fetch(sumsAsset.browser_download_url, { signal: AbortSignal.timeout(15000) });
-					if (!res.ok) throw new Error(`${res.status}`);
-					sums = parseSums(await res.text());
-				} catch (e) {
-					if (!fromFile) throw e;
-				}
-			}
+			const sums = await sumsOf(r).catch((e) => {
+				if (!fromFile) throw e;
+				return new Map<string, string>();
+			});
 			return toClientRelease(r, sums, problems);
 		};
 		const offer: ClientOffer = {
