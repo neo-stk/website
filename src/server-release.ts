@@ -2,6 +2,7 @@
 // picked from the newest published release of neo-stk/neodesk (v<version>). When the
 // newest release has no VM image assets yet, toServerVmRelease returns null and the
 // download page shows a fallback note until a release ships with them.
+import { checkedSum, digestOf } from './client-release.ts';
 import type { GitHubRelease } from './client-release.ts';
 
 export type VmFormat = 'qcow2' | 'ova' | 'vhdx.zip' | 'raw.xz';
@@ -67,12 +68,7 @@ export const hasVmAssets = (r: GitHubRelease) => r.assets.some((a) => vmFormatOf
  * against GitHub's own digest. Returns null when the release carries no VM image files.
  */
 export function toServerVmRelease(r: GitHubRelease, sums: Map<string, string>, problems: string[]): ServerVmRelease | null {
-	const hashOf = (a: GitHubRelease['assets'][number]) => {
-		const fromSums = sums.get(a.name) ?? '';
-		const digest = a.digest?.replace(/^sha256:/, '').toLowerCase() ?? '';
-		if (fromSums && digest && fromSums !== digest) problems.push(`${r.tag_name}: ${a.name} has ${fromSums} in SHA256SUMS, but GitHub computed ${digest}`);
-		return fromSums || digest;
-	};
+	const hashOf = (a: GitHubRelease['assets'][number]) => checkedSum(r, a, sums, problems) || digestOf(a);
 	const byFormat = new Map<VmFormat, ServerVmFile>();
 	let packages: ServerVmAsset | null = null;
 	for (const a of r.assets) {
