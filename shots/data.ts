@@ -242,9 +242,12 @@ step('email settings', async () => {
 	});
 });
 
-step('sites', async () => {
+async function orgId(name: string): Promise<string> {
 	const orgs = unwrap(await api('GET', '/api/panel/org'));
-	const org = (name: string) => String((orgs.organizations ?? orgs).find((o: any) => o.name === name)?.id ?? '');
+	return String((orgs.organizations ?? orgs).find((o: any) => o.name === name)?.id ?? '');
+}
+
+step('sites', async () => {
 	const sites: [string, string, string, [string, string][]][] = [
 		['Kestrel Freight depot', 'Kestrel Freight', '', [['10.0.1.0/24', 'private']]],
 		['Lab building', '', '', [['10.0.3.0/24', 'private']]],
@@ -253,7 +256,7 @@ step('sites', async () => {
 	];
 	const ids: Record<string, string> = {};
 	for (const [name, orgName, vpn, networks] of sites) {
-		const site = unwrap(await api('POST', '/api/sites', { name, vpn_group: vpn, org_id: orgName ? org(orgName) : '' }));
+		const site = unwrap(await api('POST', '/api/sites', { name, vpn_group: vpn, org_id: orgName ? await orgId(orgName) : '' }));
 		ids[name] = String(site.id);
 		await api('PUT', `/api/sites/${site.id}/networks`, { networks: networks.map(([cidr, kind]) => ({ cidr, kind })) });
 	}
@@ -300,10 +303,8 @@ step('SIEM forwarding', async () => {
 
 // lab-win-vm records nothing and shows no watermark: the remote viewer shots connect to it
 step('recording rules', async () => {
-	const orgs = unwrap(await api('GET', '/api/panel/org'));
-	const org = (name: string) => String((orgs.organizations ?? orgs).find((o: any) => o.name === name)?.id ?? '');
 	await api('PUT', '/api/recordings/rules', { scope: 'server', scope_id: '', mode: 'on_request', watermark: 'on', retention_days: 90 });
-	await api('PUT', '/api/recordings/rules', { scope: 'org', scope_id: org('Pineapple Dental Clinic'), mode: 'always', watermark: 'on', retention_days: 365 });
+	await api('PUT', '/api/recordings/rules', { scope: 'org', scope_id: await orgId('Pineapple Dental Clinic'), mode: 'always', watermark: 'on', retention_days: 365 });
 	await api('PUT', '/api/recordings/rules', { scope: 'device', scope_id: '900100026', mode: 'off', watermark: 'off' });
 });
 
@@ -569,17 +570,14 @@ const connect = (from: string, to: string, bytes: number, ...how: string[]) => {
 };
 
 step('computers at the sites', async () => {
-	const orgs = unwrap(await api('GET', '/api/panel/org'));
 	// The demo policy allows this organization one relay server only, which rules its own nodes out
-	const clinic = (orgs.organizations ?? orgs).find((o: any) => o.name === 'Pineapple Dental Clinic');
-	await api('PUT', `/api/panel/policies/${clinic.id}/network`, { block_direct_p2p: false, allowed_relay_servers: [], ip_allowlist: [] });
+	await api('PUT', `/api/panel/policies/${await orgId('Pineapple Dental Clinic')}/network`, { block_direct_p2p: false, allowed_relay_servers: [], ip_allowlist: [] });
 	for (const [id, name, orgName, net, ip, server] of PEERS) {
 		inSite(net, ip, `pc-${id}`, ['PEER_KEY_DIR=/keys'], '/ndbin/sites-e2e-peer', 'target', '-server', server, '-id', id, '-key', serverKey());
 		// New computers wait for approval; the server then asks the running peer for its key
 		const there = () => api('GET', `/api/devices/${id}`).catch(() => undefined);
 		await until(`computer ${id}`, async () => (await there()) ?? (await api('POST', `/api/enrollment/approve/${id}`).catch(() => undefined), undefined));
-		const org = (orgs.organizations ?? orgs).find((o: any) => o.name === orgName);
-		await api('POST', `/api/panel/org/${org.id}/devices`, { device_id: id });
+		await api('POST', `/api/panel/org/${await orgId(orgName)}/devices`, { device_id: id });
 		await api('PATCH', `/api/devices/${id}`, { display_name: name });
 	}
 	const relayOf = (from: string, to: string, bytes: number) => JSON.parse(connect(from, to, bytes).split('\n').pop()!).relay as string;
