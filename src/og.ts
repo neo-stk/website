@@ -96,8 +96,6 @@ const wrap = (words: string[], face: Face, size: number, max: number) => wrapPie
 export interface Fitted {
 	size: number;
 	lines: string[];
-	/** Whether words had to be left out */
-	cut: boolean;
 }
 
 /**
@@ -109,7 +107,7 @@ export function fit(text: string, face: Face, sizes: number[], max: number, maxL
 	const words = text.trim().split(/\s+/);
 	for (const size of sizes) {
 		const lines = wrap(words, face, size, max);
-		if (lines.length <= maxLines) return { size, lines, cut: false };
+		if (lines.length <= maxLines) return { size, lines };
 	}
 	const size = sizes[sizes.length - 1];
 	const lines = wrap(words, face, size, max).slice(0, maxLines);
@@ -118,7 +116,7 @@ export function fit(text: string, face: Face, sizes: number[], max: number, maxL
 	// Don't end on a word that leads into the cut-off part
 	while (last.length > 1 && LEADING.has(last[last.length - 1].toLowerCase())) last.pop();
 	lines[maxLines - 1] = `${last.join(' ').replace(/[,;:.]$/, '')}…`;
-	return { size, lines, cut: true };
+	return { size, lines };
 }
 
 /** Words a cut line should not end on, such as "the" in "the Docker images from a…", in English and German */
