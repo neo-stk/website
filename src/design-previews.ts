@@ -19,6 +19,8 @@ const LOGO: Duo[] = [['#58a6ff', '#1f6feb'], ['#a3e635', '#4d8f06'], ['#3fd0c4',
 const OS: Duo[] = [['#4cc2ff', '#0067c0'], ['#3ddc84', '#1a7f37'], ['#d9ad3c', '#8f6d00'], ['#9aa4a8', '#68717a'], ['#f28b82', '#c5221f']];
 const AVATAR: Duo[] = [['#79b8ff', '#1858b8'], ['#f0a070', '#974614'], ['#4fd1c5', '#08655f'], ['#b9a4f5', '#6a4bb5'], ['#eb9cc4', '#9a3d6b'], ['#a9bcc4', '#4a5a62']];
 const AWAY: Duo = ['#e3b341', '#aa8000'];
+/** The console's frame: token names and sizes, the same in every language */
+const FRAME = { sidebar: '--rail-w and --nav-w, 76 px and 204 px', topbar: '--topbar-h, 52 px', page: '--page-pad, 40 px', measure: '--measure, 640 px' };
 
 interface Strings {
 	series: string;
@@ -34,7 +36,6 @@ interface Strings {
 	lists: { head: string[]; rows: [string, string, string, string][]; facts: [string, string][]; rowsTitle: string; list: [string, string][] };
 	status: { tones: [string, string][]; presence: [string, string][]; tags: string[]; meter: string; meterValue: string; people: string[] };
 	messages: { notice: string; noticeTitle: string; warning: string; toastTitle: string; toast: string; undo: string; dialogTitle: string; dialogText: string; cancel: string; confirm: string };
-	frame: { sidebar: string; topbar: string; page: string; measure: string };
 	widths: { dialog: string; sheet: string; sizes: [string, number][] };
 }
 
@@ -89,7 +90,6 @@ const STRINGS: Record<string, Strings> = {
 			cancel: 'Cancel',
 			confirm: 'Remove device'
 		},
-		frame: { sidebar: '--rail-w and --nav-w, 76 px and 204 px', topbar: '--topbar-h, 52 px', page: '--page-pad, 40 px', measure: '--measure, 640 px' },
 		widths: { dialog: 'Dialog', sheet: 'Sheet', sizes: [['small', 400], ['default', 520], ['large', 760], ['', 560], ['wide', 720]] }
 	},
 	de: {
@@ -142,7 +142,6 @@ const STRINGS: Record<string, Strings> = {
 			cancel: 'Abbrechen',
 			confirm: 'Gerät entfernen'
 		},
-		frame: { sidebar: '--rail-w and --nav-w, 76 px and 204 px', topbar: '--topbar-h, 52 px', page: '--page-pad, 40 px', measure: '--measure, 640 px' },
 		widths: { dialog: 'Dialog', sheet: 'Sheet', sizes: [['small', 400], ['default', 520], ['large', 760], ['', 560], ['wide', 720]] }
 	}
 };
@@ -264,12 +263,12 @@ const PREVIEWS: Record<string, (code: string, s: Strings) => string> = {
 		);
 	},
 
-	frame: (code, s) =>
+	frame: (code) =>
 		pair(
 			code,
 			() => `<div class="dp-frame" aria-hidden="true">
-          <div class="dp-frame-side">${s.frame.sidebar.split(', ').map(caption).join('')}</div>
-          <div class="dp-frame-main"><div class="dp-frame-top">${caption(s.frame.topbar)}</div><div class="dp-frame-page">${caption(s.frame.page)}<div class="dp-frame-text">${caption(s.frame.measure)}</div></div></div>
+          <div class="dp-frame-side">${FRAME.sidebar.split(', ').map(caption).join('')}</div>
+          <div class="dp-frame-main"><div class="dp-frame-top">${caption(FRAME.topbar)}</div><div class="dp-frame-page">${caption(FRAME.page)}<div class="dp-frame-text">${caption(FRAME.measure)}</div></div></div>
         </div>`
 		),
 
