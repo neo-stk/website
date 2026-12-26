@@ -291,6 +291,19 @@ function de(c: SitePageContext): SitePage[] {
 	const advisory = `${c.repo}/security/advisories/new`;
 	const candidate = (version: string) => (/-rc\./.test(version) ? ' Sie ist ein Release Candidate, zum Testen.' : '');
 	const clientLine = (r: ClientRelease) => `Version ${esc(r.version)}, veröffentlicht am ${formatDate(r.published, c.code)}.${r.prerelease ? ' Sie ist ein Release Candidate, zum Testen.' : ''}`;
+	/** One app's release: its version, download, notes and preview, and further rows */
+	const app = (name: string, offer: ProductOffer | undefined, download: string, downloadText: string, more: Row[] = []) =>
+		offer?.main
+			? [
+					p(clientLine(offer.main)),
+					rows([
+						['download', download, downloadText],
+						['receipt_long', out(offer.main.page, `Release Notes von ${offer.main.version}`), 'Was diese Version ändert, auf GitHub.'],
+						...(offer.preview ? [['rocket_launch', out(offer.preview.page, `Vorschau: ${offer.preview.version}`), `Die nächste Version, veröffentlicht am ${formatDate(offer.preview.published, c.code)}, zum Testen.`] as Row] : []),
+						...more
+					])
+				]
+			: [p(`Von ${name} gibt es noch kein veröffentlichtes Release. Siehe ${out(`${c.clientRepo}/releases`, 'die Client-Releases auf GitHub')}.`)];
 	return [
 		{
 			slug: 'support',
@@ -343,28 +356,9 @@ function de(c: SitePageContext): SitePage[] {
 					['package_2', out(`${c.repo}/releases`, 'Alle Server-Releases'), 'Jedes Release mit seinen Dateien, auf GitHub.']
 				]),
 				h2('client', 'NeoDesk Desktop'),
-				...(c.client.main
-					? [
-							p(clientLine(c.client.main)),
-							rows([
-								['download', to(c.page('download'), 'Download'), 'Die Datei für deinen Computer, und jede Datei mit Prüfsumme.'],
-								['receipt_long', out(c.client.main.page, `Release Notes von ${c.client.main.version}`), 'Was diese Version ändert, auf GitHub.'],
-								...(c.client.preview ? [['rocket_launch', out(c.client.preview.page, `Vorschau: ${c.client.preview.version}`), `Die nächste Version, veröffentlicht am ${formatDate(c.client.preview.published, c.code)}, zum Testen.`] as Row] : []),
-								['package_2', out(`${c.clientRepo}/releases`, 'Alle Client-Releases'), 'Jedes Release mit seinen Dateien, auf GitHub.']
-							])
-						]
-					: [p(`Von NeoDesk Desktop gibt es noch kein veröffentlichtes Release. Siehe ${out(`${c.clientRepo}/releases`, 'die Client-Releases auf GitHub')}.`)]),
+				...app('NeoDesk Desktop', c.client, to(c.page('download'), 'Download'), 'Die Datei für deinen Computer, und jede Datei mit Prüfsumme.', [['package_2', out(`${c.clientRepo}/releases`, 'Alle Client-Releases'), 'Jedes Release mit seinen Dateien, auf GitHub.']]),
 				h2('companion', 'NeoDesk Companion'),
-				...(c.client.companion?.main
-					? [
-							p(clientLine(c.client.companion.main)),
-							rows([
-								['download', to(`${c.page('download')}#companion`, 'Download'), 'Jede Datei des Companions mit Prüfsumme.'],
-								['receipt_long', out(c.client.companion.main.page, `Release Notes von ${c.client.companion.main.version}`), 'Was diese Version ändert, auf GitHub.'],
-								...(c.client.companion.preview ? [['rocket_launch', out(c.client.companion.preview.page, `Vorschau: ${c.client.companion.preview.version}`), `Die nächste Version, veröffentlicht am ${formatDate(c.client.companion.preview.published, c.code)}, zum Testen.`] as Row] : [])
-							])
-						]
-					: [p(`Von NeoDesk Companion gibt es noch kein veröffentlichtes Release. Siehe ${out(`${c.clientRepo}/releases`, 'die Client-Releases auf GitHub')}.`)]),
+				...app('NeoDesk Companion', c.client.companion, to(`${c.page('download')}#companion`, 'Download'), 'Jede Datei des Companions mit Prüfsumme.'),
 				h2('how', 'Wie Releases entstehen'),
 				p(`${to(c.docs('/docs/development/releasing'), 'Branches, Versionen und Releases')} in der Doku beschreibt, wie ein Release gebaut, signiert und veröffentlicht wird.`)
 			].join('\n')
