@@ -48,7 +48,7 @@
     ['restart', 'neustart', 'neustarten'],
     ['group', 'gruppe']
   ];
-  var synonymsOf = {};
+  var synonymsOf = Object.create(null);
   SYNONYMS.forEach(function (group) {
     group.forEach(function (w) { synonymsOf[w] = (synonymsOf[w] || []).concat(group.filter(function (x) { return x !== w; })); });
   });

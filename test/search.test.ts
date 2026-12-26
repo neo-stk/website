@@ -117,6 +117,11 @@ test('the words that matched are given for marking, as they are in the text', ()
 	assert.deepEqual(r.marks, ['password']);
 });
 
+test('a word every JavaScript object knows is a word like any other', () => {
+	assert.deepEqual(labels('constructor'), []);
+	assert.deepEqual(labels('__proto__'), []);
+});
+
 test('a query of only short or filler words still searches', () => {
 	assert.equal(top('how'), 'Layout and dialogs');
 	assert.deepEqual(labels('   '), []);
