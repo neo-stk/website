@@ -498,7 +498,7 @@ code, .mono { font-family: var(--mono); font-size: 0.92em; }
 
 {{FOOTER}}
 </div>
-<p class="vh" role="status" id="copy-said" data-copy="{{t:copy}}" data-copied="{{t:copied}}" data-failed="{{t:copyFailed}}"></p>
+<p class="vh" role="status" id="copy-said" data-copied="{{t:copied}}" data-failed="{{t:copyFailed}}"></p>
 
 <script>
 {{CHROME_JS}}
@@ -506,43 +506,6 @@ code, .mono { font-family: var(--mono); font-size: 0.92em; }
 <script>
 (function () {
   var root = document.documentElement;
-
-  /* Copy: the button shows the outcome for a moment, and the status says it */
-  // The words come from the status's data attributes, so a quote in them can't break the script
-  var copyStatus = document.getElementById('copy-said');
-  var words = copyStatus.dataset;
-  function copyText(text, btn) {
-    // The button's aria-label follows what it shows, so its name holds the visible word
-    function show(word) {
-      var aria = btn.getAttribute('data-aria') || btn.getAttribute('aria-label');
-      btn.setAttribute('data-aria', aria);
-      btn.textContent = word;
-      btn.setAttribute('aria-label', word);
-      copyStatus.textContent = '';
-      setTimeout(function () { copyStatus.textContent = word; }, 50);
-      clearTimeout(btn._t);
-      btn._t = setTimeout(function () { btn.textContent = words.copy; btn.setAttribute('aria-label', aria); }, 1600);
-    }
-    function done() { show(words.copied); }
-    function fallback() {
-      var ta = document.createElement('textarea');
-      var ok = false;
-      ta.value = text;
-      ta.setAttribute('readonly', '');
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try { ok = document.execCommand('copy'); } catch (e) {}
-      document.body.removeChild(ta);
-      show(ok ? words.copied : words.failed);
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(done, fallback);
-    } else {
-      fallback();
-    }
-  }
 
   /* Install tabs: every system is in the page; with scripts one shows at a time */
   root.classList.add('js');
@@ -572,10 +535,14 @@ code, .mono { font-family: var(--mono); font-size: 0.92em; }
       pick(tabs[to].getAttribute('data-os'), true);
     });
   });
+  // The words come from the status's data attributes, so a quote in them can't break the script
+  var copy = window.NeoDeskCopy;
+  var words = document.getElementById('copy-said').dataset;
   panels.forEach(function (panel) {
     panel.querySelector('.term-copy').addEventListener('click', function () {
       var lines = Array.prototype.map.call(panel.querySelectorAll('code'), function (c) { return c.textContent; });
-      copyText(lines.join('\n'), this);
+      var btn = this;
+      copy.text(lines.join('\n'), function () { copy.flash(btn, words.copied); }, function () { copy.flash(btn, words.failed); });
     });
   });
   pick('docker', false);
