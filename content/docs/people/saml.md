@@ -97,6 +97,8 @@ In NeoDesk Desktop, SAML accounts use **Sign in with NeoDesk**: it opens the con
 
 Once single sign-on works, a super admin can turn password sign-in off for everyone, under **Settings**, **Sign-in**, **Single sign-on**, **Password sign-in**. Then nobody signs in with a password, in the console, in NeoDesk Desktop or through the API's sign-in. Directory (LDAP) accounts are included, since they sign in with a password too. People sign in through the identity provider, with SAML or OIDC, or with a [passkey](/docs/people/passkeys), which keeps working unless you turn passkeys off separately. People already signed in stay signed in, and API tokens keep working.
 
+NeoDesk Desktop then offers only the browser sign-in methods the server offers. If no browser method is available, the app asks you to contact an administrator, who can [turn password sign-in back on](#way-back-in) from the server. Older versions of NeoDesk Desktop still show the password fields, and the server refuses those sign-ins. If you run the server in Docker or behind a proxy, set the public console address so remote apps can discover **Sign in with NeoDesk**.
+
 The button is open only when all of these are true:
 
 - You are a super admin.

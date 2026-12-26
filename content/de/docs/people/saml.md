@@ -97,6 +97,8 @@ In NeoDesk Desktop nutzen SAML-Konten **Mit NeoDesk anmelden**: Das öffnet die 
 
 Sobald Single Sign-on funktioniert, kann ein Super-Admin die Anmeldung mit Passwort für alle ausschalten, unter **Einstellungen**, **Anmeldung**, **Single Sign-on**, **Anmeldung mit Passwort**. Dann meldet sich niemand mehr mit Passwort an, weder in der Konsole noch in NeoDesk Desktop noch über die Anmeldung der API. Verzeichniskonten (LDAP) gehören dazu, weil sie sich auch mit Passwort anmelden. Angemeldet wird über den Identitätsanbieter, mit SAML oder OIDC, oder mit einem [Passkey](/docs/people/passkeys), der weiter funktioniert, solange du Passkeys nicht eigens ausschaltest. Wer schon angemeldet ist, bleibt angemeldet, und API-Tokens funktionieren weiter.
 
+NeoDesk Desktop zeigt dann nur die Anmeldemöglichkeiten im Browser an, die der Server anbietet. Wenn keine Anmeldung im Browser verfügbar ist, verweist dich die App an deinen Admin, der die [Anmeldung mit Passwort am Server wieder einschalten](#way-back-in) kann. Ältere Versionen von NeoDesk Desktop zeigen die Passwortfelder weiterhin an, und der Server lehnt diese Anmeldungen ab. Wenn du den Server in Docker oder hinter einem Proxy betreibst, stell die öffentliche Konsolenadresse ein, damit Apps von außerhalb **Mit NeoDesk anmelden** anbieten können.
+
 Der Knopf ist nur offen, wenn alles davon zutrifft:
 
 - Du bist Super-Admin.
