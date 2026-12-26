@@ -49,6 +49,11 @@ test('only the sentences OLD_NAME_MENTIONS names may name an old name, and only 
 	assert.equal(oldNameProblems(text, 'console/billing').length, 3);
 });
 
+test('no new name is an old one itself', () => {
+	const old = new Set(OLD_NAMES.map((o) => o.name));
+	assert.deepEqual(OLD_NAMES.filter((o) => old.has(o.now)), []);
+});
+
 test('every allowed sentence names an old name', () => {
 	for (const m of OLD_NAME_MENTIONS) {
 		const names = OLD_NAMES.filter((o) => m.sentence.source.includes(o.name));
