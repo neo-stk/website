@@ -67,25 +67,24 @@ export interface ClientPort {
 	protocol: string;
 }
 
+/** The rows of the ports table, each as its cells. */
+const portRows = (markdown: string) =>
+	markdown
+		.split('\n')
+		.filter((l) => /^\|\s*\d{2,5}\s*\|/.test(l))
+		.map((l) => l.split('|').slice(1, -1).map((c) => c.trim()));
+
 /**
  * The ports RustDesk clients need open to the internet, from the table on the ports page:
  * the rows that RustDesk clients connect to and that say Yes under "Open to the internet".
  */
 export function clientPorts(markdown: string): ClientPort[] {
-	const rows = markdown
-		.split('\n')
-		.filter((l) => /^\|\s*\d{2,5}\s*\|/.test(l))
-		.map((l) => l.split('|').slice(1, -1).map((c) => c.trim()));
-	return rows.filter((r) => r.length >= 4 && /^RustDesk clients\b/.test(r[2]) && /^Yes\b/.test(r[3])).map((r) => ({ port: r[0], protocol: r[1] }));
+	return portRows(markdown).filter((r) => r.length >= 4 && /^RustDesk clients\b/.test(r[2]) && /^Yes\b/.test(r[3])).map((r) => ({ port: r[0], protocol: r[1] }));
 }
 
 /** The protocol column of the ports table, by port, in the language the page is written in. */
 export function protocolsOf(markdown: string): Map<string, string> {
-	const rows = markdown
-		.split('\n')
-		.filter((l) => /^\|\s*\d{2,5}\s*\|/.test(l))
-		.map((l) => l.split('|').slice(1, -1).map((c) => c.trim()));
-	return new Map(rows.filter((r) => r.length >= 2).map((r) => [r[0], r[1]]));
+	return new Map(portRows(markdown).filter((r) => r.length >= 2).map((r) => [r[0], r[1]]));
 }
 
 /** The lines of every fenced block of a language in a Markdown body. */
