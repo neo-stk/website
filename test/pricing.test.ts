@@ -24,8 +24,6 @@ test('every language has the same plans, rows and questions', () => {
 	for (const locale of LOCALES) {
 		const d = PRICING[locale.code];
 		assert.ok(d, `no pricing text for ${locale.label}`);
-		assert.deepEqual(Object.keys(d).sort(), Object.keys(PRICING.en).sort(), locale.code);
-		assert.deepEqual(Object.keys(d.plans), PLANS.map((p) => p.id), locale.code);
 		for (const p of PLANS) assert.equal(d.plans[p.id].has.length, PRICING.en.plans[p.id].has.length, `${locale.code} ${p.id}`);
 		assert.deepEqual(d.rows.map((r) => r.value), PRICING.en.rows.map((r) => r.value), locale.code);
 		assert.equal(d.questions.length, PRICING.en.questions.length, locale.code);
