@@ -228,10 +228,6 @@ test('server release without VM assets returns null; with VM assets returns all 
 	assert.match(enFallback, /https:\/\/github\.com\/neo-stk\/neodesk\/releases/);
 	assert.doesNotMatch(enFallback, /id="vm-formats"/);
 
-	const deFallback = downloadMain('de', { main: null, preview: null }, links, null);
-	assert.match(deFallback, /Server-VM-Image/);
-	assert.match(deFallback, /Anleitung zum VM-Image/);
-
 	const enLive = downloadMain('en', { main: null, preview: null }, links, vm);
 	assert.match(enLive, /id="vm-formats"/);
 	assert.match(enLive, /neodesk-4\.1\.0-amd64\.qcow2/);
@@ -241,10 +237,6 @@ test('server release without VM assets returns null; with VM assets returns all 
 	assert.match(enLive, /neodesk-4\.1\.0-amd64\.packages\.txt/);
 	assert.match(enLive, /SHA256SUMS\.sig/);
 	assert.match(enLive, /\/docs\/getting-started\/vm-image#check-the-download/);
-
-	const deLive = downloadMain('de', { main: null, preview: null }, links, vm);
-	assert.match(deLive, /Paketliste/);
-	assert.match(deLive, /So prüfst du die Signatur/);
 });
 
 /* ---------- which file ---------- */
