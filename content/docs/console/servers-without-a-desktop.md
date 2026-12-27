@@ -96,6 +96,9 @@ service then replaces its program and checks that the new version starts and
 registers with your server. If it doesn't, the old version comes back. The
 policy **Install updates automatically** doesn't apply to NeoDesk Headless.
 
+The update comes from GitHub; the server has no download route for it yet, so
+a computer that can't reach github.com doesn't update itself.
+
 An install from before this needs one update by hand: run the `install.ps1`
 or `install.sh` of the new package once, don't just copy `neodesk.exe` or
 `neodesk` over the old one.
