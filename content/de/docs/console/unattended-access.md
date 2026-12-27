@@ -83,7 +83,7 @@ Abgesehen von der Richtlinie der Organisation entscheidet der Client auf dem Ger
 
 ## Terminal unter Linux {#terminal-on-linux}
 
-Eine Terminal-Sitzung auf einem Linux-Computer läuft als das Konto, das am Bildschirm des Computers angemeldet ist. Solange der Computer den Anmeldebildschirm zeigt, öffnet NeoDesk Desktop überhaupt kein Terminal, egal unter welchem Konto der Anmeldebildschirm läuft, und die Sitzung endet mit „Für den Fernzugriff aufs Terminal muss eine Desktop-Sitzung aktiv sein". Ein root-Terminal öffnet sich nur, solange root selbst am Bildschirm des Computers angemeldet ist. [NeoDesk Headless](/docs/console/servers-without-a-desktop) öffnet seine Terminals weiter als sein Shell-Konto.
+Eine Terminal-Sitzung auf einem Linux-Computer läuft als das Konto, das am Bildschirm des Computers angemeldet ist. Solange der Computer den Anmeldebildschirm zeigt, öffnet NeoDesk Desktop überhaupt kein Terminal, egal unter welchem Konto der Anmeldebildschirm läuft, und die Sitzung endet mit „Für den Fernzugriff aufs Terminal muss eine Desktop-Sitzung aktiv sein". Ein root-Terminal öffnet sich nur, solange root selbst am Bildschirm des Computers angemeldet ist. [NeoDesk Headless](/docs/console/servers-without-a-desktop) öffnet seine Terminals als sein Shell-Konto.
 
 ## Wake-on-LAN {#wake-on-lan}
 

@@ -85,7 +85,7 @@ Apart from the organization's policy, whether a connection needs the password or
 
 ## Terminal on Linux
 
-A terminal session on a Linux computer runs as the account signed in at the computer's screen. While the computer shows the login screen, NeoDesk Desktop opens no terminal at all, whatever account the login screen runs as, and the session ends with "Remote terminal access requires an active desktop session". A root terminal opens only while root itself is signed in at the computer's own screen. [NeoDesk Headless](/docs/console/servers-without-a-desktop) runs its terminals as its shell account, as before.
+A terminal session on a Linux computer runs as the account signed in at the computer's screen. While the computer shows the login screen, NeoDesk Desktop opens no terminal at all, whatever account the login screen runs as, and the session ends with "Remote terminal access requires an active desktop session". A root terminal opens only while root itself is signed in at the computer's own screen. [NeoDesk Headless](/docs/console/servers-without-a-desktop) runs its terminals as its shell account.
 
 ## Wake-on-LAN
 
