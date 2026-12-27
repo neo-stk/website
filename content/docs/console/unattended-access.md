@@ -17,6 +17,8 @@ The console sets the permanent password of a current NeoDesk Desktop or NeoDesk 
 
 Desktop has to be installed: a Desktop that isn't installed takes connections only while its window is open. An invite installs it when the page is switched to NeoDesk Desktop.
 
+When Desktop is installed, its service takes over the profile of the person installing it. The permanent password, two-factor authentication and the other locked settings come over only from an administrator of the computer — on Linux that is root or a member of `sudo` or `wheel`, not an account named one by one in sudoers — and the home page says where they were left for an administrator to set again. The allowed and blocked addresses, **Accept sessions via click** and connections only while the window is open come over from anyone's profile; you change those on the device.
+
 1. In NeoDesk Desktop, open **Settings**, then **Security**. On an installed Desktop the page is locked at first: click **Unlock** and confirm with administrator rights, or with your PIN when one is set.
 2. In the **Password** section, pick how a session gets accepted. **Accept sessions via both**, the default, takes the password or a click on **Allow** at the computer. **Accept sessions via password** takes only the password. **Accept sessions via click** takes no password at all, so someone has to be at the computer.
 3. Pick which password works: **Use permanent password**, or **Use both passwords**, the default, which keeps the one-time password as well.

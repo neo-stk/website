@@ -15,6 +15,8 @@ Die Konsole setzt das permanente Passwort eines aktuellen NeoDesk Desktop oder N
 
 Desktop muss installiert sein: Ein nicht installiertes NeoDesk Desktop nimmt Verbindungen nur an, solange sein Fenster offen ist. Eine Einladung installiert es, wenn die Seite auf NeoDesk Desktop umgestellt ist.
 
+Wenn Desktop installiert wird, übernimmt sein Dienst das Profil der Person, die es installiert. Das permanente Passwort, die Zwei-Faktor-Authentifizierung und die übrigen gesperrten Einstellungen kommen nur von einem Administrator des Computers mit — unter Linux ist das root oder ein Mitglied von `sudo` oder `wheel`, nicht ein einzeln in sudoers eingetragenes Konto — und die Startseite sagt, wo etwas übrig blieb, damit ein Administrator es noch einmal festlegt. Die erlaubten und gesperrten Adressen, **Sitzung mit einem Klick bestätigen** und Verbindungen nur bei offenem Fenster kommen aus jedem Profil mit; du änderst sie am Computer.
+
 1. Öffne in NeoDesk Desktop **Einstellungen**, dann **Sicherheit**. In einem installierten Desktop ist die Seite zuerst gesperrt: Klicke auf **Entsperren** und bestätige mit Administratorrechten oder, wenn eine gesetzt ist, mit deiner PIN.
 2. Wähle im Abschnitt **Passwort**, wie eine Sitzung angenommen wird. **Sitzung mit Klick und Passwort bestätigen**, der Standard, nimmt das Passwort oder einen Klick auf **Erlauben** am Computer. **Sitzung mit Passwort bestätigen** nimmt nur das Passwort. **Sitzung mit einem Klick bestätigen** nimmt gar kein Passwort, dann muss jemand am Computer sein.
 3. Wähle, welches Passwort gilt: **Permanentes Passwort verwenden** oder **Beide Passwörter verwenden**, der Standard, bei dem das Einmalpasswort weiter gilt.
