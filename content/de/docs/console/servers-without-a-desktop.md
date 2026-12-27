@@ -80,12 +80,38 @@ des Kontos fragen.
 
 Die Geräteseite und die Geräteliste markieren eine NeoDesk-Headless-Installation,
 die älter als das neueste NeoDesk-Release ist, und verlinken hierher.
-Aktualisiere sie von Hand wie unten; sie aktualisiert sich nicht selbst.
 
-NeoDesk Headless aktualisiert sich nicht selbst, und die Paketquellen
-enthalten nur NeoDesk Desktop. Die Richtlinie **Updates automatisch
-installieren** gilt dafür nicht. Lade das neuere Paket herunter und installiere
-es wie beim ersten Mal:
+NeoDesk Headless unter Windows und das portable Linux-Paket können sich
+selbst aktualisieren. Das ist aus, bis du es auf dem Server einschaltest:
+
+```sh
+sudo neodesk --option allow-headless-auto-update Y
+```
+
+Unter Windows, in einer PowerShell mit Administratorrechten:
+
+```powershell
+& "$env:ProgramFiles\NeoDesk Headless\neodesk.exe" --option allow-headless-auto-update Y
+```
+
+Das Update wartet, bis kein Terminal, keine Dateisitzung und keine Aufgabe
+läuft. Dann ersetzt der Dienst sein Programm und prüft, ob die neue Version
+startet und sich bei deinem Server registriert. Wenn nicht, kommt die alte
+Version zurück. Die Richtlinie **Updates automatisch installieren** gilt nicht
+für NeoDesk Headless.
+
+Eine ältere Installation braucht vorher ein Update von Hand: Führe einmal das
+`install.ps1` oder `install.sh` aus dem neuen Paket aus. Nur `neodesk.exe` oder
+`neodesk` über die alte Datei zu kopieren reicht nicht.
+
+Lässt deine Windows-Firewall nur das installierte Programm nach außen, erreicht
+der Helfer des Updates den Server nicht. Das Update wird dann abgebrochen, und
+das steht im Log. Gib auch
+`C:\Program Files\NeoDesk Headless\update\stage\old\neodesk.exe` nach außen
+frei, oder führe `install.ps1 -FirewallRules 1` aus, das diese Regel anlegt.
+
+Deb und rpm aktualisieren sich nicht selbst. Um von Hand zu aktualisieren, lade
+das neuere Paket herunter und installiere es wie beim ersten Mal:
 
 ```sh
 # Debian, Ubuntu

@@ -77,12 +77,36 @@ credentials.
 
 The device page and the device list mark a NeoDesk Headless install that
 runs an older version than the newest NeoDesk release, with a link here.
-Update it by hand, as below; it doesn't update itself.
 
-NeoDesk Headless doesn't update itself, and the package repositories have
-only NeoDesk Desktop. The policy **Install updates automatically** doesn't
-apply to it. Download the newer package and install it the same way as the
-first time:
+NeoDesk Headless on Windows and the portable Linux package can update
+themselves. It is off until you turn it on, on the server:
+
+```sh
+sudo neodesk --option allow-headless-auto-update Y
+```
+
+On Windows, in an elevated PowerShell:
+
+```powershell
+& "$env:ProgramFiles\NeoDesk Headless\neodesk.exe" --option allow-headless-auto-update Y
+```
+
+The update waits until no terminal, file session or task is running. The
+service then replaces its program and checks that the new version starts and
+registers with your server. If it doesn't, the old version comes back. The
+policy **Install updates automatically** doesn't apply to NeoDesk Headless.
+
+An install from before this needs one update by hand: run the `install.ps1`
+or `install.sh` of the new package once, don't just copy `neodesk.exe` or
+`neodesk` over the old one.
+
+If your Windows firewall only lets the installed program out, the update's
+helper can't reach the server, and the update is called off with a note in
+the log. Allow `C:\Program Files\NeoDesk Headless\update\stage\old\neodesk.exe`
+out too, or run `install.ps1 -FirewallRules 1`, which adds that rule.
+
+The deb and rpm don't update themselves. To update by hand, download the newer
+package and install it the same way as the first time:
 
 ```sh
 # Debian, Ubuntu

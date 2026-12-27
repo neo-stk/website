@@ -288,7 +288,8 @@ Companion release, and the Companions take it from there. On macOS this
 needs the Companion's background service. See
 [Updates](/docs/console/companion#updates) on the Companion page.
 
-NeoDesk Headless doesn't update itself, see
+NeoDesk Headless on Windows and its portable Linux package can update
+themselves too, see
 [Update it](/docs/console/servers-without-a-desktop#update-it).
 
 NeoDesk Desktop and NeoDesk Companion install over an installed copy, also
