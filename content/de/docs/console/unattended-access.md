@@ -15,7 +15,7 @@ Die Konsole setzt das permanente Passwort eines aktuellen NeoDesk Desktop oder N
 
 Desktop muss installiert sein: Ein nicht installiertes NeoDesk Desktop nimmt Verbindungen nur an, solange sein Fenster offen ist. Eine Einladung installiert es, wenn die Seite auf NeoDesk Desktop umgestellt ist.
 
-Unter Linux und auf dem Mac übernimmt eine neue Installation von Desktop die Einstellungen der Person, die es installiert. Das permanente Passwort, die Zwei-Faktor-Authentifizierung, der Proxy und andere gesperrte Einstellungen kommen nur von einem Administrator mit. Die Startseite sagt, wenn etwas fehlt, und ein Administrator legt es in den Einstellungen noch einmal fest.
+Unter Linux und auf dem Mac übernimmt eine neue Installation von Desktop die Einstellungen der Person, die es installiert. Das permanente Passwort, die Zwei-Faktor-Authentifizierung und andere gesperrte Einstellungen kommen nur von einem Administrator mit; der Proxy kommt von allen mit, wenn der Server über https erreicht wird, und bleibt bei http einem Administrator vorbehalten. Die Startseite sagt, wenn etwas fehlt, und ein Administrator legt es in den Einstellungen noch einmal fest.
 
 Administratoren sind unter Linux root und die Mitglieder von `sudo` oder `wheel`. Ein Konto, das nur in sudoers steht, zählt nicht dazu.
 
