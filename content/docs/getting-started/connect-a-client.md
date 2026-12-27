@@ -282,6 +282,11 @@ new versions on its start page and you install them by clicking **Update**.
 A server can turn the setting on or off for its devices with the policy
 **Install updates automatically**.
 
+On a Mac, a NeoDesk Desktop from before the rename (NeoDesk Client, version
+1.5.0 and earlier) can't update itself to the current version: its updater
+looks for the old app name in the download. Install the new app by hand:
+download it, move it to Applications and open it, and everything stays.
+
 An installed NeoDesk Companion on Windows and macOS updates itself the same
 way, but from your server instead of GitHub: your server imports each new
 Companion release, and the Companions take it from there. On macOS this
