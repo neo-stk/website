@@ -17,7 +17,11 @@ The console sets the permanent password of a current NeoDesk Desktop or NeoDesk 
 
 Desktop has to be installed: a Desktop that isn't installed takes connections only while its window is open. An invite installs it when the page is switched to NeoDesk Desktop.
 
-When Desktop is installed, its service takes over the profile of the person installing it. The permanent password, two-factor authentication and the other locked settings come over only from an administrator of the computer — on Linux that is root or a member of `sudo` or `wheel`, not an account named one by one in sudoers — and the home page says where they were left for an administrator to set again. The allowed and blocked addresses, **Accept sessions via click** and connections only while the window is open come over from anyone's profile; you change those on the device.
+On Linux and the Mac, a new installation of Desktop takes over the settings of the person who installs it. The permanent password, two-factor authentication, the proxy and other locked settings only come from an administrator. The home page says when some were left out, and an administrator sets them again in the settings.
+
+On Linux, administrators are root and the members of `sudo` or `wheel`. An account that is only named in sudoers doesn't count.
+
+Settings that only restrict access come from everybody, such as allowed addresses, **Accept sessions via click**, or connections only while the window is open. Change them on the computer itself if you can't get in from afar.
 
 1. In NeoDesk Desktop, open **Settings**, then **Security**. On an installed Desktop the page is locked at first: click **Unlock** and confirm with administrator rights, or with your PIN when one is set.
 2. In the **Password** section, pick how a session gets accepted. **Accept sessions via both**, the default, takes the password or a click on **Allow** at the computer. **Accept sessions via password** takes only the password. **Accept sessions via click** takes no password at all, so someone has to be at the computer.
