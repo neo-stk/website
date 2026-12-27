@@ -79,7 +79,7 @@ The device page and the device list mark a NeoDesk Headless install that
 runs an older version than the newest NeoDesk release, with a link here.
 
 NeoDesk Headless on Windows and the portable Linux package can update
-themselves. It is off until you turn it on, on the server:
+themselves. It is off until you turn it on, on the computer:
 
 ```sh
 sudo neodesk --option allow-headless-auto-update Y

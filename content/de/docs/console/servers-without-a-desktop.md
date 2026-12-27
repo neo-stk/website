@@ -82,7 +82,7 @@ Die Geräteseite und die Geräteliste markieren eine NeoDesk-Headless-Installati
 die älter als das neueste NeoDesk-Release ist, und verlinken hierher.
 
 NeoDesk Headless unter Windows und das portable Linux-Paket können sich
-selbst aktualisieren. Das ist aus, bis du es auf dem Server einschaltest:
+selbst aktualisieren. Das ist aus, bis du es auf dem Computer einschaltest:
 
 ```sh
 sudo neodesk --option allow-headless-auto-update Y
