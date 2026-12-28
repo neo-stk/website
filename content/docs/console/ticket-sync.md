@@ -6,6 +6,8 @@ icon: cable
 related: /docs/console/tickets, /docs/console/tickets-by-email, /docs/console/settings/webhooks, /docs/command-line/reference/ticket-sync
 ---
 
+From NeoDesk Server 4.3.6 on.
+
 Ticket sync connects NeoDesk [tickets](/docs/console/tickets) with an external
 ticket system so changes flow both ways without copying updates by hand.
 Zammad is supported today through Zammad's REST API v1 and HMAC-signed

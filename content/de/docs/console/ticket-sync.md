@@ -4,6 +4,8 @@ description: Tickets, Status, Prioritäten, Zuständigkeiten, Kommentare und Dat
 order: 7.9
 ---
 
+Ab NeoDesk Server 4.3.6.
+
 Ticket-Sync verbindet NeoDesk-[Tickets](/docs/console/tickets) mit einem
 externen Ticketsystem, damit Änderungen in beide Richtungen laufen, ohne sie
 von Hand zu übertragen. Heute wird Zammad über die REST API v1 und

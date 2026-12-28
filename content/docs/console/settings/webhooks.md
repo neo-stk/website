@@ -9,7 +9,8 @@ related: /docs/console/settings/notification-channels, /docs/console/ticket-sync
 A webhook sends the events you pick to an address of yours, as a JSON POST
 signed with a secret only the server and your receiver know. A script, a
 ticket system or an automation tool can then act on an alert, a new device or
-a help request. For two-way ticket sync with Zammad, use
+a help request. For two-way ticket sync with Zammad, from
+NeoDesk Server 4.3.6 on, use
 [Ticket sync](/docs/console/ticket-sync). Webhooks are under **Settings**, **Integrations & mail**,
 **Notification channels**, in the section **Webhooks**, above the
 [notification channels](/docs/console/settings/notification-channels). The tab
