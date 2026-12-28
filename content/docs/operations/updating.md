@@ -9,6 +9,14 @@ icon: update
 
 How you update depends on how you installed. A Docker install pulls a newer image, and installs set up with `install.sh` or `neodesk-docker.sh` on a systemd Linux host can update and use **Go back** from the browser. The Linux and Windows installers replace the server binary and keep your data and settings, the VM image updates NeoDesk and its appliance scripts and configuration in one click from the console (while Debian OS security packages update separately on a schedule), and the console's **Updates** page can run updates on all of those installs. All of them take their releases from neo-stk/neodesk on GitHub. Each release carries its installers and compose files, and an update takes the new installer from the release it installs.
 
+## Update from 4.3.4 or older
+
+4.3.5 fixes backups that reported success without holding the whole database.
+
+- **Check your backups:** see [Check a backup from 4.3.4 or older](/docs/operations/backup#check-a-backup-from-434-or-older). Make a new one after the update.
+- **The backup before an update has to work now.** When it fails, the update stops and the message says why. On the console's **Updates** page you can choose to update without one.
+- **Bandwidth limit of the relay:** the total limit counted every byte twice for sessions between installed apps. A server that reaches its limit lets through about twice as much after the update, which is what you set. Lower the limit if your line can't take that.
+
 ## Update from 4.3.3 or older
 
 4.3.4 closes security holes. Look at the points that fit your server before you update:

@@ -84,7 +84,7 @@ It does not hold the compose files, the systemd unit, `.device_vault_key` or `.i
 
 Tick **Make backups on a schedule** under **Scheduled backups** and click **Save changes** in the bar at the bottom. The server then makes the same archive on its own:
 
-- **How often**: every hour, every 6, 12 or 24 hours, or every week. Daily and weekly backups can run at a **Time of day** in the server's time zone; with **No set time**, and for the other choices, the next backup counts from the last one.
+- **How often**: every hour, every 6, 12 or 24 hours, or every week. Daily and weekly backups can run at a **Time of day** in the server's time zone; with **No set time**, and for the other choices, the first backup runs within a few minutes and the next one counts from the last one.
 - **Keep scheduled backups**: from 1 to 365, 7 unless you change it. After each backup the oldest beyond this number are deleted.
 - **Where to save**: **The NeoDesk data folder** (`scheduled-backups` in the console's data folder) or **A folder on the server**, with its full path in **Folder on the server**. **Test the folder** checks that the server can write there.
 
@@ -137,6 +137,27 @@ docker compose up -d
 Then enter `/backups` as the **Folder on the server**.
 
 On Windows, a UNC path such as `\\<nas-address>\backups` works as well, when the account the service runs as may write there.
+
+## Check a backup from 4.3.4 or older
+
+Full backups of the versions 3.6.0 to 4.3.4 can lack tables, accounts and devices among them, and still say that they are complete. It happened when PostgreSQL restarted or couldn't be reached while the backup ran, and in every backup when one table couldn't be read. From 4.3.5 on, such a backup fails and says why. Make a new one after the update, and check the older ones you want to keep. In place of `FILE`, give the path of the backup:
+
+```sh
+# Linux
+tar -xzOf FILE console/data.json | tr '{' '\n' | grep -oE '"(audit_log|peers|users)":\[$'
+```
+
+```sh
+# Docker, all scheduled backups, in the folder with docker-compose.yml
+docker compose exec -T -u neodesk neodesk sh -c 'cd /app/data/scheduled-backups && for f in *.tar.gz; do echo "$f" $(tar -xzOf $f console/data.json | tr "{" "\n" | grep -oE "\"(audit_log|peers|users)\":\[$"); done'
+```
+
+```powershell
+# Windows PowerShell
+tar -xzOf FILE console/data.json | Select-String '"(audit_log|peers|users)":\[\{' -AllMatches | % { $_.Matches.Value }
+```
+
+A complete backup prints `audit_log`, `peers` and `users`. Without any devices, `peers` is missing too. The command looks at three of about 200 tables.
 
 ## Cold backup of a Docker install
 

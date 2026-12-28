@@ -16173,7 +16173,7 @@
       }
      },
      "400": {
-      "description": "sync_mode is not text or group_guids is not a list of text",
+      "description": "sync_mode is not text, or group_guids is not a list of text or names more than 100 groups",
       "content": {
        "application/json": {
         "schema": {
@@ -50925,7 +50925,7 @@
    "put": {
     "operationId": "registrationsApprove",
     "summary": "Approve a registration",
-    "description": "Approves a waiting registration. The device gets the console address, the signal server address and the server key when it polls, and its device token on the first poll. When the server already has the device, it goes into the folder and device groups and gets the display name and tags. A device ID that is already a device of the server, also a deleted one, needs confirm_existing_device; without it the route answers 409 with code existing_device. The account must see that device, or the route answers 403. When the folder or the device groups can't be assigned, the registration stays approved and the route answers 500 with the registration in data.",
+    "description": "Approves a waiting registration. The device gets the console address, the signal server address and the server key when it polls, and its device token on the first poll. The device goes into the folder and device groups and gets the display name and tags; when the server does not have the device yet, it gets the name and tags once it connects. A device ID that is already a device of the server, also a deleted one, needs confirm_existing_device; without it the route answers 409 with code existing_device. The account must see that device, or the route answers 403. When the folder, the device groups, the name or the tags can't be assigned, the registration stays approved and the route answers 500 with the registration in data.",
     "tags": [
      "registrations"
     ],
@@ -51000,7 +51000,7 @@
       }
      },
      "400": {
-      "description": "The registration is not waiting, or display_name or tags is not text",
+      "description": "The registration is not waiting, display_name or tags is not text, or group_guids is not a list or names more than 100 groups",
       "content": {
        "application/json": {
         "schema": {
@@ -51044,7 +51044,7 @@
       }
      },
      "500": {
-      "description": "Approved, but the folder or the device groups could not be assigned",
+      "description": "Approved, but the folder, the device groups, the name or the tags could not be assigned",
       "content": {
        "application/json": {
         "schema": {
@@ -60649,6 +60649,16 @@
      },
      "403": {
       "$ref": "#/components/responses/ConsoleForbidden"
+     },
+     "500": {
+      "description": "The list could not be read",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ConsoleError"
+        }
+       }
+      }
      }
     },
     "x-permission": "server.config",
@@ -60752,6 +60762,16 @@
      },
      "403": {
       "$ref": "#/components/responses/ConsoleForbidden"
+     },
+     "500": {
+      "description": "The list could not be read or saved",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ConsoleError"
+        }
+       }
+      }
      }
     },
     "security": [
@@ -63733,7 +63753,7 @@
       "$ref": "#/components/responses/ConsoleForbidden"
      },
      "409": {
-      "description": "The server's environment sets this address",
+      "description": "The server's environment sets this address, or sets one that is not valid; the error names its variable then",
       "content": {
        "application/json": {
         "schema": {
@@ -78816,6 +78836,16 @@
         }
        }
       }
+     },
+     "500": {
+      "description": "The address book could not be saved",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ServerError"
+        }
+       }
+      }
      }
     },
     "security": [
@@ -78950,6 +78980,16 @@
      },
      "413": {
       "description": "The address book is larger than 512 kB",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ServerError"
+        }
+       }
+      }
+     },
+     "500": {
+      "description": "The address book could not be saved",
       "content": {
        "application/json": {
         "schema": {
@@ -86447,7 +86487,7 @@
    "put": {
     "operationId": "serverPutChatGroups",
     "summary": "Rename a chat group or change its members",
-    "description": "Writes both fields: a field left out becomes empty. Only the creator or a super admin may change it, and a new member that is a device must be one the caller sees.",
+    "description": "A field left out stays as it is. Only the creator or a super admin may change it, and a new member that is a device must be one the caller sees.",
     "tags": [
      "server chat"
     ],
@@ -86459,10 +86499,12 @@
         "type": "object",
         "properties": {
          "name": {
-          "type": "string"
+          "type": "string",
+          "minLength": 1
          },
          "members": {
           "type": "array",
+          "minItems": 1,
           "description": "Device IDs or operator:<name>",
           "items": {
            "type": "string"
@@ -86493,7 +86535,7 @@
       }
      },
      "400": {
-      "description": "No group after the slash, or the body is no JSON",
+      "description": "No group after the slash, the body is no JSON, or the name or the list of members is empty",
       "content": {
        "text/plain": {
         "schema": {
@@ -102515,6 +102557,16 @@
      },
      "403": {
       "$ref": "#/components/responses/ServerForbidden"
+     },
+     "500": {
+      "description": "The access policy could not be read",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ServerError"
+        }
+       }
+      }
      }
     },
     "x-permission": "device.view",
@@ -109245,7 +109297,7 @@
    "put": {
     "operationId": "serverPutStrategiesGuidStatus",
     "summary": "Turn a strategy on or off",
-    "description": "The body is the bare JSON value true or false; anything but true turns the strategy off.",
+    "description": "The body is the bare JSON value true or false, or an object with enabled.",
     "tags": [
      "server strategies"
     ],
@@ -109265,7 +109317,22 @@
      "content": {
       "application/json": {
        "schema": {
-        "type": "boolean"
+        "oneOf": [
+         {
+          "type": "boolean"
+         },
+         {
+          "type": "object",
+          "properties": {
+           "enabled": {
+            "type": "boolean"
+           }
+          },
+          "required": [
+           "enabled"
+          ]
+         }
+        ]
        }
       }
      }
@@ -109287,7 +109354,7 @@
       }
      },
      "400": {
-      "description": "The body could not be read (invalid body)",
+      "description": "The body is neither true, false nor an object with enabled",
       "content": {
        "application/json": {
         "schema": {

@@ -6,6 +6,14 @@ order: 5
 
 Wie du aktualisierst, hängt davon ab, wie du installiert hast. Eine Docker-Installation zieht ein neueres Image, und Installationen mit `install.sh` oder `neodesk-docker.sh` auf einem systemd-Linux-Host lassen sich im Browser aktualisieren und über **Zurück** ("Go back") wiederherstellen. Die Installer für Linux und Windows ersetzen das Binary des Servers und behalten deine Daten und Einstellungen, das VM-Image aktualisiert NeoDesk zusammen mit seinen Appliance-Skripten und der Konfiguration mit einem Klick in der Konsole (während Debian-Sicherheitsupdates des Betriebssystems getrennt nach Zeitplan laufen), und die Seite **Updates** der Konsole startet Updates für all diese Installationen. Alle beziehen ihre Releases von neo-stk/neodesk auf GitHub. Jedes Release bringt seine Installer und Compose-Dateien mit, und ein Update nimmt den neuen Installer aus dem Release, das es installiert.
 
+## Von 4.3.4 oder älter aktualisieren {#update-from-434-or-older}
+
+4.3.5 behebt Sicherungen, die Erfolg meldeten, ohne die ganze Datenbank zu enthalten.
+
+- **Prüfe deine Sicherungen:** siehe [Eine Sicherung aus 4.3.4 oder älter prüfen](/docs/operations/backup#check-a-backup-from-434-or-older). Erstelle nach dem Update eine neue.
+- **Die Sicherung vor einem Update muss jetzt gelingen.** Schlägt sie fehl, hält das Update an und nennt den Grund. Auf der Seite **Updates** der Konsole kannst du dich entscheiden, ohne Sicherung zu aktualisieren.
+- **Bandbreitenlimit des Relays:** Das Gesamtlimit zählte bei Sitzungen zwischen installierten Apps jedes Byte doppelt. Ein Server an seinem Limit lässt nach dem Update etwa doppelt so viel durch, also das, was du eingestellt hast. Senke das Limit, wenn deine Leitung das nicht schafft.
+
 ## Von 4.3.3 oder älter aktualisieren {#update-from-433-or-older}
 
 4.3.4 schließt Sicherheitslücken. Sieh dir vor dem Update die Punkte an, die zu deinem Server passen:
