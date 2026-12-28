@@ -56,6 +56,7 @@ Sieh dir vor dem Update die Punkte an, die zu deinem Server passen.
 - `POST /api/device-group`, `/api/user-groups` und das Schreiben unter `/api/strategies` brauchen einen Super-Admin oder Globalen Administrator.
 - `neodesk mcp` braucht `--allow-exec` für Flottenaufgaben, Workflows und Wazuh-Agents. `neodesk chat team-delete` und `neodesk chat canned-remove` fragen vorher nach, Skripte geben ihnen also `--yes` mit.
 - `neodesk generator install` nimmt kein Repository, keinen Ref und kein Tag. Die Quelle des Client-Builders steht in der env-Datei auf dem Host.
+- **Wazuh-Dashboards:** Importiere sie erneut mit der Option `--link-format` des Import-Skripts, um die Adresse jedes Links zur Konsole zu sehen.
 - Das SCIM-Token eines Globalen Administrators kann keine Administratoren in Gruppen aufnehmen oder daraus entfernen.
 - Eine CDAP-Bridge, die sich mit einem Passwort anmeldet, folgt den Anmelderegeln des Servers. Nutzt ihr Konto Single Sign-on oder einen Passkey, oder muss es noch ein neues Passwort setzen, gib der Bridge einen API-Schlüssel.
 - Eigene Agents bekommen ihr Gerätetoken von `register-status` nur mit einem Nachweis des Geräteschlüssels.
