@@ -12,8 +12,8 @@ is about, comments and files. You find them under **Requests**, **Tickets**. You
 computers with [NeoDesk Companion](/docs/console/companion) open them under
 **My tickets**. With [Tickets by email](/docs/console/tickets-by-email) set
 up, a mail to your support address opens one too. With
-[Ticket sync](/docs/console/ticket-sync), tickets stay synchronized two-way
-with Zammad.
+[Ticket sync](/docs/console/ticket-sync), from NeoDesk Server 4.3.6 on,
+tickets stay synchronized two-way with Zammad.
 
 ![The Tickets page with the search, the status filter, the source and priority pickers, the list of tickets, and the counts by status and priority and the overdue tickets on the right](shot:tickets)
 
