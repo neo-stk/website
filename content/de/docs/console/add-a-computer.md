@@ -166,6 +166,11 @@ beitreten. Er braucht apt-get, dnf, yum oder zypper; openSUSE bekommt ein
 eigenes Paket. Auf jedem anderen System sagt der Befehl das und installiert
 nichts.
 
+Beginnt die Adresse der Konsole mit `http://`, nennt der Befehl mit `--key` den
+Schlüssel des Servers und mit `--api` die API-Adresse, wenn sie auf einem anderen
+Host liegt. Die Befehle für Windows-Server und Macs machen es genauso. Bei einer
+Adresse mit `https://` nennen sie beides nicht.
+
 - Die Paketverwaltung installiert den Build, den dein Server anbietet, auch
   dann, wenn sie das als Downgrade sieht, etwa nach einem Release Candidate, und
   installiert ihn erneut, wenn dieselbe Version schon da ist.
@@ -299,12 +304,16 @@ von der Einladung. Ist der Seitenbereich der Einladung noch offen, sagt er
 „Dieser Computer war schon einmal hier, mit einem anderen Schlüssel.“ und bietet
 **Neuen Schlüssel genehmigen** an. Der Seitenbereich des Geräts zeigt im Tab
 **Übersicht** einen Hinweis **Neuer Schlüssel** mit dem Namen des Computers,
-seiner Adresse, der Uhrzeit und dem Fingerabdruck des neuen Schlüssels. Dann
+seiner Adresse, der Uhrzeit und dem Fingerabdruck des neuen Schlüssels. Hat vor
+diesem schon ein anderer Schlüssel gewartet, sagt er, von welcher Adresse und
+wann der kam: Genehmige nur, wenn du weißt, welcher zum Computer gehört. Dann
 hast du zwei Möglichkeiten:
 
 - Klicke auf **Neuen Schlüssel genehmigen**, im Seitenbereich der Einladung oder
   in dem des Geräts. Die Konsole fragt vorher nach: Der neue Schlüssel wird zum
-  Schlüssel des Geräts, und seine alten Gerätetokens und Sitzungen enden. Klicke
+  Schlüssel des Geräts, und seine alten Gerätetokens und Sitzungen enden.
+  Gespeicherte Anmeldedaten des Geräts werden gelöscht und müssen neu eingegeben
+  werden. Klicke
   in der Frage auf **Neuen Schlüssel genehmigen**, um fortzufahren. Öffne dann
   die Einladung auf dem Computer erneut; er tritt mit derselben Einladung bei.
   Dafür brauchst du die Berechtigung **Beitrittsanfragen genehmigen**.
@@ -319,5 +328,14 @@ sagt, dass der Server seinen neuen Schlüssel nicht annimmt. Schick ihm eine
 Einladung und genehmige den neuen Schlüssel, oder lösche das Gerät dauerhaft.
 
 Auf der Kommandozeile nennt `neodesk invites show <id>` den letzten Computer,
-den die Einladung abgewiesen hat, und `neodesk invites approve-key <device-id>`
-genehmigt seinen neuen Schlüssel.
+den die Einladung abgewiesen hat, und unter `refused.new_key` den `key_hash`
+seines neuen Schlüssels; bei `neodesk devices show <id>` steht er unter
+`key_request`. Vergleiche Adresse und Uhrzeit mit dem Computer und genehmige dann
+genau diesen Schlüssel. Setze die ID des Geräts für `<device-id>` und den
+`key_hash` für `<key-hash>` ein:
+
+```bash
+neodesk invites approve-key <device-id> --key <key-hash>
+```
+
+Wartet inzwischen ein anderer Schlüssel, lehnt der Befehl ab.

@@ -168,6 +168,11 @@ says so and installs nothing.
   again on such a computer to get the package: the computer keeps its ID and
   its settings.
 
+When the console's address starts with `http://`, the command names the server's
+key with `--key`, and the API address with `--api` when it is on another host.
+The commands for Windows servers and Macs do the same. With an `https://`
+address they name neither.
+
 If the computer has not shown up after the install, have the person open
 NeoDesk Companion and type the code and the server address from the page. In
 NeoDesk Desktop, that is under **Settings**, **Server**, **Join a server**.
@@ -274,11 +279,14 @@ A new invite doesn't help, and the refused attempt uses up nothing of the
 invite. When the invite's sheet is still open, it says "This computer was here
 before with another key." and offers **Approve new key**. The device's panel
 shows a **New key** notice on its **Overview** tab, with the computer's name,
-its address, the time and the fingerprint of the new key. Then either:
+its address, the time and the fingerprint of the new key. When another key
+waited before this one, it says from which address and when that one came:
+approve only if you know which one is the computer's. Then either:
 
 - Click **Approve new key**, in the sheet or on the device's panel. The console
   asks first: the new key becomes the device's key, and its old device tokens
-  and sessions end. Click **Approve new key** in the question to go on. Then
+  and sessions end. Sign-in details saved for the device are deleted and have to
+  be entered again. Click **Approve new key** in the question to go on. Then
   open the invite on the computer again; it joins with the same invite. This
   needs the **Approve join requests** permission.
 - Or delete the device with **Permanently delete (release ID)** (see
@@ -292,5 +300,13 @@ doesn't accept its new key. Send it an invite and approve the new key, or
 delete the device for good.
 
 On the command line, `neodesk invites show <id>` names the last computer the
-invite turned away, and `neodesk invites approve-key <device-id>` approves its
-new key.
+invite turned away and the `key_hash` of its new key under `refused.new_key`;
+`neodesk devices show <id>` has it under `key_request`. Compare the address and
+the time with the computer, then approve that key, with the device's ID in place
+of `<device-id>` and the `key_hash` in place of `<key-hash>`:
+
+```bash
+neodesk invites approve-key <device-id> --key <key-hash>
+```
+
+If another key waits by then, the command refuses.
