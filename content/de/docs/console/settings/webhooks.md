@@ -7,8 +7,9 @@ order: 7
 Ein Webhook sendet die Ereignisse, die du wählst, an eine Adresse von dir, als
 JSON POST, signiert mit einem Geheimnis, das nur der Server und dein Empfänger
 kennen. Ein Skript, ein Ticketsystem oder ein Automatisierungswerkzeug kann
-dann auf einen Alarm, ein neues Gerät oder eine Hilfeanfrage reagieren.
-Webhooks findest du unter **Einstellungen**, **Integrationen und E-Mail**,
+dann auf einen Alarm, ein neues Gerät oder eine Hilfeanfrage reagieren. Für
+Zwei-Wege-Ticket-Sync mit Zammad nutze
+[Ticket-Sync](/docs/console/ticket-sync). Webhooks findest du unter **Einstellungen**, **Integrationen und E-Mail**,
 **Benachrichtigungskanäle**, im Abschnitt **Webhooks** über den
 [Benachrichtigungskanälen](/docs/console/settings/notification-channels). Der
 Tab braucht **Servereinstellungen ändern**, das Konten mit den Rollen

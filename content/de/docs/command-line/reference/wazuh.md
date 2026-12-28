@@ -1,7 +1,7 @@
 ---
 title: neodesk wazuh
 description: 44 Befehle. Verbindungen zu Wazuh-Servern: ihr Test, die Einrichtung der NeoDesk-Benutzer und die Rollen, die sie brauchen.
-order: 69
+order: 70
 quoted: true
 ---
 

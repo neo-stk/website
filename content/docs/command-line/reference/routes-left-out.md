@@ -159,6 +159,10 @@ Passkeys are made and used in the browser (WebAuthn); API tokens cannot use them
 - `POST /api/auth/passkeys/confirm/options`
 - `POST /api/auth/passkeys/confirm`
 
+Public webhook receiver called by external ticket systems (e.g. Zammad) and authenticated by HMAC signature over the raw body.
+
+- `POST /api/integrations/ticket-sync/webhook/{id}`
+
 Restarts the VM appliance in a browser session after confirming the signed-in admin's password.
 
 - `POST /api/settings/updates/appliance/os/restart`

@@ -1,7 +1,7 @@
 ---
 title: neodesk wazuh
 description: 44 commands. Connections to Wazuh servers: their test, the setup of NeoDesk's users and the roles they need.
-order: 69
+order: 70
 quoted: true
 icon: cable
 ---

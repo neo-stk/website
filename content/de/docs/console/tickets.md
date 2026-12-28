@@ -11,7 +11,9 @@ das Gerät, um das es geht, Kommentare und Dateien. Du findest sie unter
 Konsole, und die Personen an Computern mit
 [NeoDesk Companion](/docs/console/companion) eröffnen sie unter **Meine
 Tickets**. Ist [Tickets per E-Mail](/docs/console/tickets-by-email)
-eingerichtet, eröffnet auch eine Mail an deine Support-Adresse eines.
+eingerichtet, eröffnet auch eine Mail an deine Support-Adresse eines. Mit
+[Ticket-Sync](/docs/console/ticket-sync) bleiben Tickets in beide Richtungen
+mit Zammad synchron.
 
 ![Die Seite Tickets mit der Suche, dem Statusfilter, den Auswahlen für Quelle und Priorität, der Liste der Tickets und rechts den Zahlen nach Status und Priorität und den überfälligen Tickets](shot:tickets)
 
