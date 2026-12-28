@@ -1,358 +1,358 @@
 {
 	"main": {
-		"tag": "desktop-v1.7.1",
-		"version": "1.7.1",
+		"tag": "desktop-v1.7.2",
+		"version": "1.7.2",
 		"prerelease": false,
-		"published": "2026-12-25T04:07:59Z",
-		"page": "https://github.com/neo-stk/neodesk-client/releases/tag/desktop-v1.7.1",
-		"sums": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.7.1/SHA256SUMS",
+		"published": "2026-12-26T07:10:12Z",
+		"page": "https://github.com/neo-stk/neodesk-client/releases/tag/desktop-v1.7.2",
+		"sums": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.7.2/SHA256SUMS",
 		"files": [
 			{
-				"name": "neodesk-1.7.1-linux-aarch64-portable.tar.gz",
+				"name": "neodesk-1.7.2-linux-aarch64-portable.tar.gz",
 				"os": "linux",
 				"arch": "arm64",
 				"kind": "portable",
-				"size": 36241862,
-				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.7.1/neodesk-1.7.1-linux-aarch64-portable.tar.gz",
-				"sha256": "90cf4ac8331ab0a40c8dcb6e3ca3044953e3d0e565fa4e26fdc2049e80830ec2"
+				"size": 36285891,
+				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.7.2/neodesk-1.7.2-linux-aarch64-portable.tar.gz",
+				"sha256": "0bdecf33ca805db9e5c2faa84d027fa5c922cdcb8f3e927ea015cc4b3ef4b5b5"
 			},
 			{
-				"name": "neodesk-1.7.1-linux-aarch64-suse.rpm",
+				"name": "neodesk-1.7.2-linux-aarch64-suse.rpm",
 				"os": "linux",
 				"arch": "arm64",
 				"kind": "suse",
-				"size": 36197021,
-				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.7.1/neodesk-1.7.1-linux-aarch64-suse.rpm",
-				"sha256": "77d89d3c12f4ff2ceeac0d7eed2ca6b803d25a19d7fd5bc007b875c67137fac9"
+				"size": 36242274,
+				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.7.2/neodesk-1.7.2-linux-aarch64-suse.rpm",
+				"sha256": "9ed67875e9cd165dfe4df351c199ccedf81b3d25bc9f129211da25fe742f8518"
 			},
 			{
-				"name": "neodesk-1.7.1-linux-aarch64.deb",
+				"name": "neodesk-1.7.2-linux-aarch64.deb",
 				"os": "linux",
 				"arch": "arm64",
 				"kind": "deb",
-				"size": 24931616,
-				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.7.1/neodesk-1.7.1-linux-aarch64.deb",
-				"sha256": "fd227b61b243604bc33631828c3f12eb588bc55057d1aba0a4b06be4b460ae41"
+				"size": 25007752,
+				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.7.2/neodesk-1.7.2-linux-aarch64.deb",
+				"sha256": "fb3ef6e0f35d1073bf3cb39551f3f790e11e04cd25504d50b732d2f8c4166c99"
 			},
 			{
-				"name": "neodesk-1.7.1-linux-aarch64.rpm",
+				"name": "neodesk-1.7.2-linux-aarch64.rpm",
 				"os": "linux",
 				"arch": "arm64",
 				"kind": "rpm",
-				"size": 36196963,
-				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.7.1/neodesk-1.7.1-linux-aarch64.rpm",
-				"sha256": "9a8af300741f4392229b2fb9996a4b82853ab9dd790f9140635884131a5be4e9"
+				"size": 36242268,
+				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.7.2/neodesk-1.7.2-linux-aarch64.rpm",
+				"sha256": "6d4899f220b9a68aa5961ca2466e6a9d1a8af1189619e36b515ee83901ccfc11"
 			},
 			{
-				"name": "neodesk-1.7.1-linux-x86_64-portable.tar.gz",
+				"name": "neodesk-1.7.2-linux-x86_64-portable.tar.gz",
 				"os": "linux",
 				"arch": "x64",
 				"kind": "portable",
-				"size": 36966400,
-				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.7.1/neodesk-1.7.1-linux-x86_64-portable.tar.gz",
-				"sha256": "182d1dbe76a80e647bedd36a68b8d366af533306ddd553b8da4c7be340377e2c"
+				"size": 37013358,
+				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.7.2/neodesk-1.7.2-linux-x86_64-portable.tar.gz",
+				"sha256": "f36f9c8903bb6912c9be5c453ca3d7b92da57c575c5102fc29f32fe970c812a0"
 			},
 			{
-				"name": "neodesk-1.7.1-linux-x86_64-suse.rpm",
+				"name": "neodesk-1.7.2-linux-x86_64-suse.rpm",
 				"os": "linux",
 				"arch": "x64",
 				"kind": "suse",
-				"size": 36803880,
-				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.7.1/neodesk-1.7.1-linux-x86_64-suse.rpm",
-				"sha256": "6d20ba8cb7966226dee0af6816bc3ff220c81dc0b403ba5bc4479bb99a73d940"
+				"size": 36849100,
+				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.7.2/neodesk-1.7.2-linux-x86_64-suse.rpm",
+				"sha256": "7bc43d8301c2f8fc238dbd48e8938eb46c1a3324335fd5fcfa75aa8deffbec65"
 			},
 			{
-				"name": "neodesk-1.7.1-linux-x86_64.deb",
+				"name": "neodesk-1.7.2-linux-x86_64.deb",
 				"os": "linux",
 				"arch": "x64",
 				"kind": "deb",
-				"size": 26650868,
-				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.7.1/neodesk-1.7.1-linux-x86_64.deb",
-				"sha256": "8b9a4fe02e59cd90f57f17b62e3bd80179d97fbb185225308cc5daf078078b9f"
+				"size": 26745108,
+				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.7.2/neodesk-1.7.2-linux-x86_64.deb",
+				"sha256": "5e1a358fc042b9868de5409e1a07154aa6b5c85230b0839e290fbf2d5f515731"
 			},
 			{
-				"name": "neodesk-1.7.1-linux-x86_64.rpm",
+				"name": "neodesk-1.7.2-linux-x86_64.rpm",
 				"os": "linux",
 				"arch": "x64",
 				"kind": "rpm",
-				"size": 36803807,
-				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.7.1/neodesk-1.7.1-linux-x86_64.rpm",
-				"sha256": "bf91d3587412ff7004853b28787191404e3f5cec3c624f3d214bec75d6c22ec2"
+				"size": 36849015,
+				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.7.2/neodesk-1.7.2-linux-x86_64.rpm",
+				"sha256": "c70ef30b41af9f47da85b842dfd9ff452d9eb42da0289d1337fec40c048e7d7b"
 			},
 			{
-				"name": "neodesk-1.7.1-macos-aarch64-portable.zip",
+				"name": "neodesk-1.7.2-macos-aarch64-portable.zip",
 				"os": "macos",
 				"arch": "arm64",
 				"kind": "portable",
-				"size": 35115250,
-				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.7.1/neodesk-1.7.1-macos-aarch64-portable.zip",
-				"sha256": "b467ae3941714ca5b3531751bfda43592b0e08073262f86dc23e5d4fe0b40db6"
+				"size": 35158559,
+				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.7.2/neodesk-1.7.2-macos-aarch64-portable.zip",
+				"sha256": "86ccacec12137b9d1915204bf7b89c9a041ff7b05411b1445a97b7c58f0d8315"
 			},
 			{
-				"name": "neodesk-1.7.1-macos-aarch64.dmg",
+				"name": "neodesk-1.7.2-macos-aarch64.dmg",
 				"os": "macos",
 				"arch": "arm64",
 				"kind": "dmg",
-				"size": 34945735,
-				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.7.1/neodesk-1.7.1-macos-aarch64.dmg",
-				"sha256": "2bfcf4f01c2ad0d4529c767e22e5b34c1a7db2865be18ce8794b7d477b7792c7"
+				"size": 34982952,
+				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.7.2/neodesk-1.7.2-macos-aarch64.dmg",
+				"sha256": "c8996f005317efb7fd475c19552f175b0af55acc96bd726cd480b5da7968e44d"
 			},
 			{
-				"name": "neodesk-1.7.1-macos-x86_64-portable.zip",
+				"name": "neodesk-1.7.2-macos-x86_64-portable.zip",
 				"os": "macos",
 				"arch": "x64",
 				"kind": "portable",
-				"size": 42562672,
-				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.7.1/neodesk-1.7.1-macos-x86_64-portable.zip",
-				"sha256": "e93dfc69ed786355ab1f3794541d30af4e45486b8ff08e37006cad6fc337f447"
+				"size": 42601714,
+				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.7.2/neodesk-1.7.2-macos-x86_64-portable.zip",
+				"sha256": "1195852b89c90c34574e0e5cf424e087174e175ec97d10cd445c1690e99be274"
 			},
 			{
-				"name": "neodesk-1.7.1-macos-x86_64.dmg",
+				"name": "neodesk-1.7.2-macos-x86_64.dmg",
 				"os": "macos",
 				"arch": "x64",
 				"kind": "dmg",
-				"size": 42287154,
-				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.7.1/neodesk-1.7.1-macos-x86_64.dmg",
-				"sha256": "e7154bacaf3f21051f6e4e4cf5130d4b1162ee452a5b521176d1d60a48c04bfa"
+				"size": 42332904,
+				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.7.2/neodesk-1.7.2-macos-x86_64.dmg",
+				"sha256": "42d8220ba6cfb7ce9e240dd3d091f1311daeb9e6c73e3fecca1b462e36a97445"
 			},
 			{
-				"name": "neodesk-1.7.1-windows-aarch64.exe",
+				"name": "neodesk-1.7.2-windows-aarch64.exe",
 				"os": "windows",
 				"arch": "arm64",
 				"kind": "exe",
-				"size": 25339664,
-				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.7.1/neodesk-1.7.1-windows-aarch64.exe",
-				"sha256": "2d257d4f17f6136283a00450360d4182a0d6546a60e953d569b9e20c8c7aab7d"
+				"size": 25362192,
+				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.7.2/neodesk-1.7.2-windows-aarch64.exe",
+				"sha256": "75fa37da2639052b2d7a1ec0828d2f0e624b60e1140ef716aea61bde658e6b0b"
 			},
 			{
-				"name": "neodesk-1.7.1-windows-aarch64.msi",
+				"name": "neodesk-1.7.2-windows-aarch64.msi",
 				"os": "windows",
 				"arch": "arm64",
 				"kind": "msi",
-				"size": 27951104,
-				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.7.1/neodesk-1.7.1-windows-aarch64.msi",
-				"sha256": "2af8812d1addb5eb0be114d374d7c96cd8707fab26af7c97530fca0ff693229d"
+				"size": 27967488,
+				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.7.2/neodesk-1.7.2-windows-aarch64.msi",
+				"sha256": "3d1bf58c0813aa84c1ee962ac8391e1c172a1fb28487e592f6b3751c04333f9e"
 			},
 			{
-				"name": "neodesk-1.7.1-windows-aarch64.tar.gz",
+				"name": "neodesk-1.7.2-windows-aarch64.tar.gz",
 				"os": "windows",
 				"arch": "arm64",
 				"kind": "portable",
-				"size": 34948241,
-				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.7.1/neodesk-1.7.1-windows-aarch64.tar.gz",
-				"sha256": "261120b13cbe84f2514715ec59db3074d7b2674cd4812d3c582dcb226f4ad149"
+				"size": 34981381,
+				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.7.2/neodesk-1.7.2-windows-aarch64.tar.gz",
+				"sha256": "186a6a14a1fac8c33cc7e32286ec240e6b5353129e19113d4dc2b24a42062632"
 			},
 			{
-				"name": "neodesk-1.7.1-windows-x86_64.exe",
+				"name": "neodesk-1.7.2-windows-x86_64.exe",
 				"os": "windows",
 				"arch": "x64",
 				"kind": "exe",
-				"size": 27546512,
-				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.7.1/neodesk-1.7.1-windows-x86_64.exe",
-				"sha256": "1311495a7cbee73ab92205d0d9a1aff317535b40d03cea3d19571e3d1ce4a80d"
+				"size": 27568016,
+				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.7.2/neodesk-1.7.2-windows-x86_64.exe",
+				"sha256": "d69f06672d4c710ae8e15add75d90ff4256a172aa87d71fece29b4ac0d62533f"
 			},
 			{
-				"name": "neodesk-1.7.1-windows-x86_64.msi",
+				"name": "neodesk-1.7.2-windows-x86_64.msi",
 				"os": "windows",
 				"arch": "x64",
 				"kind": "msi",
-				"size": 30023680,
-				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.7.1/neodesk-1.7.1-windows-x86_64.msi",
-				"sha256": "1d29ea80d895ce1fed1fd1fcb0546c4412590ad9559750dc2f3f9b82dc8697cf"
+				"size": 30035968,
+				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.7.2/neodesk-1.7.2-windows-x86_64.msi",
+				"sha256": "d7b3bd21f473bc712b941d5c109e72dcfd5424759ce370b75e52487250b36b04"
 			},
 			{
-				"name": "neodesk-1.7.1-windows-x86_64.tar.gz",
+				"name": "neodesk-1.7.2-windows-x86_64.tar.gz",
 				"os": "windows",
 				"arch": "x64",
 				"kind": "portable",
-				"size": 37133378,
-				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.7.1/neodesk-1.7.1-windows-x86_64.tar.gz",
-				"sha256": "ec7bc4541d05048ed126c4c8ebbed32562a16530d863eef4426d155484207f52"
+				"size": 37154093,
+				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.7.2/neodesk-1.7.2-windows-x86_64.tar.gz",
+				"sha256": "69040b92f965f1f03db34a279905470dec74c1e89479bc4369751fe0792ca7f4"
 			}
 		],
 		"headless": [
 			{
-				"name": "neodesk-headless-1.7.1-linux-aarch64.tar.gz",
+				"name": "neodesk-headless-1.7.2-linux-aarch64.tar.gz",
 				"os": "linux",
 				"arch": "arm64",
 				"kind": "portable",
-				"size": 20096522,
-				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.7.1/neodesk-headless-1.7.1-linux-aarch64.tar.gz",
-				"sha256": "216cebcd7805df204887f341dda3876eb8291dfa086b84edb343779843172c24"
+				"size": 20127409,
+				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.7.2/neodesk-headless-1.7.2-linux-aarch64.tar.gz",
+				"sha256": "2b6e2661801496781e4f13a51fe265c2630c3009e789414b692cbf643d7e6840"
 			},
 			{
-				"name": "neodesk-headless-1.7.1-linux-x86_64.tar.gz",
+				"name": "neodesk-headless-1.7.2-linux-x86_64.tar.gz",
 				"os": "linux",
 				"arch": "x64",
 				"kind": "portable",
-				"size": 20322826,
-				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.7.1/neodesk-headless-1.7.1-linux-x86_64.tar.gz",
-				"sha256": "912443798e71e0c183f010855a1ff9092cf9ccc7eddfc34337987046e761a15f"
+				"size": 20356713,
+				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.7.2/neodesk-headless-1.7.2-linux-x86_64.tar.gz",
+				"sha256": "2bc69f7d74908fb9391a3bb39f36e46ed6ac5de30a78bc8cf84c46051dab4e84"
 			},
 			{
-				"name": "neodesk-headless-1.7.1-windows-x86_64.zip",
+				"name": "neodesk-headless-1.7.2-windows-x86_64.zip",
 				"os": "windows",
 				"arch": "x64",
 				"kind": "portable",
-				"size": 16848617,
-				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.7.1/neodesk-headless-1.7.1-windows-x86_64.zip",
-				"sha256": "01350c809740573afecc10acbf27ebd880ea2850e767a81682163d42c32ace1d"
+				"size": 16884919,
+				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.7.2/neodesk-headless-1.7.2-windows-x86_64.zip",
+				"sha256": "158e774796676a4e6976eb00ecb61d5a7ecc5145231008f52dccdddd2c5fc6c1"
 			},
 			{
-				"name": "neodesk-headless-1.7.1.aarch64.rpm",
+				"name": "neodesk-headless-1.7.2.aarch64.rpm",
 				"os": "linux",
 				"arch": "arm64",
 				"kind": "rpm",
-				"size": 20039730,
-				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.7.1/neodesk-headless-1.7.1.aarch64.rpm",
-				"sha256": "20986416bc0ee414bb40f74d3d32d50277547eb04866cdcd8f1659ec15972117"
+				"size": 20069808,
+				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.7.2/neodesk-headless-1.7.2.aarch64.rpm",
+				"sha256": "5c62f2e8a5d7fb73e0a70b994ece744b794408e53f52283dcd0c478664d963d3"
 			},
 			{
-				"name": "neodesk-headless-1.7.1.x86_64.rpm",
+				"name": "neodesk-headless-1.7.2.x86_64.rpm",
 				"os": "linux",
 				"arch": "x64",
 				"kind": "rpm",
-				"size": 20183717,
-				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.7.1/neodesk-headless-1.7.1.x86_64.rpm",
-				"sha256": "aba5e4bed1334ddae9b9474e30bb61aef7df8ee1d58b692c91cad87d3f11dbf7"
+				"size": 20212203,
+				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.7.2/neodesk-headless-1.7.2.x86_64.rpm",
+				"sha256": "b2fcd03d66751ae5ddf8753f7ffe0a3a3b35a7bdaa19c88c81dfa2c472206a3f"
 			},
 			{
-				"name": "neodesk-headless_1.7.1_amd64.deb",
+				"name": "neodesk-headless_1.7.2_amd64.deb",
 				"os": "linux",
 				"arch": "x64",
 				"kind": "deb",
-				"size": 14372864,
-				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.7.1/neodesk-headless_1.7.1_amd64.deb",
-				"sha256": "07a226451696741a81f210cbc32cfa368174f6ede7b88153999acd9434a00d35"
+				"size": 14475836,
+				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.7.2/neodesk-headless_1.7.2_amd64.deb",
+				"sha256": "0421f7862cd6a1e8e497db3790f4a43ad5a6f69a9769c225eaf5a5ba1decda85"
 			},
 			{
-				"name": "neodesk-headless_1.7.1_arm64.deb",
+				"name": "neodesk-headless_1.7.2_arm64.deb",
 				"os": "linux",
 				"arch": "arm64",
 				"kind": "deb",
-				"size": 13447820,
-				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.7.1/neodesk-headless_1.7.1_arm64.deb",
-				"sha256": "47677079f82ce543e5784c9a0abcf7d18a2b0494f1e4523d512cc2479c87dd1e"
+				"size": 13532424,
+				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.7.2/neodesk-headless_1.7.2_arm64.deb",
+				"sha256": "264712c556c94be7aecb694bd5a37883c9a56e02076698bb165a6fb13fe2c8e2"
 			}
 		]
 	},
 	"preview": null,
 	"companion": {
 		"main": {
-			"tag": "companion-v1.7.1",
-			"version": "1.7.1",
+			"tag": "companion-v1.7.2",
+			"version": "1.7.2",
 			"prerelease": false,
-			"published": "2026-12-25T04:18:13Z",
-			"page": "https://github.com/neo-stk/neodesk-client/releases/tag/companion-v1.7.1",
-			"sums": "https://github.com/neo-stk/neodesk-client/releases/download/companion-v1.7.1/SHA256SUMS",
+			"published": "2026-12-26T07:11:24Z",
+			"page": "https://github.com/neo-stk/neodesk-client/releases/tag/companion-v1.7.2",
+			"sums": "https://github.com/neo-stk/neodesk-client/releases/download/companion-v1.7.2/SHA256SUMS",
 			"files": [
 				{
-					"name": "NeoDesk-Companion-1.7.1-arm64.exe",
+					"name": "NeoDesk-Companion-1.7.2-arm64.exe",
 					"os": "windows",
 					"arch": "arm64",
 					"kind": "exe",
-					"size": 25343256,
-					"url": "https://github.com/neo-stk/neodesk-client/releases/download/companion-v1.7.1/NeoDesk-Companion-1.7.1-arm64.exe",
-					"sha256": "a8c5f36825c9ce944c0d6a49b6448b057fbb2347765b2185d0ae0cd8d05d2a33"
+					"size": 25360664,
+					"url": "https://github.com/neo-stk/neodesk-client/releases/download/companion-v1.7.2/NeoDesk-Companion-1.7.2-arm64.exe",
+					"sha256": "6c89607218a60cf75e15e3ccb32b3432002f08d392707d2ad88865420616f397"
 				},
 				{
-					"name": "NeoDesk-Companion-1.7.1-arm64.msi",
+					"name": "NeoDesk-Companion-1.7.2-arm64.msi",
 					"os": "windows",
 					"arch": "arm64",
 					"kind": "msi",
-					"size": 27947008,
-					"url": "https://github.com/neo-stk/neodesk-client/releases/download/companion-v1.7.1/NeoDesk-Companion-1.7.1-arm64.msi",
-					"sha256": "b3c9b40620feb403e7ebc4827618f7b2f29a0f48575e26495e9ddf6e47d8c530"
+					"size": 27971584,
+					"url": "https://github.com/neo-stk/neodesk-client/releases/download/companion-v1.7.2/NeoDesk-Companion-1.7.2-arm64.msi",
+					"sha256": "524cdc0267d267bfba433ad5c91acb237772e438656545fade64be234b6b9e8e"
 				},
 				{
-					"name": "NeoDesk-Companion-1.7.1-arm64.zip",
+					"name": "NeoDesk-Companion-1.7.2-arm64.zip",
 					"os": "windows",
 					"arch": "arm64",
 					"kind": "portable",
-					"size": 34959315,
-					"url": "https://github.com/neo-stk/neodesk-client/releases/download/companion-v1.7.1/NeoDesk-Companion-1.7.1-arm64.zip",
-					"sha256": "6c23d9915fd649ebdd7c553738a76f576e4039a430ea7c3130296aa2a40e42b3"
+					"size": 34994772,
+					"url": "https://github.com/neo-stk/neodesk-client/releases/download/companion-v1.7.2/NeoDesk-Companion-1.7.2-arm64.zip",
+					"sha256": "cdfcb0f8e1894b66c93657693c815f5ee81dc6cfdc339a74b51a35573a1a9eb5"
 				},
 				{
-					"name": "NeoDesk-Companion-1.7.1-Linux-arm64.tar.gz",
+					"name": "NeoDesk-Companion-1.7.2-Linux-arm64.tar.gz",
 					"os": "linux",
 					"arch": "arm64",
 					"kind": "portable",
-					"size": 36344526,
-					"url": "https://github.com/neo-stk/neodesk-client/releases/download/companion-v1.7.1/NeoDesk-Companion-1.7.1-Linux-arm64.tar.gz",
-					"sha256": "6723cf40159c0c2c6bed55992a6ca491df477a502a3dc304121a8bc679022abf"
+					"size": 36389863,
+					"url": "https://github.com/neo-stk/neodesk-client/releases/download/companion-v1.7.2/NeoDesk-Companion-1.7.2-Linux-arm64.tar.gz",
+					"sha256": "97d6a225e14da91f36c3d6a66f258eaf962a385491619b416548cba2195fb31c"
 				},
 				{
-					"name": "NeoDesk-Companion-1.7.1-Linux-x64.tar.gz",
+					"name": "NeoDesk-Companion-1.7.2-Linux-x64.tar.gz",
 					"os": "linux",
 					"arch": "x64",
 					"kind": "portable",
-					"size": 37072462,
-					"url": "https://github.com/neo-stk/neodesk-client/releases/download/companion-v1.7.1/NeoDesk-Companion-1.7.1-Linux-x64.tar.gz",
-					"sha256": "ce0b985585d731386d81326701bcd197248209a3a9b801b65edbaecaaaec659d"
+					"size": 37123251,
+					"url": "https://github.com/neo-stk/neodesk-client/releases/download/companion-v1.7.2/NeoDesk-Companion-1.7.2-Linux-x64.tar.gz",
+					"sha256": "41be1506a5153a18074d6a7d5602f8fadf4b44995c14871feb615b0230a2b890"
 				},
 				{
-					"name": "NeoDesk-Companion-1.7.1-macOS-arm64.dmg",
+					"name": "NeoDesk-Companion-1.7.2-macOS-arm64.dmg",
 					"os": "macos",
 					"arch": "arm64",
 					"kind": "dmg",
-					"size": 34940497,
-					"url": "https://github.com/neo-stk/neodesk-client/releases/download/companion-v1.7.1/NeoDesk-Companion-1.7.1-macOS-arm64.dmg",
-					"sha256": "57a86c1605f8a5526d4e77d3bff9fda77d4286a401ee6fecff734da67ae09144"
+					"size": 34980027,
+					"url": "https://github.com/neo-stk/neodesk-client/releases/download/companion-v1.7.2/NeoDesk-Companion-1.7.2-macOS-arm64.dmg",
+					"sha256": "8d5f9bd5ec0ed80357cf9b348b2d65648e2d9d1dc055b783d9c64d4de4eb4574"
 				},
 				{
-					"name": "NeoDesk-Companion-1.7.1-macOS-arm64.tar.gz",
+					"name": "NeoDesk-Companion-1.7.2-macOS-arm64.tar.gz",
 					"os": "macos",
 					"arch": "arm64",
 					"kind": "portable",
-					"size": 35063534,
-					"url": "https://github.com/neo-stk/neodesk-client/releases/download/companion-v1.7.1/NeoDesk-Companion-1.7.1-macOS-arm64.tar.gz",
-					"sha256": "93b0a052cd00e2c0d7b1630adda7cea196a8eeb0dc5835f83d7826a4e2dd7553"
+					"size": 35106611,
+					"url": "https://github.com/neo-stk/neodesk-client/releases/download/companion-v1.7.2/NeoDesk-Companion-1.7.2-macOS-arm64.tar.gz",
+					"sha256": "0ec97bbd4c50e9de235c22af0792cf3fbf569dbda0ef206bc0f359a7168fd02b"
 				},
 				{
-					"name": "NeoDesk-Companion-1.7.1-macOS-x64.dmg",
+					"name": "NeoDesk-Companion-1.7.2-macOS-x64.dmg",
 					"os": "macos",
 					"arch": "x64",
 					"kind": "dmg",
-					"size": 42292885,
-					"url": "https://github.com/neo-stk/neodesk-client/releases/download/companion-v1.7.1/NeoDesk-Companion-1.7.1-macOS-x64.dmg",
-					"sha256": "40f312dfde53d05859e6c4464e6755257394ac8e96187490e01a7f5daebb4152"
+					"size": 42331337,
+					"url": "https://github.com/neo-stk/neodesk-client/releases/download/companion-v1.7.2/NeoDesk-Companion-1.7.2-macOS-x64.dmg",
+					"sha256": "4479264ad024608d061f4f76308d76f059c1e92af0f6e38843bf6eed0184c042"
 				},
 				{
-					"name": "NeoDesk-Companion-1.7.1-macOS-x64.tar.gz",
+					"name": "NeoDesk-Companion-1.7.2-macOS-x64.tar.gz",
 					"os": "macos",
 					"arch": "x64",
 					"kind": "portable",
-					"size": 42482456,
-					"url": "https://github.com/neo-stk/neodesk-client/releases/download/companion-v1.7.1/NeoDesk-Companion-1.7.1-macOS-x64.tar.gz",
-					"sha256": "44c085cba8b54b6985d1ef08e2607f21d3af201549ed6d3030a2a89ecda10000"
+					"size": 42527959,
+					"url": "https://github.com/neo-stk/neodesk-client/releases/download/companion-v1.7.2/NeoDesk-Companion-1.7.2-macOS-x64.tar.gz",
+					"sha256": "fcd8eb9651094ec7a021f159802e71dc168e30e8bb994953c1a4c6ae6bdd9983"
 				},
 				{
-					"name": "NeoDesk-Companion-1.7.1-x64.exe",
+					"name": "NeoDesk-Companion-1.7.2-x64.exe",
 					"os": "windows",
 					"arch": "x64",
 					"kind": "exe",
-					"size": 27547032,
-					"url": "https://github.com/neo-stk/neodesk-client/releases/download/companion-v1.7.1/NeoDesk-Companion-1.7.1-x64.exe",
-					"sha256": "4933a21b701fa9a8146a62e1914847b2db518cc32e65acd10fb2ccc13ae4015b"
+					"size": 27568536,
+					"url": "https://github.com/neo-stk/neodesk-client/releases/download/companion-v1.7.2/NeoDesk-Companion-1.7.2-x64.exe",
+					"sha256": "7e88f3766ecd1bf37c3eb71f650a1b7a329278eb978e1c9c0c8bdae95a579045"
 				},
 				{
-					"name": "NeoDesk-Companion-1.7.1-x64.msi",
+					"name": "NeoDesk-Companion-1.7.2-x64.msi",
 					"os": "windows",
 					"arch": "x64",
 					"kind": "msi",
-					"size": 30027776,
-					"url": "https://github.com/neo-stk/neodesk-client/releases/download/companion-v1.7.1/NeoDesk-Companion-1.7.1-x64.msi",
-					"sha256": "a34a64efeff1de2d073291e15428a8d26cc8c12050dcac4e3bacd1f4632b8f3b"
+					"size": 30056448,
+					"url": "https://github.com/neo-stk/neodesk-client/releases/download/companion-v1.7.2/NeoDesk-Companion-1.7.2-x64.msi",
+					"sha256": "6d1fb098b4b728e09b0c0bbca8fa92bb717939bb8e394a3582b29faddc46c8c3"
 				},
 				{
-					"name": "NeoDesk-Companion-1.7.1-x64.zip",
+					"name": "NeoDesk-Companion-1.7.2-x64.zip",
 					"os": "windows",
 					"arch": "x64",
 					"kind": "portable",
-					"size": 37145737,
-					"url": "https://github.com/neo-stk/neodesk-client/releases/download/companion-v1.7.1/NeoDesk-Companion-1.7.1-x64.zip",
-					"sha256": "2fb1f5bc023f32fca42d62d1f5d843d8a3eb7f63f49501683906c46e884244de"
+					"size": 37170706,
+					"url": "https://github.com/neo-stk/neodesk-client/releases/download/companion-v1.7.2/NeoDesk-Companion-1.7.2-x64.zip",
+					"sha256": "be4b73b1a56be2f56d21856e84dfcbbe6f14c923d47fa71612971f1c2e5f5f54"
 				}
 			]
 		},
