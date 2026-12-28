@@ -54,7 +54,7 @@ auf einer Linux-Installation, `C:\NeoDesk\bin\neodesk.exe` auf einer
 Windows-Installation.
 
 Beim Start schreibt `neodesk mcp` auf die Standardfehlerausgabe, wie viele
-Werkzeuge es anbietet und für welche Konsole, etwa „neodesk mcp: 244 tools
+Werkzeuge es anbietet und für welche Konsole, etwa „neodesk mcp: 381 tools
 (read only) for“ und die Adresse.
 
 ## Was der Agent bekommt {#what-the-agent-gets}
@@ -63,24 +63,28 @@ Ohne Flags kann der Agent nur lesen. Flags geben mehr frei:
 
 | Flags | Werkzeuge |
 |---|---|
-| keine | 244: die Befehle, die nur lesen, ohne die, deren Antwort Geheimnisse enthält |
-| `--allow-writes` | 494: dazu die Befehle, die etwas ändern, aber nicht die, die etwas ausführen oder mit Geheimnissen antworten |
-| `--allow-writes --allow-exec` | 517: dazu die 23 Befehle, die etwas auf einem Gerät oder dem Server ausführen |
-| `--allow-secrets` | 253: jeder Befehl, der nur liest, auch die 9 mit Geheimnissen in der Antwort |
-| `--allow-writes --allow-exec --allow-secrets` | 535: jeder Befehl außer einem |
+| keine | 381: die Befehle, die nur lesen, ohne die, deren Antwort Geheimnisse enthält |
+| `--allow-writes` | 802: dazu die Befehle, die etwas ändern, aber nicht die, die etwas ausführen oder mit Geheimnissen antworten |
+| `--allow-writes --allow-exec` | 839: dazu die 37 Befehle, die etwas auf einem Gerät oder dem Server ausführen |
+| `--allow-secrets` | 390: jeder Befehl, der nur liest, auch die 9 mit Geheimnissen in der Antwort |
+| `--allow-writes --allow-exec --allow-secrets` | 861: jeder Befehl außer den beiden, die eine Datei hochladen |
 
-Die Zahlen gelten für das Release 3.6.0-rc.5. `--allow-exec` braucht
+Die Zahlen gelten für das Release 4.3.6. `--allow-exec` braucht
 `--allow-writes`, weil etwas auszuführen ein Schreiben ist; allein wird es
 abgelehnt.
+
+Flottenaufgaben und Skripte, Workflows und die Befehle, die den Wazuh-Agent auf
+Geräten installieren, aktualisieren oder entfernen, führen etwas aus und
+brauchen deshalb auch `--allow-exec`.
 
 Diese Zahlen gelten für einen MCP-Client, der dich fragen kann (MCP
 Elicitation). Jeder andere Client bekommt die Werkzeuge, die löschen, etwas
 ausführen oder ändern, wer was darf, nur mit `--allow-agent-confirm`, siehe
 [Vorher fragen](#asking-before-it-acts).
 
-`--allow-secrets` allein gibt 9 Werkzeuge frei, obwohl 18 Befehle mit
+`--allow-secrets` allein gibt 9 Werkzeuge frei, obwohl 22 Befehle mit
 Geheimnissen antworten. `neodesk mcp` zählt einen Befehl nur dann als lesend,
-wenn er eine GET-Route aufruft. Neun der 18 rufen eine POST-Route auf, weil sie
+wenn er eine GET-Route aufruft. Die anderen 13 rufen eine POST-Route auf, weil sie
 ein Geräte-Token oder einen Link erzeugen, ein Einmalpasswort abholen oder ein
 Gerät nach seinem Bildschirm oder einer Datei fragen:
 `device-control screenshot`, `device-files read`, `device-tokens create`,
@@ -110,29 +114,36 @@ Größe zurück; lade sie mit der Kommandozeile und `--output` herunter.
 
 ## Was bewusst fehlt {#left-out-on-purpose}
 
-- **Uploads, immer.** Kein Werkzeug liest oder schreibt Dateien auf dem
-  Computer des Agenten, deshalb haben die Befehle, die eine Datei hochladen,
-  kein Werkzeug. In 3.6.0-rc.5 ist das ein Befehl, `backups restore`.
+- **Uploads, immer.** Kein Werkzeug liest oder schreibt Dateien auf dem Computer
+  des Agenten, deshalb haben die Befehle, die eine Datei hochladen, kein
+  Werkzeug: `backups restore` und `device-fields import`.
 - **Änderungen, ohne `--allow-writes`.** Jeder Befehl, der etwas ändert.
-- **Befehle, die etwas ausführen, ohne `--allow-exec`.** Diese 23 führen einen
-  Befehl, ein Terminal, Eingaben, Dateien, Ein- und Ausschalten oder einen
-  Dienst auf einem Gerät oder dem Server aus: `automation command-create`,
-  `cdap command`, `device-control clipboard-set`, `device-control key`,
-  `device-control mouse`, `device-control run`, `device-control type`,
-  `device-files delete`, `device-files mkdir`, `device-files rename`,
-  `device-files write`, `devices telemetry-command`, `fleet workflow-run`,
-  `mesh exec`, `mesh files`, `mesh power`,
-  `mesh tcp`, `mesh terminal`, `mesh udp`, `server exec`, `server service`,
-  `settings file-set` und `transfers start`.
-- **Antworten mit Geheimnissen, ohne `--allow-secrets`.** Diese 18 antworten
-  mit Passwörtern, Schlüsseln, Tokens oder privaten Inhalten wie einer Datei,
-  der Zwischenablage oder dem Bildschirm: `backups download`, `chat file`,
+- **Befehle, die etwas ausführen, ohne `--allow-exec`.** Diese 37 führen einen
+  Befehl oder ein Skript, ein Terminal, Eingaben, Dateien, Energiefunktionen oder
+  einen Dienst auf einem Gerät oder dem Server aus:
+  `automation command-create`, `cdap command`, `device-control clipboard-set`,
+  `device-control key`, `device-control mouse`, `device-control run`,
+  `device-control type`, `device-files delete`, `device-files mkdir`,
+  `device-files rename`, `device-files write`, `devices telemetry-command`,
+  `devices wazuh-active-response-run`, `devices wazuh-install`,
+  `devices wazuh-manage`, `devices wazuh-remove`, `devices wazuh-upgrade`,
+  `fleet remediate`, `fleet task-create`, `fleet task-retry`,
+  `fleet task-run`, `fleet task-set`, `fleet workflow-create`,
+  `fleet workflow-run`, `fleet workflow-set`, `mesh exec`, `mesh files`,
+  `mesh power`, `mesh tcp`, `mesh terminal`, `mesh udp`, `server exec`,
+  `server service`, `settings file-set`, `transfers start`,
+  `wazuh rollout-resume` und `wazuh rollout-set`.
+- **Antworten mit Geheimnissen, ohne `--allow-secrets`.** Diese 22 antworten
+  mit Passwörtern, Schlüsseln, Tokens oder privaten Inhalten wie einer Datei, der
+  Zwischenablage oder dem Bildschirm:
+  `backups download`, `chat file`, `companion silent-installer`,
   `device-control clipboard`, `device-control screenshot`,
   `device-files read`, `device-tokens create`, `device-tokens create-many`,
-  `devices device-token`, `guest-links create`,
-  `mesh recording`, `mesh share`, `organizations credentials`,
+  `devices device-token`, `guest-links create`, `mesh recording`,
+  `mesh share`, `neopbx set`, `organizations credentials`,
   `remote-targets credentials`, `server file`, `settings file`,
-  `support device-password`, `support password` und `transfers download`.
+  `sites node-token`, `support device-password`, `support password`,
+  `transfers download` und `users import`.
 - **Routen ohne Befehl.** Was die Kommandozeile auslässt, hat auch kein
   Werkzeug, siehe [Routen ohne Befehl](/docs/command-line/reference/routes-left-out).
 
@@ -141,6 +152,10 @@ Größe zurück; lade sie mit der Kommandozeile und `--output` herunter.
 Werkzeuge, die etwas löschen oder beenden, etwas ausführen oder ändern, wer was
 darf (Konten, Rollen, Bereichszugriff, Mitglieder von Organisationen und
 Mandanten, die Anmeldeeinstellungen und Gastlinks), laufen erst nach einem Ja.
+Dasselbe gilt für die, die einen Computer hereinlassen (Genehmigungen,
+Einladungen, Kopplungscodes, Registrierungs- und Gerätetokens), Richtlinien und
+Strategien ändern oder ändern, wohin der Server Mails und Daten schickt, nach
+welchen Adressen und Schlüsseln die Apps gehen und welchen Code er ausführt.
 
 Kann dein MCP-Client dich selbst fragen (MCP Elicitation), fragt `neodesk mcp`
 dich über ihn: „The agent wants to run“ mit dem Befehl und seinen Argumenten,
