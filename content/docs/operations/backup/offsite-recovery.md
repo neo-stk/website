@@ -38,8 +38,8 @@ the whole server.
   Debian, before it writes anything. Take the release binary from
   [restic's releases](https://github.com/restic/restic/releases) when your
   system's package is older.
-- With PostgreSQL, `pg_dump` and `psql` of the server's PostgreSQL version or
-  newer.
+- With PostgreSQL, `pg_dump` of the server's PostgreSQL version or newer, on the
+  server. The restore needs no PostgreSQL tools.
 - Two places for repositories, best with two storage services or at least two
   accounts: restic writes to S3-compatible storage, SFTP, its REST server and
   others. Each repository gets its own password and its own credentials.
@@ -169,8 +169,7 @@ data snapshot you keep still names. Each data snapshot names it as
 
 ## Restore on a fresh server
 
-1. Install the same NeoDesk version as the lost server, restic and, for
-   PostgreSQL, its tools. Put the two repository env files and their
+1. Install the same NeoDesk version as the lost server and restic. Put the two repository env files and their
    passwords back from your safe place, and write `offsite.json` with the same
    `installation` as before.
 2. For PostgreSQL, make an empty database for NeoDesk and give its address in

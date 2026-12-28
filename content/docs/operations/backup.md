@@ -304,6 +304,14 @@ The installer's **Backup** menu item, which every update runs first, works while
 
 The last three need a restart of the service. An older `.json` settings file restores console settings, appearance, device folders, groups and address books; the parts above don't apply to it. Restoring replaces data on this server and cannot be undone, so download a backup of the current state first.
 
+What a restore of the **Console data** does to access:
+
+- **Everyone is signed out,** you too: console sessions, the apps' sign-ins and the API's tokens end. Links to set a password have to be sent again.
+- **On the server the backup was made on,** what you revoked, disabled, removed or used up since stays that way: API tokens, accounts, invites, device tokens and guest links. Your own account stays as it is now, with its password and passkeys. Accounts deleted since the backup come back disabled, and the page names them so you can enable them. An organization's own account comes back without a password.
+- **On another server** nothing is known about what ended after the backup. Sign in with an account and password from the backup, and check the API tokens, accounts, invites and device tokens. A clone of a server counts as the same server.
+
+If no account from the backup can sign in, set a new password on the server with [`reset-password`](/docs/people/users-and-roles#password-rules).
+
 ### A Docker cold backup
 
 On a script install, open a root Bash shell (`sudo -i`) and change to `/opt/neodesk/docker` before setting the variables below, because script backups are readable by root only. Otherwise use the account that manages this Docker install and can read the backup, in the Compose folder.
