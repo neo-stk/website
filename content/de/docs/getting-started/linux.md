@@ -55,10 +55,17 @@ neo-stk/neodesk für diesen Prozessor.
 
 Bevor es einen Download installiert, prüft das Skript dessen SHA-256 gegen die
 `SHA256SUMS` des Releases und das signierte Manifest des Releases gegen den
-Release-Schlüssel. Ein Release ohne gültige Signatur lehnt es ab. Kann openssl
-auf diesem Rechner die Signatur nicht prüfen (dafür braucht es OpenSSL 3),
-meldet das Skript das und installiert nach der SHA-256-Prüfung; ab dem
-nächsten Update prüft der installierte Server die Signatur selbst.
+Release-Schlüssel. Ein Release ohne gültige Signatur lehnt es ab. Kann dieser
+Rechner die Signatur nicht prüfen (das braucht OpenSSL 3, das Debian 11, Ubuntu
+20.04 und Version 8 von RHEL, AlmaLinux und Rocky Linux nicht haben), hält eine
+erste Installation an, bevor sie etwas ändert. Führe sie mit `--skip-verify`
+erneut aus, um das Release allein nach seinem SHA-256 zu nehmen:
+
+```bash
+curl -fsSL https://neode.sk/neodesk.sh | sudo bash -s -- --skip-verify
+```
+
+Updates brauchen die Option nicht: Der installierte Server prüft ihre Signatur.
 
 | Option | Woher der Server kommt |
 |--------|------------------------|

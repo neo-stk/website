@@ -180,6 +180,7 @@ what it does:
 | `-PgUri <uri>` | Uses this existing PostgreSQL database instead of SQLite. |
 | `-Minimal` | Installs the server with the web console turned off. |
 | `-RunAsRoot` | Runs the service as LocalSystem instead of its own account. |
+| `-TakeOverFolders` | With `-Auto`, `-Update` or `-Node`: goes on when the server's folders, or something in them, belong to an account that is no administrator. See [When the installer names an account](#when-the-installer-names-an-account). |
 | `-Channel dev`, `-FromSource`, `-Binary <path>` | Where the server comes from, see above. |
 
 To start with your own admin password, set it in the same window first. Put
@@ -278,8 +279,12 @@ Then continue with [First sign-in](/docs/getting-started/first-sign-in).
 | `C:\NeoDesk-Backups` | Backups the script makes, for example before an update |
 
 Only Administrators, SYSTEM and the service account `NT SERVICE\NeoDeskServer`
-can open the three folders. An install made by an older script gets these
-rights at its next update, or with `-RepairPermissions`. The command line
+have rights in the three folders, and the folders belong to Administrators. The
+installer checks that at every install and update, before it runs or reads
+anything in them, and also with `-RepairPermissions`. It takes rights of other
+accounts away and says whose they were. So a backup program needs an account in
+Administrators or Backup Operators. The console's **Updates** page doesn't check
+the folders. They have to be on a drive of this computer with NTFS. The command line
 `neodesk` reads the API key in `C:\NeoDesk`, so run it in a window started as
 administrator.
 
@@ -320,6 +325,22 @@ Stop-Process -Name neodesk-server -Force
 The env file sets **Managed** only as the first join mode. A mode you pick in
 the console stays after a restart. See [Waiting to join](/docs/console/enrollment) for
 what the modes do.
+
+### When the installer names an account
+
+The installer stops when one of the folders, or something in them, belongs to an account that isn't a member of this computer's Administrators group. It names the account and the file, and it has run and read nothing in there. Members through a domain group aren't recognised.
+
+1. Look at the folder. For a new server, move it away with `Rename-Item` and start again.
+2. If the account is one of your administrators, or comes from an earlier Windows on this drive, open `C:\NeoDeskConsole\.env` and check that the settings are yours.
+3. Start the installer again with `-TakeOverFolders`, for an update with the file you downloaded:
+
+   ```powershell
+   powershell -NoProfile -ExecutionPolicy Bypass -File $env:TEMP\neodesk.ps1 -Update -TakeOverFolders
+   ```
+
+It keeps the settings, the keys and the database. The programs in the folders are not kept: the installer renames them and puts new ones there. When it says that other accounts could change files of the server, look at `.env`, change the admin password and restart Windows once, because a program that still has a file open keeps its access until then.
+
+A folder that is a link of such an account can't be taken over. The installer says where it leads: copy what the server needs out of there, delete the link and start again.
 
 ## Later: update, diagnostics and uninstall {#later-update-and-uninstall}
 

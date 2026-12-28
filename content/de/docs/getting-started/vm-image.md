@@ -193,6 +193,11 @@ SSH ist standardmäßig ausgeschaltet, und die Anmeldung per Passwort bleibt
 deaktiviert. Brauchst du für Fehlersuche oder Wartung Zugriff per Shell, öffne
 **Einstellungen**, **Sicherungen und Updates**, **Updates** in der Web-Konsole,
 hinterlege einen oder mehrere öffentliche SSH-Schlüssel und schalte SSH ein.
+Ein neuer Schlüssel funktioniert erst nach einem Ja am Bildschirm der VM: Drück
+dort Enter, wähle **SSH-Schlüssel erlauben** und vergleiche den Fingerabdruck mit
+dem, was `ssh-keygen -lf` für deine Schlüsseldatei zeigt. Der Eintrag steht im
+Menü, solange ein Schlüssel wartet. Gibt dir dein Anbieter keinen Bildschirm für
+die VM, lässt sich ein neuer Schlüssel nicht bestätigen.
 SSH erlaubt ausschließlich die Anmeldung per Schlüssel für das Konto `admin`
 mit passwortlosem `sudo`. Bist du fertig, schalte SSH auf derselben Seite
 wieder aus oder wähle **SSH ausschalten** im Menü der VM-Konsole, ohne eine

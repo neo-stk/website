@@ -48,7 +48,10 @@ What the script does:
 - It checks the files it takes from the release against the release's
   `SHA256SUMS` and that list's signature against the release key, and stops
   without changing anything when the signature doesn't match. `--skip-verify`
-  takes a fork's release on its SHA-256 sums.
+  takes a fork's release on its SHA-256 sums. See
+  [A system without OpenSSL 3](#without-openssl-3) when it can't check the
+  signature.
+- It pulls the image by the digest in the release's signed list.
 - It checks that the ports are free and that it can reach `ghcr.io`.
 - It writes `docker-compose.yml` and `.env` into `/opt/neodesk/docker`.
 - It looks up the address clients reach this server at and saves it as
@@ -75,6 +78,16 @@ The admin password is shown once, at the end of the first install. Copy it.
 
 Run the script again later to update the install; see
 [Updating](/docs/operations/updating).
+
+### A system without OpenSSL 3 {#without-openssl-3}
+
+Checking the signature of a release takes OpenSSL 3. Debian 11, Ubuntu 20.04, RHEL, AlmaLinux and Rocky Linux 8, Amazon Linux 2, CentOS 7 and Macs with Docker Desktop don't have it. A first install stops there before it changes anything and names the option that goes on with the SHA-256 sums alone:
+
+```bash
+curl -fsSL https://neode.sk/install.sh | sudo bash -s -- --skip-verify
+```
+
+Updates don't need the option: the image that runs already checks their signature.
 
 ### The host firewall {#the-host-firewall}
 
@@ -236,6 +249,7 @@ docker compose up -d
 | `NEODESK_UPDATER_DIR` | Host folder bind-mounted at `/app/data/host-updater` for browser updates on systemd Linux hosts (`./updater` by default). |
 | `ADMIN_PASSWORD` | The admin's password at the first start. |
 | `TRUST_PROXY` | `1` when the console is behind one reverse proxy. |
+| `TRUSTED_PROXIES` | That proxy's address, or its Docker network when it is a container. See [Trusting the proxy](/docs/operations/reverse-proxy-tls#trusting-the-proxy). |
 
 [Configuration](/docs/operations/configuration) lists more settings.
 
@@ -310,7 +324,7 @@ Continue with [First sign-in](/docs/getting-started/first-sign-in).
 ::: note
 Port 3375 has no TLS. Before the console is reachable from the internet, give
 it HTTPS: with `--domain` as below, or with a reverse proxy of your own in front
-of it and `TRUST_PROXY=1`. See
+of it, `TRUST_PROXY=1` and `TRUSTED_PROXIES`. See
 [Reverse proxy and TLS](/docs/operations/reverse-proxy-tls).
 :::
 
@@ -593,8 +607,9 @@ docker compose up -d
 ```
 
 This pulls the newest image of your tag and recreates the container; the volumes
-stay. Running `neodesk-docker.sh update` on the host does the same with a backup
-first. [Updating](/docs/operations/updating) has the details.
+stay. Running `neodesk-docker.sh update` on the host makes a backup first and
+takes the image by the digest the release was signed with; `docker compose pull`
+takes it by its tag, without that check. [Updating](/docs/operations/updating) has the details.
 
 ## Build the image from the repository
 
