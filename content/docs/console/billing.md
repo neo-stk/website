@@ -56,10 +56,17 @@ You change the permissions of a role on the
   per hour, divided by 60, rounded once to the currency's smallest unit; a
   month's total adds these rounded amounts. Amounts in different currencies
   are never added together.
+- **Sessions at the same time.** Each included minute counts once. When two
+  technicians help one customer for 60 minutes at the same time, that is 120
+  minutes: with 60 included minutes left, the other 60 are overage. What a
+  session takes from the included time is worked out when it ends.
 - **The month.** At midnight on the 1st, in the server's time zone, the
   included time of every assignment starts again at the package's amount. A
-  session that runs over midnight is split between the two months. The time
+  session that runs over midnight is rounded once, as a whole, and its minutes
+  are split between the two months when it ends. The time
   zone is under **Settings**, **Server**, **Time**; see [Time settings](/docs/console/settings/time).
+- **When the server stops.** A session that runs then is billed up to that
+  moment, once a server is back.
 - **After the session.** An ended session is **Closed**, or **Pending report**
   when **Work report required** is on under **Billing settings**. Saving its
   work report closes it.
@@ -183,6 +190,8 @@ report.
 (CSV)** with the current filters, and **Work reports (CSV)** or **Work reports
 (PDF)** for the chosen organization.
 
+- An export holds the newest 5000 rows and says at its end when there are older
+  ones. Filter to get those.
 - The CSV files are UTF-8 with a byte order mark, comma separated, with CRLF
   line ends, so spreadsheets open them as they are. Times are RFC 3339 in UTC
   with milliseconds, such as `2026-12-02T13:03:00.120Z`, and amounts are

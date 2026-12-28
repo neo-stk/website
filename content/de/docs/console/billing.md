@@ -58,11 +58,18 @@ Für den Arbeitsbericht der Sitzung eines anderen Kontos braucht es zusätzlich
   Preis pro Stunde, geteilt durch 60, einmal auf die kleinste Einheit der
   Währung gerundet; die Summe eines Monats addiert diese gerundeten Beträge.
   Beträge in verschiedenen Währungen werden nie zusammengezählt.
+- **Gleichzeitige Sitzungen.** Jede enthaltene Minute zählt einmal. Helfen zwei
+  Techniker einem Kunden gleichzeitig je 60 Minuten, sind das 120 Minuten: Sind
+  noch 60 Minuten enthalten, sind die anderen 60 Mehrzeit. Was eine Sitzung von
+  der enthaltenen Zeit verbraucht, wird an ihrem Ende ausgerechnet.
 - **Der Monat.** Um Mitternacht am 1. in der Zeitzone des Servers
   beginnt die enthaltene Zeit jeder Zuweisung wieder mit dem Wert des Pakets.
-  Eine Sitzung über Mitternacht wird auf beide Monate aufgeteilt. Die Zeitzone
+  Eine Sitzung über Mitternacht wird einmal im Ganzen gerundet, und an ihrem
+  Ende werden ihre Minuten auf beide Monate aufgeteilt. Die Zeitzone
   liegt unter **Einstellungen**, **Server**, **Zeit**; siehe
   [Zeiteinstellungen](/docs/console/settings/time).
+- **Wenn der Server stoppt.** Eine Sitzung, die dann läuft, wird bis zu diesem
+  Moment abgerechnet, sobald wieder ein Server da ist.
 - **Nach der Sitzung.** Eine beendete Sitzung ist **Abgeschlossen**, oder
   **Bericht fehlt**, wenn unter **Abrechnungseinstellungen** **Arbeitsbericht
   erforderlich** eingeschaltet ist. Das Speichern ihres Arbeitsberichts
@@ -191,6 +198,8 @@ und ihren Arbeitsbericht.
 **Sitzungen (CSV)** mit den aktuellen Filtern herunter, und **Arbeitsberichte
 (CSV)** oder **Arbeitsberichte (PDF)** für die gewählte Organisation.
 
+- Ein Export enthält die neuesten 5000 Zeilen und sagt am Ende, wenn es ältere
+  gibt. Filtere, um diese zu bekommen.
 - Die CSV-Dateien sind UTF-8 mit Byte Order Mark, durch Kommas getrennt, mit
   CRLF als Zeilenende, damit Tabellenprogramme sie so öffnen. Zeiten stehen in
   RFC 3339 in UTC mit Millisekunden, etwa `2026-12-02T13:03:00.120Z`, und
