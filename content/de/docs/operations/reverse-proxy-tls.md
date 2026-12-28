@@ -62,7 +62,7 @@ Läuft der Proxy auf demselben Rechner, lass nur den Proxy an den Port der Konso
 
 - Linux und Windows: Setze `HOST=127.0.0.1` in der env-Datei. Die Installer schalten außerdem HTTPS mit einem selbst signierten Zertifikat ein, und der unverschlüsselte Port leitet dann nur auf 5443 weiter. Setze deshalb auch `HTTPS_ENABLED=false`. Starte den Dienst neu.
 
-Läuft der Proxy auf einem anderen Rechner, behalte `HOST=0.0.0.0` und gib den Port der Konsole in der Firewall nur für die Adresse des Proxys frei.
+Läuft der Proxy auf einem anderen Rechner, behalte `HOST=0.0.0.0`, gib den Port der Konsole in der Firewall nur für die Adresse des Proxys frei und trage diese Adresse in `TRUSTED_PROXIES` ein.
 
 Unter Linux kann der Installer diese Einstellungen vornehmen. Starte ihn:
 
@@ -70,7 +70,7 @@ Unter Linux kann der Installer diese Einstellungen vornehmen. Starte ihn:
 sudo neodesk-setup
 ```
 
-Wähle dann **Configure SSL certificates** und danach **External reverse proxy**. Eine neue Installation bietet dasselbe an ihrem Ende an. Der Installer fragt nach dem öffentlichen Hostnamen der Konsole, schaltet das eigene HTTPS der Konsole aus und setzt `HOST`, `TRUST_PROXY=Y`, `PANEL_PUBLIC_HOST`, `PANEL_PUBLIC_URL`, `PUBLIC_SERVER_ID`, `WS_ALLOWED_ORIGINS` und, für einen Proxy auf demselben Rechner, `TRUSTED_PROXIES`. Er schaltet außerdem TLS auf ID-Server und Relay aus und schreibt Beispielkonfigurationen für Caddy oder nginx nach `/opt/neodesk/reverse-proxy/`.
+Wähle dann **Configure SSL certificates** und danach **External reverse proxy**. Eine neue Installation bietet dasselbe an ihrem Ende an. Der Installer fragt nach dem öffentlichen Hostnamen der Konsole, schaltet das eigene HTTPS der Konsole aus und setzt `HOST`, `TRUST_PROXY=Y`, `PANEL_PUBLIC_HOST`, `PANEL_PUBLIC_URL`, `PUBLIC_SERVER_ID`, `WS_ALLOWED_ORIGINS` und `TRUSTED_PROXIES`. Für einen Proxy auf einem anderen Rechner fragt er nach dessen Adresse, einer IP-Adresse oder einem Netz, mehrere mit Kommas. Mit Enter setzt du sie später in der env-Datei. Er schaltet außerdem TLS auf ID-Server und Relay aus und schreibt Beispielkonfigurationen für Caddy oder nginx nach `/opt/neodesk/reverse-proxy/`.
 
 ## nginx {#nginx}
 
@@ -126,7 +126,7 @@ sudo nginx -t
 sudo systemctl reload nginx
 ```
 
-Setze dann `TRUST_PROXY` wie unter [Dem Proxy vertrauen](#trusting-the-proxy).
+Setze dann `TRUST_PROXY` und `TRUSTED_PROXIES` wie unter [Dem Proxy vertrauen](#trusting-the-proxy).
 
 ## Caddy {#caddy}
 
@@ -139,7 +139,7 @@ Caddy holt und erneuert das Zertifikat selbst, reicht WebSocket-Upgrades durch u
 }
 ```
 
-Die Zeile `header` sorgt dafür, dass Browser diesen Namen ab dann nur noch über HTTPS aufrufen; von selbst sendet Caddy sie nicht. Lade Caddy dann neu und setze `TRUST_PROXY` wie unter [Dem Proxy vertrauen](#trusting-the-proxy):
+Die Zeile `header` sorgt dafür, dass Browser diesen Namen ab dann nur noch über HTTPS aufrufen; von selbst sendet Caddy sie nicht. Lade Caddy dann neu und setze `TRUST_PROXY` und `TRUSTED_PROXIES` wie unter [Dem Proxy vertrauen](#trusting-the-proxy):
 
 ```bash
 sudo systemctl reload caddy
@@ -179,10 +179,14 @@ Das Log der Konsole sagt das einmal, bei der ersten Anfrage mit weitergeleiteten
 [console] WARN: requests from <proxy-address> carry X-Forwarded-Proto: https, but TRUST_PROXY does not trust that address: the console's cookies are not Secure and the activity log shows the proxy's address. Behind a reverse proxy, set TRUST_PROXY (for example TRUST_PROXY=1, or the proxy's address)
 ```
 
-Zwei Teile des Servers lesen sie:
+`TRUSTED_PROXIES` nennt die Adressen oder Netze deiner Proxys, durch Kommas getrennt. Setze es zusammen mit `TRUST_PROXY`:
 
-- Die Konsole liest nur `TRUST_PROXY`. Ein eingeschalteter Wert wie `Y`, `true` oder `1` vertraut einem Proxy davor, eine größere Zahl entsprechend vielen. Eine kommagetrennte Liste von Adressen oder Adressbereichen (oder `loopback`, `linklocal`, `uniquelocal`) vertraut Proxys mit diesen Adressen.
-- Der API-Port des Servers und seine WebSocket-Ports 21118 und 21119 lesen weitergeleitete Header nur mit eingeschaltetem `TRUST_PROXY` und nur von den Adressen in `TRUSTED_PROXIES`. Ohne `TRUSTED_PROXIES` ignorieren sie die Header, und der Server sagt das beim Start, mit deinem Wert von `TRUST_PROXY` und den Ports: `[config] TRUST_PROXY=1 without TRUSTED_PROXIES: the console trusts its proxy; the server's API and WebSocket ports (...) ignore forwarded headers. Set TRUSTED_PROXIES only when a proxy sits in front of those ports`. Das betrifft Anfragen, die der Proxy an die eigenen Ports des Servers schickt, etwa beim API-Host weiter unten, und [NeoDesk Companion](/docs/console/companion#install-it-silently), dessen API-Adresse die Konsole ist: Die Konsole gibt einige ihrer Aufrufe, etwa den Beitritt und den Heartbeat, an die API des Servers weiter, und die nimmt die weitergeleitete Adresse nur von den Adressen in `TRUSTED_PROXIES`. Ohne das zählt jeder Companion für die Limits des Servers als die Adresse des Proxys. Die Traefik-Einrichtung des Docker-Installationsskripts trägt nur die Konsole und braucht `TRUSTED_PROXIES` daher nur, wenn Companions den Server über sie erreichen.
+- **Der Port der Konsole** nimmt die Adresse des Clients mit eingeschaltetem `TRUST_PROXY` vom Proxy. Ein eingeschalteter Wert wie `Y`, `true` oder `1` vertraut einem Proxy davor, eine größere Zahl entsprechend vielen. Eine kommagetrennte Liste von Adressen oder Adressbereichen (oder `loopback`, `linklocal`, `uniquelocal`) vertraut Proxys mit diesen Adressen. Ist auch `TRUSTED_PROXIES` gesetzt, zählt ein eingeschalteter Wert oder eine Zahl nur für Verbindungen von einer dieser Adressen. Ohne `TRUSTED_PROXIES` glaubt die Konsole jedem, der ihren Port erreicht. Lass dann nur den Proxy an ihn heran.
+- **Die Ports für die Apps** (die API auf 21114, die Client-API auf 21121 und die WebSocket-Ports 21118 und 21119) nehmen sie nur von den Adressen in `TRUSTED_PROXIES`. Ohne die Einstellung ignorieren sie die Header, und alle Apps hinter einem Proxy zählen als ein Client: Ein paar falsche Passwörter sperren dann die Anmeldung für alle einige Minuten lang. Der Server sagt beim Start, dass `TRUSTED_PROXIES` fehlt, und bei der ersten Anfrage über so einen Proxy: `[client-api] WARN: requests from <proxy-address> carry X-Forwarded-For, but TRUSTED_PROXIES does not name that address: all apps behind it count as one client.`
+
+Steht ein Proxy vor der Konsole und ein anderer vor den Ports der Apps, nenne beide. Fehlt in `TRUSTED_PROXIES` der Proxy vor der Konsole, funktionieren Passkeys und die Netzwerkbeschränkung der Konsole nicht.
+
+Auch [NeoDesk Companion](/docs/console/companion#install-it-silently) braucht `TRUSTED_PROXIES`, wenn seine API-Adresse die Konsole ist: Die Konsole gibt einige seiner Aufrufe, etwa den Beitritt und den Heartbeat, an die API des Servers weiter. Die Traefik-Einrichtung des Docker-Installationsskripts trägt nur die Konsole und braucht `TRUSTED_PROXIES` daher nur, wenn Companions den Server über sie erreichen.
 
 `Y` funktioniert für beide Teile. Für einen Proxy auf demselben Rechner wie eine Installation unter Linux oder Windows trägst du das in die env-Datei ein:
 
@@ -197,8 +201,10 @@ Unter Docker kommen beide Zeilen in die Datei `.env` neben der Compose-Datei. An
 docker network inspect docker_neodesk-net
 ```
 
+Nenne das Netz und nicht die Adresse eines Containers. Sie ändert sich, wenn der Container neu erstellt wird.
+
 ::: warning
-`TRUST_PROXY=Y` vertraut jedem, der sich mit der Konsole verbindet. Stelle sicher, dass nur der Proxy den Port der Konsole erreicht, sonst kann jeder eine beliebige Adresse vorgeben.
+Ohne `TRUSTED_PROXIES` vertraut `TRUST_PROXY=Y` jedem, der sich mit der Konsole verbindet. Setze `TRUSTED_PROXIES`, oder stelle sicher, dass nur der Proxy den Port der Konsole erreicht.
 :::
 
 ## Sichere Cookies {#secure-cookies}

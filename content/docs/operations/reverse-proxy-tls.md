@@ -64,7 +64,7 @@ With the proxy on the same machine, let only the proxy reach the console's port:
 
 - Linux and Windows: set `HOST=127.0.0.1` in the env file. The installers also turn on HTTPS with a self-signed certificate, and the plain port then only redirects to 5443, so set `HTTPS_ENABLED=false` as well. Restart the service.
 
-With the proxy on another machine, keep `HOST=0.0.0.0` and allow the console's port only from the proxy's address in the firewall.
+With the proxy on another machine, keep `HOST=0.0.0.0`, allow the console's port only from the proxy's address in the firewall and put that address into `TRUSTED_PROXIES`.
 
 On Linux, the installer can make these settings. Start it:
 
@@ -72,7 +72,7 @@ On Linux, the installer can make these settings. Start it:
 sudo neodesk-setup
 ```
 
-Then choose **Configure SSL certificates**, then **External reverse proxy**. A new install offers the same at its end. It asks for the console's public host name, turns off the console's own HTTPS, and sets `HOST`, `TRUST_PROXY=Y`, `PANEL_PUBLIC_HOST`, `PANEL_PUBLIC_URL`, `PUBLIC_SERVER_ID`, `WS_ALLOWED_ORIGINS` and, for a proxy on the same machine, `TRUSTED_PROXIES`. It also takes TLS off the ID server and relay, and writes example configurations for Caddy or nginx to `/opt/neodesk/reverse-proxy/`.
+Then choose **Configure SSL certificates**, then **External reverse proxy**. A new install offers the same at its end. It asks for the console's public host name, turns off the console's own HTTPS, and sets `HOST`, `TRUST_PROXY=Y`, `PANEL_PUBLIC_HOST`, `PANEL_PUBLIC_URL`, `PUBLIC_SERVER_ID`, `WS_ALLOWED_ORIGINS` and `TRUSTED_PROXIES`. For a proxy on another machine it asks for the proxy's address, an IP address or a network, several with commas. With Enter you set it later in the env file. It also takes TLS off the ID server and relay, and writes example configurations for Caddy or nginx to `/opt/neodesk/reverse-proxy/`.
 
 ## nginx
 
@@ -128,7 +128,7 @@ sudo nginx -t
 sudo systemctl reload nginx
 ```
 
-Then set `TRUST_PROXY` as in [Trusting the proxy](#trusting-the-proxy).
+Then set `TRUST_PROXY` and `TRUSTED_PROXIES` as in [Trusting the proxy](#trusting-the-proxy).
 
 ## Caddy
 
@@ -141,7 +141,7 @@ Caddy gets and renews the certificate itself, passes WebSocket upgrades and sets
 }
 ```
 
-The `header` line makes browsers use HTTPS for this name from then on; Caddy doesn't send it by itself. Then reload Caddy and set `TRUST_PROXY` as in [Trusting the proxy](#trusting-the-proxy):
+The `header` line makes browsers use HTTPS for this name from then on; Caddy doesn't send it by itself. Then reload Caddy and set `TRUST_PROXY` and `TRUSTED_PROXIES` as in [Trusting the proxy](#trusting-the-proxy):
 
 ```bash
 sudo systemctl reload caddy
@@ -181,10 +181,14 @@ The console's log then says so once, at the first request that carries forwarded
 [console] WARN: requests from <proxy-address> carry X-Forwarded-Proto: https, but TRUST_PROXY does not trust that address: the console's cookies are not Secure and the activity log shows the proxy's address. Behind a reverse proxy, set TRUST_PROXY (for example TRUST_PROXY=1, or the proxy's address)
 ```
 
-Two parts of the server read it:
+`TRUSTED_PROXIES` names the addresses or networks of your proxies, separated by commas. Set it together with `TRUST_PROXY`:
 
-- The console reads `TRUST_PROXY` alone. An on value such as `Y`, `true` or `1` trusts one proxy in front of it; a larger number trusts that many; a comma-separated list of addresses or ranges (or `loopback`, `linklocal`, `uniquelocal`) trusts proxies with those addresses.
-- The server's API port and its WebSocket ports 21118 and 21119 read forwarded headers only with `TRUST_PROXY` on and only from the addresses in `TRUSTED_PROXIES`. Without `TRUSTED_PROXIES` they ignore the headers, and the server says so at start, with your value of `TRUST_PROXY` and the ports: `[config] TRUST_PROXY=1 without TRUSTED_PROXIES: the console trusts its proxy; the server's API and WebSocket ports (...) ignore forwarded headers. Set TRUSTED_PROXIES only when a proxy sits in front of those ports`. This matters for requests the proxy sends to the server's own ports, such as the API host below, and for [NeoDesk Companion](/docs/console/companion#install-it-silently) when its API address is the console: the console hands some of their calls, such as joining and the heartbeat, to the server's API, which takes the forwarded address only from the addresses in `TRUSTED_PROXIES`. Without it every Companion counts as the proxy's address for the server's limits. The Traefik setup of the Docker install script carries only the console, so it needs `TRUSTED_PROXIES` only when Companions reach the server through it.
+- **The console's port** takes the client's address from the proxy with `TRUST_PROXY` on. An on value such as `Y`, `true` or `1` trusts one proxy in front of it; a larger number trusts that many; a comma-separated list of addresses or ranges (or `loopback`, `linklocal`, `uniquelocal`) trusts proxies with those addresses. With `TRUSTED_PROXIES` set as well, an on value or a number counts only for connections from one of its addresses. Without it the console believes whoever reaches its port, so let only the proxy reach it.
+- **The ports for the apps** (the API on 21114, the client API on 21121 and the WebSocket ports 21118 and 21119) take it only from the addresses in `TRUSTED_PROXIES`. Without the setting they ignore the headers, and all apps behind a proxy count as one client: a few wrong passwords then stop the sign-in for all of them for some minutes. The server says at its start that `TRUSTED_PROXIES` is missing, and at the first request that comes through such a proxy: `[client-api] WARN: requests from <proxy-address> carry X-Forwarded-For, but TRUSTED_PROXIES does not name that address: all apps behind it count as one client.`
+
+If one proxy stands in front of the console and another in front of the apps' ports, name both. When `TRUSTED_PROXIES` leaves out the proxy in front of the console, passkeys and the console's network restriction don't work.
+
+[NeoDesk Companion](/docs/console/companion#install-it-silently) needs `TRUSTED_PROXIES` too when its API address is the console: the console hands some of its calls, such as joining and the heartbeat, to the server's API. The Traefik setup of the Docker install script carries only the console, so it needs `TRUSTED_PROXIES` only when Companions reach the server through it.
 
 `Y` works for both parts. For a proxy on the same machine as a Linux or Windows install, put this in the env file:
 
@@ -199,8 +203,10 @@ In Docker, put both lines in the `.env` file next to the compose file. Requests 
 docker network inspect docker_neodesk-net
 ```
 
+Name the network and not a container's address, which changes when the container is made anew.
+
 ::: warning
-`TRUST_PROXY=Y` trusts whoever connects to the console. Make sure only the proxy can reach the console's port, or anyone can claim any address.
+Without `TRUSTED_PROXIES`, `TRUST_PROXY=Y` trusts whoever connects to the console. Set `TRUSTED_PROXIES`, or make sure only the proxy can reach the console's port.
 :::
 
 ## Secure cookies
