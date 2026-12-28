@@ -6,7 +6,7 @@ fold: true
 quoted: true
 ---
 
-Die Referenz aller Befehle der Kommandozeile neodesk, erzeugt aus der Befehlstabelle des Servers: 849 Befehle in 69 Gruppen. Jede Gruppe hat eine Seite mit ihren Befehlen, deren Argumenten und Flags, der Berechtigung, die jeder braucht, und der Route der Konsole, die er aufruft.
+Die Referenz aller Befehle der Kommandozeile neodesk, erzeugt aus der Befehlstabelle des Servers: 862 Befehle in 70 Gruppen. Jede Gruppe hat eine Seite mit ihren Befehlen, deren Argumenten und Flags, der Berechtigung, die jeder braucht, und der Route der Konsole, die er aufruft.
 
 Der Text unten und auf den Seiten der Gruppen steht auf Englisch, so wie die Kommandozeile selbst ihn mit `--help` zeigt.
 
@@ -101,6 +101,7 @@ For an AI agent, `neodesk mcp` serves the commands as MCP tools: read only, with
 | [support](/docs/command-line/reference/support) | Quick support sessions | 12 |
 | [tags](/docs/command-line/reference/tags) | Device tags | 3 |
 | [tenants](/docs/command-line/reference/tenants) | Tenants with their devices and users | 12 |
+| [ticket-sync](/docs/command-line/reference/ticket-sync) | Two-way ticket synchronization with external systems such as Zammad | 13 |
 | [tickets](/docs/command-line/reference/tickets) | Tickets with comments and attachments | 14 |
 | [toolkit](/docs/command-line/reference/toolkit) | Small network and text tools | 8 |
 | [transfers](/docs/command-line/reference/transfers) | File transfers between the console and devices | 5 |

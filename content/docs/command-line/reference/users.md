@@ -1,7 +1,7 @@
 ---
 title: neodesk users
 description: 45 commands. Console accounts: create, change, disable, delete.
-order: 68
+order: 69
 quoted: true
 icon: group
 ---

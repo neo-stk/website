@@ -1,7 +1,7 @@
 ---
 title: neodesk updates
 description: 18 Befehle. Updates des Servers und die Sicherungen davor.
-order: 66
+order: 67
 quoted: true
 ---
 

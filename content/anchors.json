@@ -873,6 +873,21 @@
 		"neodesk-tenants-user-remove",
 		"neodesk-tenants-users"
 	],
+	"command-line/reference/ticket-sync": [
+		"neodesk-ticket-sync-connections",
+		"neodesk-ticket-sync-connectors",
+		"neodesk-ticket-sync-create",
+		"neodesk-ticket-sync-delete",
+		"neodesk-ticket-sync-deliveries",
+		"neodesk-ticket-sync-discover",
+		"neodesk-ticket-sync-log",
+		"neodesk-ticket-sync-push",
+		"neodesk-ticket-sync-rotate-secret",
+		"neodesk-ticket-sync-run",
+		"neodesk-ticket-sync-show",
+		"neodesk-ticket-sync-test",
+		"neodesk-ticket-sync-update"
+	],
 	"command-line/reference/tickets": [
 		"neodesk-tickets-attach",
 		"neodesk-tickets-attachment",
@@ -1560,6 +1575,14 @@
 		"refused-sessions",
 		"fleet-tasks",
 		"security"
+	],
+	"console/ticket-sync": [
+		"what-syncs",
+		"what-you-need-in-zammad",
+		"add-a-connection",
+		"field-mapping",
+		"linked-tickets",
+		"activity-log-and-automatic-shutoff"
 	],
 	"console/tickets": [
 		"who-can-use-them",

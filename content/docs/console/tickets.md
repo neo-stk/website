@@ -2,7 +2,7 @@
 title: Tickets
 description: Track issues until they are solved, with status, priority, due time, assignee, comments and files, also tickets opened at a computer or by mail.
 order: 7.7
-related: /docs/console/tickets-by-email, /docs/console/help-requests, /docs/console/chat, /docs/console/companion
+related: /docs/console/tickets-by-email, /docs/console/ticket-sync, /docs/console/help-requests, /docs/console/chat, /docs/console/companion
 icon: confirmation_number
 ---
 
@@ -11,7 +11,9 @@ status, a priority with a due time, a category, who handles it, the device it
 is about, comments and files. You find them under **Requests**, **Tickets**. Your team opens tickets in the console, and the people at
 computers with [NeoDesk Companion](/docs/console/companion) open them under
 **My tickets**. With [Tickets by email](/docs/console/tickets-by-email) set
-up, a mail to your support address opens one too.
+up, a mail to your support address opens one too. With
+[Ticket sync](/docs/console/ticket-sync), tickets stay synchronized two-way
+with Zammad.
 
 ![The Tickets page with the search, the status filter, the source and priority pickers, the list of tickets, and the counts by status and priority and the overdue tickets on the right](shot:tickets)
 
