@@ -68,7 +68,7 @@ Scheitert Schritt 1, schickt der Server einen `error` mit Code 1001 und dem Grun
 | `client_version` | allen | Optional |
 
 - `api_key`: Das Gerät handelt mit der Rolle des Schlüssels. Ein abgelaufener Schlüssel wird abgelehnt. Schlüssel werden über die API angelegt; siehe [API-Schlüssel](/docs/development/api#api-keys).
-- `user_password`: Das Gerät handelt mit der Rolle des Kontos. Bei einem Konto mit Zwei-Faktor-Anmeldung gehört der Code in `totp_code` derselben Nachricht; fehlt er, antwortet der Server mit `2fa_required` und schließt die Verbindung. Nach 5 fehlgeschlagenen Anmeldungen mit Passwort innerhalb von 5 Minuten für ein Konto oder von einer Adresse lehnt das Gateway dieses Konto oder diese Adresse ab, bis die 5 Minuten vorbei sind.
+- `user_password`: Das Gerät handelt mit der Rolle des Kontos. Bei einem Konto mit Zwei-Faktor-Anmeldung gehört der Code in `totp_code` derselben Nachricht; fehlt er, antwortet der Server mit `2fa_required` und schließt die Verbindung. Nach 5 fehlgeschlagenen Anmeldungen mit Passwort innerhalb von 5 Minuten für ein Konto oder von einer Adresse lehnt das Gateway dieses Konto oder diese Adresse ab, bis die 5 Minuten vorbei sind. Die Anmeldung folgt den Anmelderegeln des Servers: Ein Konto aus LDAP oder Single Sign-on, eines, das einen Passkey nutzen oder noch ein neues Passwort setzen muss, und jedes Konto bei ausgeschalteter Anmeldung mit Passwort wird abgelehnt. Gib dem Gerät dann einen API-Schlüssel oder ein Gerätetoken.
 - `device_token`: Der Token muss aktiv und genau an diese `device_id` gebunden sein. Das Gerät muss schon auf dem Server sein und darf nicht gesperrt, deaktiviert oder gelöscht sein. Tokens werden an IDs mit 6 bis 16 Zeichen gebunden; siehe [Gerätetokens](/docs/development/api#device-tokens).
 
 Mit `api_key` oder `user_password` registriert sich das Gerät selbst. Deshalb braucht die Rolle die Berechtigung **Beitrittsanfragen genehmigen**, wie [Wie sich ein Gerät anmeldet](/docs/console/cdap#how-a-device-signs-in) erklärt.
@@ -79,7 +79,7 @@ Die Antwort:
 {"type": "auth_result", "payload": {"success": true, "token": "eyJhbGciOi...", "role": "admin", "device_id": "greenhouse-1", "session_token": "..."}}
 ```
 
-`token` gilt so lange wie ein Anmelde-Token der API (standardmäßig 24 Stunden) und lässt sich mit `token_refresh` erneuern. Für sonst nichts in diesem Protokoll braucht ein Gerät ihn.
+`token` gilt so lange wie ein Anmelde-Token der API (standardmäßig 24 Stunden) und lässt sich mit `token_refresh` erneuern. Er gilt nur für den CDAP-Port; die API nimmt ihn nicht an.
 
 ## Registrieren {#registering}
 
@@ -106,7 +106,7 @@ Die Antwort:
 
 Der Server lehnt die Registrierung ab, wenn die ID gesperrt ist oder wenn ein anderes Konto oder ein anderer API-Schlüssel die ID schon registriert hat (ein Gerätetoken ist an sein Gerät gebunden und davon ausgenommen). Eine zweite Verbindung mit derselben ID ersetzt die erste, die der Server mit Code 4001 schließt.
 
-Die Antwort ist `{"type": "registered", "payload": {"device_id": "greenhouse-1", "server_time": "..."}}`. Das Gerät erscheint jetzt in der Geräteliste: mit dem Namen aus dem Manifest als Hostname, mit seinem Typ, seinen Tags und seinem verknüpften Gerät, und als Benutzer mit dem Konto, `apikey:<key-name>` oder `device:<id>`. Trennt das Gerät die Verbindung, markiert der Server es als offline und verwirft das gespeicherte Manifest.
+Die Antwort ist `{"type": "registered", "payload": {"device_id": "greenhouse-1", "server_time": "..."}}`. Das Gerät erscheint jetzt in der Geräteliste: mit dem Namen aus dem Manifest als Hostname, mit seinem Typ, seinen Tags und seinem verknüpften Gerät, und als Benutzer mit dem Konto, `apikey:<key-name>` oder `device:<id>`. Typ, Tags, verknüpftes Gerät und Besitzer setzt das Manifest nur bei einem neuen Gerät; bei einem, das der Server kennt, bleiben sie, wie Personen sie in der Konsole gesetzt haben. Trennt das Gerät die Verbindung, markiert der Server es als offline und verwirft das gespeicherte Manifest.
 
 ### Das Manifest {#the-manifest}
 
@@ -164,8 +164,8 @@ Ausgelöste Warnungen erscheinen unter **Aktive Warnungen** auf der Seite des Ge
 | `command_response` | `command_id`, `status`, `result`, `error_message`, `execution_time_ms` | Hält die Antwort auf einen Befehl fest |
 | `event` | `event_type`, `data` | Gibt es als Ereignis `cdap_event` weiter |
 | `log` | `level`, `message`, `context` | Gibt es als Ereignis `cdap_log` weiter; `error` und `critical` gehen außerdem ins Server-Log |
-| `help_request` | `message`, `hostname` | Legt eine Anfrage unter **Hilfeanfragen** an, mit den ersten 2048 Zeichen der Nachricht, und antwortet mit `help_request_ack` und deren `id` |
-| `chat_message` | `text`, `to_id` | Speichert die ersten 4.096 Zeichen als Chatnachricht vom Gerät und antwortet mit `chat_message_ack` und deren `id` |
+| `help_request` | `message`, `hostname` | Legt eine Anfrage unter **Hilfeanfragen** an, mit den ersten 2048 Zeichen der Nachricht, und antwortet mit `help_request_ack` und deren `id`. Höchstens 5 pro Minute für ein Gerät, zusammen mit denen über die API |
+| `chat_message` | `text`, `to_id` | Speichert die ersten 4.096 Zeichen als Chatnachricht vom Gerät und antwortet mit `chat_message_ack` und deren `id`. Höchstens 30 pro Minute für ein Gerät |
 | `token_refresh` | `{}` | Antwortet mit `token_refreshed`, einem neuen `token` und `expires_at` |
 | `unregister` | `reason` | Schließt die Verbindung |
 
