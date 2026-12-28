@@ -149,7 +149,8 @@ Seite die Schritte für den Mac: NeoDesk Companion in Programme ziehen, öffnen,
 zurückkommen und **NeoDesk Companion öffnen** klicken, und Bildschirmaufnahme und
 Bedienungshilfen erlauben.
 
-Die Downloads sind die offiziellen Releases von NeoDesk Companion. Unter
+Die Downloads sind die offiziellen Releases von NeoDesk Companion, für Linux die
+von NeoDesk Desktop. Unter
 **Andere Systeme** stellt **Techniker-App benötigt? NeoDesk Desktop herunterladen** die
 Seite und ihre Texte auf NeoDesk Desktop um. Auch ein System ohne Paket des
 Companions bekommt NeoDesk Desktop; die Schaltfläche und die Liste nennen es
@@ -157,15 +158,25 @@ dann. Dein Server holt die Releases von GitHub, prüft
 ihre Signatur und liefert sie selbst aus. Hat er noch kein Release, sagt die
 Seite, dass es gerade keinen Download gibt.
 
-Unter Linux installiert der Befehl NeoDesk Companion und lässt den Computer dann
-deinem Server beitreten. Gibt es für das System keinen Companion, installiert er
-das Paket von NeoDesk Desktop mit der Paketverwaltung des Systems (apt-get, dnf,
-zypper oder yum). Beide installieren sich neben einem normalen RustDesk und
-lassen es, wo es ist. NeoDesk Desktop läuft als eigener Dienst,
-`neodesk.service`, und sein Programm ist `/usr/bin/neodesk`. Die
-Paketverwaltung installiert den Build, den dein Server anbietet, auch dann, wenn
-sie das als Downgrade sieht, etwa nach einem Release Candidate, und installiert
-ihn erneut, wenn dieselbe Version schon da ist.
+### Unter Linux {#on-linux}
+
+Der Befehl installiert NeoDesk Desktop aus seinem Paket, mit der
+Paketverwaltung des Systems, und lässt den Computer dann deinem Server
+beitreten. Er braucht apt-get, dnf, yum oder zypper; openSUSE bekommt ein
+eigenes Paket. Auf jedem anderen System sagt der Befehl das und installiert
+nichts.
+
+- Die Paketverwaltung installiert den Build, den dein Server anbietet, auch
+  dann, wenn sie das als Downgrade sieht, etwa nach einem Release Candidate, und
+  installiert ihn erneut, wenn dieselbe Version schon da ist.
+- NeoDesk Desktop läuft als eigener Dienst, `neodesk.service`, und sein Programm
+  ist `/usr/bin/neodesk`. Es installiert sich neben einem normalen RustDesk und
+  lässt es, wo es ist.
+- Ist NeoDesk Headless auf dem Computer, bleibt es, und der Computer tritt damit
+  bei.
+- Bis Server 4.3.5 hat der Befehl stattdessen NeoDesk Companion entpackt. Führe
+  ihn auf so einem Computer noch einmal aus, um das Paket zu bekommen: Der
+  Computer behält seine ID und seine Einstellungen.
 
 Ist der Computer nach der Installation nicht aufgetaucht, lass die Person
 NeoDesk Companion öffnen und den Code und die Serveradresse von der Seite

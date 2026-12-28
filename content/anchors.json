@@ -1147,7 +1147,8 @@
 		"set-up-the-computer-as-it-joins",
 		"a-computer-that-joins-again",
 		"a-server-without-a-desktop",
-		"a-computer-that-comes-from-another-server"
+		"a-computer-that-comes-from-another-server",
+		"on-linux"
 	],
 	"console/address-books": [
 		"who-can-do-what",

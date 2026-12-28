@@ -5,8 +5,8 @@ order: 1
 ---
 
 Es gibt zwei Wege, viele Computer einzurichten. Eine Einladung aus
-**Computer hinzufügen** installiert NeoDesk Companion auf beliebig vielen
-Computern und nimmt jeden genehmigt auf. Für den normalen RustDesk-Client gibt dir
+**Computer hinzufügen** installiert NeoDesk Companion, unter Linux NeoDesk
+Desktop, auf beliebig vielen Computern und nimmt jeden genehmigt auf. Für den normalen RustDesk-Client gibt dir
 die Konsole die vier Werte als eine Konfigurationszeichenfolge, dazu ein
 PowerShell-Skript, das sie unter Windows anwendet. Diese Seite beschreibt
 beides und was passiert, wenn viele neue Geräte auf einmal beitreten.
@@ -27,8 +27,9 @@ bringen, nimm sein MSI mit einem Rollout-Token; siehe
 4. Kopiere den **Einladungslink** und schick ihn an die Leute an den Computern.
    Mach das zuletzt, denn jede Änderung oben erzeugt einen neuen Link.
 
-Jeder Computer, der den Link öffnet, bekommt NeoDesk Companion: unter Windows
-und macOS als Download, unter Linux als ein Befehl zum Einfügen. Einen Befehl
+Jeder Computer, der den Link öffnet, bekommt unter Windows und macOS NeoDesk
+Companion als Download, unter Linux NeoDesk Desktop mit einem Befehl zum
+Einfügen. Einen Befehl
 für Windows und macOS findest du im Seitenbereich unter
 **Installationsbefehl (eine Zeile)**. Jeder Computer wird
 genehmigt aufgenommen, mit seinem eigenen Namen und in dem Ordner, den du gewählt hast, ohne Zwischenstopp
