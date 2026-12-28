@@ -80,7 +80,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File C:\NeoDesk\neodesk.ps1 -SetC
 | `GO_API_PORT` | `21114` | `-api-port` | Port of the server's API. Without it the server takes `API_PORT`, which the console's client API uses as well, so the start stops while that client API is on. Docker starts the server with `-api-port 21121`. |
 | `RELAY_SERVERS` | detected | `-relay-servers` | Relay address the server gives devices, as host or host:port, when no **Public relay server** is saved in the console. Without either, the server uses its detected public address, then its LAN address. In Docker the entrypoint looks up the public address at every start. |
 | `NODE_CONTROL_PORT` | `21123` | | The port relay nodes connect to, see [Sites and relay nodes](/docs/operations/sites-and-relay-nodes). `0` turns relay nodes off. |
-| `CONSOLE_PORT` | `3375` | | Port of the web console (5000 up to 3.6.0-rc.4; installs made before keep it, see [Ports and firewall](/docs/operations/ports#the-consoles-port-before-360-rc5)). `0` turns the console off. |
+| `CONSOLE_PORT` | `3375` | | Port of the web console (5000 up to 3.6.0-rc.4; installs made before keep it, see [Ports and firewall](/docs/operations/ports#the-consoles-port-before-360-rc5)). `0` turns the console off. Set it on a server that runs without its console: otherwise the API on 21114 answers other computers in full only once the console has started. |
 | `HOST` | `127.0.0.1` | | Address the console listens on. Docker and the installers set `0.0.0.0`. |
 | `API_ENABLED`, `API_PORT`, `API_HOST` | `true`, `21121`, `0.0.0.0` | | On Linux and Windows the console also answers the RustDesk client API on `API_PORT`, passes it to the server's API, and gives clients this port in their API server address. Docker sets `API_ENABLED=false`, because the server's API is on 21121 there. |
 | `GO_API_HOST` | all interfaces | | Address the server's own API listens on. `API_HOST` only binds the console's client API. |
@@ -164,7 +164,7 @@ The first six are the first defaults of **Connection strategy** under **Settings
 | Variable | Default | Flag | What it does |
 |---|---|---|---|
 | `ENROLLMENT_MODE` | `managed` | | `open`, `managed` or `locked`, the mode of the first start. Without it a new install starts in `managed`; an install that had accounts, devices or a key pair before the upgrade stays `open`. After that the mode chosen in the console wins, unless `ENROLLMENT_MODE_ENV_OVERRIDE` is on. See [Waiting to join](/docs/console/enrollment). |
-| `TRUST_PROXY`, `TRUSTED_PROXIES` | off | `-trust-proxy`, `-trusted-proxies` | Trust a reverse proxy's forwarded headers. The console needs only `TRUST_PROXY`. `TRUSTED_PROXIES` is for a proxy in front of the server's API and WebSocket ports, and for a proxy in front of a console that NeoDesk Companion uses as its API address; without it the server's API ignores forwarded headers, and the server says so at start. See [Reverse proxy and TLS](/docs/operations/reverse-proxy-tls#trusting-the-proxy). |
+| `TRUST_PROXY`, `TRUSTED_PROXIES` | off | `-trust-proxy`, `-trusted-proxies` | Trust a reverse proxy's forwarded headers. `TRUSTED_PROXIES` names the proxies' addresses or networks. The ports for the apps take forwarded headers only from these; without the setting they ignore them, and the server says so at start. The console takes them from whoever reaches its port as long as `TRUSTED_PROXIES` is not set, and from these addresses only once it is. See [Reverse proxy and TLS](/docs/operations/reverse-proxy-tls#trusting-the-proxy). |
 | `HTTPS_ENABLED`, `HTTPS_PORT`, `SSL_CERT_PATH`, `SSL_KEY_PATH` | off, `5443` | | HTTPS served by the console itself. See [HTTPS without a proxy](/docs/operations/reverse-proxy-tls#https-without-a-proxy). |
 | `TLS_CERT`, `TLS_KEY`, `TLS_SIGNAL`, `TLS_RELAY`, `TLS_API` | off | `-tls-cert`, `-tls-key`, `-tls-signal`, `-tls-relay`, `-tls-api` | TLS on the server's own ports. Signal and relay then take plain and TLS connections on the same port, and their WebSocket ports TLS only; `TLS_API` makes the API port HTTPS only. |
 | `JWT_SECRET` | made and stored in the database | `-jwt-secret` | Signs API tokens. |
@@ -179,7 +179,7 @@ The first six are the first defaults of **Connection strategy** under **Settings
 
 ## Sign-in and rate limits
 
-Most limits count requests by client address. Some count by account. Behind a reverse proxy, set `TRUST_PROXY`, or every request counts as coming from the proxy.
+Most limits count requests by client address. Some count by account. Behind a reverse proxy, set `TRUST_PROXY` and `TRUSTED_PROXIES`, or every request counts as coming from the proxy.
 
 | Variable | Default | What it does |
 |---|---|---|
