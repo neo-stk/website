@@ -44,13 +44,13 @@ In [the device list](/docs/console/devices), click **Add RDP/VNC target**. The f
 
 **Test connection** checks that the server can open a connection to the host and port within five seconds. It doesn't sign in. The answer is "Reached ... on port ...", "Could not reach ... on port ..." or, for one of the addresses the server won't connect to, "This server is not allowed to connect to that address."
 
-After **Save** the target shows in the device list like a device, and **Connect** opens it in the Viewer. **Edit** opens the same form; leave **Saved password** empty to keep the saved one. **Delete** in the row menu removes the target after a confirmation, and nobody can connect to it afterwards.
+After **Save** the target shows in the device list like a device, and **Connect** opens it in the Viewer. **Edit** opens the same form; leave **Saved password** empty to keep the saved one. After a change of the host, the port or the protocol the target asks for its password again, because a saved password belongs to the address it was saved for. **Delete** in the row menu removes the target after a confirmation, and nobody can connect to it afterwards.
 
 ## Passwords and certificates
 
 With **Ask at every connection** the server keeps the username, and the Viewer asks for the password each time someone connects. With **Save on this server** the password is stored encrypted and filled in at each connection, so the Viewer connects without asking. **No password** sends none.
 
-The server checks the certificate of an RDP computer before every session. It lets the session start when the certificate has the fingerprint in **Trusted certificate fingerprint**, or, with an empty field, when a certificate authority the server knows has signed it for the target's host name. Windows signs its certificate itself, so the first connection usually shows **Untrusted certificate** with the fingerprint. Compare it with the one on the computer. **Trust certificate** saves it on the target and connects again. Trusting a certificate needs permission to connect to RDP and VNC targets. When the certificate changes later, the server refuses the session until someone clears or replaces the fingerprint on the target.
+The server checks the certificate of an RDP computer before every session. It lets the session start when the certificate has the fingerprint in **Trusted certificate fingerprint**, or, with an empty field, when a certificate authority the server knows has signed it for the target's host name. Windows signs its certificate itself, so the first connection usually shows **Untrusted certificate** with the fingerprint. Compare it with the one on the computer. **Trust certificate** saves it on the target and connects again. Trusting a target's first certificate needs permission to connect to RDP and VNC targets. When the certificate changes later, the server refuses the session until someone who may edit the target trusts the new one, or clears or replaces the fingerprint.
 
 The check happens just before guacd connects, so it doesn't stop somebody who can change the traffic between the server and the computer in that moment.
 
@@ -68,4 +68,4 @@ Which targets someone may open follows the same access rules as devices, see [Wh
 
 ## Who can do what
 
-Seeing, connecting to, testing, adding and editing, and deleting targets are separate permissions. By default Super admin and Global admin accounts have all of them, Remote operator accounts may see, test and connect, and Server admin and Viewer accounts only see targets. See [What each role can do](/docs/people/users-and-roles#what-each-role-can-do).
+Seeing, connecting to, testing, adding and editing, and deleting targets are separate permissions. By default Super admin and Global admin accounts have all of them, Remote operator accounts may see and connect, and Server admin and Viewer accounts only see targets. Testing a target needs the right to edit targets too. See [What each role can do](/docs/people/users-and-roles#what-each-role-can-do).

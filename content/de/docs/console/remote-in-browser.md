@@ -119,6 +119,8 @@ Wird die Leiste zu schmal, weichen die Steuerungen Schritt für Schritt: Zuerst 
 
 Dateien gehen über **Dateiübertragung** in beide Richtungen, Text und Bilder über die Zwischenablage, siehe [Kopieren und Einfügen](#copy-and-paste).
 
+Die Dateiübertragungen eines Computers belegen auf dem Server höchstens 8 GB gleichzeitig. Das sind etwa 8 GB pro Stunde über die Konsole.
+
 **Sitzung aufzeichnen** unter **Einstellungen** zeichnet den Bildschirm im Browser auf. Wenn du die Aufnahme stoppst, mit demselben Schalter oder mit **Recording** am Anfang der Steuerung, wird sie als WebM-Datei auf diesen Computer heruntergeladen. In einer MeshAgent-Sitzung schaltet **Sitzung aufzeichnen** stattdessen die Aufzeichnung auf dem Server ein oder aus, und die Sitzung verbindet sich neu.
 
 Nicht jede Steuerung funktioniert bei jeder Verbindung. **Text eintippen** funktioniert in RustDesk- und CDAP-Sitzungen und meldet in den anderen, dass es nicht verfügbar ist. Was eine RDP- oder VNC-Sitzung kann, steht in [RDP- und VNC-Ziele](/docs/console/remote-targets#in-the-viewer). Ein Gastlink nur zum Ansehen bietet weder **Tastatur** noch **Chat** oder **Dateien**.
