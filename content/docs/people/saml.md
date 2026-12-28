@@ -13,11 +13,11 @@ Once single sign-on works, a super admin can [turn password sign-in off](#turn-o
 
 The console has to be reachable at an HTTPS address. The identity provider sends the browser back to it with a form post from its own site, and the browser keeps the cookie that ties the answer to the sign-in it started only over HTTPS. Over plain HTTP at any address but `localhost`, every sign-in ends with "The sign-in through your organisation was not accepted." The settings page warns when the console's address isn't HTTPS. See [Reverse proxy and TLS](/docs/operations/reverse-proxy-tls).
 
-The console's SAML addresses are built from its address: **Console address** under the OIDC settings, else `PANEL_PUBLIC_URL` or `PUBLIC_URL`, else the address you opened the settings at. Set one of them before you register the console at the provider, so the addresses don't change later.
+The console's SAML addresses are built from its address: **Console address** under the OIDC settings, else `PANEL_PUBLIC_URL` or `PUBLIC_URL`. SAML can be turned on only when one of them is set. Without one the page says "Fill in “Console address” under OpenID Connect above and save it before you turn SAML on." Set it before you register the console at the provider, so the addresses don't change later.
 
 ## Where it is set
 
-Open **Settings**, **Sign-in**, **Single sign-on**. SAML is the part below OIDC, and **Password sign-in** follows it. Both are there for accounts with the **Change server settings** permission: Super admin, Administrator and Server admin by default.
+Open **Settings**, **Sign-in**, **Single sign-on**. SAML is the part below OIDC, and **Password sign-in** follows it. Both are there for accounts with the **Change server settings** permission: Super admin, Administrator and Server admin by default. Server admins can read the settings; saving takes a Super admin or Administrator.
 
 ## Register the console at the provider
 
@@ -33,7 +33,7 @@ At the provider:
 
 1. Create a SAML application for the console with the entity ID and the ACS address, or import the metadata address.
 2. Have the provider sign the assertion. Signing only the response around it is not enough: the console refuses an assertion without its own signature.
-3. Send the person's user name, either as the NameID (a persistent or email NameID, not a transient one, which changes at every sign-in) or as an attribute.
+3. Send the person's user name, either as the NameID (a persistent or email NameID, not a transient one, which changes at every sign-in; a persistent one has to be made by the provider, not a field people can edit) or as an attribute.
 4. Send the email address, the name and the groups as attributes, if you want them in the console.
 5. Copy the provider's metadata address, or download its metadata file.
 
@@ -45,7 +45,7 @@ A sign-in always starts at the console. A sign-in the provider starts by itself 
 
 | Setting | Meaning |
 | --- | --- |
-| **Sign in with SAML** | Turns SAML on. It can only be turned on with the provider's metadata imported. |
+| **Sign in with SAML** | Turns SAML on. It can only be turned on with the provider's metadata imported and the console's address set. |
 | **Button name** | The sign-in page shows **Sign in with** and this name, such as your company. Without one it says **Sign in with SSO**. |
 | **Button icon** | An icon before the name on the button: an SVG, PNG or WebP file of at most 64 kB. It works as for OIDC, see [Button icon](/docs/people/oidc#button-icon). It is saved with **Save**. |
 | **Identity provider metadata** | **From an address**: the console fetches the metadata when you save. **From a file**: pick the metadata XML file. The console shows the provider's entity ID, its sign-in address and its signing certificates with their end dates. When the provider changes its certificate, save again (from an address) or import the new file. |
@@ -64,6 +64,10 @@ Roles from groups follow the same rules as OIDC: the role of a matching group co
 ::: warning
 **Super admin** and **Administrator** have every permission. With one of them in **Default role**, everyone your provider lets through gets full control of the server.
 :::
+
+## Which account a person gets
+
+The user name finds the account at the first sign-in. The console then links the account to the person by the provider's own ID, a persistent NameID, and finds it by that link from then on, also after a new name or address. Somebody else with the same user name is refused. [Which account a person gets](/docs/people/oidc#which-account-a-person-gets) with OpenID Connect says how to clear a link.
 
 ## Test it
 

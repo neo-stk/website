@@ -8,7 +8,7 @@ Ist die LDAP-Anmeldung eingeschaltet, melden sich Personen aus deinem Verzeichni
 
 ## Wo du es einstellst {#where-it-is-set}
 
-Öffne **Einstellungen**, **Anmeldung**, **Verzeichnis**. Sie ist für Konten mit der Berechtigung **Servereinstellungen ändern** da: standardmäßig Super-Admin, Administrator und Serveradministrator.
+Öffne **Einstellungen**, **Anmeldung**, **Verzeichnis**. Sie ist für Konten mit der Berechtigung **Servereinstellungen ändern** da: standardmäßig Super-Admin, Administrator und Serveradministrator. Serveradministratoren können die Einstellungen lesen; speichern kann nur ein Super-Admin oder Administrator.
 
 Die Seite hat vier Teile, **Anmeldung mit dem Verzeichnis**, **Serververbindung**, **Wie Benutzer gefunden werden** und **Gruppen und Rollen**, mit Links zu ihnen oben und einem Filter für die Einstellungen.
 

@@ -9,7 +9,7 @@ With single sign-on turned on, the sign-in page gets a button that sends people 
 
 ## Where it is set
 
-Open **Settings**, **Sign-in**, **Single sign-on**. It is there for accounts with the **Change server settings** permission: Super admin, Administrator and Server admin by default.
+Open **Settings**, **Sign-in**, **Single sign-on**. It is there for accounts with the **Change server settings** permission: Super admin, Administrator and Server admin by default. Server admins can read the settings; saving takes a Super admin or Administrator.
 
 The page has four parts, **Single sign-on**, **Identity provider**, **Accounts** and **Roles**, with links to them at the top and a filter for the settings.
 
@@ -75,13 +75,28 @@ With a map filled in, the role is set again at every sign-in. Someone whose grou
 
 ## Which account a person gets
 
+An account belongs to one person. At the first sign-in the server links the account to the person by the provider's own ID for them, and from then on finds it by that link. The name and the address at the provider can change, the person keeps the account. Somebody else whose name or address fits a linked account is refused with "An administrator has to confirm your account before you can sign in."
+
+For an account without a link, the name or the address decides.
+
 When the provider sends the **User name claim**, that name decides.
 
 Some providers send none, Google for example. Then the mail address decides, as long as the provider says that it is verified. The person gets the single sign-on account that has this address, whatever the account is called. A new account is named like the whole address.
 
 The server stores the address with the account at every sign-in. As long as an account has none, its sign-in is refused with "An administrator has to confirm your account before you can sign in." To confirm it, open the account on the People page and enter the person's address under **Email**. With mail set up, the change counts once the link in the mail to the new address was opened.
 
-When addresses change, because of a new surname or a new mail domain, enter the new addresses on the accounts first and change them at the provider afterwards. Otherwise people get a new, empty account, or are refused when **Auto-create users** is off. If a sign-in already made somebody a new account, delete that one and enter the new address on the old one.
+### When a link has to go {#clear-a-link}
+
+- **The provider made a person anew,** so they have a new ID there: open the account's page, choose **Clear single sign-on link…** and confirm. The next person whose name or address fits gets the account, and all its sessions end.
+- **Somebody else gets the account:** enter their email address on it. The person before is signed out, and the new one is linked at the next sign-in.
+- **A new person has the user name of a former colleague:** delete the old account, or give the person another name at the provider. As long as the old account exists, they are refused.
+- **The provider gave everybody a new ID,** for example after a move to another provider: clear all links on the server.
+
+On the server, the commands below take these options in place of `<account> <address>`: `--clear-link <account>` for one account, `--clear-link --all --dry-run` to see whom it concerns, and `--clear-link --all` for every account.
+
+Several servers on one database need the same single sign-on settings, client ID included, since the link holds for that provider and client.
+
+### Accounts with the same address, and the command on the server {#sign-on-address-command}
 
 With [SCIM](/docs/people/scim), a person can have two accounts with the same address: one that SCIM made and one from single sign-on. They sign in to the one from single sign-on. When one of the two is disabled, the sign-in is refused. Keep the account from SCIM, because the provider deactivates the person through it. Two accounts from single sign-on with the same address are refused too.
 
@@ -193,6 +208,6 @@ A refused sign-in shows "Sign-in failed" in the browser with the reason, such as
 | Single sign-on failed with an error. | The server could not start or finish the sign-in, for example because it cannot reach the provider. |
 | This name belongs to an account that signs in with a password or through the directory, so single sign-on cannot sign you in. Ask an administrator. | A password or directory account with the same name already exists. Single sign-on never takes over such an account. |
 | This account is disabled. Ask an administrator. | The account is disabled on the People page. |
-| An administrator has to confirm your account before you can sign in. | The account has no mail address, or a different one, or two accounts from single sign-on have it. The server's log says which. See [Which account a person gets](#which-account-a-person-gets). |
+| An administrator has to confirm your account before you can sign in. | The account has no mail address, or a different one, or two accounts from single sign-on have it, or the account is linked to another person. The server's log says which. See [Which account a person gets](#which-account-a-person-gets). |
 
 When the provider sends the browser back, the console waits up to 30 seconds for the server to finish the sign-in with the provider. With no answer in that time, the browser shows a page that says only "OIDC callback proxy failed". Try again; when it keeps happening, the provider answers too slowly.

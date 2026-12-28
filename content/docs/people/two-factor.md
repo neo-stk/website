@@ -33,6 +33,8 @@ The code changes every 30 seconds, and the server accepts only the code of the c
 
 You have five minutes after the password for the code. After five wrong codes, or when the time is up, the page says "Session expired. Sign in again." Click **Back to sign-in** and start with the password again. Wrong codes also count as failed sign-ins, so many of them lock the account for a while (see [failed sign-ins](/docs/people/users-and-roles#sessions-and-failed-sign-ins)).
 
+Wrong codes are also counted per account, from every address together: after 10 in an hour, or 60 in seven days, the server checks no code of the account for a while. The sign-in page then says "Too many wrong codes." and when codes work again. Until then a [passkey](/docs/people/passkeys) works, and a recovery code to sign in. A new password ends the wait; for a directory account an administrator can end it.
+
 The RustDesk client asks for the code too when you sign in to it with a password and an account that has two-factor sign-in on. With **Sign in with NeoDesk** the client asks for nothing: you sign in to the console in the browser, with the code there, and allow the client (see [Sign in through the browser](/docs/getting-started/connect-a-client#sign-in-through-the-browser)).
 
 ## Use a recovery code

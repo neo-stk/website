@@ -10,6 +10,8 @@ Hilfeanfragen und die Antworten zu Tickets per E-Mail. Ohne Mailserver verschick
 Optionen, die eine Mail brauchen, etwa **Per E-Mail senden** bei Einladungen,
 erscheinen nicht. Der Tab braucht **Servereinstellungen ändern**, das Konten mit
 den Rollen Super-Admin und Serveradministrator standardmäßig haben.
+Serveradministratoren können die Einstellungen lesen und eine Testmail schicken;
+speichern kann nur ein Super-Admin oder Administrator.
 
 ![Der Tab E-Mail mit dem Formular für den Mailserver, dem aktuellen Stand Eingerichtet und daneben, was E-Mails verschickt](shot:settings-email)
 

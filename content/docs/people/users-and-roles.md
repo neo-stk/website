@@ -127,7 +127,7 @@ You can't erase your own account or the last account with the Super admin or Adm
 | --- | --- | --- |
 | Super admin | `super_admin` | Everything, including adding users and changing server settings. |
 | Administrator | `admin` | The older name of Super admin, with the same permissions. |
-| Server admin | `server_admin` | Server settings, the blocklist and enrollment tokens; lists and deletes API keys. Sees users and devices, cannot connect to devices or change users. Cannot see the whole server API key or download, restore or schedule full backups. |
+| Server admin | `server_admin` | Server settings, the blocklist and enrollment tokens; lists and deletes API keys. Sees users and devices, cannot connect to devices or change users. Reads the settings for LDAP, single sign-on, the mail server and the environment but cannot save them. Cannot see the whole server API key, go back to an earlier version, or download, restore or schedule full backups. |
 | Global admin | `global_admin` | Users, organizations and devices, including bans, billing and the terminal and files of NeoDesk agents. No server settings. |
 | Remote operator | `operator` | Connecting to devices, editing device details, creating guest links, chat and work reports. Sees the support pages only: no users, billing, logs or monitoring. No terminal or files on NeoDesk agents. |
 | Viewer | `viewer` | Seeing devices, activity logs and metrics, and chat. Cannot connect or change anything. |

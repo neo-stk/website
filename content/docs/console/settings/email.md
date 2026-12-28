@@ -11,7 +11,9 @@ through: invites, password links, security notices, alerts, help requests and
 the answers to tickets by email.
 Without one the console sends no mail, and the options that need mail, such as
 **Send by email** for invites, don't show. The tab needs **Change server
-settings**, which Super admin and Server admin accounts have by default.
+settings**, which Super admin and Server admin accounts have by default. Server admins
+can read the settings and send a test mail; saving takes a Super admin or
+Administrator.
 
 ![The Email tab with the mail server form, the current state Set up, and what sends email beside it](shot:settings-email)
 
