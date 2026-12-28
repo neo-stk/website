@@ -75,6 +75,19 @@ Desktop und die Aufzeichnungen, die es macht, zeigen es nicht.
 | **Größengrenze** | 0 (keine) | In GB. An der Grenze lehnt der Server neue Aufzeichnungen ab, und Sitzungen, die aufgezeichnet werden müssen, starten nicht |
 | **Warnen bei** | 90 | Der Anteil der Grenze, ab dem die Konsole warnt, hier, unter Aufzeichnungen und im Serverstatus |
 
+Aufzeichnungen in einem Ordner lassen außerdem Platz auf dessen Datenträger. Sie
+halten an, wenn weniger als 500 MB frei sind, oder 5 % bei einem Datenträger
+unter 10 GB, und Sitzungen, die aufgezeichnet werden müssen, starten dann nicht.
+
+Ist der Speicher zu 80 % voll, kann ein Computer, dessen Aufzeichnungen mehr als
+seinen Anteil belegen, keine weitere beginnen; die Seite nennt ihn. Der Anteil
+ist das Anderthalbfache eines gleichen Teils unter den Computern mit
+Aufzeichnungen, mindestens ein Viertel des Speichers: Zwei Computer haben je drei
+Viertel, drei je die Hälfte. Ein Computer allein hat keine Grenze. Steht die Regel
+auf **Immer**, werden neue Sitzungen zu so einem Computer abgelehnt. Laufende
+Aufzeichnungen gehen weiter. Lösche Aufzeichnungen, verkürze ihre Aufbewahrung
+oder vergrößere den Speicher, um seinen Anteil freizugeben.
+
 **Belegt** zeigt, wie viele Aufzeichnungen es gibt und wie viel sie
 belegen, gemessen an der Grenze. **Jetzt prüfen** schreibt, liest und
 entfernt eine kleine Datei mit den gespeicherten Einstellungen und sagt,

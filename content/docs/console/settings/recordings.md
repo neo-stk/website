@@ -74,6 +74,18 @@ Desktop and the recordings it makes don't show it.
 | **Size cap** | 0 (none) | In GB. At the cap the server refuses new recordings, and sessions that must be recorded don't start |
 | **Warn at** | 90 | The share of the cap at which the console warns, here, on Recordings and on Server status |
 
+Recordings in a folder also leave room on its disk. They stop when less than
+500 MB are free, or 5 % on a disk below 10 GB, and sessions that must be recorded
+don't start then.
+
+Once the storage is 80 % full, a computer whose recordings take more than its
+share can't start another one; the page names it. The share is one and a half
+equal parts among the computers with recordings, at least a quarter of the
+storage: two computers have three quarters each, three have half. One computer
+alone has no limit. With **Always** as the rule, new sessions to such a computer
+are refused. Recordings that run go on. Delete recordings, shorten how long they
+are kept or make the storage larger to free its share.
+
 **In use** shows how many recordings there are and how much they take,
 against the cap. **Check now** writes, reads and removes a small file with
 the saved settings and says what went wrong. **Settings**, **Server**, **Status**,
