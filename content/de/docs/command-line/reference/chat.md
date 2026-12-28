@@ -59,7 +59,7 @@ neodesk chat canned-remove <id> [flags]
 |---|---|
 | `<id>` | The reply's ID |
 
-Needs chat.support or chat.team; changes something: needs a token with read and write access. Calls `DELETE /api/chat/canned/{id}`.
+Needs chat.support or chat.team; changes something: needs a token with read and write access; deletes or ends something for good, so it asks first unless --yes is given. Calls `DELETE /api/chat/canned/{id}`.
 
 ## neodesk chat canned-set
 
@@ -309,7 +309,7 @@ neodesk chat team-delete <id> [flags]
 |---|---|
 | `<id>` | The team's conversation id, team:&lt;id> |
 
-Needs chat.team and chat.teams_manage; changes something: needs a token with read and write access. Calls `DELETE /api/chat/team/teams/{id}`.
+Needs chat.team and chat.teams_manage; changes something: needs a token with read and write access; deletes or ends something for good, so it asks first unless --yes is given. Calls `DELETE /api/chat/team/teams/{id}`.
 
 ## neodesk chat team-set
 

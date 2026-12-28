@@ -805,7 +805,7 @@ neodesk devices wazuh-active-response-run <id> [flags]
 | `--connection-id CONNECTION_ID` | the connection ID when the device has multiple linked agents |
 | `--confirm` | needed: the command runs on the device at once |
 
-Needs device.isolate and device.security_view; changes something: needs a token with read and write access. Calls `POST /api/devices/{id}/wazuh/active-response`.
+Needs device.isolate and device.security_view; changes something: needs a token with read and write access; runs something on a device or the server. Calls `POST /api/devices/{id}/wazuh/active-response`.
 
 ```bash quoted
 neodesk devices wazuh-active-response-run 123456789 --command firewall-drop --fields '{"srcip":"198.51.100.7"}' --confirm
@@ -855,7 +855,7 @@ neodesk devices wazuh-install <id> --connection CONNECTION [flags]
 | `--manager-address MANAGER_ADDRESS` | where the agent connects; the host of the connection's API address when left out |
 | `--manager-port N` | the manager's agent port, 1514 when left out |
 
-Needs device.security_view and org.manage_devices; changes something: needs a token with read and write access. Calls `POST /api/devices/{id}/wazuh/agent`.
+Needs device.security_view and org.manage_devices; changes something: needs a token with read and write access; runs something on a device or the server. Calls `POST /api/devices/{id}/wazuh/agent`.
 
 ```bash quoted
 neodesk devices wazuh-install 123456789 --connection wzc_0f6c…
@@ -901,7 +901,7 @@ neodesk devices wazuh-manage <id> --connection CONNECTION [flags]
 |---|---|
 | `--connection CONNECTION` | the Wazuh connection of the agent (see wazuh list) (required) |
 
-Needs device.security_view and org.manage_devices; changes something: needs a token with read and write access. Calls `POST /api/devices/{id}/wazuh/agent/manage`.
+Needs device.security_view and org.manage_devices; changes something: needs a token with read and write access; runs something on a device or the server. Calls `POST /api/devices/{id}/wazuh/agent/manage`.
 
 ## neodesk devices wazuh-remove
 
@@ -921,7 +921,7 @@ neodesk devices wazuh-remove <id> --connection CONNECTION [flags]
 |---|---|
 | `--connection CONNECTION` | the Wazuh connection of the agent (see wazuh list) (required) |
 
-Needs device.security_view and org.manage_devices; changes something: needs a token with read and write access. Calls `POST /api/devices/{id}/wazuh/agent/remove`.
+Needs device.security_view and org.manage_devices; changes something: needs a token with read and write access; runs something on a device or the server. Calls `POST /api/devices/{id}/wazuh/agent/remove`.
 
 ## neodesk devices wazuh-sca-checks
 
@@ -963,7 +963,7 @@ neodesk devices wazuh-upgrade <id> --connection CONNECTION [flags]
 |---|---|
 | `--connection CONNECTION` | the Wazuh connection of the agent (see wazuh list) (required) |
 
-Needs device.security_view and org.manage_devices; changes something: needs a token with read and write access. Calls `POST /api/devices/{id}/wazuh/agent/upgrade`.
+Needs device.security_view and org.manage_devices; changes something: needs a token with read and write access; runs something on a device or the server. Calls `POST /api/devices/{id}/wazuh/agent/upgrade`.
 
 ## neodesk devices wazuh-vulnerabilities
 

@@ -146,7 +146,7 @@ Give the request body with -f key=value (text), -F key=json (numbers, true or fa
 neodesk remote-targets test [flags]
 ```
 
-Needs remote_target.test; changes something: needs a token with read and write access. Calls `POST /api/remote-targets/test`.
+Needs remote_target.test and remote_target.edit; changes something: needs a token with read and write access. Calls `POST /api/remote-targets/test`.
 
 ## neodesk remote-targets update
 

@@ -34,7 +34,6 @@ An upload for the web console's editor (pictures, fonts, chat files); use the co
 Called by NeoDesk agents and clients with a device token, not by people.
 
 - `DELETE /api/nd/help-requests/{id}`
-- `DELETE /api/nd/session/{id}`
 - `GET /api/dataguard/dlp-policies`
 - `GET /api/files/file-transfer/{id}`
 - `GET /api/inventory/inventory/{id}`
@@ -49,13 +48,10 @@ Called by NeoDesk agents and clients with a device token, not by people.
 - `GET /api/nd/operator-info`
 - `GET /api/nd/operator/devices`
 - `GET /api/nd/operator/sessions`
-- `GET /api/nd/peer/{id}`
-- `GET /api/nd/peers`
 - `GET /api/nd/recording-rule`
 - `GET /api/nd/register-status`
 - `GET /api/nd/resource-policy`
 - `GET /api/nd/server-info`
-- `GET /api/nd/session/{id}`
 - `GET /api/nd/{id}`
 - `GET /api/nd/{id}/top`
 - `GET /api/tickets/nd`
@@ -72,7 +68,6 @@ Called by NeoDesk agents and clients with a device token, not by people.
 - `POST /api/nd/activity`
 - `POST /api/nd/attestation`
 - `POST /api/nd/chat/send`
-- `POST /api/nd/connect`
 - `POST /api/nd/dlp-events`
 - `POST /api/nd/enroll`
 - `POST /api/nd/file-transfer`
@@ -158,6 +153,10 @@ Passkeys are made and used in the browser (WebAuthn); API tokens cannot use them
 - `POST /api/auth/passkeys/signin`
 - `POST /api/auth/passkeys/confirm/options`
 - `POST /api/auth/passkeys/confirm`
+
+Public webhook receiver called by external ticket systems (e.g. Zammad) and authenticated by HMAC signature over the raw body.
+
+- `POST /api/integrations/ticket-sync/webhook/{id}`
 
 Restarts the VM appliance in a browser session after confirming the signed-in admin's password.
 

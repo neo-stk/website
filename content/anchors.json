@@ -962,6 +962,7 @@
 		"neodesk-users-bulk-send-reset-link",
 		"neodesk-users-cancel-email-change",
 		"neodesk-users-cancel-reset-link",
+		"neodesk-users-clear-signon-link",
 		"neodesk-users-create",
 		"neodesk-users-delete",
 		"neodesk-users-delete-preview",
@@ -1953,7 +1954,8 @@
 		"turn-it-off",
 		"when-the-certificate-doesnt-come",
 		"the-host-firewall",
-		"ipv6"
+		"ipv6",
+		"without-openssl-3"
 	],
 	"getting-started/docker/synology": [
 		"before-you-start",
@@ -2060,7 +2062,8 @@
 		"build-from-the-repository",
 		"next-steps",
 		"when-powershell-refuses-the-script",
-		"check-a-download"
+		"check-a-download",
+		"when-the-installer-names-an-account"
 	],
 	"operations/backup": [
 		"why-the-key-file-matters",
@@ -2287,7 +2290,8 @@
 		"vm-image",
 		"update-from-420-or-older",
 		"update-from-433-or-older",
-		"update-from-434-or-older"
+		"update-from-434-or-older",
+		"update-from-435-or-older"
 	],
 	"operations/wazuh": [
 		"what-you-need",
@@ -2384,7 +2388,9 @@
 		"test-it",
 		"single-sign-on-in-the-client",
 		"button-icon",
-		"which-account-a-person-gets"
+		"which-account-a-person-gets",
+		"clear-a-link",
+		"sign-on-address-command"
 	],
 	"people/organizations": [
 		"what-membership-does-and-does-not-do",
@@ -2434,7 +2440,8 @@
 		"turn-off-password-sign-in",
 		"way-back-in",
 		"command-line",
-		"audit-log"
+		"audit-log",
+		"which-account-a-person-gets"
 	],
 	"people/scim": [
 		"make-a-scim-token",

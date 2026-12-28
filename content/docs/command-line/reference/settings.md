@@ -212,12 +212,13 @@ Needs server.config; only reads. Calls `GET /api/settings/device-scope`.
 Set whether new accounts see every device.
 
 ```text quoted
-neodesk settings device-scope-set --mode open|restricted [flags]
+neodesk settings device-scope-set [flags]
 ```
 
 | Flag | What it is |
 |---|---|
-| `--mode open\|restricted` | open (every device) or restricted (only given ones) (required) |
+| `--mode open\|restricted` | open (every device) or restricted (only given ones) |
+| `--tickets-without-device all\|own` | who reads tickets that name no device: all, or of the accounts limited to some devices only the assignee and who opened it (own) |
 
 Needs server.config; changes something: needs a token with read and write access. Calls `POST /api/settings/device-scope`.
 
@@ -392,7 +393,7 @@ Needs server.config; only reads. Calls `GET /api/settings/ldap`.
 
 Set the LDAP sign-in settings (give them as --data JSON).
 
-Give the request body with -f key=value (text), -F key=json (numbers, true or false, lists) or --data JSON (or --data @file.json). The answer to a wrong body names what is missing.
+Give the request body with -f key=value (text), -F key=json (numbers, true or false, lists) or --data JSON (or --data @file.json). The answer to a wrong body names what is missing. Only a super admin may save these settings.
 
 ```text quoted
 neodesk settings ldap-set [flags]
@@ -524,7 +525,7 @@ Needs server.config; only reads. Calls `GET /api/settings/oidc`.
 
 Set the single sign-on (OIDC) settings (give them as --data JSON).
 
-Give the request body with -f key=value (text), -F key=json (numbers, true or false, lists) or --data JSON (or --data @file.json). The answer to a wrong body names what is missing.
+Give the request body with -f key=value (text), -F key=json (numbers, true or false, lists) or --data JSON (or --data @file.json). The answer to a wrong body names what is missing. Only a super admin may save these settings.
 
 ```text quoted
 neodesk settings oidc-set [flags]
@@ -625,7 +626,7 @@ Needs server.config; only reads. Calls `GET /api/settings/saml`.
 
 Set the SAML single sign-on settings and import the identity provider's metadata.
 
---metadata-url fetches the metadata now; for a metadata file, give --data '{"metadata_xml": "..."}' or --data @body.json. Assertions must be signed by the identity provider. Groups map to roles as for OIDC: Group=role|Group=role. Needs a full token.
+--metadata-url fetches the metadata now; for a metadata file, give --data '{"metadata_xml": "..."}' or --data @body.json. Assertions must be signed by the identity provider. Groups map to roles as for OIDC: Group=role|Group=role. Needs a full token. Only a super admin may save these settings.
 
 ```text quoted
 neodesk settings saml-set [flags]
@@ -703,6 +704,8 @@ Needs server.config; only reads. Calls `GET /api/settings/management/config`.
 
 Change server settings from the allowed list (some need a restart).
 
+Only a super admin may save these settings.
+
 ```text quoted
 neodesk settings server-config-set --changes JSON [flags]
 ```
@@ -757,6 +760,8 @@ Needs server.config; only reads. Calls `GET /api/settings/email/smtp`.
 ## neodesk settings smtp-set
 
 Set the mail server the console sends mail with.
+
+Only a super admin may save these settings.
 
 ```text quoted
 neodesk settings smtp-set --host HOST [flags]
