@@ -28,8 +28,13 @@ Three rules narrow what an account sees:
 
 - A **Viewer** sees only the tickets assigned to them.
 - An account whose [device access](/docs/people/users-and-roles) is limited
-  sees the tickets of the devices it can see and the tickets that are about
-  no device. It can't put a ticket on another device.
+  sees the tickets of the devices it can see. **Tickets without a device are
+  for everyone**, under **Settings**, **Device defaults**, decides about the
+  ones that are about no device, such as those from mails or from
+  [Ticket sync](/docs/console/ticket-sync): with it on, such an account sees
+  all of them, with it off only the ones assigned to it or opened by it. New
+  installs start with it off; a server installed with 4.3.5 or older keeps it
+  on until you change it. The account can't put a ticket on another device.
 - Internal notes are for accounts with **Edit devices**; the others don't see
   them.
 

@@ -117,7 +117,9 @@ A mail belongs to a ticket when:
   colleague the person forwarded the mail to.
 - its subject carries the ticket's number, as `[#12]`, and it comes from the
   address the ticket is from. The number alone from another address opens a
-  new ticket, so nobody can write into a ticket by guessing its number.
+  new ticket. The comment then begins with "Added by the ticket number in the
+  subject. The sender's address was not checked." The ticket has to be open for
+  this; a reply to a mail of a resolved or closed ticket opens it again.
 
 Any other mail opens a new ticket. A mail the server reads twice opens one
 ticket only.
@@ -155,6 +157,11 @@ These mails open no ticket, become no comment and are never answered:
 One address gets at most 20 mails an hour through; the rest is left alone
 until the hour is over. That stops a loop with another automatic system that
 none of the checks caught.
+
+A mailbox opens at most 200 new tickets and reads at most 1 GB an hour, from all
+senders together, and sends at most 50 confirmations. What comes after that stays
+unread in the mailbox, replies too. The section shows it as the mailbox's last
+error, and NeoDesk reads the mails once there is room again.
 
 ## The log
 

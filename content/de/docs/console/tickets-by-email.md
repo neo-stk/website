@@ -124,8 +124,10 @@ Eine Mail gehört zu einem Ticket, wenn:
   jedem, etwa einem Kollegen, an den die Person die Mail weitergeleitet hat.
 - ihr Betreff die Nummer des Tickets trägt, als `[#12]`, und sie von der
   Adresse kommt, von der das Ticket stammt. Die Nummer allein von einer
-  anderen Adresse eröffnet ein neues Ticket, so kann niemand durch Raten
-  einer Nummer in ein Ticket schreiben.
+  anderen Adresse eröffnet ein neues Ticket. Der Kommentar beginnt dann mit „Über die
+  Ticketnummer im Betreff zugeordnet. Die Absenderadresse wurde nicht geprüft.“
+  Das Ticket muss dafür offen sein; eine Antwort auf eine Mail eines gelösten
+  oder geschlossenen Tickets öffnet es wieder.
 
 Jede andere Mail eröffnet ein neues Ticket. Eine Mail, die der Server zweimal
 liest, eröffnet nur ein Ticket.
@@ -165,6 +167,12 @@ Antwort:
 Von einer Adresse kommen höchstens 20 Mails pro Stunde durch; der Rest wird
 bis zum Ende der Stunde ignoriert. Das beendet eine Schleife mit einem anderen
 automatischen System, die keine der Prüfungen erkannt hat.
+
+Ein Postfach eröffnet höchstens 200 neue Tickets und liest höchstens 1 GB pro
+Stunde, von allen Absendern zusammen, und schickt höchstens 50 Bestätigungen. Was
+danach kommt, bleibt ungelesen im Postfach, auch Antworten. Der Abschnitt zeigt
+das als letzten Fehler des Postfachs, und NeoDesk liest die Mails, sobald wieder
+Platz ist.
 
 ## Das Protokoll {#the-log}
 
