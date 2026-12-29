@@ -41,17 +41,21 @@ Click **Create rule** and fill in:
 |---|---|
 | **Time offline (seconds)** | Once a minute, for every device. Online, banned and deleted devices and RDP and VNC targets are left out. |
 | **CPU use (%)**, **Memory use (%)** | With each usage report a device sends, every few minutes while it is on |
-| **Disk use (%)** | With each report that names the device's fullest disk |
+| **Disk use (%)** | With each usage report; the fullest disk counts, without removable disks and network drives |
 | **Time idle (seconds)** | With each report that has the device's idle time |
 | **Date field** | Once a day, and right after the rule is saved. See [Date fields](#date-fields). |
 | **Custom** | Never. A custom rule has no value the server can measure, so it raises no alerts by itself. |
 | **Wazuh alert** | Each time NeoDesk reads alerts from Wazuh. See [NeoDesk alerts from Wazuh alerts](/docs/operations/wazuh/device-data#neodesk-alerts-from-wazuh-alerts). |
 
-NeoDesk Desktop, Companion and Headless don't send their fullest disk and
-their idle time yet, so rules for these two don't fire for them
-([client issue 567](https://github.com/neo-stk/neodesk-client/issues/567)).
-The disk chart under [Metrics](/docs/console/device-details#metrics) shows all
-disks together. A usage report whose time is more than ten minutes off the
+NeoDesk Desktop, Companion and Headless don't send the value of their fullest
+disk yet ([client issue 567](https://github.com/neo-stk/neodesk-client/issues/567)).
+Until then, disk rules with **Greater than** and **Greater or equal** use the
+value of all disks together, and the alert says **all disks together**. It comes
+later than one for the fullest disk would, and USB disks count too, on Linux also
+SMB and sshfs mounts. Disk rules with another comparison don't fire for these
+apps. Neither do rules for **Time idle**, because the apps don't send it.
+
+A usage report whose time is more than ten minutes off the
 server's clock isn't checked, so a device with a wrong clock raises no usage
 alerts.
 
