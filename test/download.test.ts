@@ -178,6 +178,10 @@ test('server release without VM assets returns null; with VM assets returns all 
 		assets: [asset('neodesk-server-linux-amd64', 42_000_000), asset('SHA256SUMS', 512)]
 	};
 	assert.equal(pickServerRelease([withoutVm])?.tag_name, 'v4.1.0');
+	// A newer candidate is not the release the site names, unless there is no full one
+	const candidate = { ...withoutVm, tag_name: 'v4.2.0-rc.1', prerelease: true, published_at: '2026-12-20T00:00:00Z' };
+	assert.equal(pickServerRelease([candidate, withoutVm])?.tag_name, 'v4.1.0');
+	assert.equal(pickServerRelease([candidate])?.tag_name, 'v4.2.0-rc.1');
 	assert.equal(toServerVmRelease(withoutVm, new Map(), []), null);
 
 	const hash = 'b'.repeat(64);
