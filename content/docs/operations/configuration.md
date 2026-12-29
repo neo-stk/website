@@ -9,7 +9,7 @@ The server and the web console run in one process, and both read their settings 
 
 ## How the server reads its settings
 
-- Environment variables: every setting on this page is one. On/off settings take `1` or `0`, `true` or `false`, `yes` or `no`, `y` or `n`, and `on` or `off`, in any letter case.
+- Environment variables: every setting on this page is one. Unless noted otherwise, on/off settings in the environment take `1` or `0`, `true` or `false`, `yes` or `no`, `y` or `n`, and `on` or `off`, in any letter case.
 - Command-line flags: some settings also have a flag, listed in the tables below, and `neodesk-server -h` prints them all. When a setting is given both ways, the environment variable wins.
 - An env file: when `NEODESK_ENV_FILE` names a file, the server reads it once at start. Each line is `KEY=value`, and lines starting with `#` are comments. Values may be quoted, and ` #` after a value starts a comment, as in other `.env` files. The file only fills variables the environment leaves empty, and the first line with a value for a key counts. At each start the server also adds the settings of its release that the file lacks, with their defaults.
 - Settings saved in the console: once you save them, some settings live in the database and win over the environment, which then only gives the first default. These are the connection strategy, the time sync settings, the RustDesk client session lengths and the join mode. **Public client endpoints** are kept in `public-endpoints.env` in the data folder and win over `PUBLIC_SERVER_ID`, `PUBLIC_RELAY_SERVER` and `PUBLIC_API_URL`; an address saved empty lets its variable count again. Two switches make the environment win instead: `ENROLLMENT_MODE_ENV_OVERRIDE` for the join mode and `PUBLIC_ENDPOINTS_ENV_OVERRIDE` for the public client endpoints.
@@ -120,7 +120,7 @@ The first six are the first defaults of **Connection strategy** under **Settings
 | Variable | Default | Flag | What it does |
 |---|---|---|---|
 | `CDAP_ENABLED`, `CDAP_PORT` | on, `21122` | `-cdap`, `-cdap-port` | The CDAP gateway for device agents. Once **Enable gateway** or **Disable gateway** on the IoT devices page has been used, that choice wins over `CDAP_ENABLED`. |
-| `CDAP_TLS`, `CDAP_TLS_REQUIRED` | off | `-tls-cdap` | TLS on the CDAP port, with `TLS_CERT` and `TLS_KEY`. `CDAP_TLS_REQUIRED` also refuses plain connections. |
+| `CDAP_TLS`, `CDAP_TLS_REQUIRED` | off | `-tls-cdap` | TLS on the CDAP port, with `TLS_CERT` and `TLS_KEY`. `CDAP_TLS_REQUIRED` enables TLS and refuses plain connections. For `CDAP_TLS` with `--set-config` or `-SetConfig`, use exactly `Y`, `N`, `y`, `n`, `true`, `false`, `1` or `0`. |
 | `MESH_ENABLED` | on | | Support for MeshAgent devices. |
 | `MESH_AGENT_CERT_FILE` | `mesh_agent_server.pem` | | The certificate mesh agents know the server by. A bare file name is looked up next to the server's key file. The server makes a new one at start when the file is missing; see [Backup and restore](/docs/operations/backup#why-the-key-file-matters). |
 | `MESH_WEB_CERT_FILE` | | | The TLS certificate mesh agents see when they connect, when a reverse proxy holds it. Without it the server takes `TLS_CERT`. See [Reverse proxy and TLS](/docs/operations/reverse-proxy-tls#mesh-agents-behind-a-proxy). |
