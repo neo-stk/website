@@ -148,7 +148,20 @@ Behalte die SQLite-Datei, bis du Geräte, Konten und Einstellungen in der Konsol
 docker compose exec -T -u postgres postgres pg_dump -U neodesk -Fc neodesk > neodesk-db.dump
 ```
 
-Der Befehl `backup` des Docker-Skripts speichert ebenfalls einen Dump der Datenbank neben dem Backup der Volumes.
+Der Befehl `backup` des Docker-Skripts schreibt für das mitgelieferte PostgreSQL eine eigene `.postgres.sql.gz` mit SQL-Befehlen. Sichere eine externe Datenbank separat und stelle sie auch separat wieder her.
+
+Lass NeoDesk bei der [Wiederherstellung eines kalten Docker-Backups](/docs/operations/backup#a-docker-cold-backup) gestoppt. Verwende das neue, leere PostgreSQL-Volume. Setze in Bash `dump=backups/neodesk-YYYYMMDD-HHMMSS.postgres.sql.gz` mit demselben Zeitstempel wie beim Dateiarchiv. Spiele den Dump mit `psql` ein. Brich bei einem Fehler ab und prüfe die Sicherung, bevor du NeoDesk startest.
+
+```bash
+(
+  set -eo pipefail
+  gzip -t "$dump"
+  gzip -dc "$dump" | tail -n 20 | grep 'PostgreSQL database dump complete'
+  docker compose up -d --wait postgres
+  gzip -dc "$dump" | docker compose exec -T postgres \
+    psql -X -v ON_ERROR_STOP=1 --single-transaction -U neodesk -d neodesk
+)
+```
 
 Bei einer Linux-Installation mit der Datenbank auf demselben Rechner:
 
@@ -156,20 +169,19 @@ Bei einer Linux-Installation mit der Datenbank auf demselben Rechner:
 sudo -u postgres pg_dump -Fc neodesk > neodesk-db.dump
 ```
 
-Zum Wiederherstellen stoppst du zuerst NeoDesk und lädst dann den Dump in die Datenbank. Er ersetzt, was dort ist:
+Verwende `pg_restore` nur für die oben mit `pg_dump -Fc` erstellten Dateien. Stoppe NeoDesk, starte bei Bedarf die Datenbank und spiele den Dump ein. Er ersetzt die vorhandenen Daten. Starte NeoDesk erst nach erfolgreicher Wiederherstellung.
 
 ```bash
-docker compose stop neodesk
-docker compose exec -T -u postgres postgres pg_restore -U neodesk -d neodesk --clean --if-exists < neodesk-db.dump
-docker compose start neodesk
+docker compose stop neodesk &&
+docker compose up -d --wait postgres &&
+docker compose exec -T -u postgres postgres pg_restore -U neodesk -d neodesk --single-transaction --clean --if-exists < neodesk-db.dump
 ```
 
 Unter Linux:
 
 ```bash
-sudo systemctl stop neodesk-server
-sudo -u postgres pg_restore -d neodesk --clean --if-exists < neodesk-db.dump
-sudo systemctl start neodesk-server
+sudo systemctl stop neodesk-server &&
+sudo -u postgres pg_restore -d neodesk --single-transaction --clean --if-exists < neodesk-db.dump
 ```
 
 **Sicherung herunterladen** unter **Einstellungen**, **Sicherungen und Updates**, **Sicherungen** enthält auch unter PostgreSQL jede Tabelle, als Dump, den die Konsole wiederherstellen kann, zusammen mit den Schlüsseln und Dateien. Für die Datenbank selbst verlass dich auf `pg_dump`.

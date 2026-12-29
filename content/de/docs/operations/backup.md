@@ -159,19 +159,20 @@ Eine vollständige Sicherung gibt `audit_log`, `peers` und `users` aus. Ohne Ger
 
 ## Kaltes Backup einer Docker-Installation {#cold-backup-of-a-docker-install}
 
-Stoppst du den Container vorher, bekommst du eine konsistente Kopie von allem. Bei einer Installation mit dem Skript erledigt das `sudo bash neodesk-docker.sh backup`. Es stoppt den Container, speichert beide Volumes als eine `.tar.gz` mit einer Kopie von `docker-compose.yml`, `docker-compose.override.yml` und `.env` in `backups` im Installationsordner und startet den Container wieder. Mit PostgreSQL kommt ein Dump der Datenbank dazu. Es behält die letzten fünf Backups. Diese Backups erscheinen nicht unter **Einstellungen**, **Sicherungen und Updates**, **Sicherungen** in der Konsole und haken den Schritt **Sicherung erstellen** der Einrichtungsanleitung nicht ab. Siehe [Installation mit Docker](/docs/getting-started/docker#other-commands-of-the-script).
+Stoppe NeoDesk vor dem Kopieren, damit die Dateien zur Datenbank passen. Bei einer Installation mit dem Skript erledigt das `sudo bash neodesk-docker.sh backup`. Es stoppt den Container, speichert beide Volumes als eine `.tar.gz` mit einer Kopie von `docker-compose.yml`, `docker-compose.override.yml` und `.env` in `backups` im Installationsordner und startet den Container wieder. Prüfe beim mitgelieferten PostgreSQL, ob die passende Datei `.postgres.sql.gz` vorliegt. Sichere eine externe Datenbank separat, solange NeoDesk gestoppt ist. Es behält die letzten fünf Backups. Diese Backups erscheinen nicht unter **Einstellungen**, **Sicherungen und Updates**, **Sicherungen** in der Konsole und haken den Schritt **Sicherung erstellen** der Einrichtungsanleitung nicht ab. Siehe [Installation mit Docker](/docs/getting-started/docker#other-commands-of-the-script).
 
-Von Hand führst du das im Ordner mit der Compose-Datei aus:
+Führe diese Befehle für ein manuelles Backup im Compose-Ordner aus. Kopiere bei PostgreSQL vor dem letzten Befehl auch das gestoppte Volume `neodesk-postgres-data` auf dieselbe Weise. Alternativ lässt du nur die Datenbank laufen und nutzt [`pg_dump`](/docs/operations/postgresql#back-up-the-database). Starte NeoDesk erst nach erfolgreicher Sicherung.
 
 ```bash
+(
+set -e
 docker compose stop
 mkdir -p backup
 docker run --rm -v neodesk-data:/data:ro -v "$PWD/backup":/backup alpine:3.22 tar czf /backup/neodesk-data.tar.gz -C /data .
 docker run --rm -v neodesk-console-data:/data:ro -v "$PWD/backup":/backup alpine:3.22 tar czf /backup/console-data.tar.gz -C /data .
 docker compose start
+)
 ```
-
-Mit PostgreSQL sicherst du das Volume `neodesk-postgres-data` auf dieselbe Weise, solange es gestoppt ist, oder du nutzt `pg_dump`; siehe [PostgreSQL](/docs/operations/postgresql#back-up-the-database).
 
 ## Kaltes Backup einer Linux-Installation {#cold-backup-of-a-linux-install}
 
@@ -227,7 +228,8 @@ Arbeite im Compose-Ordner. Brich beim ersten Fehler ab. Behalte die bisherigen V
 ```
 
 3. Vergleiche den Inhalt der neuen Volumes mit den Dateilisten der Archive. Stoppe die bisherige Installation mit `docker compose stop`. Trage in der Compose-Datei unter `volumes` auf der obersten Ebene für `neodesk-data` und `console-data` jeweils den ausgegebenen Namen bei `name` ein. Prüfe die Zuordnung mit `docker compose config`.
-4. Führe `docker compose up -d --force-recreate` aus und prüfe `docker compose ps`. Schlägt der Start fehl, stoppe die Container und stelle die alten Einstellungen und Volume-Namen wieder her, bevor du die Container neu erstellst.
+4. Verweise bei PostgreSQL auch für `postgres-data` auf ein neues Volume. [Spiele den passenden Dump](/docs/operations/postgresql#back-up-the-database) in die leere Datenbank ein. Hast du stattdessen das gestoppte Datenbank-Volume gesichert, entpacke es vor dem Start von PostgreSQL in das neue Volume. Prüfe `PG_VERSION` und verwende dieselbe PostgreSQL-Hauptversion. Stelle eine externe Datenbank aus der passenden separaten Sicherung wieder her und prüfe `DATABASE_URL`.
+5. Führe `docker compose up -d --force-recreate` aus und prüfe `docker compose ps`. Schlägt der Start fehl, stoppe die Container und stelle die alten Einstellungen und Volume-Namen wieder her, bevor du die Container neu erstellst.
 
 Das Docker-Skript sichert immer die Volumes mit den Namen `neodesk-data` und `neodesk-console-data`. Sichere die neuen Volumes von Hand, solange du andere Namen verwendest. Willst du das Skript weiter nutzen, stelle die Daten auf einem neuen Docker-Host mit den Standardnamen wieder her. Prüfe dort vor dem Anlegen mit `docker volume create NAME`, dass beide Namen frei sind.
 
@@ -242,6 +244,6 @@ sudo systemctl start neodesk-server
 
 ### Auf einem neuen Server {#on-a-new-machine}
 
-Installiere NeoDesk auf demselben Weg wie vorher ([Docker](/docs/getting-started/docker), [Linux](/docs/getting-started/linux) oder [Windows](/docs/getting-started/windows)), stoppe es, stelle die Dateien oder Volumes wie oben beschrieben wieder her, lege `.device_vault_key` und `.integrations_key` neben das Schlüsselpaar, falls dein Backup sie nicht enthält, und starte es. Lass die öffentliche Adresse des Servers auf den neuen Server zeigen oder gib den Clients die neue Adresse. Liegt die alte Schlüsseldatei an ihrem Platz, brauchen die Clients sonst nichts.
+Installiere NeoDesk auf demselben Weg wie vorher ([Docker](/docs/getting-started/docker), [Linux](/docs/getting-started/linux) oder [Windows](/docs/getting-started/windows)), stoppe es, stelle die Dateien und die passende Datenbank wie oben beschrieben wieder her, lege `.device_vault_key` und `.integrations_key` neben das Schlüsselpaar, falls dein Backup sie nicht enthält, und starte es. Lass die öffentliche Adresse des Servers auf den neuen Server zeigen oder gib den Clients die neue Adresse. Liegt die alte Schlüsseldatei an ihrem Platz, brauchen die Clients sonst nichts.
 
 Nach einer Wiederherstellung erzeugt der Server einen neuen Schlüssel für die verschlüsselten Heartbeats der NeoDesk-Apps, denn weder die Sicherung der Konsole noch die Backups der Installer für Linux und Windows enthalten ihn. In der Kopie der Volumes, die der Docker-Verwalter macht, ist er unter SQLite dabei. Die Apps rufen ihn innerhalb einer Stunde ab. Bis dahin kann ein Computer als offline erscheinen, und seine Telemetrie und Befehle warten.
