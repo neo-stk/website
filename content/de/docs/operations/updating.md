@@ -6,6 +6,10 @@ order: 5
 
 Wie du aktualisierst, hängt davon ab, wie du installiert hast. Eine Docker-Installation zieht ein neueres Image, und Installationen mit `install.sh` oder `neodesk-docker.sh` auf einem systemd-Linux-Host lassen sich im Browser aktualisieren und über **Zurück zu …** auf die vorherige Version zurücksetzen. Die Installer für Linux und Windows ersetzen das Binary des Servers und behalten deine Daten und Einstellungen, das VM-Image aktualisiert NeoDesk zusammen mit seinen Appliance-Skripten und der Konfiguration mit einem Klick in der Konsole (während Debian-Sicherheitsupdates des Betriebssystems getrennt nach Zeitplan laufen), und die Seite **Updates** der Konsole startet Updates für all diese Installationen. Alle beziehen ihre Releases von neo-stk/neodesk auf GitHub. Jedes Release bringt seine Installer und Compose-Dateien mit, und ein Update nimmt den neuen Installer aus dem Release, das es installiert.
 
+## Von 4.3.6 oder älter aktualisieren {#update-from-436-or-older}
+
+- **Benachrichtigungskanäle, die auf eine Organisation oder eine Gerätegruppe beschränkt sind,** bekommen nur, was ihre Geräte betrifft, auch aus Regeln und Workflows, die sie nennen. Sie bekommen keine Zusammenfassung mit Wazuh-Alarmen und keine Nachricht eines Workflow-Schritts ohne Geräte, außer der Workflow gehört zu dieser Organisation. Nimm dafür einen Kanal ohne Beschränkung.
+
 ## Von 4.3.5 oder älter aktualisieren {#update-from-435-or-older}
 
 Sieh dir vor dem Update die Punkte an, die zu deinem Server passen.

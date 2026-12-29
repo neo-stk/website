@@ -201,6 +201,8 @@ Das sind die Standardberechtigungen. Super-Admin und Administrator haben alle. D
 | Terminal auf NeoDesk-Agenten, Dateien auf NeoDesk-Agenten | Nein | Ja | Nein | Nein |
 | Shell auf Geräten öffnen ([Server ohne Desktop](/docs/console/servers-without-a-desktop)) | Nein | Ja | Nein | Nein |
 
+**Servereinstellungen ändern** gilt für den ganzen Server: Wer das darf, sieht und ändert alle Benachrichtigungskanäle und anderen Integrationen, auch die von Organisationen, in denen das Konto nicht ist.
+
 Mit **Arbeitsberichte schreiben** kann ein Konto den Arbeitsbericht einer Sitzung abgeben, die es selbst geöffnet hat. Für die Sitzung eines anderen Kontos braucht es zusätzlich **Benutzer bearbeiten**. Das Testen eines RDP- oder VNC-Ziels braucht sowohl **RDP- und VNC-Ziele testen** als auch **RDP- und VNC-Ziele hinzufügen und bearbeiten**, sodass ein Remote-Operator Ziele standardmäßig nicht testen kann.
 
 Auf einem Gerät mit dem NeoDesk-Agenten brauchen die Werkzeuge im Seitenbereich des Geräts diese Berechtigungen:

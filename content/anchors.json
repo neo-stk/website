@@ -2298,7 +2298,8 @@
 		"update-from-420-or-older",
 		"update-from-433-or-older",
 		"update-from-434-or-older",
-		"update-from-435-or-older"
+		"update-from-435-or-older",
+		"update-from-436-or-older"
 	],
 	"operations/wazuh": [
 		"what-you-need",

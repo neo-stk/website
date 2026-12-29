@@ -183,7 +183,11 @@ Alarmregel oder ein Workflow-Schritt ihm ausdrücklich schickt; siehe
 **Welche Geräte** beschränkt den Kanal auf die Ereignisse von **Eine
 Organisation** oder **Eine Gerätegruppe**. Ereignisse, die zu keinem Gerät und
 keiner Organisation gehören, etwa ein Ticket ohne Gerät, erreichen ihn dann
-nicht.
+nicht. Ein beschränkter Kanal bekommt nur, was seine Geräte betrifft, auch aus
+Alarmregeln und Workflow-Schritten, die ihn nennen. Er bekommt keine
+Zusammenfassung mit Wazuh-Alarmen und keine Nachricht eines Workflow-Schritts
+ohne Geräte, außer der Workflow gehört zu dieser Organisation. Nimm dafür einen
+Kanal ohne Beschränkung.
 
 ## Sprache und Zeitzone {#language-and-time-zone}
 

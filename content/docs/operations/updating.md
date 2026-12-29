@@ -9,6 +9,10 @@ icon: update
 
 How you update depends on how you installed. A Docker install pulls a newer image, and installs set up with `install.sh` or `neodesk-docker.sh` on a systemd Linux host can update and use **Go back** from the browser. The Linux and Windows installers replace the server binary and keep your data and settings, the VM image updates NeoDesk and its appliance scripts and configuration in one click from the console (while Debian OS security packages update separately on a schedule), and the console's **Updates** page can run updates on all of those installs. All of them take their releases from neo-stk/neodesk on GitHub. Each release carries its installers and compose files, and an update takes the new installer from the release it installs.
 
+## Update from 4.3.6 or older
+
+- **Notification channels limited to an organization or a device group** get only what concerns their devices, also from rules and workflows that name them. They get no summary with Wazuh alerts, and no message of a workflow step without devices unless the workflow belongs to that organization. Take a channel without a limit for those.
+
 ## Update from 4.3.5 or older
 
 Look at the points that fit your server before you update.

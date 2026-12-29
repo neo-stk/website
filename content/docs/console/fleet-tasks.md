@@ -241,7 +241,9 @@ run starts, once per step and run, not once per computer.
 - **Channels**: the channels the step posts to. Without a pick, an alert goes
   to every channel that subscribes to **Workflow alert**, and a message to
   every channel that subscribes to **Workflow message**. A channel that is
-  picked and subscribes gets it once.
+  picked and subscribes gets it once. You can pick the channels without a limit
+  and those limited to your organizations and device groups. When the account a
+  workflow runs as can't reach a saved channel, the run leaves it out and says so.
 
 The post names the workflow and the computers that reached the step, and
 links to the workflow builder. A step that no computer reaches, for example behind a **Threshold** that

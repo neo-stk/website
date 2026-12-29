@@ -164,7 +164,11 @@ or a workflow step sends to it by name; see
 
 **Which devices** limits the channel to the events of **One organization** or
 **One device group**. Events that belong to no device or organization, such as
-a ticket without a device, then don't reach it.
+a ticket without a device, then don't reach it. A limited channel
+gets only what concerns its devices, also from alert rules and workflow steps
+that name it. It gets no summary with Wazuh alerts, and no message of a workflow
+step without devices unless the workflow belongs to that organization. Take a
+channel without a limit for those.
 
 ## Language and time zone
 

@@ -202,6 +202,8 @@ These are the default permissions. Super admin and Administrator have all of the
 | Terminal on NeoDesk agents, Files on NeoDesk agents | No | Yes | No | No |
 | Open a shell on devices ([servers without a desktop](/docs/console/servers-without-a-desktop)) | No | Yes | No | No |
 
+**Change server settings** is a right for the whole server: whoever has it sees and changes all notification channels and other integrations, also those of organizations the account isn't in.
+
 **Write work reports** lets an account file the work report of a session it opened itself. Filing one for another account's session also needs **Edit users**. Testing an RDP or VNC target needs both **Test RDP and VNC targets** and **Add and edit RDP and VNC targets**, so a Remote operator cannot test targets unless given both.
 
 On a device with the NeoDesk agent, the tools in the device panel need these permissions:

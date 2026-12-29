@@ -260,7 +260,10 @@ ein Lauf startet, einmal pro Schritt und Lauf, nicht einmal pro Computer.
 - **Kanäle**: die Kanäle, an die der Schritt schreibt. Ohne Auswahl geht eine
   Warnung an jeden Kanal, der **Workflow-Alarm** abonniert, und eine Nachricht
   an jeden Kanal, der **Workflow-Nachricht** abonniert. Ein Kanal, der
-  ausgewählt ist und abonniert, bekommt sie einmal.
+  ausgewählt ist und abonniert, bekommt sie einmal. Auswählen kannst du die
+  Kanäle ohne Beschränkung und die, die auf deine Organisationen und
+  Gerätegruppen beschränkt sind. Erreicht das Konto, als das ein Workflow läuft,
+  einen gespeicherten Kanal nicht, lässt der Lauf ihn aus und sagt das.
 
 Die Nachricht nennt den Workflow und die Computer, die den Schritt erreicht
 haben, und verlinkt auf den Workflow-Editor. Ein Schritt, den kein Computer
