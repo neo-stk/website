@@ -8,7 +8,7 @@ order: 2
 
 ![Die Geräteliste mit Ordnern und Gruppen links](shot:devices)
 
-Die Überschrift sagt, wie viele Geräte es gibt und wie viele davon online sind. Statusänderungen kommen live an, und die ganze Liste lädt alle 60 Sekunden neu, solange der Tab sichtbar ist.
+Die Überschrift sagt, wie viele Geräte es gibt und wie viele davon online sind. Statusänderungen kommen live an, und die ganze Liste lädt alle 60 Sekunden neu, solange der Tab sichtbar ist. Der Server prüft unabhängig davon, welche Geräte sich nicht mehr melden. Standardmäßig prüft er alle 15 Sekunden und setzt Geräte auf offline, wenn der letzte Kontakt länger als 90 Sekunden zurückliegt. Siehe [Konfiguration](/docs/operations/configuration#console-sessions-and-logs).
 
 Um einen Client auf einen neuen Computer zu bringen, klicke über der Liste auf **Computer hinzufügen**: Das erzeugt einen Einladungslink, der den Client installiert und den Computer mit diesem Server verbindet. Siehe [Computer hinzufügen](/docs/console/add-a-computer).
 

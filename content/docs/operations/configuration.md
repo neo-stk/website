@@ -146,6 +146,8 @@ The first six are the first defaults of **Connection strategy** under **Settings
 | `SESSION_MAX_PER_USER` | not set | Sessions one account may have at once. While it is not set, **One session per account** under **Settings**, **Sign-in** decides: 1 when it is on, 10 when it is off. A value here decides instead and locks that switch. A new sign-in beyond the limit ends the least recently active session; `0` allows any number. See [Your account](/docs/people/your-account). |
 | `CLIENT_SESSION_EXPIRY_DAYS`, `CLIENT_SESSION_SLIDING`, `CLIENT_SESSION_MAX_DAYS` | `7`, on, `30` | Sign-in sessions of the apps, also of apps that use the console's address as their API server. Values saved under **Settings**, **Sign-in** win. |
 | `DEFAULT_LANGUAGE` | `en` | Language for a browser that asks for none. |
+| `STATUS_SYNC_INTERVAL` | `15` | Seconds between checks for stale devices. Values outside 1 to 86400 use the default. |
+| `HEARTBEAT_STALE_THRESHOLD` | `90` | A check marks a device offline if it was last seen more than this many seconds ago. Values outside 1 to 2592000 use the default. |
 | `NEODESK_COMPANION_AUTO_IMPORT` | on | `off` keeps the console from importing new NeoDesk Companion releases every 6 hours; see [Companion updates](/docs/console/companion#updates). |
 | `LOG_LEVEL` | `info` | `error`, `warn`, `info` or `debug`, for the whole process. The installers' env file sets `info`. |
 | `LOG_FORMAT` | `text` | `text` or `json`. |

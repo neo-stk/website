@@ -9,7 +9,7 @@ Open **Devices**, then **All devices** to see every device your account may see.
 
 ![The device list with folders and groups on the left](shot:devices)
 
-The heading says how many devices there are and how many of them are online. Status changes arrive live, and the whole list loads again every 60 seconds while the tab is visible.
+The heading says how many devices there are and how many of them are online. Status changes arrive live, and the whole list loads again every 60 seconds while the tab is visible. The server checks separately for devices that stopped reporting. By default it checks every 15 seconds and marks a device offline if it last heard from it more than 90 seconds ago. See [Configuration](/docs/operations/configuration#console-sessions-and-logs).
 
 To get a client onto a new computer, click **Add a computer** above the list: it makes an invite link that installs the client and joins the computer to this server. See [Add a computer](/docs/console/add-a-computer).
 
