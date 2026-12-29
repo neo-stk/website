@@ -179,7 +179,7 @@ curl -fsSL https://neode.sk/install.sh | sudo bash -s -- --help
 | `rollback` | Kehrt zum vorherigen Image und zum Backup vor dem Update zurück; mit `--yes` (`sudo bash neodesk-docker.sh rollback --yes`) ohne Rückfrage. |
 | `status` | Zeigt den Container, seinen Health-Status, die Version und die Werte für Clients. |
 | `logs` | Folgt dem Log des Containers. |
-| `backup` | Stoppt den Container, speichert die Daten-Volumes als `.tar.gz` in `backups` im Installationsordner und startet ihn wieder. Es behält die letzten fünf. |
+| `backup` | Stoppt den Container, speichert die Daten-Volumes als `.tar.gz` in `backups` im Installationsordner und startet ihn wieder. Bewahre [alle Dateien mit demselben Zeitstempel](/docs/operations/backup#cold-backup-of-a-docker-install) zusammen auf. Das Skript behält die letzten fünf Sicherungen. |
 | `reset-password` | Setzt für `admin` ein neues zufälliges Passwort und zeigt es einmal an. `--user <name>` wählt ein anderes Konto, und `--reset-two-factor` schaltet auch die Zwei-Faktor-Anmeldung des Kontos aus, für einen Admin, der Handy und Wiederherstellungscodes verloren hat. |
 | `postgres` | Zieht die Installation von SQLite auf PostgreSQL um; siehe [PostgreSQL](/docs/operations/postgresql). |
 | `uninstall` | Entfernt die Container. Die Volumes, das Image und der Ordner bleiben; `--purge` löscht nach einem Backup auch die Volumes. `--purge` lässt dich vorher `delete` eintippen; ohne Terminal, etwa in einem Skript, braucht es stattdessen `--yes`. |

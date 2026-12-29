@@ -29,7 +29,7 @@ Behalte die Kopien, bis jedes Passwort wieder funktioniert.
 
 ## Was du sichern musst {#what-to-back-up}
 
-Docker hält alles in benannten Volumes:
+Docker speichert die Server- und Konsolendaten in benannten Volumes:
 
 | Volume | Pfad im Container | Inhalt |
 |---|---|---|
@@ -159,7 +159,7 @@ Eine vollständige Sicherung gibt `audit_log`, `peers` und `users` aus. Ohne Ger
 
 ## Kaltes Backup einer Docker-Installation {#cold-backup-of-a-docker-install}
 
-Stoppe NeoDesk vor dem Kopieren, damit die Dateien zur Datenbank passen. Bei einer Installation mit dem Skript erledigt das `sudo bash neodesk-docker.sh backup`. Es stoppt den Container, speichert beide Volumes als eine `.tar.gz` mit einer Kopie von `docker-compose.yml`, `docker-compose.override.yml` und `.env` in `backups` im Installationsordner und startet den Container wieder. Prüfe beim mitgelieferten PostgreSQL, ob die passende Datei `.postgres.sql.gz` vorliegt. Sichere eine externe Datenbank separat, solange NeoDesk gestoppt ist. Es behält die letzten fünf Backups. Diese Backups erscheinen nicht unter **Einstellungen**, **Sicherungen und Updates**, **Sicherungen** in der Konsole und haken den Schritt **Sicherung erstellen** der Einrichtungsanleitung nicht ab. Siehe [Installation mit Docker](/docs/getting-started/docker#other-commands-of-the-script).
+Stoppe NeoDesk vor dem Kopieren, damit die Dateien zur Datenbank passen. Bei einer Installation mit dem Skript führst du `sudo bash neodesk-docker.sh backup` aus. Es stoppt den Container, sichert beide Volumes in einer `.tar.gz` unter `backups` im Installationsordner und startet den Container wieder. Es legt Kopien von `.env`, `docker-compose.yml` und gegebenenfalls `docker-compose.override.yml` neben das Archiv. Kopiere alle Dateien mit demselben Zeitstempel zusammen. Prüfe beim mitgelieferten PostgreSQL, ob die passende Datei `.postgres.sql.gz` vorliegt. Sichere eine externe Datenbank separat, solange NeoDesk gestoppt ist. Es behält die letzten fünf Backups. Diese Backups erscheinen nicht unter **Einstellungen**, **Sicherungen und Updates**, **Sicherungen** in der Konsole und haken den Schritt **Sicherung erstellen** der Einrichtungsanleitung nicht ab. Siehe [Installation mit Docker](/docs/getting-started/docker#other-commands-of-the-script).
 
 Führe diese Befehle für ein manuelles Backup im Compose-Ordner aus. Kopiere bei PostgreSQL vor dem letzten Befehl auch das gestoppte Volume `neodesk-postgres-data` auf dieselbe Weise. Alternativ lässt du nur die Datenbank laufen und nutzt [`pg_dump`](/docs/operations/postgresql#back-up-the-database). Starte NeoDesk erst nach erfolgreicher Sicherung.
 
@@ -227,7 +227,7 @@ Arbeite im Compose-Ordner. Brich beim ersten Fehler ab. Behalte die bisherigen V
 )
 ```
 
-3. Vergleiche den Inhalt der neuen Volumes mit den Dateilisten der Archive. Stoppe die bisherige Installation mit `docker compose stop`. Trage in der Compose-Datei unter `volumes` auf der obersten Ebene für `neodesk-data` und `console-data` jeweils den ausgegebenen Namen bei `name` ein. Prüfe die Zuordnung mit `docker compose config`.
+3. Vergleiche den Inhalt der neuen Volumes mit den Dateilisten der Archive. Stoppe die bisherige Installation mit `docker compose stop`. Bewahre die aktuellen Einstellungen getrennt auf. Lege die Kopien mit dem Zeitstempel des Archivs als `.env`, `docker-compose.yml` und gegebenenfalls `docker-compose.override.yml` zurück. Lass eine neuere Override-Datei außerhalb des Ordners. Trage in der Compose-Datei unter `volumes` auf der obersten Ebene für `neodesk-data` und `console-data` jeweils den ausgegebenen Namen bei `name` ein. Prüfe die Zuordnung mit `docker compose config`.
 4. Verweise bei PostgreSQL auch für `postgres-data` auf ein neues Volume. [Spiele den passenden Dump](/docs/operations/postgresql#back-up-the-database) in die leere Datenbank ein. Hast du stattdessen das gestoppte Datenbank-Volume gesichert, entpacke es vor dem Start von PostgreSQL in das neue Volume. Prüfe `PG_VERSION` und verwende dieselbe PostgreSQL-Hauptversion. Stelle eine externe Datenbank aus der passenden separaten Sicherung wieder her und prüfe `DATABASE_URL`.
 5. Führe `docker compose up -d --force-recreate` aus und prüfe `docker compose ps`. Schlägt der Start fehl, stoppe die Container und stelle die alten Einstellungen und Volume-Namen wieder her, bevor du die Container neu erstellst.
 

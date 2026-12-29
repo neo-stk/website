@@ -31,7 +31,7 @@ Keep the copies until every password works.
 
 ## What to back up
 
-Docker keeps everything in named volumes:
+Docker stores the server and console data in named volumes:
 
 | Volume | Path in the container | What is in it |
 |---|---|---|
@@ -161,7 +161,7 @@ A complete backup prints `audit_log`, `peers` and `users`. Without any devices, 
 
 ## Cold backup of a Docker install
 
-Stop NeoDesk before copying its files so they match the database. For an install made with the script, `sudo bash neodesk-docker.sh backup` does that: it stops the container, saves both volumes as one `.tar.gz` with a copy of `docker-compose.yml`, `docker-compose.override.yml` and `.env` in `backups` in the install folder, and starts the container again. For bundled PostgreSQL, check that the matching `.postgres.sql.gz` is there. Back up an external database separately while NeoDesk is stopped. It keeps the last five backups. These backups don't show under **Settings**, **Backups & updates**, **Backups** in the console, and they don't tick the setup guide's **Make a backup** step. See [Install with Docker](/docs/getting-started/docker#other-commands-of-the-script).
+Stop NeoDesk before copying its files so they match the database. Run `sudo bash neodesk-docker.sh backup` for a script install. It stops the container, saves both volumes in one `.tar.gz` under `backups` in the install folder and starts the container again. It copies `.env`, `docker-compose.yml` and any `docker-compose.override.yml` next to the archive. Copy all files with the same timestamp together. For bundled PostgreSQL, check that the matching `.postgres.sql.gz` is there. Back up an external database separately while NeoDesk is stopped. It keeps the last five backups. These backups don't show under **Settings**, **Backups & updates**, **Backups** in the console, and they don't tick the setup guide's **Make a backup** step. See [Install with Docker](/docs/getting-started/docker#other-commands-of-the-script).
 
 For a manual backup, run these commands in the Compose folder. With PostgreSQL, copy the stopped `neodesk-postgres-data` volume the same way before the last command, or run [`pg_dump`](/docs/operations/postgresql#back-up-the-database) with only the database running. Restart NeoDesk only after the backup succeeds.
 
@@ -229,7 +229,7 @@ Work in the Compose folder. Stop at the first error. Keep the current volumes an
 )
 ```
 
-3. Check the restored contents against the archive listings. Stop the old installation with `docker compose stop`. Under the top-level `volumes` in your Compose file, set `name` for `neodesk-data` and `console-data` to the two printed names. Check the mounts with `docker compose config`.
+3. Check the restored contents against the archive listings. Stop the old installation with `docker compose stop`. Save the current settings elsewhere. Restore the copies with the archive's timestamp as `.env`, `docker-compose.yml` and, if present, `docker-compose.override.yml`. Keep any newer override out of the folder. Under the top-level `volumes` in your Compose file, set `name` for `neodesk-data` and `console-data` to the two printed names. Check the mounts with `docker compose config`.
 4. With PostgreSQL, point `postgres-data` at a new volume too. [Load the matching dump](/docs/operations/postgresql#back-up-the-database) into the empty database. If you copied the stopped database volume instead, unpack it into that new volume before starting PostgreSQL. Check `PG_VERSION` and use the same PostgreSQL major version. For an external database, restore its matching backup separately and check `DATABASE_URL`.
 5. Run `docker compose up -d --force-recreate` and check `docker compose ps`. If startup fails, stop the containers and put the original settings and volume names back before recreating them.
 
