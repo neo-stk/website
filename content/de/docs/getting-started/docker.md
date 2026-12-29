@@ -362,9 +362,10 @@ curl -fsSL https://neode.sk/install.sh | sudo bash -s -- --domain <domain>
 ```
 
 Für eine Installation, die schon läuft, führst du das Skript mit demselben Wert
-für `<domain>` aus. Mit dem Image, das schon läuft, übernimmt es die Änderung,
-ohne NeoDesk anzuhalten und ohne Backup; nur bei einem neuen Image macht es
-vorher ein Backup und hält NeoDesk an, wie `update`:
+für `<domain>` aus. Mit dem Image, das schon läuft, übernimmt es die
+Einstellungen ohne Backup, und Compose kann Container mit geänderten
+Einstellungen neu erstellen; nur bei einem neuen Image macht es vorher ein
+Backup, wie `update`:
 
 ```bash
 sudo bash /opt/neodesk/docker/neodesk-docker.sh --domain <domain>
@@ -459,12 +460,14 @@ docker compose up -d --force-recreate traefik
 ```
 
 Um von Hand vom Staging- auf den Produktionsserver
-zu wechseln, stoppst du Traefik, löschst `acme.json` im Volume
-`neodesk-traefik-letsencrypt` und startest es wieder:
+zu wechseln, stoppst du Traefik, legst `acme.json` im Volume
+`neodesk-traefik-letsencrypt` beiseite und startest es wieder:
 
 ```bash
-docker compose stop traefik
-sudo rm "$(docker volume inspect -f '{{ .Mountpoint }}' neodesk-traefik-letsencrypt)/acme.json"
+mp=$(docker volume inspect -f '{{ .Mountpoint }}' neodesk-traefik-letsencrypt) &&
+test -n "$mp" &&
+docker compose stop traefik &&
+sudo mv "$mp/acme.json" "$mp/acme.json.staging-$(date +%Y%m%d-%H%M%S)" &&
 docker compose up -d
 ```
 
