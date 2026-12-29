@@ -126,6 +126,13 @@ Für automatische Builds im eingebetteten Modus setze `AGENT_BUILD_WORKER=on` un
 
 Die Einstellungen eines solchen Builds nennen sein Paket und seine Companion-Version, und der Build bekommt ein Manifest, das mit `custom-client-signing.seed` des Servers signiert ist und das die installierten Companions prüfen, bevor sie sich [aktualisieren](/docs/console/companion#updates). Ein Build auf GitHub Actions bekommt den öffentlichen Schlüssel des Servers als Eingabe `signing_public_key` von `companion-build.yml` und prüft die Einstellungen so mit dem Schlüssel, der sie signiert hat.
 
+Setze die Build-Optionen in der Serverumgebung oder in der [Datei für die Build-Umgebung](/docs/operations/config-files). Die Serverumgebung hat Vorrang.
+
+- `NEODESK_CLIENT_ALLOWED_REPOS` listet die erlaubten Repositorys durch Kommas getrennt auf. Standard ist `neo-stk/neodesk-client`.
+- Lege die Build-Ziele eines externen Anbieters in `NEODESK_CLIENT_PROVIDER_TARGETS_JSON` ab oder gib mit `NEODESK_CLIENT_PROVIDER_TARGETS_FILE` eine Datei an. Direkt gesetztes JSON hat Vorrang. Verwende ein Array oder ein Objekt mit einem Array namens `targets`.
+- `NEODESK_CLIENT_GITHUB_ACTIONS` steht standardmäßig auf `off`. Nur ein leerer Wert oder `off` schaltet die Option aus. Der Anbieter braucht außerdem ein GitHub-Token. `NEODESK_CLIENT_BUILD_WORKFLOW` nutzt standardmäßig `companion-build.yml`, bei älteren Clients ersatzweise `support-build.yml`.
+- `NEODESK_CLIENT_BUILD_TIMEOUT_MS` liegt standardmäßig bei 3600000 Millisekunden (mindestens 60000). In der Serverumgebung legen `AGENT_BUILD_POLL_MS` und `AGENT_BUILD_COOLDOWN_MS` das Prüfintervall des Workers und die Pause zwischen Builds fest (Standard 5000 und 1000 Millisekunden).
+
 ## Die Datenbank {#the-database}
 
 Der Server arbeitet mit einer Datenbank. `DATABASE_URL` nennt sie: Eine Adresse, die mit `postgres://` oder `postgresql://` beginnt, ist PostgreSQL, angebunden über pgx. Alles andere ist eine SQLite-Datei, standardmäßig `db_v2.sqlite3`, angebunden über einen SQLite-Treiber, der in Go geschrieben ist. `DB_URL` und `DB_TYPE` werden für ältere Installationen weiterhin gelesen. Wie du den Server mit PostgreSQL betreibst, steht unter [PostgreSQL](/docs/operations/postgresql).

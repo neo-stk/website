@@ -127,6 +127,13 @@ For automatic builds in embedded mode, set `AGENT_BUILD_WORKER=on` and leave `NE
 
 The settings of such a build name its bundle and its Companion version, and the build gets a manifest signed with the server's `custom-client-signing.seed`, which the installed Companions check before they [update](/docs/console/companion#updates). A build on GitHub Actions gets the server's public key as the input `signing_public_key` of `companion-build.yml`, so it checks the settings with the key that signed them.
 
+Set the build options in the server's environment or the [build environment file](/docs/operations/config-files). The server's environment takes precedence.
+
+- `NEODESK_CLIENT_ALLOWED_REPOS` lists the allowed repositories, separated by commas. The default is `neo-stk/neodesk-client`.
+- For a remote provider, put the build targets in `NEODESK_CLIENT_PROVIDER_TARGETS_JSON` or name a file in `NEODESK_CLIENT_PROVIDER_TARGETS_FILE`. Inline JSON wins. Use an array or an object with a `targets` array.
+- `NEODESK_CLIENT_GITHUB_ACTIONS` defaults to `off`. Only an empty value or `off` disables it. The provider also needs a GitHub token. `NEODESK_CLIENT_BUILD_WORKFLOW` defaults to `companion-build.yml`, with `support-build.yml` as a fallback for older clients.
+- `NEODESK_CLIENT_BUILD_TIMEOUT_MS` defaults to 3600000 milliseconds (minimum 60000). Set the worker's polling interval and pause between builds in the server environment with `AGENT_BUILD_POLL_MS` and `AGENT_BUILD_COOLDOWN_MS` (defaults 5000 and 1000 milliseconds).
+
 ## The database
 
 The server works on one database. `DATABASE_URL` names it: an address that starts with `postgres://` or `postgresql://` is PostgreSQL, through pgx, and anything else is a SQLite file, `db_v2.sqlite3` by default, through a SQLite driver written in Go. `DB_URL` and `DB_TYPE` are still read for older installs. See [PostgreSQL](/docs/operations/postgresql) for running on it.
