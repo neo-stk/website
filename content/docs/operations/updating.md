@@ -353,6 +353,12 @@ What it does:
 - **Update channel** picks **Stable** or **Development**. The choice is saved as `UPDATE_GITHUB_BRANCH` in the env file.
 - **Before updates**, under **Settings**, **Backups & updates**, **Backups**, lists the backups each install made, with **Restore these files** to put that binary back (see [Backups before updates](/docs/operations/backup#backups-before-updates)). **Keep update backups** on the same page sets how many it keeps.
 
+The updater reads these environment variables:
+
+- `UPDATE_MIN_FREE_MB` sets the free space it requires in decimal MB. The default is 512, also for zero. The minimum is 64.
+- `UPDATE_GITHUB_CACHE_MS` sets how long it caches GitHub results in milliseconds. Zero uses the default of 120000. A negative value turns caching off.
+- In Docker, `NEODESK_UPDATE_MODE` selects `image` or `source`. Otherwise the updater detects the install type.
+
 Release signatures: the release key is built into the server. A release without a valid signature is refused. `UPDATE_MANIFEST_PUBLIC_KEY` adds keys, for example for a fork's own releases.
 
 What it cannot do:

@@ -90,7 +90,7 @@ Jedes Archiv wird nach dem Schreiben geprüft und bekommt seinen SHA-256-Hash in
 
 ### Sicherungen vor Updates {#backups-before-updates}
 
-Jede Installation über die [Seite Updates](/docs/operations/updating#the-updates-page-in-the-console) der Konsole speichert die Dateien, die sie ersetzt. **Vor Updates** listet diese Update-Sicherungen mit **Diese Dateien wiederherstellen**, um sie zurückzuholen. **Update-Sicherungen behalten** legt fest, wie viele bleiben, alle, solange du nichts änderst; eine neue Anzahl gilt ab dem nächsten Update. Sind es mehr, löscht **Ältere Update-Sicherungen löschen…** am Ende der Seite die ältesten sofort. Diese Sicherungen enthalten nur die ersetzten Dateien, nicht die Daten.
+Jede Installation über die [Seite Updates](/docs/operations/updating#the-updates-page-in-the-console) der Konsole speichert die Dateien, die sie ersetzt. **Vor Updates** listet diese Update-Sicherungen mit **Diese Dateien wiederherstellen**, um sie zurückzuholen. **Update-Sicherungen behalten** speichert eine Anzahl von 0 bis 1000. Solange du keine Anzahl speicherst, gilt `BACKUP_RETENTION_COUNT`. Bei 0 oder ohne Angabe bleiben alle Sicherungen. Das Limit greift beim nächsten Update. Sind es mehr, löscht **Ältere Update-Sicherungen löschen…** am Ende der Seite die ältesten sofort. Diese Sicherungen enthalten nur die ersetzten Dateien, nicht die Daten.
 
 ### Auf eine Netzwerkfreigabe sichern {#back-up-to-a-network-share}
 

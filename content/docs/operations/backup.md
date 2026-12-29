@@ -92,7 +92,7 @@ Each archive is checked after it is written and gets its SHA-256 in a file next 
 
 ### Backups before updates
 
-Each install from the console's [Updates page](/docs/operations/updating#the-updates-page-in-the-console) saves the files it replaces. **Before updates** lists these update backups with **Restore these files** to put them back. **Keep update backups** sets how many it keeps, all unless you change it; a new number applies after the next update. When there are more than that, **Delete older update backups…** at the end of the page deletes the oldest at once. These backups hold only the replaced files, not the data.
+Each install from the console's [Updates page](/docs/operations/updating#the-updates-page-in-the-console) saves the files it replaces. **Before updates** lists these update backups with **Restore these files** to put them back. **Keep update backups** saves a count from 0 to 1000. Until you save a count, `BACKUP_RETENTION_COUNT` applies. Zero or no value keeps all backups. The next update applies the limit. When there are more than that, **Delete older update backups…** at the end of the page deletes the oldest at once. These backups hold only the replaced files, not the data.
 
 ### Back up to a network share
 

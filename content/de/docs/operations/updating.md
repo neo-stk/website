@@ -358,6 +358,12 @@ Was die Seite tut:
 - **Update-Kanal** wählt **Stabil** oder **Entwicklung**. Die Wahl wird als `UPDATE_GITHUB_BRANCH` in der env-Datei gespeichert.
 - **Vor Updates** unter **Einstellungen**, **Sicherungen und Updates**, **Sicherungen** listet die Backups auf, die jede Installation angelegt hat, mit **Diese Dateien wiederherstellen**, um das jeweilige Binary zurückzulegen (siehe [Sicherungen vor Updates](/docs/operations/backup#backups-before-updates)). **Update-Sicherungen behalten** auf derselben Seite legt fest, wie viele es behält.
 
+Der Updater liest diese Umgebungsvariablen:
+
+- `UPDATE_MIN_FREE_MB` legt den nötigen freien Speicherplatz in dezimalen MB fest. Der Standard ist 512, auch bei 0. Das Minimum ist 64.
+- `UPDATE_GITHUB_CACHE_MS` legt fest, wie lange der Updater GitHub-Antworten zwischenspeichert, in Millisekunden. Bei 0 gilt der Standardwert 120000. Ein negativer Wert schaltet den Cache aus.
+- Unter Docker wählt `NEODESK_UPDATE_MODE` zwischen `image` und `source`. Sonst erkennt der Updater die Installationsart selbst.
+
 Release-Signaturen: Der Release-Schlüssel ist in den Server eingebaut. Ein Release ohne gültige Signatur wird abgelehnt. `UPDATE_MANIFEST_PUBLIC_KEY` fügt weitere Schlüssel hinzu, etwa für die eigenen Releases eines Forks.
 
 Was die Seite nicht kann:
