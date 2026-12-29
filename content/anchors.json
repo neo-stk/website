@@ -1396,7 +1396,8 @@
 		"what-takes-effect-today",
 		"recent-changes",
 		"device-passwords",
-		"features-and-allowed-ip-ranges"
+		"features-and-allowed-ip-ranges",
+		"idle-time"
 	],
 	"console/print-from-a-remote-computer": [
 		"set-up-the-printer",
@@ -2524,7 +2525,8 @@
 		"installers-and-docker",
 		"report-a-connection-this-page-misses",
 		"this-website",
-		"neodesk-companion-releases"
+		"neodesk-companion-releases",
+		"idle-time"
 	],
 	"use-cases/company-it": [
 		"sign-in-with-the-companys-accounts",

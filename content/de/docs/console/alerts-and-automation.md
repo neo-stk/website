@@ -45,7 +45,7 @@ Klicke auf **Regel erstellen** und fülle aus:
 | **Offline-Dauer (Sekunden)** | Einmal pro Minute, für jedes Gerät. Geräte, die online, gesperrt oder gelöscht sind, und RDP- und VNC-Ziele bleiben außen vor. |
 | **CPU-Auslastung (%)**, **Speicherauslastung (%)** | Mit jedem Auslastungsbericht eines Geräts, alle paar Minuten, solange es an ist |
 | **Festplattenauslastung (%)** | Mit jedem Auslastungsbericht; es zählt das vollste Laufwerk, ohne Wechseldatenträger und Netzlaufwerke |
-| **Leerlaufdauer (Sekunden)** | Mit jedem Bericht, der die Leerlaufdauer des Geräts enthält |
+| **Leerlaufdauer (Sekunden)** | Mit jedem Auslastungsbericht eines Geräts, das seine [Leerlaufzeit teilt](/docs/project/privacy#idle-time) |
 | **Datumsfeld** | Einmal am Tag und direkt nachdem die Regel gespeichert wurde. Siehe [Datumsfelder](#date-fields). |
 | **Benutzerdefiniert** | Nie. Eine benutzerdefinierte Regel hat keinen Wert, den der Server messen kann, und löst daher von selbst keine Warnungen aus. |
 | **Wazuh-Alarm** | Jedes Mal, wenn NeoDesk Alarme aus Wazuh liest. Siehe [NeoDesk-Alarme aus Wazuh-Alarmen](/docs/operations/wazuh/device-data#neodesk-alerts-from-wazuh-alerts). |
@@ -56,8 +56,18 @@ Bis dahin nehmen Festplattenregeln mit **Größer als** und **Größer oder glei
 den Wert aller Laufwerke zusammen, und in der Warnung steht **alle Laufwerke
 zusammen**. Sie kommt später als eine für das vollste Laufwerk, und USB-Laufwerke
 zählen mit, unter Linux auch SMB- und sshfs-Freigaben. Festplattenregeln mit
-einem anderen Vergleich lösen bei diesen Apps nicht aus. Regeln für die
-**Leerlaufdauer** auch nicht, weil die Apps sie nicht senden.
+einem anderen Vergleich lösen bei diesen Apps nicht aus.
+
+Regeln für die **Leerlaufdauer** brauchen den Schalter **Leerlaufzeit mit dem
+Server teilen**. Er ist anfangs aus und kommt mit den ersten Apps nach
+Version 1.7.2. Schalte ihn für eine Organisation mit der gleichnamigen
+[Richtlinie](/docs/console/policies#idle-time) ein oder an einem Computer in
+den Einstellungen der App. Diese Regeln nehmen nur **Größer als** und
+mindestens 600 Sekunden (10 Minuten), damit niemand aus den Warnungen ablesen
+kann, wann jemand mit der Arbeit anfängt und aufhört. Eine ältere Regel mit
+einem anderen Vergleich oder einer kürzeren Zeit bleibt in der Liste und sagt,
+dass sie nicht läuft. NeoDesk Headless sendet keine Leerlaufzeit. Unter
+Linux mit Wayland sagt nur GNOME der App, wie lange niemand am Computer war.
 
 Ein Auslastungsbericht, dessen Zeit mehr als
 zehn Minuten von der Uhr des Servers abweicht, wird nicht geprüft. Ein Gerät

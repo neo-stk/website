@@ -42,7 +42,7 @@ Click **Create rule** and fill in:
 | **Time offline (seconds)** | Once a minute, for every device. Online, banned and deleted devices and RDP and VNC targets are left out. |
 | **CPU use (%)**, **Memory use (%)** | With each usage report a device sends, every few minutes while it is on |
 | **Disk use (%)** | With each usage report; the fullest disk counts, without removable disks and network drives |
-| **Time idle (seconds)** | With each report that has the device's idle time |
+| **Time idle (seconds)** | With each usage report from a device that [shares its idle time](/docs/project/privacy#idle-time) |
 | **Date field** | Once a day, and right after the rule is saved. See [Date fields](#date-fields). |
 | **Custom** | Never. A custom rule has no value the server can measure, so it raises no alerts by itself. |
 | **Wazuh alert** | Each time NeoDesk reads alerts from Wazuh. See [NeoDesk alerts from Wazuh alerts](/docs/operations/wazuh/device-data#neodesk-alerts-from-wazuh-alerts). |
@@ -53,7 +53,17 @@ Until then, disk rules with **Greater than** and **Greater or equal** use the
 value of all disks together, and the alert says **all disks together**. It comes
 later than one for the fullest disk would, and USB disks count too, on Linux also
 SMB and sshfs mounts. Disk rules with another comparison don't fire for these
-apps. Neither do rules for **Time idle**, because the apps don't send it.
+apps.
+
+Rules for **Time idle** need the switch **Share idle time with the server**,
+which is off at first and comes with the first apps after version 1.7.2. Turn
+it on for an organization with the
+[policy](/docs/console/policies#idle-time) of the same name, or on one computer
+in the app's settings. These rules take **Greater than** and at least
+600 seconds (10 minutes) only, so that nobody can tell from the alerts when
+someone starts and stops work. An older rule with another comparison or a
+shorter time stays in the list and says that it doesn't run. NeoDesk Headless doesn't send idle time. On Linux with
+Wayland, only GNOME tells the app how long nobody used the computer.
 
 A usage report whose time is more than ten minutes off the
 server's clock isn't checked, so a device with a wrong clock raises no usage
