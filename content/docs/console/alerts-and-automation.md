@@ -157,6 +157,12 @@ A rule's alerts go to the recipients under **Recipients** in the rule form.
   **Alert raised** gets every alert anyway, so it needs no tick here; a
   channel that is ticked and subscribes gets the alert once.
 
+When a rule goes off for many devices at once, the first ten alerts within five
+minutes go out one by one. The ones after them come in one mail, and in one
+message per channel, about five minutes later. A mail lists 50 of them and a
+message 20, then how many more there are. Webhooks and workflows still get every
+alert by itself, and **Wazuh alert** rules aren't collected.
+
 A rule without recipients still raises alerts in **Alert history** and sends
 them to the channels and [webhooks](/docs/console/settings/webhooks) that take
 **Alert raised**. Picking channels needs **Change server settings**. From the

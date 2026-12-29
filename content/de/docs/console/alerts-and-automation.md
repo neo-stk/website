@@ -168,6 +168,13 @@ Formular der Regel.
   keinen Haken; ein Kanal, der angehakt ist und abonniert, bekommt die Warnung
   einmal.
 
+Löst eine Regel für viele Geräte auf einmal aus, gehen die ersten zehn Warnungen
+innerhalb von fünf Minuten einzeln hinaus. Die weiteren kommen etwa fünf Minuten
+später in einer E-Mail und in einer Nachricht pro Kanal. Eine E-Mail listet 50
+davon auf und eine Nachricht 20, danach steht, wie viele es noch sind. Webhooks
+und Workflows bekommen weiterhin jede Warnung einzeln, und Regeln vom Typ
+**Wazuh-Alarm** werden nicht zusammengefasst.
+
 Eine Regel ohne Empfänger löst trotzdem Warnungen im **Alarmverlauf** aus und
 schickt sie an die Kanäle und [Webhooks](/docs/console/settings/webhooks), die
 **Alarm ausgelöst** bekommen. Kanäle auswählen braucht **Servereinstellungen
