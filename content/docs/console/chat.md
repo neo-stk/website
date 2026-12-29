@@ -216,9 +216,7 @@ The console sends it through the mail server under **Settings**, **Integrations 
 The [notification channels](/docs/console/settings/notification-channels)
 ticked under **Notification channels** in the
 [chat settings](#chat-settings-for-this-server) get a message at the same
-time, also without a mail server. They follow the mail's minutes: while
-**Mail when a person waits this many minutes for an answer** is 0, they get
-nothing either.
+time, also without a mail server. They use the same delay. Turning off **Mail when a person waits for an answer** also stops these notifications.
 
 ## Chat settings for this server
 
@@ -228,7 +226,8 @@ example by "chat with computers".
 
 | Setting | Default | What it does |
 |---|---|---|
-| **Mail when a person waits this many minutes for an answer** | 15 | 0 sends no mail. At most 10080 (one week). |
+| **Mail when a person waits for an answer** | On | Turn this off to stop waiting notifications. |
+| **Minutes to wait** | 15 | Enter a whole number from 1 to 10080 (one week). |
 | **Quote the start of the waiting message in the mail** | On | Off leaves the quote out of the mail. |
 | **Chat with computers** | On | Off: computers can't open the chat, and the console can't reach the people at them by chat. |
 | **Notification channels** | None | The channels that get a message when a person has waited the minutes above. Ticking one here ticks **Person waiting in chat** in the channel itself. |
