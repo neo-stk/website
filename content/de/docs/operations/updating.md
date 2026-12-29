@@ -55,7 +55,7 @@ Diese Versionen finden Updates nicht von selbst, weil NeoDesk auf GitHub von `ne
 - **Docker**, mit dem Skript installiert. Für den Entwicklungs-Build schreibst du `dev` statt `latest`:
 
   ```bash
-  sudo curl -fsSL https://neode.sk/neodesk-docker.sh -o /opt/neodesk/docker/neodesk-docker.sh
+  sudo curl -fsSL https://neode.sk/neodesk-docker.sh -o /opt/neodesk/docker/neodesk-docker.sh &&
   sudo bash /opt/neodesk/docker/neodesk-docker.sh update --tag latest
   ```
 
@@ -243,7 +243,7 @@ Unter Docker ist der Image-Tag der Kanal: `latest` ist das neueste stabile Relea
 Im Ordner mit `docker-compose.yml` (`/opt/neodesk/docker` bei einer Installation mit dem Skript):
 
 ```bash
-docker compose pull
+docker compose pull &&
 docker compose up -d
 ```
 
@@ -260,7 +260,7 @@ Mit dem Skript führst du es erneut aus oder gibst ihm den Befehl `update`:
 sudo bash /opt/neodesk/docker/neodesk-docker.sh update
 ```
 
-Das Skript zieht das Image, stoppt den Container, sichert die Datenvolumes in einer `.tar.gz` und startet das neue Image. Die Kopien von `.env` und den Compose-Dateien liegen neben dem Archiv unter `backups` im Installationsordner. Bewahre [alle Dateien mit demselben Zeitstempel](/docs/operations/backup#a-docker-cold-backup) zusammen auf. Ist der neue Container nicht innerhalb von drei Minuten „healthy“, legt es die alten Einstellungen zurück und kehrt zum vorherigen Image zurück. Startet auch das nicht, spielt es die Daten aus dem Backup zurück. Haben sich Image und Einstellungen nicht geändert, ändert es nichts. Haben sich nur die Einstellungen geändert, etwa mit `--domain` oder `--no-traefik`, übernimmt es sie, ohne NeoDesk zu stoppen und ohne Backup.
+Das Skript zieht das Image, stoppt den Container, sichert die Datenvolumes in einer `.tar.gz` und startet das neue Image. Die Kopien von `.env` und den Compose-Dateien liegen neben dem Archiv unter `backups` im Installationsordner. Bewahre [alle Dateien mit demselben Zeitstempel](/docs/operations/backup#a-docker-cold-backup) zusammen auf. Ist der neue Container nicht innerhalb von drei Minuten „healthy“, legt das Skript die alten Einstellungen zurück und kehrt zum vorherigen Image zurück. Startet auch das vorherige Image nicht, versucht das Skript, das Backup einzuspielen. Fehlt der vollständige PostgreSQL-Dump, überspringt es die Wiederherstellung von Dateien und Datenbank. Stelle eine externe Datenbank und die zugehörigen Dateien selbst wieder her. Haben sich Image und Einstellungen nicht geändert, ändert es nichts. Bei geänderten Einstellungen, etwa mit `--domain` oder `--no-traefik`, kann Compose Container ohne Sicherung neu erstellen.
 
 Das Skript ersetzt außerdem `docker-compose.yml` durch die Fassung des Releases, das der Image-Tag nennt, und sich selbst durch das `neodesk-docker.sh` dieses Releases, beide gegen die `SHA256SUMS` des Releases geprüft. Eine Compose-Datei, die du von Hand geändert hast, bleibt, und die neue wird daneben als `docker-compose.yml.new` gespeichert. Halte deine eigenen Änderungen in `docker-compose.override.yml` im selben Ordner, das Docker Compose ebenfalls liest.
 
@@ -279,10 +279,8 @@ Eigene Compose-Setups, Synology-NAS-Installationen und Kubernetes-Cluster nutzen
 Ein mit `install/docker-compose.single.yml` gebautes Image wird nicht gezogen. Hol den aktuellen Stand des Repositorys und baue im geklonten Ordner neu:
 
 ```bash
-git pull
-```
-
-```bash
+git pull &&
+git submodule update --init web-ui/kit &&
 NEODESK_COMMIT_SHA=$(git rev-parse HEAD) docker compose -f install/docker-compose.single.yml up -d --build
 ```
 
@@ -340,7 +338,7 @@ Eine Installation von einem älteren Skript hat den Server über NSSM oder als g
 - **Prüfungen und automatisches Backup.** Bevor etwas geändert wird, prüft die VM, ob genug freier Speicherplatz vorhanden ist, verifiziert Signatur und Prüfsummen des Pakets und erstellt automatisch ein Backup.
 - **Automatisches Rollback und Zurück.** Kommt der aktualisierte Server nach dem Neustart nicht gesund hoch, rollt die VM automatisch auf die vorherige Version zurück. Willst du ein abgeschlossenes Update von Hand rückgängig machen, klicke auf der Seite **Updates** auf **Zurück** ("Go back").
 - **Offline-Update-Pakete.** In Netzwerken ohne direkten Zugriff auf GitHub lädst du auf derselben Seite das signierte Offline-Update-Paket (`neodesk-appliance-{{VERSION}}-linux-amd64.tar`) hoch. Die VM prüft die Signatur des Pakets vor der Installation.
-- **Systemupdates.** Öffne auf der Seite **Updates** den Abschnitt **Systemupdates**. Unter **Update-Fenster** legst du die nächtliche Startstunde (`0` bis `23`), und die Dauer (`1` bis `8` Stunden) fest. Du kannst automatische Neustarts im Fenster erlauben oder **Jetzt neu starten** wählen.
+- **Systemupdates.** Öffne auf der Seite **Updates** den Abschnitt **Systemupdates**. Unter **Update-Fenster** legst du die nächtliche Startstunde (`0` bis `23`) und die Dauer (`1` bis `8` Stunden) fest. Du kannst automatische Neustarts im Fenster erlauben oder **Jetzt neu starten** wählen.
 
 Siehe [VM-Image](/docs/getting-started/vm-image) für den ersten Import und den Betrieb der VM.
 
@@ -413,25 +411,35 @@ Was die Seite nicht kann:
 
 ## Zurückrollen {#roll-back}
 
-Unter Linux und Windows behält das Update das vorherige Binary als `neodesk-server.prev`. Der Befehl `rollback` legt es zurück und behält das ersetzte als `.prev`, sodass ein zweiter Rollback den ersten rückgängig macht. Starte den Dienst danach neu:
+Unter Linux und Windows behält das Update das vorherige Binary als `neodesk-server.prev` (unter Windows `neodesk-server.exe.prev`). Der Befehl `rollback` legt es zurück und behält das ersetzte als `.prev`, sodass ein zweiter Rollback den ersten rückgängig macht. Prüfe, dass die `.prev`-Datei vorhanden ist, und starte den Dienst danach neu:
 
 ```bash
-sudo /opt/neodesk/neodesk-server rollback
-sudo systemctl restart neodesk-server
+sudo /opt/neodesk/neodesk-server rollback &&
+sudo systemctl restart neodesk-server &&
+sudo systemctl status neodesk-server --no-pager
 ```
+
+Der Dienst zeigt `active (running)`. Schlägt `rollback` fehl (etwa weil `.prev` fehlt), wird der laufende Dienst nicht neu gestartet.
+
+Unter Windows, in PowerShell als Administrator:
 
 ```powershell
+if (-not (Test-Path 'C:\NeoDesk\neodesk-server.exe.prev')) { throw 'Vorheriges Binary nicht gefunden' }
 Stop-Service NeoDeskServer
 & 'C:\NeoDesk\neodesk-server.exe' rollback
+if ($LASTEXITCODE -ne 0) { Start-Service NeoDeskServer; throw 'Rollback fehlgeschlagen; bisherige Version wieder gestartet' }
 Start-Service NeoDeskServer
+Get-Service NeoDeskServer
 ```
 
-Unter Docker bieten Skript-Installationen auf systemd-Linux-Hosts **Zurück** ("Go back") direkt auf der Seite **Updates** der Konsole an, oder du rollst auf dem Host mit dem Befehl unten zurück.
+Der Dienst zeigt `Running`. Schlägt `rollback` fehl, startet das Skript die bisherige Version wieder.
+
+Unter Docker bieten Skript-Installationen auf systemd-Linux-Hosts **Zurück** ("Go back") direkt auf der Seite **Updates** der Konsole an, oder du rollst auf dem Host mit dem Befehl unten zurück (lass `--yes` weg, wenn du vorher gefragt werden willst).
 
 **Beides setzt auch die Daten auf den Stand vor dem Update zurück.** Was sich seitdem geändert hat, geht verloren, zum Beispiel neue Konten, Geräte, Einstellungen und Aufzeichnungen. Mit `--postgres` gilt das auch für die Datenbank. Hat das Update keine vollständige Sicherung davon hinterlassen, oder nutzt du einen eigenen PostgreSQL-Server, geht nur die Version zurück: Datenbank und Dateien bleiben, wie sie sind, und das Skript sagt es.
 
 ```bash
-sudo bash neodesk-docker.sh rollback --yes
+sudo bash /opt/neodesk/docker/neodesk-docker.sh rollback --yes
 ```
 
 Bei eigenen Compose-Installationen legst du in `.env` die Version fest, die vorher lief. Setze sie für `<previous-version>` ein und erstelle den Container danach neu:
