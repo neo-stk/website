@@ -201,24 +201,37 @@ The last three need a restart of the service. An older `.json` settings file res
 
 ### A Docker cold backup
 
-For the two files made by hand above, in the folder with the compose file:
+Work in the Compose folder. Stop at the first error. Keep the current volumes and settings until you can sign in and see your devices and files again.
+
+1. Check each archive with `gzip -t FILE` and `tar tzf FILE`. For the two manual backups, look for the server keys in the data archive and the console files in the other. Set `backup=manual` in Bash. For a script backup, check for both `neodesk/` and `console/` and set `backup=neodesk-YYYYMMDD-HHMMSS.tar.gz` with the actual filename.
+2. Extract into two new volumes. Save the names the command prints. For a script archive from 3.6.0-rc.4 or earlier, replace `neodesk` with `rustdesk` in the mount path, the list of folders to extract and the key check.
 
 ```bash
-docker compose stop
-docker run --rm -v neodesk-data:/data -v "$PWD/backup":/backup alpine:3.22 sh -c 'find /data -mindepth 1 -delete && tar xzf /backup/neodesk-data.tar.gz -C /data'
-docker run --rm -v neodesk-console-data:/data -v "$PWD/backup":/backup alpine:3.22 sh -c 'find /data -mindepth 1 -delete && tar xzf /backup/console-data.tar.gz -C /data'
-docker compose start
+(
+  set -e
+  data=$(docker volume create)
+  console=$(docker volume create)
+  echo "neodesk-data: $data"
+  echo "console-data: $console"
+  docker run --rm -v "$data":/restore/neodesk -v "$console":/restore/console \
+    -v "$PWD":/in:ro alpine:3.22 sh -ec '
+      cd /restore
+      if [ "$1" = manual ]; then
+        tar xzf /in/backup/neodesk-data.tar.gz -C neodesk
+        tar xzf /in/backup/console-data.tar.gz -C console
+      else
+        tar xzf "/in/backups/$1" neodesk console
+      fi
+      test -s neodesk/id_ed25519
+      test -n "$(ls -A console)"
+    ' sh "$backup"
+)
 ```
 
-A backup made with `neodesk-docker.sh backup` holds both volumes in one file, in the folders `neodesk` and `console`. In a backup of 3.6.0-rc.4 or older the first folder is called `rustdesk`; the command below mounts the data volume under both names, so it restores either. In `/opt/neodesk/docker`, with the file's name in place of `neodesk-<time>.tar.gz`:
+3. Check the restored contents against the archive listings. Stop the old installation with `docker compose stop`. Under the top-level `volumes` in your Compose file, set `name` for `neodesk-data` and `console-data` to the two printed names. Check the mounts with `docker compose config`.
+4. Run `docker compose up -d --force-recreate` and check `docker compose ps`. If startup fails, stop the containers and put the original settings and volume names back before recreating them.
 
-```bash
-docker compose stop
-docker run --rm -v neodesk-data:/restore/neodesk -v neodesk-data:/restore/rustdesk -v neodesk-console-data:/restore/console -v "$PWD/backups":/in:ro alpine:3.22 sh -c 'find /restore/neodesk /restore/console -mindepth 1 -delete && tar xzf /in/neodesk-<time>.tar.gz -C /restore'
-docker compose start
-```
-
-The container sets the owner of both folders again when it starts.
+The Docker script always backs up `neodesk-data` and `neodesk-console-data` by name. While you use the new names, back up those volumes by hand. To keep using the script, restore on a fresh Docker host with the standard volume names instead. Check that neither volume exists there before creating them with `docker volume create NAME`.
 
 ### A Linux cold backup
 
