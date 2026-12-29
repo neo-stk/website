@@ -83,6 +83,11 @@ powershell -NoProfile -ExecutionPolicy Bypass -File C:\NeoDesk\neodesk.ps1 -SetC
 | `CONSOLE_PORT` | `3375` | | Port of the web console (5000 up to 3.6.0-rc.4; installs made before keep it, see [Ports and firewall](/docs/operations/ports#the-consoles-port-before-360-rc5)). `0` turns the console off. |
 | `HOST` | `127.0.0.1` | | Address the console listens on. Docker and the installers set `0.0.0.0`. |
 | `API_ENABLED`, `API_PORT`, `API_HOST` | `true`, `21121`, `0.0.0.0` | | On Linux and Windows the console also answers the RustDesk client API on `API_PORT`, passes it to the server's API, and gives clients this port in their API server address. Docker sets `API_ENABLED=false`, because the server's API is on 21121 there. |
+| `GO_API_HOST` | all interfaces | | Address the server's own API listens on. `API_HOST` only binds the console's client API. |
+| `NEODESK_API_URL`, `HBBS_API_URL` | local server API | | Internal API address the console calls. The first nonempty value wins. |
+| `RUSTDESK_API_PROXY` | on | | Pass client API requests from the console to the server. |
+| `WS_HBBS_HOST`, `WS_HBBR_HOST` | `localhost` | | Hosts the console uses for the ID server and relay. |
+| `WS_HBBS_PORT`, `WS_HBBR_PORT` | signal and relay ports | | Override the ports the console uses. Check both after a port change. The browser viewer uses the WebSocket ports two above them. |
 | `RUSTDESK_API_TLS` | `auto` | | In the environment, `http` and all off values select plain HTTP. Otherwise the port serves HTTPS only if the console loads its certificate. The installer accepts only `auto`, `true` and `false`. The installers set `false` when they make their self-signed certificate. |
 | `PUBLIC_SERVER_ID`, `PUBLIC_RELAY_SERVER`, `PUBLIC_API_URL` | | | The addresses clients get, the same as **Public client endpoints** in **Settings**, **Server**, **General**. A value saved there wins, unless `PUBLIC_ENDPOINTS_ENV_OVERRIDE` is on. |
 | `PANEL_PUBLIC_HOST` | | | Host name of the console. The console uses it for client setup when nothing more specific is set, and as the target of its HTTPS redirect. The installers set it to the address clients use, unless the env file has one. |
