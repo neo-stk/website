@@ -56,7 +56,7 @@ Die Web-Konsole läuft auf Port 3375 des Services `neodesk-web`. Mit `ingress.en
 
 | Teil | Was es tut |
 |---|---|
-| Deployment | Die Replikate, bei Updates eins nach dem anderen, wo möglich auf verschiedenen Nodes |
+| Deployment | Verteilt Replikate nach Möglichkeit auf verschiedene Nodes |
 | Service `neodesk` | `LoadBalancer` mit den Ports 21115 bis 21119 (21116 über TCP und UDP) und 21121, mit `externalTrafficPolicy: Local`, damit der Server die Adressen der Clients sieht |
 | Service `neodesk-web` | Konsole und API im Cluster, für einen Ingress |
 | Secret | Zufällige Werte für `API_KEY`, `SESSION_SECRET`, `JWT_SECRET`, `REMOTE_TARGET_VAULT_KEY` und das Cluster-Secret, die Updates überstehen. Oder ein eigenes Secret mit `secrets.existingSecret` |
@@ -78,7 +78,9 @@ Jeder Client-Port antwortet auf jedem Replikat, der Load Balancer kann einen Cli
 
 ## Updates und Neustarts
 
-Update mit einem neuen Image-Tag, wobei `<tag>` `latest`, `dev` oder die Version eines Releases ist:
+Bei SQLite, ohne Valkey oder Redis oder mit einem Volume, das nur ein Pod einbinden kann, [stoppe zuerst den alten Pod](#updating-from-400-rc1-or-older). Das gilt bei **jedem Update** und Neustart. Sonst wartet der neue Pod auf das Volume oder verweigert den Start, solange der alte Pod läuft.
+
+Für Cluster ab 4.0.0-rc.2 nimm einen neuen Image-Tag, wobei `<tag>` `latest`, `dev` oder die Version eines Releases ist:
 
 ```bash
 helm upgrade neodesk neodesk/deploy/helm/neodesk -n neodesk --reuse-values --set image.tag=<tag>
@@ -86,16 +88,13 @@ helm upgrade neodesk neodesk/deploy/helm/neodesk -n neodesk --reuse-values --set
 
 Kubernetes ersetzt einen Pod nach dem anderen, die übrigen arbeiten weiter. Der erste neue Pod aktualisiert die Datenbank, während er eine Sperre hält. Im Cluster sind die Update- und Neustart-Schaltflächen der Konsole aus und sagen das auch. Alle Pods startest du mit `kubectl -n neodesk rollout restart deployment/neodesk` neu.
 
-### Update von 4.0.0-rc.1 oder älter {#updating-from-400-rc1-or-older}
+### Wann du zuerst alle Pods stoppen musst {#updating-from-400-rc1-or-older}
 
-Dieses Update ist ein einmaliger vollständiger Neustart. Sobald der erste neue
-Pod die Datenbank geändert hat, scheitern Pods der älteren Version an der
-Abrechnung, der Telemetrie, den Relay-Einstellungen und den
-Verbindungsrichtlinien. Halte deshalb alle an, bevor die neue Version startet:
+Plane bei den oben genannten Installationen mit einem Pod und bei jedem Update von 4.0.0-rc.1 oder älter eine Unterbrechung ein. Die älteren Pods können die aktualisierte Datenbank nicht nutzen. Merke dir vorher die Anzahl der Replikate (Standard 1).
 
 ```bash
 kubectl -n neodesk scale deployment/neodesk --replicas=0
-kubectl -n neodesk get pods
+kubectl -n neodesk get pods -l app.kubernetes.io/component=server
 ```
 
 Warte, bis die Liste keinen `neodesk`-Pod mehr zeigt, dann führe das Update wie
@@ -103,13 +102,12 @@ oben aus, mit der neuen Version anstelle von `<tag>`, und skaliere wieder auf
 die Zahl deiner Replikate, anstelle von `<replicas>`:
 
 ```bash
-helm upgrade neodesk neodesk/deploy/helm/neodesk -n neodesk --reuse-values --set image.tag=<tag>
+helm upgrade neodesk neodesk/deploy/helm/neodesk -n neodesk --reuse-values --set image.tag=<tag> &&
 kubectl -n neodesk scale deployment/neodesk --replicas=<replicas>
 ```
 
 Remote-Sitzungen brechen ab, solange kein Pod läuft, und die Clients verbinden
-sich neu, sobald die neuen Pods bereit sind. Spätere Updates ersetzen wieder
-einen Pod nach dem anderen.
+sich neu, sobald die neuen Pods bereit sind. Für einen Neustart ohne Update lässt du den Helm-Befehl weg.
 
 Ein Pod, der anhält, meldet sich zuerst als nicht bereit, nimmt keine neuen Sitzungen an und gibt laufenden Relay-Sitzungen `shutdownGraceSeconds` Zeit (standardmäßig 30). Sitzungen, deren Verbindungen sich auf diesem Pod treffen, enden danach; die Clients verbinden sich innerhalb von Sekunden über die anderen Pods neu. Sitzungen auf anderen Pods laufen weiter.
 

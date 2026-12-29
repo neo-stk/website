@@ -56,7 +56,7 @@ The web console runs on port 3375 of the `neodesk-web` Service. Set `ingress.ena
 
 | Part | What it does |
 |---|---|
-| Deployment | The replicas, one at a time on upgrades, spread over nodes where possible |
+| Deployment | Spreads replicas over nodes where possible |
 | Service `neodesk` | `LoadBalancer` with ports 21115 to 21119 (21116 over TCP and UDP) and 21121, with `externalTrafficPolicy: Local` so the server sees the clients' addresses |
 | Service `neodesk-web` | The console and the API inside the cluster, for an Ingress |
 | Secret | Random `API_KEY`, `SESSION_SECRET`, `JWT_SECRET`, `REMOTE_TARGET_VAULT_KEY` and cluster secret, kept across upgrades. Or bring your own with `secrets.existingSecret` |
@@ -78,7 +78,9 @@ Every client port answers on every replica, so the load balancer can send a clie
 
 ## Upgrades and restarts
 
-Upgrade with a new image tag, where `<tag>` is `latest`, `dev` or a release's version:
+With SQLite, without Valkey or Redis, or with a volume that only one pod can mount, [stop the old pod first](#updating-from-400-rc1-or-older) on **every upgrade**. Otherwise the new pod can wait for the volume or refuse to start while the old pod still runs. This also applies to restarts.
+
+For a cluster newer than 4.0.0-rc.1, upgrade with a new image tag, where `<tag>` is `latest`, `dev` or a release's version:
 
 ```bash
 helm upgrade neodesk neodesk/deploy/helm/neodesk -n neodesk --reuse-values --set image.tag=<tag>
@@ -86,15 +88,13 @@ helm upgrade neodesk neodesk/deploy/helm/neodesk -n neodesk --reuse-values --set
 
 Kubernetes replaces one pod at a time and keeps the others serving. The first new pod updates the database while it holds a lock. In a cluster the console's own update and restart buttons are off and say so; restart all pods with `kubectl -n neodesk rollout restart deployment/neodesk`.
 
-### Updating from 4.0.0-rc.1 or older
+### When to stop all pods first {#updating-from-400-rc1-or-older}
 
-This update is a one-time full restart. Once the first new pod has changed the
-database, pods of the older version fail on billing, telemetry, relay settings
-and connection policies, so stop them all before the new version starts:
+Plan for downtime on the single-pod installs above and on any upgrade from 4.0.0-rc.1 or older. Those older pods cannot use the updated database. Note your replica count first (the default is 1).
 
 ```bash
 kubectl -n neodesk scale deployment/neodesk --replicas=0
-kubectl -n neodesk get pods
+kubectl -n neodesk get pods -l app.kubernetes.io/component=server
 ```
 
 Wait until the list shows no `neodesk` pod, then upgrade as above, with the new
@@ -102,12 +102,12 @@ version in place of `<tag>`, and scale back to the number of replicas you run,
 in place of `<replicas>`:
 
 ```bash
-helm upgrade neodesk neodesk/deploy/helm/neodesk -n neodesk --reuse-values --set image.tag=<tag>
+helm upgrade neodesk neodesk/deploy/helm/neodesk -n neodesk --reuse-values --set image.tag=<tag> &&
 kubectl -n neodesk scale deployment/neodesk --replicas=<replicas>
 ```
 
 Remote sessions drop while no pod runs, and the clients reconnect once the new
-pods are ready. Later updates replace one pod at a time again.
+pods are ready. For a restart without an upgrade, skip the Helm command.
 
 A stopping pod first reports not ready, takes no new sessions and gives running relay sessions `shutdownGraceSeconds` (30 by default) to end. Sessions whose connections meet on that pod end after that grace; the clients reconnect through the other pods within seconds. Sessions on other pods keep running.
 

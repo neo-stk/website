@@ -312,7 +312,7 @@ Without a token, put the Prometheus server's address in `METRICS_IP_ALLOWLIST` a
 
 ### Helm
 
-The chart's `metrics` values set everything above. Changes take effect when the pods restart, which `helm upgrade` does. Each pod serves the server's `/metrics` on 21121 and the console's on 3375.
+The chart's `metrics` values set everything above. If `helm upgrade` replaces a pod on SQLite or without Valkey or Redis, [scale to zero first](/docs/getting-started/kubernetes#updating-from-400-rc1-or-older). Each pod serves the server's `/metrics` on 21121 and the console's on 3375.
 
 | Value | Default | What it does |
 |---|---|---|
