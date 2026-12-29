@@ -331,14 +331,13 @@ braucht keine Argumente. Der Mac gehört dann zu diesem Server: Seine
 Servereinstellungen stehen fest, bis ein Administrator den Dienst
 deinstalliert.
 
-Companions, die dein Server mit seinen Einstellungen eingebaut kompiliert
-(eingebetteter Modus des
-[Companion-Generators](/docs/development/architecture#the-companion-generator)),
-aktualisieren sich genauso. Importiert der Server ein neues Release, baut er
-jedes Profil, das ein Companion in den letzten 90 Tagen genutzt hat, mit
-diesem Release neu, und die Companions nehmen den neuen Build. Ohne
-`NEODESK_CLIENT_REF` baut der Server sie aus dem neuesten importierten
-Release.
+Für automatische Updates [eingebetteter Companions](/docs/development/architecture#the-companion-generator)
+setze `NEODESK_CLIENT_GENERATOR_MODE=embedded` und `AGENT_BUILD_WORKER=on`.
+Lass `NEODESK_CLIENT_REF` leer. Bei jedem Import plant der Server dann einen
+Build mit dem Release-Tag für jedes Profil ein, von dem er in den letzten
+90 Tagen einen Heartbeat erhalten hat. Die Vorlagen für Linux und Windows
+schalten den Worker aus und setzen den Wert auf `main`. Jeder gesetzte
+Wert, auch `main`, verhindert den neuen Build beim Import.
 
 Ein Server, der in `NEODESK_COMPANION_RELEASE_PUBLIC_KEY` einen eigenen
 Release-Schlüssel setzt, importiert zusätzlich die offiziellen Releases in
