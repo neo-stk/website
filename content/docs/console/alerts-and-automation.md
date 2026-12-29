@@ -40,20 +40,24 @@ Click **Create rule** and fill in:
 | Condition | Checked |
 |---|---|
 | **Time offline (seconds)** | Once a minute, for every device. Online, banned and deleted devices and RDP and VNC targets are left out. |
-| **CPU use (%)**, **Memory use (%)** | With each usage report a device's agent sends to the console |
-| **Disk use (%)** | When a device's agent sends its inventory; the fullest disk counts |
-| **Time idle (seconds)** | With each activity report a device's agent sends |
+| **CPU use (%)**, **Memory use (%)** | With each usage report a device sends, every few minutes while it is on |
+| **Disk use (%)** | With each report that names the device's fullest disk |
+| **Time idle (seconds)** | With each report that has the device's idle time |
 | **Date field** | Once a day, and right after the rule is saved. See [Date fields](#date-fields). |
 | **Custom** | Never. A custom rule has no value the server can measure, so it raises no alerts by itself. |
 | **Wazuh alert** | Each time NeoDesk reads alerts from Wazuh. See [NeoDesk alerts from Wazuh alerts](/docs/operations/wazuh/device-data#neodesk-alerts-from-wazuh-alerts). |
 
-Rules for CPU, memory, disk and idle time don't fire yet for computers with
-NeoDesk Desktop, Companion or Headless
-([issue 1491](https://github.com/neo-stk/neodesk/issues/1491)). The apps' readings
-fill the device's [Metrics](/docs/console/device-details#metrics) charts but
-aren't checked against these rules. **Time offline** works for every device.
+NeoDesk Desktop, Companion and Headless don't send their fullest disk and
+their idle time yet, so rules for these two don't fire for them
+([client issue 567](https://github.com/neo-stk/neodesk-client/issues/567)).
+The disk chart under [Metrics](/docs/console/device-details#metrics) shows all
+disks together. A usage report whose time is more than ten minutes off the
+server's clock isn't checked, so a device with a wrong clock raises no usage
+alerts.
 
-A rule raises an alert at most once every five minutes per device. While a
+A device that stays over a limit raises one alert per rule, however long it
+stays there. When it has been back within the limit and goes over it again, the
+next alert comes, at most one every five minutes per rule and device. While a
 [maintenance window](/docs/console/maintenance-windows) holds a device, its
 alerts are written but not sent. An offline
 device raises one alert per rule for each time it goes offline, however long

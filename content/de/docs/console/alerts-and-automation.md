@@ -43,21 +43,25 @@ Klicke auf **Regel erstellen** und fülle aus:
 | Bedingung | Geprüft |
 |---|---|
 | **Offline-Dauer (Sekunden)** | Einmal pro Minute, für jedes Gerät. Geräte, die online, gesperrt oder gelöscht sind, und RDP- und VNC-Ziele bleiben außen vor. |
-| **CPU-Auslastung (%)**, **Speicherauslastung (%)** | Mit jedem Auslastungsbericht, den der Agent eines Geräts an die Konsole sendet |
-| **Festplattenauslastung (%)** | Wenn der Agent eines Geräts sein Inventar sendet; es zählt das vollste Laufwerk |
-| **Leerlaufdauer (Sekunden)** | Mit jedem Aktivitätsbericht, den der Agent eines Geräts sendet |
+| **CPU-Auslastung (%)**, **Speicherauslastung (%)** | Mit jedem Auslastungsbericht eines Geräts, alle paar Minuten, solange es an ist |
+| **Festplattenauslastung (%)** | Mit jedem Bericht, der das vollste Laufwerk des Geräts nennt |
+| **Leerlaufdauer (Sekunden)** | Mit jedem Bericht, der die Leerlaufdauer des Geräts enthält |
 | **Datumsfeld** | Einmal am Tag und direkt nachdem die Regel gespeichert wurde. Siehe [Datumsfelder](#date-fields). |
 | **Benutzerdefiniert** | Nie. Eine benutzerdefinierte Regel hat keinen Wert, den der Server messen kann, und löst daher von selbst keine Warnungen aus. |
 | **Wazuh-Alarm** | Jedes Mal, wenn NeoDesk Alarme aus Wazuh liest. Siehe [NeoDesk-Alarme aus Wazuh-Alarmen](/docs/operations/wazuh/device-data#neodesk-alerts-from-wazuh-alerts). |
 
-Regeln für CPU, Speicher, Festplatte und Leerlauf lösen bei Computern mit
-NeoDesk Desktop, Companion oder Headless noch nicht aus
-([Issue 1491](https://github.com/neo-stk/neodesk/issues/1491)). Die Werte der Apps
-füllen die Diagramme unter [Metriken](/docs/console/device-details#metrics) des
-Geräts, werden aber nicht gegen diese Regeln geprüft. **Offline-Dauer**
-funktioniert für jedes Gerät.
+NeoDesk Desktop, Companion und Headless senden ihr vollstes Laufwerk und ihre
+Leerlaufdauer noch nicht. Regeln dafür lösen bei ihnen deshalb nicht aus
+([Client-Issue 567](https://github.com/neo-stk/neodesk-client/issues/567)).
+Das Festplattendiagramm unter [Metriken](/docs/console/device-details#metrics)
+zeigt alle Laufwerke zusammen. Ein Auslastungsbericht, dessen Zeit mehr als
+zehn Minuten von der Uhr des Servers abweicht, wird nicht geprüft. Ein Gerät
+mit falsch gehender Uhr löst also keine Warnungen zur Auslastung aus.
 
-Eine Regel löst pro Gerät höchstens alle fünf Minuten eine Warnung aus.
+Ein Gerät, das über einem Grenzwert bleibt, löst pro Regel eine Warnung aus,
+egal wie lange es dort bleibt. War es wieder im erlaubten Bereich und
+überschreitet den Wert erneut, kommt die nächste Warnung, pro Regel und Gerät
+höchstens eine alle fünf Minuten.
 Solange ein [Wartungsfenster](/docs/console/maintenance-windows) ein Gerät
 zurückhält, werden seine Alarme geschrieben, aber nicht gesendet. Ein
 Gerät, das offline geht, löst pro Regel eine Warnung aus, egal wie lange es
