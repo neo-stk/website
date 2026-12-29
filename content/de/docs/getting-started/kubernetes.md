@@ -50,7 +50,7 @@ kubectl -n neodesk exec deploy/neodesk -- cat /opt/neodesk/data/id_ed25519.pub
 kubectl -n neodesk exec deploy/neodesk -- neodesk-show-admin-credentials
 ```
 
-Die Web-Konsole läuft auf Port 3375 des Services `neodesk-web`. Mit `ingress.enabled=true` und `ingress.host` machst du sie erreichbar, zum Ausprobieren reicht `kubectl port-forward svc/neodesk-web 3375`.
+Die Web-Konsole läuft auf Port 3375 des Services `neodesk-web`. Mit `ingress.enabled=true` und `ingress.host` machst du sie erreichbar, zum Ausprobieren reicht `kubectl -n neodesk port-forward svc/neodesk-web 3375`.
 
 ## Was das Chart anlegt
 
