@@ -235,7 +235,12 @@ Unter Docker:
    docker compose exec -T -u postgres postgres pg_restore -U neodesk -d neodesk_restore --single-transaction < "$dump"
    ```
 
-   Es erscheinen keine Fehler. Schlägt `pg_restore` fehl, bleibt die bisherige Datenbank `neodesk` unverändert; starte NeoDesk mit `docker compose start neodesk` wieder und prüfe `docker compose ps`.
+   Es erscheinen keine Fehler. Schlägt `pg_restore` fehl, bleibt die bisherige Datenbank `neodesk` unverändert. Starte NeoDesk wieder:
+
+   ```bash
+   docker compose start neodesk &&
+   docker compose ps
+   ```
 
 4. Sichere eine Kopie von `.env`, setze `DATABASE_URL` in `.env` auf `neodesk_restore` (oder bei einer externen Datenbank auf die neue Datenbank) und starte NeoDesk neu, damit es die geänderte `.env` liest:
 
@@ -250,7 +255,13 @@ Unter Docker:
    docker compose ps
    ```
 
-   `neodesk` sollte als `Up` und „healthy“ erscheinen. Melde dich an und prüfe deine Geräte und Einstellungen, bevor du die alte Datenbank löschst. Schlägt etwas fehl, kopiere die gesicherte `.env` zurück, führe `docker compose up -d neodesk` aus und prüfe die Anmeldung. Bei einem kalten Docker-Backup auf ein neues, leeres PostgreSQL-Volume, in dem der Datenbankname `neodesk` bleibt, lädst du den Dump stattdessen in `neodesk` und gehst mit Schritt 8 unter [Ein kaltes Docker-Backup](/docs/operations/backup#a-docker-cold-backup) weiter.
+   `neodesk` sollte als `Up` und „healthy“ erscheinen. Melde dich an und prüfe deine Geräte und Einstellungen, bevor du die alte Datenbank löschst. Schlägt etwas fehl, kopiere die gesicherte `.env` zurück, starte NeoDesk damit und prüfe die Anmeldung:
+
+   ```bash
+   docker compose up -d neodesk
+   ```
+
+   Bei einem kalten Docker-Backup auf ein neues, leeres PostgreSQL-Volume, in dem der Datenbankname `neodesk` bleibt, lädst du den Dump stattdessen in `neodesk` und gehst mit Schritt 8 unter [Ein kaltes Docker-Backup](/docs/operations/backup#a-docker-cold-backup) weiter.
 
 Unter Linux:
 
@@ -278,7 +289,12 @@ Unter Linux:
    sudo -u postgres pg_restore -d neodesk_restore --single-transaction < "$dump"
    ```
 
-   Es erscheinen keine Fehler. Schlägt `pg_restore` fehl, bleibt die bisherige Datenbank `neodesk` unverändert; starte den Dienst mit `sudo systemctl start neodesk-server` wieder und prüfe `sudo systemctl status neodesk-server --no-pager`.
+   Es erscheinen keine Fehler. Schlägt `pg_restore` fehl, bleibt die bisherige Datenbank `neodesk` unverändert. Starte den Dienst wieder:
+
+   ```bash
+   sudo systemctl start neodesk-server &&
+   sudo systemctl status neodesk-server --no-pager
+   ```
 
 4. Sichere eine Kopie von `/opt/NeoDeskConsole/.env`, setze `DATABASE_URL` auf `neodesk_restore` (oder bei einer externen Datenbank auf die neue Datenbank) und starte den Dienst:
 
@@ -293,6 +309,10 @@ Unter Linux:
    sudo systemctl status neodesk-server --no-pager
    ```
 
-   Der Dienst zeigt `active (running)`. Melde dich an und prüfe deine Geräte, bevor du die alte Datenbank löschst. Schlägt etwas fehl, stoppe den Dienst, lege die gesicherte `.env` zurück und starte ihn mit `sudo systemctl start neodesk-server`.
+   Der Dienst zeigt `active (running)`. Melde dich an und prüfe deine Geräte, bevor du die alte Datenbank löschst. Schlägt etwas fehl, stoppe den Dienst, lege die gesicherte `.env` zurück und starte ihn wieder:
+
+   ```bash
+   sudo systemctl start neodesk-server
+   ```
 
 **Sicherung herunterladen** unter **Einstellungen**, **Sicherungen und Updates**, **Sicherungen** enthält die Schlüssel und Dateien und einen Dump der Anwendungstabellen außer `server_private`. Ein Ersatzserver erzeugt den Heartbeat-Schlüssel neu. Für die Datenbank selbst verlass dich auf `pg_dump`.
