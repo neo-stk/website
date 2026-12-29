@@ -57,8 +57,8 @@ Jeder Installer bietet diese Operationen an, oder er lehnt eine mit einer klaren
 4. **Reparatur:** stellt fehlende Binaries, Berechtigungen, Dienstdefinitionen und TLS-Dateien wieder her. `--repair-permissions` kann beliebig oft laufen und löscht nie eine Datenbank, Schlüssel oder Docker-Volumes.
 5. **Diagnose:** meldet Fehler und Warnungen, ohne etwas zu ändern.
 6. **Backup:** Der Befehl `neodesk-server backup` kopiert die Datenbank konsistent (SQLite oder PostgreSQL), die env-Datei, die Daten der Konsole und die Zertifikate.
-7. **Deinstallation:** entfernt jeden Dienst und jede Aufgabe, die der Installer angelegt hat, und behält die Daten. Nur `--purge` (`-Purge`) löscht auch Daten und Schlüssel, unter Docker die Volumes.
-8. **Erneute Installation:** funktioniert nach einer Deinstallation ohne `--purge` und behält den Stand, den diese hinterlassen hat.
+7. **Deinstallation:** entfernt die Dienste und Aufgaben. Unter Linux behält `--uninstall` deine Daten, unter Windows `-Uninstall -Auto`. Lehne im Dialog jede Frage zum Löschen von Dateien, Konsolendaten oder Backups ab. Mit `--purge` (`-Purge`) löscht der Installer Daten und Schlüssel ohne diese Rückfragen. Unter Windows löscht er auch die Backups. Bei Docker entfernt `--purge` nach Bestätigung die Volumes.
+8. **Erneute Installation:** nutzt die Daten und Einstellungen weiter, die du behalten hast.
 
 Eine Operation gilt erst als erledigt, wenn das Skript mit 0 endet, die installierte Version dem ausgerollten Code entspricht, der Dienst unter seinem vorgesehenen Konto läuft, die Health-Checks bestehen, Datenbank, Schlüssel und Einstellungen weiter funktionieren und ein erneuter Lauf keinen zweiten Dienst, keine zweite Regel, Datei oder Daten anlegt. Schlägt eine Operation fehl, bleiben das vorherige Binary und die Einstellungen nutzbar.
 

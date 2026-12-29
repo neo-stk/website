@@ -136,7 +136,7 @@ Before you push the tag:
   ```bash
   sudo ./install/neodesk.sh --auto
   ```
-  The same on Windows with `-Auto`, `-Update` and `-Uninstall`, and with `neodesk-docker.sh` for Docker.
+  The same on Windows with `-Auto`, `-Update` and `-Uninstall -Auto`, and with `neodesk-docker.sh` for Docker.
 - `neodesk-server check` passes against each install, see [Health checks](/docs/development/installers#health-checks).
 - The diff has no secrets, debug output or private addresses.
 

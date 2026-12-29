@@ -58,8 +58,8 @@ Every installer offers these operations, or refuses one with a clear message and
 4. **Repair:** puts back missing binaries, permissions, service definitions and TLS files. `--repair-permissions` can run any number of times and never deletes a database, keys or Docker volumes.
 5. **Diagnose:** reports errors and warnings without changing anything.
 6. **Backup:** `neodesk-server backup` copies the database consistently (SQLite or PostgreSQL), the env file, the console's data and the certificates.
-7. **Uninstall:** removes every service or task the installer created and keeps the data. Only `--purge` (`-Purge`) also deletes the data and keys, or the volumes in Docker.
-8. **Reinstall:** works after an uninstall without `--purge` and keeps that state.
+7. **Uninstall:** removes the services and tasks. Linux `--uninstall` and Windows `-Uninstall -Auto` keep your data by default. In the interactive installer, decline each offer to delete files, console data or backups. `--purge` (`-Purge`) deletes the data and keys without those prompts. Windows also deletes the backups. In Docker, `--purge` removes the volumes after confirmation.
+8. **Reinstall:** reuses the data and settings you kept.
 
 An operation counts as done only when the script exits with 0, the installed version is the deployed code, the service runs under its intended account, the health checks pass, the database, keys and settings still work, and running it again creates no second service, rule, file or data. When an operation fails, the previous binary and settings stay usable.
 
