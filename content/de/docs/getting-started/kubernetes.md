@@ -70,9 +70,9 @@ Gib TCP 21124 nur zwischen den Pods frei. Hinterlege bei `secrets.existingSecret
 
 Diese Variablen setzt das Chart direkt. Sie haben Vorrang vor den Werten im Secret:
 
-- `POD_NAME` und `POD_IP` kennzeichnen den Pod. Ohne sie nutzt der Server den Hostnamen und die erste Adresse außerhalb von Loopback.
+- `POD_NAME` und `POD_IP` kennzeichnen den Pod. Ohne `POD_NAME` nutzt der Server den Hostnamen, ohne `POD_IP` die erste IPv4-Adresse außerhalb von Loopback.
 - `valkey.keyPrefix` setzt `NEODESK_KEY_PREFIX` (Standard `neodesk:`).
-- `shutdownGraceSeconds` setzt `NEODESK_SHUTDOWN_GRACE` (Standard `30s`). Der Server akzeptiert nichtnegative Sekundenwerte oder eine Go-Zeitdauer.
+- Gib `shutdownGraceSeconds` als Sekundenzahl an, zum Beispiel `30` (Standard `30`). Das Chart ergänzt das `s` für `NEODESK_SHUTDOWN_GRACE`. Außerhalb von Helm akzeptiert `NEODESK_SHUTDOWN_GRACE` auch eine nichtnegative Go-Zeitdauer.
 
 `NEODESK_CLUSTER_PORT` ändert den internen TCP-Port (1 bis 65535). Gib bei einer Änderung diesen Port zwischen den Pods frei.
 
@@ -90,34 +90,53 @@ Jeder Client-Port antwortet auf jedem Replikat, der Load Balancer kann einen Cli
 
 Bei SQLite, ohne Valkey oder Redis oder mit einem Volume, das nur ein Pod einbinden kann, [stoppe zuerst den alten Pod](#updating-from-400-rc1-or-older). Das gilt bei **jedem Update** und Neustart. Sonst wartet der neue Pod auf das Volume oder verweigert den Start, solange der alte Pod läuft.
 
-Setze `image.tag` bei jedem Update auf die konkrete neue Release-Version. Derselbe Tag ändert das Deployment nicht und `IfNotPresent` kann ein lokal gespeichertes Image wiederverwenden. Bei einem Cluster mit einer neueren Version als 4.0.0-rc.1 setzt du für `<tag>` die neue Version ein.
+Setze `image.tag` bei jedem Update auf die konkrete neue Release-Version. Derselbe Tag ändert das Deployment nicht und `IfNotPresent` kann ein lokal gespeichertes Image wiederverwenden. Ersetze bei einem Cluster mit einer neueren Version als 4.0.0-rc.1 `4.3.5` durch die gewünschte Version:
 
 ```bash
-helm upgrade neodesk neodesk/deploy/helm/neodesk -n neodesk --reuse-values --set image.tag=<tag>
+tag=4.3.5
+helm upgrade neodesk neodesk/deploy/helm/neodesk -n neodesk --reuse-values --set-string image.tag="${tag:?}" &&
+kubectl -n neodesk rollout status deployment/neodesk
 ```
 
-Kubernetes ersetzt einen Pod nach dem anderen, die übrigen arbeiten weiter. Der erste neue Pod aktualisiert die Datenbank, während er eine Sperre hält. Im Cluster sind die Update- und Neustart-Schaltflächen der Konsole aus und sagen das auch. Alle Pods startest du mit `kubectl -n neodesk rollout restart deployment/neodesk` neu.
+Du solltest `deployment "neodesk" successfully rolled out` sehen. Kubernetes ersetzt einen Pod nach dem anderen, die übrigen arbeiten weiter. Der erste neue Pod aktualisiert die Datenbank, während er eine Sperre hält. Im Cluster sind die Update- und Neustart-Schaltflächen der Konsole aus und sagen das auch. Alle Pods startest du mit `kubectl -n neodesk rollout restart deployment/neodesk` neu.
 
 ### Wann du zuerst alle Pods stoppen musst {#updating-from-400-rc1-or-older}
 
-Plane bei den oben genannten Installationen mit einem Pod und bei jedem Update von 4.0.0-rc.1 oder älter eine Unterbrechung ein. Die älteren Pods können die aktualisierte Datenbank nicht nutzen. Merke dir vorher die Anzahl der Replikate (Standard 1).
+Plane bei den oben genannten Installationen mit einem Pod und bei jedem Update von 4.0.0-rc.1 oder älter eine Unterbrechung ein. Die älteren Pods können die aktualisierte Datenbank nicht nutzen. Verwende das Konto und den Kubernetes-Kontext dieser Installation.
 
-```bash
-kubectl -n neodesk scale deployment/neodesk --replicas=0
-kubectl -n neodesk get pods -l app.kubernetes.io/component=server
-```
+1. Sichere zuerst Datenbank und Volume zusammen. Prüfe dann Namespace, Chart-Pfad und Image-Tag und notiere die aktuelle Anzahl der Replikate sowie die Revision. Das Beispiel aktualisiert auf `4.3.5`; setze die gewünschte Version ein:
 
-Warte, bis die Liste keinen `neodesk`-Pod mehr zeigt, dann führe das Update wie
-oben aus, mit der neuen Version anstelle von `<tag>`, und skaliere wieder auf
-die Zahl deiner Replikate, anstelle von `<replicas>`:
+   ```bash
+   tag=4.3.5
+   helm -n neodesk status neodesk &&
+   replicas=$(kubectl -n neodesk get deployment neodesk -o jsonpath='{.spec.replicas}') &&
+   test "$replicas" -gt 0 &&
+   test -f neodesk/deploy/helm/neodesk/Chart.yaml &&
+   echo "replicas=$replicas tag=$tag"
+   ```
 
-```bash
-helm upgrade neodesk neodesk/deploy/helm/neodesk -n neodesk --reuse-values --set image.tag=<tag> &&
-kubectl -n neodesk scale deployment/neodesk --replicas=<replicas>
-```
+   Du solltest den Status des Releases mit der Revision sehen, gefolgt von `replicas=1 tag=4.3.5` (oder deiner Replikat-Zahl). Schlägt eine Prüfung fehl, korrigiere Kontext, Pfad oder Tag, bevor du weitermachst.
 
-Remote-Sitzungen brechen ab, solange kein Pod läuft, und die Clients verbinden
-sich neu, sobald die neuen Pods bereit sind. Für einen Neustart ohne Update lässt du den Helm-Befehl weg.
+2. Skaliere das Deployment auf null und prüfe die Pods dieses Releases:
+
+   ```bash
+   kubectl -n neodesk scale deployment/neodesk --replicas=0 &&
+   kubectl -n neodesk get pods -l app.kubernetes.io/instance=neodesk,app.kubernetes.io/component=server
+   ```
+
+   Warte, bis die Ausgabe `No resources found in neodesk namespace.` zeigt (führe den `get pods`-Befehl erneut aus, bis kein Pod mehr läuft). Remote-Sitzungen brechen ab, solange kein Pod läuft.
+
+3. Führe das Update aus, skaliere wieder auf die gemerkte Anzahl Replikate und warte auf den Rollout. Für einen Neustart ohne Update lässt du die `helm upgrade`-Zeile weg:
+
+   ```bash
+   helm upgrade neodesk neodesk/deploy/helm/neodesk -n neodesk --reuse-values --set-string image.tag="${tag:?}" &&
+   kubectl -n neodesk scale deployment/neodesk --replicas="${replicas:?}" &&
+   kubectl -n neodesk rollout status deployment/neodesk
+   ```
+
+   Du solltest `deployment "neodesk" successfully rolled out` sehen, und die Clients verbinden sich neu, sobald die neuen Pods bereit sind.
+
+   Scheitert Helm vor der ersten Änderung, skaliere das unveränderte Deployment wieder auf die bisherige Anzahl (`kubectl -n neodesk scale deployment/neodesk --replicas="${replicas:?}"`). Ist der neue Pod schon gestartet, prüfe vor der Rückkehr zur alten Version per `helm rollback` die Datenbankmigration; spiele das passende Backup von Datenbank und Volume ein, falls die alte Version die Datenbank nicht mehr lesen kann.
 
 Ein Pod, der anhält, meldet sich zuerst als nicht bereit, nimmt keine neuen Sitzungen an und gibt laufenden Relay-Sitzungen `shutdownGraceSeconds` Zeit (standardmäßig 30). Sitzungen, deren Verbindungen sich auf diesem Pod treffen, enden danach; die Clients verbinden sich innerhalb von Sekunden über die anderen Pods neu. Sitzungen auf anderen Pods laufen weiter.
 
