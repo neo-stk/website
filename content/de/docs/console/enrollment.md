@@ -117,7 +117,7 @@ Was der Client ausgibt, und was du dann tust:
 | `{"error":"The device token is invalid, expired, revoked or used up"}` | Erstelle ein neues Token. Bei einem Rollout-Token ohne freie Plätze kannst du auch **Erlaubte Computer** auf **Gerätetokens** erhöhen. |
 | `{"error":"This device token belongs to another device"}` | Das Token hat schon einen anderen Computer aufgenommen. Erstelle ein neues. |
 
-Der Client schickt die Anfrage an seinen **API-Server**, oder an Port 21114 auf dem Host des ID-Servers, wenn das Feld leer ist. Diese Adresse muss vom Computer aus antworten, wie für seine anderen API-Aufrufe. Jede Adresse darf 20 solche Anfragen pro Minute schicken, zusammen gezählt mit Registrierungen von Geräten; mehr sperren die Adresse für fünf Minuten. Das Aktivitätsprotokoll führt jede Aufnahme als **Gerät registriert** und jede abgelehnte als **Geräteregistrierung abgelehnt** mit dem Grund, etwa `id_taken` oder `deploy_token_rejected`.
+Der Client schickt die Anfrage an seinen **API-Server**, oder an den Host des ID-Servers auf dessen Port minus zwei (Standard 21114), wenn das Feld leer ist. Diese Adresse muss vom Computer aus antworten, wie für seine anderen API-Aufrufe. Jede Adresse darf 20 solche Anfragen pro Minute schicken, zusammen gezählt mit Registrierungen von Geräten; mehr sperren die Adresse für fünf Minuten. Das Aktivitätsprotokoll führt jede Aufnahme als **Gerät registriert** und jede abgelehnte als **Geräteregistrierung abgelehnt** mit dem Grund, etwa `id_taken` oder `deploy_token_rejected`.
 
 ## Die Liste {#the-list}
 

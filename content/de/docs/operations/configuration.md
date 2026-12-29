@@ -74,7 +74,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File C:\NeoDesk\neodesk.ps1 -SetC
 
 | Variable | Standard | Flag | Was sie bewirkt |
 |---|---|---|---|
-| `SIGNAL_PORT` | `21116` | `-port` | Port des ID-Servers, TCP und UDP. Der Port für den NAT-Test liegt eins darunter, der WebSocket-ID-Server zwei darüber. Der Server liest `PORT` nicht. |
+| `SIGNAL_PORT` | `21116` | `-port` | Port des ID-Servers, TCP und UDP. Die Ausweich-API liegt zwei Ports darunter, der NAT-Test einen darunter und der WebSocket-ID-Server zwei darüber. Der Server liest `PORT` nicht. |
 | `RELAY_PORT` | `21117` | `-relay-port` | Port des Relays. Das WebSocket-Relay liegt zwei darüber. |
 | `GO_API_PORT` | `21114` | `-api-port` | Port der API des Servers. Ohne diese Variable nimmt der Server `API_PORT`, den auch die Client-API der Konsole nutzt, und bricht deshalb beim Start ab, solange diese Client-API eingeschaltet ist. Docker startet den Server mit `-api-port 21121`. |
 | `RELAY_SERVERS` | erkannt | `-relay-servers` | Relay-Adresse, die der Server den Geräten gibt, als Host oder Host:Port, wenn in der Konsole kein **Öffentlicher Relay-Server** gespeichert ist. Ohne beides nutzt der Server seine erkannte öffentliche Adresse, danach seine LAN-Adresse. Unter Docker ermittelt der Entrypoint die öffentliche Adresse bei jedem Start. |
@@ -87,7 +87,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File C:\NeoDesk\neodesk.ps1 -SetC
 | `PANEL_PUBLIC_HOST` | | | Hostname der Konsole. Die Konsole nutzt ihn für die Client-Einrichtung, wenn nichts Genaueres gesetzt ist, und als Ziel ihrer HTTPS-Weiterleitung. Die Installer setzen ihn auf die Adresse, die die Clients nutzen, außer die env-Datei enthält schon einen. |
 | `PANEL_PUBLIC_URL` | | | Adresse der Konsole in E-Mails. |
 
-Der Server startet nicht, wenn zwei seiner Listener denselben Port nutzen würden. Das Log nennt dann beide Einstellungen.
+Belegen zwei erforderliche Dienste denselben Port, bricht der Start ab. Das Log nennt beide Einstellungen. Den zusätzlichen Port zwei unter `SIGNAL_PORT` lässt NeoDesk aus, wenn er belegt ist. Trage dann in RustDesk den **API-Server** ausdrücklich ein.
 
 ## Datenbank {#database}
 

@@ -75,7 +75,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File C:\NeoDesk\neodesk.ps1 -SetC
 
 | Variable | Default | Flag | What it does |
 |---|---|---|---|
-| `SIGNAL_PORT` | `21116` | `-port` | ID server port, TCP and UDP. The NAT test port is one below it, the WebSocket ID server two above. The server does not read `PORT`. |
+| `SIGNAL_PORT` | `21116` | `-port` | ID server port, TCP and UDP. The fallback client API is two below it, the NAT test one below and the WebSocket ID server two above. The server does not read `PORT`. |
 | `RELAY_PORT` | `21117` | `-relay-port` | Relay port. The WebSocket relay is two above it. |
 | `GO_API_PORT` | `21114` | `-api-port` | Port of the server's API. Without it the server takes `API_PORT`, which the console's client API uses as well, so the start stops while that client API is on. Docker starts the server with `-api-port 21121`. |
 | `RELAY_SERVERS` | detected | `-relay-servers` | Relay address the server gives devices, as host or host:port, when no **Public relay server** is saved in the console. Without either, the server uses its detected public address, then its LAN address. In Docker the entrypoint looks up the public address at every start. |
@@ -88,7 +88,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File C:\NeoDesk\neodesk.ps1 -SetC
 | `PANEL_PUBLIC_HOST` | | | Host name of the console. The console uses it for client setup when nothing more specific is set, and as the target of its HTTPS redirect. The installers set it to the address clients use, unless the env file has one. |
 | `PANEL_PUBLIC_URL` | | | Address of the console in mails. |
 
-The server does not start when two of its listeners would use the same port. The log names both settings.
+If two required listeners use the same port, startup stops and the log names both settings. The extra listener two below `SIGNAL_PORT` is optional. If another service has that port, NeoDesk skips it. Set **API server** explicitly in RustDesk.
 
 ## Database
 

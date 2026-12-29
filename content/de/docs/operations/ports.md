@@ -24,7 +24,7 @@ RustDesk-Clients erreichen den Server über eine Handvoll Ports, und die Web-Kon
 | 5443 | TCP (HTTPS) | Browser: die Konsole, wenn sie HTTPS selbst ausliefert | Nur, wenn kein Reverse Proxy davor steht |
 | 80, 443 | TCP (HTTP, HTTPS) | Browser und Let's Encrypt: Traefik vor der Konsole, unter Docker mit [HTTPS mit Let's Encrypt](/docs/getting-started/docker#https-with-lets-encrypt) | Ja, wenn du es nutzt |
 
-Drei davon leitet der Server aus den anderen ab: Der Port für den NAT-Test liegt eins unter dem Port des ID-Servers, und die beiden WebSocket-Ports liegen zwei über den Ports von ID-Server und Relay.
+Halte für RustDesk-Clients mit leerem Feld **API-Server** den TCP-Port zwei unter dem Port des ID-Servers frei. Der NAT-Test liegt eins darunter. Die WebSocket-Ports liegen zwei über den Ports von ID-Server und Relay.
 
 Die Konsole auf Port 3375 spricht unverschlüsseltes HTTP. Öffne sie als `http://<server-address>:3375`, oder setze einen Reverse Proxy mit TLS davor, bevor Menschen sie über das Internet nutzen; siehe [Reverse Proxy und TLS](/docs/operations/reverse-proxy-tls). Die Installer für Linux und Windows schalten HTTPS mit einem selbst signierten Zertifikat ein. Bei diesen Installationen liegt die Konsole deshalb auf 5443, und der unverschlüsselte Port leitet dorthin weiter; siehe [HTTPS ohne Proxy](/docs/operations/reverse-proxy-tls#https-without-a-proxy).
 
@@ -42,9 +42,9 @@ Bis 3.6.0-rc.4 war der Standardport der Konsole 5000. Welche Installationen gewe
 
 ### Der API-Port {#the-api-port-on-linux-and-windows}
 
-Clients nutzen 21121 bei jeder Installationsart. Unter Docker lauscht dort die API des Servers selbst. Bei einer Installation unter Linux oder Windows lauscht die API des Servers auf 21114, und die Konsole beantwortet die Client-API auf 21121 und reicht sie an 21114 weiter. Die Konsole gibt den Clients `http://<server-address>:21121` als API-Server. **Was Clients jetzt erhalten** unter **Einstellungen**, **Server**, **Allgemein** zeigt die Adresse, die gerade gilt.
+Der Standardport der Client-API ist 21121. Unter Docker lauscht dort die API des Servers selbst. Bei einer Installation unter Linux oder Windows lauscht die API des Servers auf 21114, und die Konsole beantwortet die Client-API auf 21121 und reicht sie an 21114 weiter. Die Konsole gibt den Clients `http://<server-address>:21121` als API-Server. **Was Clients jetzt erhalten** unter **Einstellungen**, **Server**, **Allgemein** zeigt die Adresse, die gerade gilt.
 
-Ein normaler RustDesk-Client, dessen **API-Server** leer ist, schickt seine API-Aufrufe an Port 21114 auf der Adresse des ID-Servers. Jede Installationsart antwortet dort mit der Client-API: Anmeldung, Adressbuch, Heartbeats und Systeminformationen. Docker bedient die API auch auf 21114, und die Compose-Datei veröffentlicht den Port; eine eigene Compose-Datei braucht `- "21114:21114"` bei den Ports des Dienstes `neodesk`. Die Installer öffnen 21114 in der Firewall des Hosts. Eine Installation von davor öffnet ihn, wenn der Firewall-Schritt des Installers wieder läuft: Führ den Installer also erneut aus oder leg die Regel von Hand an. Wo auf 21114 keine API antwortet, verbindet sich das Gerät zwar, aber die Geräteliste zeigt es ohne Hostname, Betriebssystem und Version, und Anmeldung und Adressbuch im Client funktionieren nicht. **API-Server** auf `http://<server-address>:21121` zu setzen, funktioniert ebenfalls bei jeder Installationsart.
+Ein normaler RustDesk-Client, dessen **API-Server** leer ist, nutzt die Adresse des ID-Servers und dessen Port minus zwei (standardmäßig 21114). NeoDesk Desktop und Companion nutzen bei leerem Feld 21121. Die Client-API übernimmt Anmeldung, Adressbuch, Heartbeats und Systeminformationen. Docker bedient die API auch auf 21114, und die Compose-Datei veröffentlicht den Port; eine eigene Compose-Datei braucht `- "21114:21114"` bei den Ports des Dienstes `neodesk`. Die Installer öffnen 21114 in der Firewall des Hosts. Eine Installation von davor öffnet ihn, wenn der Firewall-Schritt des Installers wieder läuft: Führ den Installer also erneut aus oder leg die Regel von Hand an. Wo auf 21114 keine API antwortet, verbindet sich das Gerät zwar, aber die Geräteliste zeigt es ohne Hostname, Betriebssystem und Version, und Anmeldung und Adressbuch im Client funktionieren nicht. **API-Server** auf `http://<server-address>:21121` zu setzen, funktioniert ebenfalls bei jeder Installationsart.
 
 Der Port der Server-API gibt Aufrufern von anderen Rechnern nur die Client-API, bei jeder Installationsart mit denselben Pfaden, Ratenlimits und Größengrenzen; alles andere antwortet 404. Unter Linux und Windows ist das 21114, in Docker und auf Kubernetes 21121 und 21114. Die ganze API bekommen:
 
@@ -150,6 +150,7 @@ Der Windows-Installer legt eingehende Regeln für dieselben Ports an wie der Lin
 Prüfe von einem Rechner außerhalb deines Netzes, ob die TCP-Ports Verbindungen annehmen und die Client-API antwortet. Setze für `<server-address>` die Adresse deines Servers ein:
 
 ```bash
+nc -vz <server-address> 21114
 nc -vz <server-address> 21115
 nc -vz <server-address> 21116
 nc -vz <server-address> 21117
@@ -182,7 +183,7 @@ Der Port der Konsole:
 
 Die RustDesk-Ports lassen sich auch verlegen, aber dann braucht jeder Client den Port in seinen Serveradressen. Behalte deshalb die Standardwerte, solange nichts anderes sie belegt.
 
-- Docker: Ändere in `docker-compose.yml` die Host-Seite jeder Zuordnung und lass die Container-Seite, wie sie ist. Behalte die Anordnung der Standardwerte bei (NAT-Test eins unter dem Port des ID-Servers, WebSocket-Ports zwei darüber), und setze `RELAY_SERVERS` auf den Host und den neuen Port des Relays.
-- Linux und Windows: Setze `SIGNAL_PORT` und `RELAY_PORT` in der env-Datei und starte den Dienst neu. Die Ports für NAT-Test und WebSocket ziehen mit, ebenso der Relay-Port, den der Server den Geräten gibt, außer die Relay-Adresse nennt einen Port. Update und Reparatur der Installer behalten diese Ports bei. Öffne die neuen Ports in der Firewall.
+- Docker: Ändere in `docker-compose.yml` die Host-Seite jeder Zuordnung und lass die Container-Seite, wie sie ist. Ordne bei `22116:21116` für TCP und UDP auch `22114:21114` für die Ausweich-API und `22115:21115` für den NAT-Test zu. Halte die WebSocket-Ports zwei über den Ports von ID-Server und Relay. Setze `RELAY_SERVERS` auf den Host und den neuen Port des Relays.
+- Linux und Windows: Setze `SIGNAL_PORT` und `RELAY_PORT` in der env-Datei und starte den Dienst neu. Die Ports für Ausweich-API, NAT-Test und WebSocket ziehen mit, ebenso der Relay-Port, den der Server den Geräten gibt, außer die Relay-Adresse nennt einen Port. Update und Reparatur der Installer behalten diese Ports bei. Öffne die neuen Ports in der Firewall.
 
 Erreichen Clients die API auf einem anderen Port als dem, auf dem der Server lauscht, etwa über einen anderen Host-Port unter Docker oder über einen Reverse Proxy, setze **Öffentliche API-URL** unter **Einstellungen**, **Server**, **Allgemein**. Die Konsole baut die API-Adresse aus dem Port, auf dem der Server lauscht.

@@ -205,13 +205,13 @@ See [Approving a device](/docs/console/enrollment#approving-a-device).
 ## Set the API server on the clients
 
 RustDesk server setups usually leave the clients' **API server** empty. With
-it empty, a stock RustDesk client sends its API calls to port 21114 on the ID
-server's host.
+it empty, a stock RustDesk client uses the ID server's host and port minus two
+(21114 by default).
 
 NeoDesk answers there on every install type, with the client API, and the
 installers open 21114 in their firewall step, so clients can keep the field
 empty. An install made before its installer opened 21114 opens it when you run
-the installer again; a firewall in front of the server needs the port too. A
+the installer again; a firewall in front of the server needs the port too. With the default ID port, a
 Docker compose file of your own needs `"21114:21114"` under the ports of the
 `neodesk` service. Setting **API server** to `http://<server-address>:21121` on
 each client, or handing the clients the config string from the console, works
