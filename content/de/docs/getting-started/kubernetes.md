@@ -16,7 +16,7 @@ Ein Replikat braucht nur ein Volume und läuft wie Docker mit SQLite. Mehrere Re
 - Ein Volume, auf das alle Pods schreiben können (`ReadWriteMany`: NFS, CephFS, EFS, Azure Files), für Uploads, Chat-Dateien, Backups und das Schlüsselpaar.
 - Eine öffentliche Adresse über einen `LoadBalancer`-Service für alle Client-Ports.
 
-Mehrere Replikate brauchen ein Server-Image, das sie unterstützt. Solange das in keinem Release steckt, nimm `image.tag=dev`.
+Das Release-Image unterstützt mehrere Replikate.
 
 ## Mit Helm installieren
 
@@ -80,7 +80,7 @@ Jeder Client-Port antwortet auf jedem Replikat, der Load Balancer kann einen Cli
 
 Bei SQLite, ohne Valkey oder Redis oder mit einem Volume, das nur ein Pod einbinden kann, [stoppe zuerst den alten Pod](#updating-from-400-rc1-or-older). Das gilt bei **jedem Update** und Neustart. Sonst wartet der neue Pod auf das Volume oder verweigert den Start, solange der alte Pod läuft.
 
-Für Cluster ab 4.0.0-rc.2 nimm einen neuen Image-Tag, wobei `<tag>` `latest`, `dev` oder die Version eines Releases ist:
+Setze `image.tag` bei jedem Update auf die konkrete neue Release-Version. Derselbe Tag ändert das Deployment nicht und `IfNotPresent` kann ein lokal gespeichertes Image wiederverwenden. Bei einem Cluster mit einer neueren Version als 4.0.0-rc.1 setzt du für `<tag>` die neue Version ein.
 
 ```bash
 helm upgrade neodesk neodesk/deploy/helm/neodesk -n neodesk --reuse-values --set image.tag=<tag>
