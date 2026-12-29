@@ -65,8 +65,8 @@ A full backup holds every secret of the server, so only Super admin and Administ
 
 **Download backup**, under **Make a backup**, saves one `.tar.gz` file on your computer with:
 
-- a dump of every table of the database, on SQLite and on PostgreSQL,
-- on SQLite, a consistent copy of the database file,
+- a dump of the application tables except `server_private`, on SQLite and PostgreSQL,
+- on SQLite, a consistent copy of the database file with the rows of `server_private` removed,
 - the key pair, the API key, `mesh_agent_server.pem`, and the relay nodes' control certificate `node_control.crt` with `node_control.key`,
 - the console's session secret, uploaded pictures, installed fonts, chat files and ticket attachments,
 - the public client endpoints saved in the console,
@@ -248,4 +248,4 @@ sudo systemctl start neodesk-server
 
 Install NeoDesk the same way as before ([Docker](/docs/getting-started/docker), [Linux](/docs/getting-started/linux) or [Windows](/docs/getting-started/windows)), stop it, restore the files and the matching database as above, put `.device_vault_key` and `.integrations_key` next to the key pair if your backup doesn't hold them, and start it. Point the server's public address at the new machine, or give clients the new address; with the old key file in place they need nothing else.
 
-After a restore the server makes a new key for the encrypted heartbeats of NeoDesk's apps, since the console's backup and those of the Linux and Windows installers don't hold that key. The Docker manager's copy of the volumes does on SQLite. The apps ask for it within an hour. Until then a computer can show as offline, and its telemetry and commands wait.
+After a console restore a replacement server makes a new key for the encrypted heartbeats of NeoDesk's apps, since the console's backup and those of the Linux and Windows installers don't hold that key. The Docker manager's copy of the volumes does on SQLite. The apps ask for it within an hour. Until then a computer can show as offline, and its telemetry and commands wait.

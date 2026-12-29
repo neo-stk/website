@@ -184,4 +184,4 @@ sudo systemctl stop neodesk-server &&
 sudo -u postgres pg_restore -d neodesk --single-transaction --clean --if-exists < neodesk-db.dump
 ```
 
-**Sicherung herunterladen** unter **Einstellungen**, **Sicherungen und Updates**, **Sicherungen** enthält auch unter PostgreSQL jede Tabelle, als Dump, den die Konsole wiederherstellen kann, zusammen mit den Schlüsseln und Dateien. Für die Datenbank selbst verlass dich auf `pg_dump`.
+**Sicherung herunterladen** unter **Einstellungen**, **Sicherungen und Updates**, **Sicherungen** enthält die Schlüssel und Dateien und einen Dump der Anwendungstabellen außer `server_private`. Ein Ersatzserver erzeugt den Heartbeat-Schlüssel neu. Für die Datenbank selbst verlass dich auf `pg_dump`.

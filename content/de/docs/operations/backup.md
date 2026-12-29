@@ -63,8 +63,8 @@ Eine vollständige Sicherung enthält jedes Geheimnis des Servers. Deshalb dürf
 
 **Sicherung herunterladen** unter **Sicherung erstellen** speichert eine `.tar.gz`-Datei auf deinem Computer mit:
 
-- einem Dump jeder Tabelle der Datenbank, unter SQLite wie unter PostgreSQL,
-- unter SQLite einer konsistenten Kopie der Datenbankdatei,
+- einem Dump der Anwendungstabellen außer `server_private`, unter SQLite wie unter PostgreSQL,
+- unter SQLite einer konsistenten Kopie der Datenbankdatei ohne die Zeilen aus `server_private`,
 - dem Schlüsselpaar, dem API-Schlüssel, `mesh_agent_server.pem` und dem Steuerzertifikat der Relay-Knoten, `node_control.crt` mit `node_control.key`,
 - dem Sitzungsgeheimnis der Konsole, hochgeladenen Bildern, installierten Schriften, Chat-Dateien und Ticket-Anhängen,
 - den öffentlichen Client-Endpunkten, die in der Konsole gespeichert sind,
@@ -246,4 +246,4 @@ sudo systemctl start neodesk-server
 
 Installiere NeoDesk auf demselben Weg wie vorher ([Docker](/docs/getting-started/docker), [Linux](/docs/getting-started/linux) oder [Windows](/docs/getting-started/windows)), stoppe es, stelle die Dateien und die passende Datenbank wie oben beschrieben wieder her, lege `.device_vault_key` und `.integrations_key` neben das Schlüsselpaar, falls dein Backup sie nicht enthält, und starte es. Lass die öffentliche Adresse des Servers auf den neuen Server zeigen oder gib den Clients die neue Adresse. Liegt die alte Schlüsseldatei an ihrem Platz, brauchen die Clients sonst nichts.
 
-Nach einer Wiederherstellung erzeugt der Server einen neuen Schlüssel für die verschlüsselten Heartbeats der NeoDesk-Apps, denn weder die Sicherung der Konsole noch die Backups der Installer für Linux und Windows enthalten ihn. In der Kopie der Volumes, die der Docker-Verwalter macht, ist er unter SQLite dabei. Die Apps rufen ihn innerhalb einer Stunde ab. Bis dahin kann ein Computer als offline erscheinen, und seine Telemetrie und Befehle warten.
+Nach einer Wiederherstellung aus der Konsole erzeugt ein Ersatzserver einen neuen Schlüssel für die verschlüsselten Heartbeats der NeoDesk-Apps, denn weder die Sicherung der Konsole noch die Backups der Installer für Linux und Windows enthalten ihn. In der Kopie der Volumes, die der Docker-Verwalter macht, ist er unter SQLite dabei. Die Apps rufen ihn innerhalb einer Stunde ab. Bis dahin kann ein Computer als offline erscheinen, und seine Telemetrie und Befehle warten.

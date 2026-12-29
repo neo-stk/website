@@ -185,4 +185,4 @@ sudo systemctl stop neodesk-server &&
 sudo -u postgres pg_restore -d neodesk --single-transaction --clean --if-exists < neodesk-db.dump
 ```
 
-The console's **Download backup** under **Settings**, **Backups & updates**, **Backups** also holds every table on PostgreSQL, as a dump the console can restore, together with the keys and files. For the database itself, rely on `pg_dump`.
+The console's **Download backup** under **Settings**, **Backups & updates**, **Backups** includes the keys and files and a dump of the application tables except `server_private`. A replacement server generates a new heartbeat key. For the database itself, rely on `pg_dump`.
