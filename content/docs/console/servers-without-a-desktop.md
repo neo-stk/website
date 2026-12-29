@@ -59,6 +59,20 @@ Expand-Archive .\neodesk-headless-1.7.2-windows-x86_64.zip -DestinationPath . -E
 powershell -ExecutionPolicy Bypass -File .\neodesk-headless-1.7.2-windows-x86_64\install.ps1
 ```
 
+To join during installation, append one of these options to the
+`powershell` command above. Use the values from [Join it to your server](#join-it-to-your-server).
+
+- `-Join "<invite>"` takes an invite link or code.
+- `-Enroll -Server <host> -Key <key> -Token <token>` takes a rollout token.
+  You can add `-Api <url>` and `-Group <folder>`.
+
+Both forms take `-ShellUser <account>` and `-AllowRootShell`. Without
+`-ShellUser`, sessions run as the account that ran the installer.
+
+`-FirewallRules 1` adds Windows Firewall rules and `-FirewallRules 0` removes
+them. Omit the option to create no rules on first install and keep the
+previous choice on updates.
+
 The script copies `neodesk.exe` to `C:\Program Files\NeoDesk Headless` and
 sets it up as the **NeoDesk Headless** service, which runs as SYSTEM and
 starts at every boot. Run it again from a newer zip to update: the ID and
