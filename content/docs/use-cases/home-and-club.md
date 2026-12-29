@@ -19,7 +19,8 @@ link to the docs for each step.
   Linux when it is missing.
 - For computers outside your home network: a public address or a DNS name for
   the machine, and these ports forwarded to it on your router: 21115 to 21117
-  and 21121 over TCP, and 21116 over UDP. See [Ports](/docs/operations/ports).
+  and 21121 over TCP, and 21116 over UDP. Add TCP 21114 for RustDesk clients
+  with an empty **API server**. See [Ports](/docs/operations/ports).
 
 ## Install with Docker
 

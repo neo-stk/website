@@ -83,11 +83,10 @@ do this. When the user can't write `/opt/neodesk/data`, the log says
 
 ## Firewall and router
 
-If the DSM firewall is on, allow 21115 to 21119 and 21121 to 21123 over TCP, 21116
+If the DSM firewall is on, allow 21114 to 21119 and 21121 to 21123 over TCP, 21116
 over UDP, and the console's port. 21123 is for relay nodes at your other sites;
 forward it on the router too when they reach the NAS over the internet. For devices outside your network, forward
-21115 to 21117 and 21121 over TCP and 21116 over UDP on your router. RustDesk
-clients send their system information and sign-ins to the API on 21121. Keep the console's port off the internet unless a reverse proxy with
+21115 to 21117 and 21121 over TCP and 21116 over UDP on your router. Also forward TCP 21114 for RustDesk clients with an empty **API server**. Keep the console's port off the internet unless a reverse proxy with
 TLS is in front of it; see [Ports and firewall](/docs/operations/ports).
 
 ## Updating

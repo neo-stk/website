@@ -19,7 +19,7 @@ für jeden Schritt.
   Installationsskript Docker, wenn es fehlt.
 - Für Computer außerhalb deines Heimnetzes: eine öffentliche Adresse oder
   einen DNS-Namen für die Maschine und diese Ports, an deinem Router zu ihr
-  weitergeleitet: 21115 bis 21117 und 21121 über TCP und 21116 über UDP. Siehe
+  weitergeleitet: 21115 bis 21117 und 21121 über TCP und 21116 über UDP. Für RustDesk-Clients mit leerem Feld **API-Server** kommt TCP 21114 dazu. Siehe
   [Ports und Firewall](/docs/operations/ports).
 
 ## Mit Docker installieren {#install-with-docker}

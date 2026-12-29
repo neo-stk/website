@@ -142,7 +142,7 @@ Browser zeigt jedes Gerät nur über HTTPS, siehe
 [Remote Desktop im Browser](/docs/console/remote-in-browser#https-for-every-device).
 
 Egal welchen Weg du nimmst, die Clients müssen den Server auf 21115 bis 21117
-und 21121 über TCP und auf 21116 über UDP erreichen. Verbinden sich deine
+und 21121 über TCP und auf 21116 über UDP erreichen. Erlaube für RustDesk-Clients mit leerem Feld **API-Server** auch TCP 21114. Verbinden sich deine
 Geräte über das Internet, braucht der Server eine Adresse, die sie von dort
 erreichen, etwa eine öffentliche IP-Adresse oder einen Domainnamen.
 

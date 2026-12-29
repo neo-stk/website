@@ -18,7 +18,7 @@ Installiere NeoDesk mit [Docker](/docs/getting-started/docker), unter
 [Linux](/docs/getting-started/linux) oder unter [Windows](/docs/getting-started/windows),
 auf einer Maschine, die die Computer deiner Kunden über das Internet
 erreichen. Sie verbinden sich über 21115 bis 21117 und 21121 per TCP und über
-21116 per UDP; siehe [Ports](/docs/operations/ports). Stell die Konsole hinter
+21116 per UDP. RustDesk-Clients mit leerem Feld **API-Server** brauchen auch TCP 21114. Siehe [Ports](/docs/operations/ports). Stell die Konsole hinter
 [einen Reverse Proxy mit TLS](/docs/operations/reverse-proxy-tls), denn die
 Links, die du Kunden schickst, nutzen ihre Adresse.
 

@@ -65,6 +65,7 @@ Backups und Aufzeichnungen speichert. Vergrößerst du die virtuelle Festplatte
 im Hypervisor, erweitert die VM ihr Root-Dateisystem beim Start automatisch.
 Das Image startet mit UEFI oder BIOS, je nachdem, was dein Hypervisor anbietet.
 
+RustDesk-Clients mit leerem Feld **API-Server** brauchen zusätzlich TCP 21114.
 Clients brauchen die TCP-Ports 21115 bis 21117 und 21121 sowie UDP-Port 21116,
 dazu HTTPS für die Web-Konsole. Die vollständige Liste mit WebSocket-,
 Geräte-Agent- und Relay-Knoten-Ports steht unter

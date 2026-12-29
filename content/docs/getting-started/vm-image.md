@@ -66,6 +66,7 @@ enlarge the virtual disk in your hypervisor, the VM grows its root filesystem
 automatically at boot. The image boots with UEFI or BIOS, whichever your
 hypervisor provides.
 
+RustDesk clients with an empty **API server** also need TCP 21114.
 Clients need TCP ports 21115 to 21117 and 21121 and UDP port 21116, plus HTTPS
 for the web console. See [Ports](/docs/operations/ports) for the full list,
 including WebSocket, device agent and relay node ports.

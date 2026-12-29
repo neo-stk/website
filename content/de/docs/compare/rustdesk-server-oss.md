@@ -38,7 +38,7 @@ arbeiten weiter.
 | Preis | Kostenlos | Kostenlos |
 | Programme | Eins, `neodesk-server`: ID-Server, Relay, Client-API und Web-Konsole | Zwei: hbbs für ID, Rendezvous und Signalisierung, hbbr für das Relay |
 | Installation | Docker, ein Skript für Linux mit systemd, ein Skript für 64-Bit-Windows | Docker (empfohlen), ein Installationsskript bei Techahold, .deb-Pakete, Windows mit PM2 oder NSSM, Synology. Release-Builds für Linux auf x86 und ARM und für 64-Bit-Windows |
-| Ports für die Clients | 21115 bis 21117 und 21121 über TCP, 21116 über UDP | 21115 bis 21117 über TCP, 21116 über UDP. 21118 und 21119 nur für den Web-Client |
+| Ports für die Clients | 21115 bis 21117 und 21121 über TCP, 21116 über UDP. TCP 21114 für RustDesk-Clients ohne API-Adresse | 21115 bis 21117 über TCP, 21116 über UDP. 21118 und 21119 nur für den Web-Client |
 | Web-Konsole, Konten, API, OIDC, LDAP, 2FA, Geräteverwaltung | Ja | Nicht enthalten. Die Doku von RustDesk verweist dafür auf Server Pro |
 | Adressbuch im Client | Ja, persönlich und gemeinsam pro Organisation | RustDesk nennt das Adressbuch bei den Gründen, Server Pro statt OSS zu wählen |
 | Kommandozeilen-Werkzeuge | `neodesk-server reset-password` und die Befehle update, status und backup der Installer | rustdesk-utils |
