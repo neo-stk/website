@@ -102,6 +102,8 @@ If two required listeners use the same port, startup stops and the log names bot
 | `DATABASE_URL` | | | The database: a SQLite file path or a `postgres://` URL. The server takes the type from the scheme. |
 | `DB_URL`, `DB_TYPE` | `./db_v2.sqlite3` | `-db` | Still read: `DB_URL` names the database when `DATABASE_URL` is empty. A `DB_TYPE` that contradicts the scheme of `DATABASE_URL` wins, and the log says so. A relative path starts in the working folder. |
 
+For a legacy SQLite `auth.db`, `AUTH_DB_PATH` takes precedence. Otherwise the server tries the usual Linux console data folder, then `auth.db` in `CONSOLE_DATA_DIR` and `DATA_DIR`, then the file named by `NEODESK_AUTH_DB_PATH`, then paths relative to the SQLite database. It uses the first file it finds.
+
 See [PostgreSQL](/docs/operations/postgresql).
 
 ## Connections
@@ -137,7 +139,12 @@ The first six are the first defaults of **Connection strategy** under **Settings
 
 | Variable | Default | What it does |
 |---|---|---|
-| `DATA_DIR` | `/app/data` in Docker, else `data` in the console folder | Where the console keeps its files: session secret, uploads, backups. |
+| `CONSOLE_DIR` | install folder of the console | The editor looks for `.env` here. Transfers and temporary files stay in `data/transfers` and `data/tmp` under this folder even if you change `DATA_DIR`. |
+| `KEY_FILE` | `id_ed25519` | Server key path without the public key's `.pub` suffix (flag `-key-file`). |
+| `KEYS_PATH` | platform key folder | The console tries `KEYS_PATH`, `RUSTDESK_DIR` and `RUSTDESK_PATH` in order before using the platform default. |
+| `PUB_KEY_PATH`, `API_KEY_PATH` | `id_ed25519.pub`, `.api_key` in the key folder | Override the console's paths to the public key and API key. |
+| `NEODESK_CONSOLE_PATH`, `NEODESK_PATH` | console and server folders | Set the base folders for managed configuration. |
+| `DATA_DIR` | `/app/data` in Docker, else `data` in the console folder | Where the console keeps its files: session secret, uploads, fonts and backups. |
 | `SESSION_SECRET` | made and saved in `DATA_DIR/.session_secret` | Signs the session cookie. Changing it signs everyone out. |
 | `SESSION_IDLE_TIMEOUT` | `1800000` | Milliseconds without activity before a console session ends (1 minute to 24 hours). The server stores activity at most once a minute (every quarter of the timeout below 4 minutes), so a session can end up to that much earlier, never later. |
 | `SESSION_MAX_AGE` | `86400000` | Milliseconds after sign-in when a session ends anyway (5 minutes to 7 days). |

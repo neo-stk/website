@@ -101,6 +101,8 @@ Belegen zwei erforderliche Dienste denselben Port, bricht der Start ab. Das Log 
 | `DATABASE_URL` | | | Die Datenbank: ein Pfad zu einer SQLite-Datei oder eine `postgres://`-URL. Den Typ entnimmt der Server dem Schema. |
 | `DB_URL`, `DB_TYPE` | `./db_v2.sqlite3` | `-db` | Werden weiterhin gelesen: `DB_URL` nennt die Datenbank, wenn `DATABASE_URL` leer ist. Ein `DB_TYPE`, der dem Schema von `DATABASE_URL` widerspricht, gewinnt, und das Log sagt das. Ein relativer Pfad beginnt im Arbeitsordner. |
 
+Für eine ältere SQLite-Datei `auth.db` hat `AUTH_DB_PATH` Vorrang. Sonst sucht der Server zuerst im üblichen Linux-Datenordner der Konsole, dann nach `auth.db` in `CONSOLE_DATA_DIR` und `DATA_DIR`. Danach prüft er die Datei aus `NEODESK_AUTH_DB_PATH` und zuletzt Pfade relativ zur SQLite-Datenbank. Er nimmt die erste gefundene Datei.
+
 Siehe [PostgreSQL](/docs/operations/postgresql).
 
 ## Verbindungen {#connections}
@@ -136,7 +138,12 @@ Die ersten sechs liefern die Anfangswerte für **Verbindungsstrategie** unter **
 
 | Variable | Standard | Was sie bewirkt |
 |---|---|---|
-| `DATA_DIR` | `/app/data` unter Docker, sonst `data` im Ordner der Konsole | Wo die Konsole ihre Dateien ablegt: Sitzungsgeheimnis, Uploads, Backups. |
+| `CONSOLE_DIR` | Installationsordner der Konsole | Hier sucht der Editor die `.env`. Übertragungen und temporäre Dateien bleiben unter diesem Ordner in `data/transfers` und `data/tmp`, auch wenn du `DATA_DIR` änderst. |
+| `KEY_FILE` | `id_ed25519` | Pfad des Serverschlüssels ohne die Endung `.pub` des öffentlichen Schlüssels (Flag `-key-file`). |
+| `KEYS_PATH` | Schlüsselordner der Plattform | Die Konsole prüft nacheinander `KEYS_PATH`, `RUSTDESK_DIR` und `RUSTDESK_PATH`. Ohne Vorgabe nutzt sie den Standardordner der Plattform. |
+| `PUB_KEY_PATH`, `API_KEY_PATH` | `id_ed25519.pub`, `.api_key` im Schlüsselordner | Überschreiben die Pfade der Konsole zum öffentlichen Schlüssel und zum API-Schlüssel. |
+| `NEODESK_CONSOLE_PATH`, `NEODESK_PATH` | Konsolen- und Serverordner | Legen die Basisordner der verwalteten Konfiguration fest. |
+| `DATA_DIR` | `/app/data` unter Docker, sonst `data` im Ordner der Konsole | Wo die Konsole ihre Dateien ablegt: Sitzungsgeheimnis, Uploads, Schriften und Backups. |
 | `SESSION_SECRET` | erzeugt und in `DATA_DIR/.session_secret` gespeichert | Signiert das Sitzungs-Cookie. Änderst du es, werden alle abgemeldet. |
 | `SESSION_IDLE_TIMEOUT` | `1800000` | Millisekunden ohne Aktivität, nach denen eine Sitzung der Konsole endet (1 Minute bis 24 Stunden). Der Server speichert Aktivität höchstens einmal pro Minute (unter 4 Minuten nach jedem Viertel der Zeit), darum kann eine Sitzung bis zu so viel früher enden, nie später. |
 | `SESSION_MAX_AGE` | `86400000` | Millisekunden nach der Anmeldung, nach denen eine Sitzung in jedem Fall endet (5 Minuten bis 7 Tage). |
