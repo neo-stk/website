@@ -304,6 +304,8 @@ The installer's **Backup** menu item, which every update runs first, works while
 
 The last three need a restart of the service. An older `.json` settings file restores console settings, appearance, device folders, groups and address books; the parts above don't apply to it. Restoring replaces data on this server and cannot be undone, so download a backup of the current state first.
 
+![The question before a restore: what is replaced, that everyone is signed out and what stays revoked](shot:restore-dialog)
+
 What a restore of the **Console data** does to access:
 
 - **Everyone is signed out,** you too: console sessions, the apps' sign-ins and the API's tokens end. Links to set a password have to be sent again.

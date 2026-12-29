@@ -302,6 +302,8 @@ Der Menüpunkt **Backup** des Installers, den jedes Update als Erstes ausführt,
 
 Die letzten drei brauchen einen Neustart des Dienstes. Eine ältere `.json`-Einstellungsdatei stellt Konsoleneinstellungen, Erscheinungsbild, Geräteordner, Gruppen und Adressbücher wieder her; die Teile oben gelten für sie nicht. Eine Wiederherstellung ersetzt Daten auf diesem Server und lässt sich nicht rückgängig machen. Lade deshalb vorher ein Backup des aktuellen Stands herunter.
 
+![Die Frage vor dem Wiederherstellen: was ersetzt wird, dass alle abgemeldet werden und was widerrufen bleibt](shot:restore-dialog)
+
 Was das Wiederherstellen der **Konsolendaten** mit den Zugängen macht:
 
 - **Alle werden abgemeldet,** auch du: Sitzungen der Konsole, die Anmeldungen der Apps und die Tokens der API enden. Links zum Setzen eines Passworts müssen neu verschickt werden.

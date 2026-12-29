@@ -48,11 +48,11 @@ Click **Create rule** and fill in:
 | **Custom** | Never. A custom rule has no value the server can measure, so it raises no alerts by itself. |
 | **Wazuh alert** | Each time NeoDesk reads alerts from Wazuh. See [NeoDesk alerts from Wazuh alerts](/docs/operations/wazuh/device-data#neodesk-alerts-from-wazuh-alerts). |
 
-The usage, inventory and activity reports come from an agent that sends them
-to the console. NeoDesk Desktop sends its usage with its heartbeat
-instead, which fills the device's
-[Metrics](/docs/console/device-details#metrics) charts but isn't checked
-against these rules. **Time offline** works for every device.
+Rules for CPU, memory, disk and idle time don't fire yet for computers with
+NeoDesk Desktop, Companion or Headless
+([issue 1491](https://github.com/neo-stk/neodesk/issues/1491)). The apps' readings
+fill the device's [Metrics](/docs/console/device-details#metrics) charts but
+aren't checked against these rules. **Time offline** works for every device.
 
 A rule raises an alert at most once every five minutes per device. While a
 [maintenance window](/docs/console/maintenance-windows) holds a device, its

@@ -22,7 +22,7 @@ Look at the points that fit your server before you update.
 **Accounts and sign-in**
 
 - **Server admins** read the settings for LDAP, single sign-on, the mail server and the environment; saving them takes a super admin, and so does going back to an earlier version. If your server has no super admin, make one [on the server](/docs/people/users-and-roles#password-rules) with `reset-password` and a new name.
-- **Single sign-on:** look for accounts that two people use. At the next sign-in each account is linked to the person who signs in to it, and somebody else is refused from then on. See [Which account a person gets](/docs/people/oidc#which-account-a-person-gets). Several servers on one database need the same single sign-on settings, client ID included.
+- **Single sign-on:** look for accounts that two people use, and make one account for each person before the update. At the next sign-in each account is linked to the person who signs in to it, and somebody else is refused from then on. So a shared account stays with whoever signs in first; an administrator can give it to somebody else with [**Clear single sign-on link…**](/docs/people/oidc#clear-a-link). See [Which account a person gets](/docs/people/oidc#which-account-a-person-gets). Several servers on one database need the same single sign-on settings, client ID included.
 - **SAML:** a persistent NameID has to be one the provider makes, not a field people can edit.
 
 **By installation**

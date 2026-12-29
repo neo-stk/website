@@ -19,7 +19,7 @@ Sieh dir vor dem Update die Punkte an, die zu deinem Server passen.
 **Konten und Anmeldung**
 
 - **Serveradministratoren** lesen die Einstellungen für LDAP, Single Sign-on, den Mailserver und die Umgebung. Speichern kann sie nur ein Super-Admin, und nur er geht auf eine frühere Version zurück. Hat dein Server keinen Super-Admin, leg [auf dem Server](/docs/people/users-and-roles#password-rules) mit `reset-password` und einem neuen Namen einen an.
-- **Single Sign-on:** Such nach Konten, die zwei Personen nutzen. Bei der nächsten Anmeldung wird jedes Konto mit der Person verknüpft, die sich daran anmeldet, und jemand anderes wird ab dann abgelehnt. Siehe [Welches Konto eine Person bekommt](/docs/people/oidc#which-account-a-person-gets). Mehrere Server an einer Datenbank brauchen dieselben Einstellungen für Single Sign-on, auch dieselbe Client-ID.
+- **Single Sign-on:** Such nach Konten, die zwei Personen nutzen, und leg vor dem Update für jede Person ein eigenes an. Bei der nächsten Anmeldung wird jedes Konto mit der Person verknüpft, die sich daran anmeldet, und jemand anderes wird ab dann abgelehnt. Ein geteiltes Konto bleibt also bei der Person, die sich zuerst anmeldet; ein Admin kann es mit [**Single-Sign-on-Verknüpfung lösen…**](/docs/people/oidc#clear-a-link) jemand anderem geben. Siehe [Welches Konto eine Person bekommt](/docs/people/oidc#which-account-a-person-gets). Mehrere Server an einer Datenbank brauchen dieselben Einstellungen für Single Sign-on, auch dieselbe Client-ID.
 - **SAML:** Eine persistente NameID muss eine sein, die der Anbieter vergibt, kein Feld, das Personen selbst ändern können.
 
 **Je nach Installation**

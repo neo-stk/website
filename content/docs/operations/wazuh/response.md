@@ -80,7 +80,7 @@ The devices list marks blocked and isolated devices and has the filter **Isolate
 
 **Alerts and automation**, under **Manage**, **Automation**, has the tab **Responses**. It holds the limits for everything rules and workflows do on devices by themselves, and their log. The tab is the whole server's: only an account of the whole server sees and changes it, also when an organization's admin has **Change server settings**.
 
-![The Responses tab: automatic isolation with its caps, the other automatic actions, the ban after failed sign-ins, and the empty log](https://img.rath.li/neodeskapp/website/docs-wazuh/responses-tab-light-09f52d25.png "1840x1848")
+![The Responses tab: automatic isolation with its caps, the other automatic actions, the ban after failed sign-ins, and the empty log](shot:responses-tab)
 
 - **Rules and workflows may isolate devices** is off by default. Switching it on asks first and needs **Isolate devices from the network**; switching it off needs only **Change server settings**. A dry run of an isolation works while it is off.
 - **Isolations an hour**: 50 for the installation, 10 per organization and 5 per rule or workflow by default. **Actions an hour**, for ending sessions, blocking, locking and messages: 300, 60 and 20. Devices in no organization count together. A cap per rule can't be above the one per organization, nor that above the installation's. Changing a cap needs **Isolate devices from the network**.

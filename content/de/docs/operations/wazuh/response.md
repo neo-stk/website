@@ -80,7 +80,7 @@ Die Geräteliste markiert gesperrte und isolierte Geräte und hat den Filter **I
 
 **Warnungen und Automatisierung** unter **Verwalten**, **Automatisierung** hat den Tab **Reaktionen**. Dort stehen die Grenzen für alles, was Regeln und Workflows von selbst an Geräten tun, und ihr Protokoll. Der Tab gehört dem ganzen Server: Nur ein Konto des ganzen Servers sieht und ändert ihn, auch wenn der Admin einer Organisation **Servereinstellungen ändern** hat.
 
-![Der Tab Reaktionen: die automatische Isolierung mit ihren Obergrenzen, die anderen automatischen Aktionen, die Sperre nach fehlgeschlagenen Anmeldungen und das leere Protokoll](https://img.rath.li/neodeskapp/website/docs-wazuh/responses-tab-light-09f52d25.png "1840x1848")
+![Der Tab Reaktionen: die automatische Isolierung mit ihren Obergrenzen, die anderen automatischen Aktionen, die Sperre nach fehlgeschlagenen Anmeldungen und das leere Protokoll](shot:responses-tab)
 
 - **Regeln und Workflows dürfen Geräte isolieren** ist aus, bis du es einschaltest. Das Einschalten fragt vorher nach und braucht **Geräte vom Netzwerk isolieren**; zum Ausschalten reicht **Servereinstellungen ändern**. Ein Probelauf einer Isolierung funktioniert auch, solange sie aus ist.
 - **Isolierungen pro Stunde**: standardmäßig 50 für die Installation, 10 je Organisation und 5 je Regel oder Workflow. **Aktionen pro Stunde**, für Sitzungen beenden, Sperren, Bildschirm sperren und Nachrichten: 300, 60 und 20. Geräte ohne Organisation zählen zusammen. Eine Obergrenze je Regel kann nicht über der je Organisation liegen und diese nicht über der für die Installation. Eine Obergrenze zu ändern braucht **Geräte vom Netzwerk isolieren**.

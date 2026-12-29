@@ -49,11 +49,12 @@ Klicke auf **Regel erstellen** und fülle aus:
 | **Benutzerdefiniert** | Nie. Eine benutzerdefinierte Regel hat keinen Wert, den der Server messen kann, und löst daher von selbst keine Warnungen aus. |
 | **Wazuh-Alarm** | Jedes Mal, wenn NeoDesk Alarme aus Wazuh liest. Siehe [NeoDesk-Alarme aus Wazuh-Alarmen](/docs/operations/wazuh/device-data#neodesk-alerts-from-wazuh-alerts). |
 
-Die Auslastungs-, Inventar- und Aktivitätsberichte kommen von einem Agenten,
-der sie an die Konsole sendet. NeoDesk Desktop sendet seine Auslastung
-stattdessen mit seinem Heartbeat. Das füllt die Diagramme unter
-[Metriken](/docs/console/device-details#metrics) des Geräts, wird aber nicht
-gegen diese Regeln geprüft. **Offline-Dauer** funktioniert für jedes Gerät.
+Regeln für CPU, Speicher, Festplatte und Leerlauf lösen bei Computern mit
+NeoDesk Desktop, Companion oder Headless noch nicht aus
+([Issue 1491](https://github.com/neo-stk/neodesk/issues/1491)). Die Werte der Apps
+füllen die Diagramme unter [Metriken](/docs/console/device-details#metrics) des
+Geräts, werden aber nicht gegen diese Regeln geprüft. **Offline-Dauer**
+funktioniert für jedes Gerät.
 
 Eine Regel löst pro Gerät höchstens alle fünf Minuten eine Warnung aus.
 Solange ein [Wartungsfenster](/docs/console/maintenance-windows) ein Gerät
