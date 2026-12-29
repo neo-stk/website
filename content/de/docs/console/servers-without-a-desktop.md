@@ -100,9 +100,10 @@ startet und sich bei deinem Server registriert. Wenn nicht, kommt die alte
 Version zurück. Die Richtlinie **Updates automatisch installieren** gilt nicht
 für NeoDesk Headless.
 
-Das Update kommt von GitHub; der Server hat dafür noch keine Download-Route,
-daher aktualisiert sich ein Computer, der github.com nicht erreicht, nicht
-selbst.
+Das Update kommt von GitHub oder, wenn der Computer github.com nicht
+erreicht, von dem Server, der ihn verwaltet. Ein verwaltender Server kann die
+Updates seiner Computer zurückhalten oder auswählen, welches neuere signierte
+Release sie nehmen; ein eigenes Programm kann er ihnen nicht geben.
 
 Eine ältere Installation braucht vorher ein Update von Hand: Führe einmal das
 `install.ps1` oder `install.sh` aus dem neuen Paket aus. Nur `neodesk.exe` oder
