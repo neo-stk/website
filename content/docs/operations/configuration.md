@@ -127,6 +127,9 @@ The first six are the first defaults of **Connection strategy** under **Settings
 | `CDAP_ENABLED`, `CDAP_PORT` | on, `21122` | `-cdap`, `-cdap-port` | The CDAP gateway for device agents. Once **Enable gateway** or **Disable gateway** on the IoT devices page has been used, that choice wins over `CDAP_ENABLED`. |
 | `CDAP_TLS`, `CDAP_TLS_REQUIRED` | off | `-tls-cdap` | TLS on the CDAP port, with `TLS_CERT` and `TLS_KEY`. `CDAP_TLS_REQUIRED` enables TLS and refuses plain connections. For `CDAP_TLS` with `--set-config` or `-SetConfig`, use exactly `Y`, `N`, `y`, `n`, `true`, `false`, `1` or `0`. |
 | `MESH_ENABLED` | on | | Support for MeshAgent devices. |
+| `CDAP_RATE_LIMIT`, `MESH_RATE_LIMIT` | `30` each | | New connections per IP address per minute, counted separately for each gateway. Only positive integers change the limits. |
+| `MESH_ASSETS_DIR` | | | Folder containing your copy of `neocore.js`. |
+| `MESH_CORE_VERSION` | `1.2.0` | | Version label for the agent core. |
 | `MESH_AGENT_CERT_FILE` | `mesh_agent_server.pem` | | The certificate mesh agents know the server by. A bare file name is looked up next to the server's key file. The server makes a new one at start when the file is missing; see [Backup and restore](/docs/operations/backup#why-the-key-file-matters). |
 | `MESH_WEB_CERT_FILE` | | | The TLS certificate mesh agents see when they connect, when a reverse proxy holds it. Without it the server takes `TLS_CERT`. See [Reverse proxy and TLS](/docs/operations/reverse-proxy-tls#mesh-agents-behind-a-proxy). |
 

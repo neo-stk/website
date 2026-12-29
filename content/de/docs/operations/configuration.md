@@ -126,6 +126,9 @@ Die ersten sechs liefern die Anfangswerte für **Verbindungsstrategie** unter **
 | `CDAP_ENABLED`, `CDAP_PORT` | an, `21122` | `-cdap`, `-cdap-port` | Das CDAP-Gateway für Geräte-Agents. Sobald **Gateway einschalten** oder **Gateway ausschalten** auf der Seite IoT-Geräte benutzt wurde, gewinnt diese Wahl gegen `CDAP_ENABLED`. |
 | `CDAP_TLS`, `CDAP_TLS_REQUIRED` | aus | `-tls-cdap` | TLS auf dem CDAP-Port, mit `TLS_CERT` und `TLS_KEY`. `CDAP_TLS_REQUIRED` schaltet TLS ein und lehnt unverschlüsselte Verbindungen ab. Verwende für `CDAP_TLS` mit `--set-config` oder `-SetConfig` genau `Y`, `N`, `y`, `n`, `true`, `false`, `1` oder `0`. |
 | `MESH_ENABLED` | an | | Unterstützung für MeshAgent-Geräte. |
+| `CDAP_RATE_LIMIT`, `MESH_RATE_LIMIT` | je `30` | | Neue Verbindungen pro IP-Adresse und Minute. Jedes Gateway zählt separat. Nur positive ganze Zahlen ändern die Limits. |
+| `MESH_ASSETS_DIR` | | | Ordner mit deiner Kopie von `neocore.js`. |
+| `MESH_CORE_VERSION` | `1.2.0` | | Versionsangabe für den Agentenkern. |
 | `MESH_AGENT_CERT_FILE` | `mesh_agent_server.pem` | | Das Zertifikat, an dem Mesh-Agents den Server erkennen. Einen bloßen Dateinamen sucht der Server neben seiner Schlüsseldatei. Fehlt die Datei beim Start, erzeugt der Server eine neue; siehe [Backup und Wiederherstellung](/docs/operations/backup#why-the-key-file-matters). |
 | `MESH_WEB_CERT_FILE` | | | Das TLS-Zertifikat, das Mesh-Agents beim Verbinden sehen, wenn ein Reverse Proxy es hält. Ohne diese Variable nimmt der Server `TLS_CERT`. Siehe [Reverse Proxy und TLS](/docs/operations/reverse-proxy-tls#mesh-agents-behind-a-proxy). |
 
