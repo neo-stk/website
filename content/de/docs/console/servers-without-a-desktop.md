@@ -29,18 +29,19 @@ Lade das Paket für dein System von der
 [Download-Seite](/de/download/#headless) herunter und installiere es. Jedes
 Release von NeoDesk Desktop enthält NeoDesk Headless in derselben Version, in
 seinen signierten `SHA256SUMS`. Der Dienst startet sofort und bei jedem
-Hochfahren.
+Hochfahren. Verwende für jedes Release einen eigenen leeren Ordner.
+Ersetze `1.7.2` überall durch die heruntergeladene Version.
 
 ```sh
 # Debian, Ubuntu
-sudo apt install ./neodesk-headless_*_amd64.deb
+sudo apt install ./neodesk-headless_1.7.2_amd64.deb
 
 # RHEL, Fedora, Rocky Linux, AlmaLinux
-sudo dnf install ./neodesk-headless-*.x86_64.rpm
+sudo dnf install ./neodesk-headless-1.7.2.x86_64.rpm
 
 # Jedes andere Linux mit systemd: das portable Paket
-tar xzf neodesk-headless-*-linux-x86_64.tar.gz
-sudo ./neodesk-headless-*/install.sh
+tar xzf neodesk-headless-1.7.2-linux-x86_64.tar.gz &&
+sudo ./neodesk-headless-1.7.2/install.sh
 ```
 
 Die Pakete für ARM-Server enden auf `arm64.deb`, `aarch64.rpm` und
@@ -50,14 +51,29 @@ lassen sich nicht auf demselben Computer installieren.
 ### Windows Server {#windows-server}
 
 NeoDesk Headless läuft auf Windows Server 2019 und neuer, auch auf Server
-Core. Lade `neodesk-headless-<version>-windows-x86_64.zip` von der
+Core. Lade `neodesk-headless-1.7.2-windows-x86_64.zip` von der
 [Download-Seite](/de/download/#headless) herunter, öffne eine PowerShell mit Administratorrechten im
 Ordner des Downloads und führe aus:
 
 ```powershell
-Expand-Archive .\neodesk-headless-*-windows-x86_64.zip .\neodesk-headless -Force
-powershell -ExecutionPolicy Bypass -File (Get-Item .\neodesk-headless\*\install.ps1).FullName
+Expand-Archive .\neodesk-headless-1.7.2-windows-x86_64.zip -DestinationPath . -ErrorAction Stop
+powershell -ExecutionPolicy Bypass -File .\neodesk-headless-1.7.2-windows-x86_64\install.ps1
 ```
+
+Um schon bei der Installation beizutreten, ergänze den
+`powershell`-Befehl oben um eine der folgenden Optionen. Die Werte findest du
+unter [Mit deinem Server verbinden](#join-it-to-your-server).
+
+- `-Join "<invite>"` übernimmt einen Einladungslink oder Code.
+- `-Enroll -Server <host> -Key <key> -Token <token>` nutzt ein Rollout-Token.
+  Du kannst `-Api <url>` und `-Group <folder>` ergänzen.
+
+Beide Varianten akzeptieren `-ShellUser <account>` und `-AllowRootShell`.
+Ohne `-ShellUser` laufen Sitzungen unter dem Konto, das den Installer gestartet hat.
+
+`-FirewallRules 1` legt Regeln in der Windows-Firewall an, `-FirewallRules 0`
+entfernt sie. Ohne diese Option legt die Erstinstallation keine Regeln an.
+Ein Update behält die bisherige Wahl.
 
 Das Skript kopiert `neodesk.exe` nach `C:\Program Files\NeoDesk Headless` und
 richtet es als Dienst **NeoDesk Headless** ein, der als SYSTEM läuft und bei
@@ -80,29 +96,11 @@ des Kontos fragen.
 
 Die Geräteseite und die Geräteliste markieren eine NeoDesk-Headless-Installation,
 die älter als das neueste NeoDesk-Release ist, und verlinken hierher.
-Aktualisiere sie von Hand wie unten; sie aktualisiert sich nicht selbst.
-
-NeoDesk Headless aktualisiert sich nicht selbst, und die Paketquellen
-enthalten nur NeoDesk Desktop. Die Richtlinie **Updates automatisch
-installieren** gilt dafür nicht. Lade das neuere Paket herunter und installiere
-es wie beim ersten Mal:
-
-```sh
-# Debian, Ubuntu
-sudo apt install ./neodesk-headless_*_amd64.deb
-
-# RHEL, Fedora, Rocky Linux, AlmaLinux
-sudo dnf install ./neodesk-headless-*.x86_64.rpm
-```
-
-Das portable Paket hat dafür sein `install.sh`. Starte danach den Dienst neu:
-
-```sh
-sudo systemctl restart neodesk
-```
-
-Das Zip für Windows hat sein `install.ps1`. Der Server behält seine ID und
-bleibt verbunden. Der Dienst startet neu, dabei enden offene Terminals.
+Die Richtlinie **Updates automatisch installieren** gilt für Headless nicht.
+Lade das neue Paket in einen leeren Ordner und folge den Schritten unter
+[Installieren](#install-it). Setze in jedem Dateinamen die neue Version ein.
+Das Paket oder Installationsskript startet den Dienst selbst neu. Dabei enden
+offene Terminals. Der Server behält seine ID und bleibt verbunden.
 
 ## Mit deinem Server verbinden {#join-it-to-your-server}
 

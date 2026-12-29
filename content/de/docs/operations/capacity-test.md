@@ -18,6 +18,8 @@ Der Test belastet den Produktivserver bis zu 10 Minuten lang, und Geräte verbin
 
 Der Test misst den Rechner zuerst 10 Sekunden lang im Ruhezustand. Dann fügt er alle 5 Sekunden 5 Verbindungen zum ID-Server und 3 Relay-Sitzungen hinzu, jede ein Paar von Verbindungen, bis CPU, Speicher oder Datenträger 80 % erreichen, 500 Verbindungen offen sind, mehr als 5 % davon fehlschlagen oder 10 Minuten um sind. Ein Datenträger, der schon im Ruhezustand zu 75 % voll ist, zählt nicht. Der Test verbindet sich über die WebSocket-Ports von ID-Server und Relay, 21118 und 21119, wenn du sie nicht verlegt hast (siehe [Ports und Firewall](/docs/operations/ports)). Erreicht er sie nicht, schätzt er das Ergebnis aus CPU und Speicher im Ruhezustand, und das Ergebnis sagt das.
 
+Nutzen die WebSocket-Ports TLS wie bei der Standardinstallation unter Linux und Windows, setze `WS_USE_TLS=true` und starte den Server neu. Verwende einen Hostnamen und ein Zertifikat, die der Test prüfen kann. Nur `true` schaltet auf `wss` um, unabhängig von der Großschreibung. Bei `1` nutzt der Test weiter `ws` und liefert eventuell nur eine Schätzung.
+
 ## Das Ergebnis {#the-result}
 
 **Letztes Ergebnis** zeigt, wann der Test lief, die Zahl der Verbindungen, aufgeteilt in Verbindungen zum ID-Server und Relay-Sitzungen, die Stufe und CPU, Speicher und Datenträger am Ende. Unter Docker können CPU und Speicher die Grenzen des Containers statt die des Rechners sein. **Bericht herunterladen (JSON)** speichert jeden Schritt des Tests.

@@ -174,8 +174,8 @@ endet mit dem Admin-Passwort und der Zusammenfassung.
 - Schreibt `neodesk-server.service`, startet den Dienst und wartet, bis die
   API, die Konsole und die Ports 21116 und 21117 antworten.
 - Öffnet diese Ports in ufw oder firewalld, wenn eines davon aktiv ist, oder
-  legt iptables-Regeln an, wenn keines von beiden installiert ist: 21115, 21116
-  für TCP und UDP, 21117, 21121, 21122 für CDAP-Geräte-Agents, außer die
+  legt iptables-Regeln an, wenn keines von beiden installiert ist: TCP 21114
+  bis 21117, UDP 21116, TCP 21121, 21122 für CDAP-Geräte-Agents, außer die
   env-Datei setzt `CDAP_ENABLED=N`, 21123 für Relay-Knoten, außer sie setzt
   `NODE_CONTROL_PORT=0`, und die Ports 3375 und 5443 der Konsole.
   Ein ufw oder firewalld, das installiert, aber ausgeschaltet ist, bleibt, wie

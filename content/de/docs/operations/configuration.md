@@ -8,7 +8,7 @@ Der Server und die Web-Konsole laufen in einem Prozess, und beide lesen ihre Ein
 
 ## Wie der Server seine Einstellungen liest {#how-the-server-reads-its-settings}
 
-- Umgebungsvariablen: Jede Einstellung auf dieser Seite ist eine. Ein/Aus-Einstellungen akzeptieren `1` oder `0`, `true` oder `false`, `yes` oder `no`, `y` oder `n` und `on` oder `off`, in beliebiger Groß- und Kleinschreibung.
+- Umgebungsvariablen: Jede Einstellung auf dieser Seite ist eine. Sofern nicht anders angegeben, akzeptieren Ein/Aus-Einstellungen in der Umgebung `1` oder `0`, `true` oder `false`, `yes` oder `no`, `y` oder `n` und `on` oder `off`, in beliebiger Groß- und Kleinschreibung.
 - Kommandozeilen-Flags: Manche Einstellungen haben zusätzlich ein Flag, das in den Tabellen unten steht, und `neodesk-server -h` gibt alle aus. Wird eine Einstellung auf beiden Wegen gesetzt, gewinnt die Umgebungsvariable.
 - Eine env-Datei: Wenn `NEODESK_ENV_FILE` eine Datei nennt, liest der Server sie einmal beim Start. Jede Zeile hat die Form `KEY=value`, und Zeilen, die mit `#` beginnen, sind Kommentare. Werte dürfen in Anführungszeichen stehen, und ` #` nach einem Wert beginnt einen Kommentar, wie in anderen `.env`-Dateien. Die Datei füllt nur Variablen, die in der Umgebung leer sind, und für jede Variable zählt die erste Zeile mit einem Wert. Bei jedem Start ergänzt der Server außerdem die Einstellungen seines Releases, die in der Datei fehlen, mit ihren Standardwerten.
 - In der Konsole gespeicherte Einstellungen: Sobald du sie speicherst, liegen manche Einstellungen in der Datenbank und gewinnen gegen die Umgebung, die dann nur noch den ersten Standardwert liefert. Das sind die Verbindungsstrategie, die Einstellungen zur Zeitsynchronisation, die Sitzungsdauern der RustDesk-Clients und der Beitrittsmodus. **Öffentliche Client-Endpunkte** liegen in `public-endpoints.env` im Datenordner und gewinnen gegen `PUBLIC_SERVER_ID`, `PUBLIC_RELAY_SERVER` und `PUBLIC_API_URL`; speicherst du eine Adresse leer, zählt ihre Variable wieder. Zwei Schalter lassen stattdessen die Umgebung gewinnen: `ENROLLMENT_MODE_ENV_OVERRIDE` für den Beitrittsmodus und `PUBLIC_ENDPOINTS_ENV_OVERRIDE` für die öffentlichen Client-Endpunkte.
@@ -74,7 +74,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File C:\NeoDesk\neodesk.ps1 -SetC
 
 | Variable | Standard | Flag | Was sie bewirkt |
 |---|---|---|---|
-| `SIGNAL_PORT` | `21116` | `-port` | Port des ID-Servers, TCP und UDP. Der Port für den NAT-Test liegt eins darunter, der WebSocket-ID-Server zwei darüber. Der Server liest `PORT` nicht. |
+| `SIGNAL_PORT` | `21116` | `-port` | Port des ID-Servers, TCP und UDP. Die Ausweich-API liegt zwei Ports darunter, der NAT-Test einen darunter und der WebSocket-ID-Server zwei darüber. Der Server liest `PORT` nicht. |
 | `RELAY_PORT` | `21117` | `-relay-port` | Port des Relays. Das WebSocket-Relay liegt zwei darüber. |
 | `GO_API_PORT` | `21114` | `-api-port` | Port der API des Servers. Ohne diese Variable nimmt der Server `API_PORT`, den auch die Client-API der Konsole nutzt, und bricht deshalb beim Start ab, solange diese Client-API eingeschaltet ist. Docker startet den Server mit `-api-port 21121`. |
 | `RELAY_SERVERS` | erkannt | `-relay-servers` | Relay-Adresse, die der Server den Geräten gibt, als Host oder Host:Port, wenn in der Konsole kein **Öffentlicher Relay-Server** gespeichert ist. Ohne beides nutzt der Server seine erkannte öffentliche Adresse, danach seine LAN-Adresse. Unter Docker ermittelt der Entrypoint die öffentliche Adresse bei jedem Start. |
@@ -82,12 +82,17 @@ powershell -NoProfile -ExecutionPolicy Bypass -File C:\NeoDesk\neodesk.ps1 -SetC
 | `CONSOLE_PORT` | `3375` | | Port der Web-Konsole (bis 3.6.0-rc.4 5000; ältere Installationen behalten ihn, siehe [Ports und Firewall](/docs/operations/ports#the-consoles-port-before-360-rc5)). `0` schaltet die Konsole aus. |
 | `HOST` | `127.0.0.1` | | Adresse, auf der die Konsole lauscht. Docker und die Installer setzen `0.0.0.0`. |
 | `API_ENABLED`, `API_PORT`, `API_HOST` | `true`, `21121`, `0.0.0.0` | | Unter Linux und Windows beantwortet die Konsole auch die Client-API von RustDesk auf `API_PORT`, reicht sie an die API des Servers weiter und gibt den Clients diesen Port in ihrer API-Server-Adresse. Docker setzt `API_ENABLED=false`, weil die API des Servers dort auf 21121 liegt. |
-| `RUSTDESK_API_TLS` | `auto` | | `false` hält den Port der Client-API bei unverschlüsseltem HTTP. Sonst liefert er HTTPS aus, wenn sich das Zertifikat der Konsole laden lässt. Die Installer setzen `false`, wenn sie ihr selbst signiertes Zertifikat erzeugen. |
+| `GO_API_HOST` | alle Schnittstellen | | Adresse, auf der die Server-API lauscht. `API_HOST` gilt nur für die Client-API der Konsole. |
+| `NEODESK_API_URL`, `HBBS_API_URL` | lokale Server-API | | Interne API-Adresse für Aufrufe der Konsole. Der erste nicht leere Wert gilt. |
+| `RUSTDESK_API_PROXY` | an | | Leitet Anfragen an die Client-API von der Konsole an den Server weiter. |
+| `WS_HBBS_HOST`, `WS_HBBR_HOST` | `localhost` | | Hosts, über die die Konsole ID-Server und Relay erreicht. |
+| `WS_HBBS_PORT`, `WS_HBBR_PORT` | Signal- und Relay-Port | | Überschreiben die Signal- und Relay-Ports, die die Konsole für den Browser-Viewer und Statusprüfungen nutzt. Prüfe beide nach einer Portänderung. Der Kapazitätstest nutzt die WebSocket-Ports zwei darüber. |
+| `RUSTDESK_API_TLS` | `auto` | | In der Umgebung wählen `http` und alle Aus-Werte unverschlüsseltes HTTP. Sonst nutzt der Port HTTPS, wenn die Konsole ihr Zertifikat laden kann. Der Installer akzeptiert nur `auto`, `true` und `false`. Die Installer setzen `false`, wenn sie ihr selbst signiertes Zertifikat erzeugen. |
 | `PUBLIC_SERVER_ID`, `PUBLIC_RELAY_SERVER`, `PUBLIC_API_URL` | | | Die Adressen, die Clients bekommen, dieselben wie **Öffentliche Client-Endpunkte** unter **Einstellungen**, **Server**, **Allgemein**. Ein dort gespeicherter Wert gewinnt, außer `PUBLIC_ENDPOINTS_ENV_OVERRIDE` ist eingeschaltet. |
 | `PANEL_PUBLIC_HOST` | | | Hostname der Konsole. Die Konsole nutzt ihn für die Client-Einrichtung, wenn nichts Genaueres gesetzt ist, und als Ziel ihrer HTTPS-Weiterleitung. Die Installer setzen ihn auf die Adresse, die die Clients nutzen, außer die env-Datei enthält schon einen. |
 | `PANEL_PUBLIC_URL` | | | Adresse der Konsole in E-Mails. |
 
-Der Server startet nicht, wenn zwei seiner Listener denselben Port nutzen würden. Das Log nennt dann beide Einstellungen.
+Belegen zwei erforderliche Dienste denselben Port, bricht der Start ab. Das Log nennt beide Einstellungen. Den zusätzlichen Port zwei unter `SIGNAL_PORT` lässt NeoDesk aus, wenn er belegt ist. Trage dann in RustDesk den **API-Server** ausdrücklich ein.
 
 ## Datenbank {#database}
 
@@ -95,6 +100,8 @@ Der Server startet nicht, wenn zwei seiner Listener denselben Port nutzen würde
 |---|---|---|---|
 | `DATABASE_URL` | | | Die Datenbank: ein Pfad zu einer SQLite-Datei oder eine `postgres://`-URL. Den Typ entnimmt der Server dem Schema. |
 | `DB_URL`, `DB_TYPE` | `./db_v2.sqlite3` | `-db` | Werden weiterhin gelesen: `DB_URL` nennt die Datenbank, wenn `DATABASE_URL` leer ist. Ein `DB_TYPE`, der dem Schema von `DATABASE_URL` widerspricht, gewinnt, und das Log sagt das. Ein relativer Pfad beginnt im Arbeitsordner. |
+
+Für eine ältere SQLite-Datei `auth.db` hat `AUTH_DB_PATH` Vorrang. Sonst sucht der Server zuerst im üblichen Linux-Datenordner der Konsole, dann nach `auth.db` in `CONSOLE_DATA_DIR` und `DATA_DIR`. Danach prüft er die Datei aus `NEODESK_AUTH_DB_PATH` und zuletzt Pfade relativ zur SQLite-Datenbank. Er nimmt die erste gefundene Datei.
 
 Siehe [PostgreSQL](/docs/operations/postgresql).
 
@@ -119,8 +126,11 @@ Die ersten sechs liefern die Anfangswerte für **Verbindungsstrategie** unter **
 | Variable | Standard | Flag | Was sie bewirkt |
 |---|---|---|---|
 | `CDAP_ENABLED`, `CDAP_PORT` | an, `21122` | `-cdap`, `-cdap-port` | Das CDAP-Gateway für Geräte-Agents. Sobald **Gateway einschalten** oder **Gateway ausschalten** auf der Seite IoT-Geräte benutzt wurde, gewinnt diese Wahl gegen `CDAP_ENABLED`. |
-| `CDAP_TLS`, `CDAP_TLS_REQUIRED` | aus | `-tls-cdap` | TLS auf dem CDAP-Port, mit `TLS_CERT` und `TLS_KEY`. `CDAP_TLS_REQUIRED` lehnt zusätzlich unverschlüsselte Verbindungen ab. |
+| `CDAP_TLS`, `CDAP_TLS_REQUIRED` | aus | `-tls-cdap` | TLS auf dem CDAP-Port, mit `TLS_CERT` und `TLS_KEY`. `CDAP_TLS_REQUIRED` schaltet TLS ein und lehnt unverschlüsselte Verbindungen ab. Verwende für `CDAP_TLS` mit `--set-config` oder `-SetConfig` genau `Y`, `N`, `y`, `n`, `true`, `false`, `1` oder `0`. |
 | `MESH_ENABLED` | an | | Unterstützung für MeshAgent-Geräte. |
+| `CDAP_RATE_LIMIT`, `MESH_RATE_LIMIT` | je `30` | | Neue Verbindungen pro IP-Adresse und Minute. Jedes Gateway zählt separat. Nur positive ganze Zahlen ändern die Limits. |
+| `MESH_ASSETS_DIR` | | | Ordner mit deiner Kopie von `neocore.js`. |
+| `MESH_CORE_VERSION` | `1.2.0` | | Versionsangabe für den Agentenkern. |
 | `MESH_AGENT_CERT_FILE` | `mesh_agent_server.pem` | | Das Zertifikat, an dem Mesh-Agents den Server erkennen. Einen bloßen Dateinamen sucht der Server neben seiner Schlüsseldatei. Fehlt die Datei beim Start, erzeugt der Server eine neue; siehe [Backup und Wiederherstellung](/docs/operations/backup#why-the-key-file-matters). |
 | `MESH_WEB_CERT_FILE` | | | Das TLS-Zertifikat, das Mesh-Agents beim Verbinden sehen, wenn ein Reverse Proxy es hält. Ohne diese Variable nimmt der Server `TLS_CERT`. Siehe [Reverse Proxy und TLS](/docs/operations/reverse-proxy-tls#mesh-agents-behind-a-proxy). |
 
@@ -128,7 +138,12 @@ Die ersten sechs liefern die Anfangswerte für **Verbindungsstrategie** unter **
 
 | Variable | Standard | Was sie bewirkt |
 |---|---|---|
-| `DATA_DIR` | `/app/data` unter Docker, sonst `data` im Ordner der Konsole | Wo die Konsole ihre Dateien ablegt: Sitzungsgeheimnis, Uploads, Backups. |
+| `CONSOLE_DIR` | Installationsordner der Konsole | Hier sucht der Editor die `.env`. Übertragungen und temporäre Dateien bleiben unter diesem Ordner in `data/transfers` und `data/tmp`, auch wenn du `DATA_DIR` änderst. |
+| `KEY_FILE` | `id_ed25519` | Pfad des Serverschlüssels ohne die Endung `.pub` des öffentlichen Schlüssels (Flag `-key-file`). |
+| `KEYS_PATH` | Schlüsselordner der Plattform | Die Konsole prüft nacheinander `KEYS_PATH`, `RUSTDESK_DIR` und `RUSTDESK_PATH`. Ohne Vorgabe nutzt sie den Standardordner der Plattform. |
+| `PUB_KEY_PATH`, `API_KEY_PATH` | `id_ed25519.pub`, `.api_key` im Schlüsselordner | Überschreiben die Pfade der Konsole zum öffentlichen Schlüssel und zum API-Schlüssel. |
+| `NEODESK_CONSOLE_PATH`, `NEODESK_PATH` | Konsolen- und Serverordner | Legen die Basisordner der verwalteten Konfiguration fest. |
+| `DATA_DIR` | `/app/data` unter Docker, sonst `data` im Ordner der Konsole | Wo die Konsole ihre Dateien ablegt: Sitzungsgeheimnis, Uploads, Schriften und Backups. |
 | `SESSION_SECRET` | erzeugt und in `DATA_DIR/.session_secret` gespeichert | Signiert das Sitzungs-Cookie. Änderst du es, werden alle abgemeldet. |
 | `SESSION_IDLE_TIMEOUT` | `1800000` | Millisekunden ohne Aktivität, nach denen eine Sitzung der Konsole endet (1 Minute bis 24 Stunden). Der Server speichert Aktivität höchstens einmal pro Minute (unter 4 Minuten nach jedem Viertel der Zeit), darum kann eine Sitzung bis zu so viel früher enden, nie später. |
 | `SESSION_MAX_AGE` | `86400000` | Millisekunden nach der Anmeldung, nach denen eine Sitzung in jedem Fall endet (5 Minuten bis 7 Tage). |
@@ -136,6 +151,8 @@ Die ersten sechs liefern die Anfangswerte für **Verbindungsstrategie** unter **
 | `SESSION_REMEMBER_MAX_AGE` | `2592000000` | Millisekunden, die eine Anmeldung mit **Angemeldet bleiben** hält: Ihr Cookie überdauert den Browser, und die Sitzung endet so lange nach der Anmeldung, ohne Ende durch Inaktivität. Mindestens `SESSION_MAX_AGE`, höchstens 90 Tage; `0` blendet **Angemeldet bleiben** aus. |
 | `SESSION_MAX_PER_USER` | nicht gesetzt | Sitzungen, die ein Konto gleichzeitig haben darf. Solange der Wert nicht gesetzt ist, entscheidet **Eine Sitzung pro Konto** unter **Einstellungen**, **Anmeldung**: 1, wenn es eingeschaltet ist, sonst 10. Ein Wert hier entscheidet stattdessen und sperrt diesen Schalter. Eine weitere Anmeldung über die Grenze hinaus beendet die Sitzung, die am längsten nicht aktiv war; `0` erlaubt beliebig viele. Siehe [Dein Konto](/docs/people/your-account). |
 | `CLIENT_SESSION_EXPIRY_DAYS`, `CLIENT_SESSION_SLIDING`, `CLIENT_SESSION_MAX_DAYS` | `7`, an, `30` | Anmeldesitzungen der Apps, auch von Apps, die die Adresse der Konsole als API-Server nutzen. Werte, die unter **Einstellungen**, **Anmeldung** gespeichert sind, gewinnen. |
+| `STATUS_SYNC_INTERVAL` | `15` | Sekunden zwischen den Prüfungen des Onlinestatus. Außerhalb von 1 bis 86400 gilt der Standardwert. |
+| `HEARTBEAT_STALE_THRESHOLD` | `90` | Liegt der letzte Kontakt länger als diese Anzahl Sekunden zurück, setzt die Prüfung das Gerät auf offline. Außerhalb von 1 bis 2592000 gilt der Standardwert. |
 | `NEODESK_COMPANION_AUTO_IMPORT` | an | `off` hält die Konsole davon ab, alle 6 Stunden neue Releases von NeoDesk Companion zu importieren; siehe [Companion-Updates](/docs/console/companion#updates). |
 | `DEFAULT_LANGUAGE` | `en` | Sprache für einen Browser, der keine verlangt. |
 | `LOG_LEVEL` | `info` | `error`, `warn`, `info` oder `debug`, für den ganzen Prozess. Die env-Datei der Installer setzt `info`. |
@@ -161,13 +178,13 @@ Die ersten sechs liefern die Anfangswerte für **Verbindungsstrategie** unter **
 
 ## Anmeldung und Ratenlimits {#sign-in-and-rate-limits}
 
-Diese Limits zählen nach der Adresse des Clients. Hinter einem Reverse Proxy setzt du `TRUST_PROXY`, sonst zählt jede Anfrage so, als käme sie vom Proxy.
+Die meisten Limits zählen Anfragen pro Client-Adresse, einige pro Konto. Hinter einem Reverse Proxy setzt du `TRUST_PROXY`, sonst zählt jede Anfrage so, als käme sie vom Proxy.
 
 | Variable | Standard | Was sie bewirkt |
 |---|---|---|
 | `LOGIN_RATE_LIMIT_MAX` | `5` | Anmeldeversuche und Codes für den zweiten Faktor pro Adresse und Zeitfenster. |
-| `RATE_LIMIT_WINDOW_MS` | `60000` | Das Zeitfenster des Anmeldelimits und von `RATE_LIMIT_MAX`. |
-| `RATE_LIMIT_MAX` | `100` | Andere Anfragen an die API der Konsole pro Adresse und Zeitfenster. |
+| `RATE_LIMIT_WINDOW_MS` | `60000` | Zeitfenster für Anmeldeversuche, `RATE_LIMIT_MAX` und `PANEL_READ_RATE_LIMIT_MAX`. |
+| `RATE_LIMIT_MAX` | `100` | Allgemeines Limit der Konsolen-API pro Adresse und Zeitfenster. Das Speichern des Layouts und lesende Anfragen angemeldeter Benutzer zählen hier nicht. |
 | `PANEL_READ_RATE_LIMIT_MAX` | `600` | Lesende Anfragen eines angemeldeten Kontos pro Zeitfenster. Sie zählen nicht zu `RATE_LIMIT_MAX`. |
 | `API_MAX_FAILED_ATTEMPTS` | `10` | Fehlgeschlagene Anmeldungen eines Kontos von einer Adresse innerhalb des Versuchsfensters, nach denen das Konto für diese Adresse gesperrt wird. |
 | `API_LOCKOUT_MINUTES` | `15` | Wie lange diese Sperre nach dem letzten Fehlversuch dauert. |
@@ -175,6 +192,19 @@ Diese Limits zählen nach der Adresse des Clients. Hinter einem Reverse Proxy se
 | `API_IP_RATE_LIMIT` | `30` | Fehlgeschlagene Anmeldungen von einer Adresse, für beliebige Konten, innerhalb des Fensters, bevor die Adresse abgewiesen wird. |
 | `SIGNAL_RATE_LIMIT_PER_IP` | `20` | Pro Adresse und Minute: neue Geräteregistrierungen und Verbindungen zum ID-Server von einer unbekannten Adresse (Flag `-signal-rate-limit-per-ip`). Eine Adresse, die in der letzten Stunde eine Sitzung hatte, bekommt 60-mal so viele Verbindungen. Erhöhe den Wert, wenn du viele Geräte hinter einer öffentlichen Adresse einrichtest; `0` schaltet das Limit aus. |
 | `RELAY_MAX_CONNS_PER_IP` | `20` | Offene Relay-Verbindungen pro Adresse ohne genehmigte Sitzung (Flag `-relay-max-conns-ip`). Eine Adresse kann 25-mal so viele genehmigte Sitzungen haben, also 500. `0` heißt kein Limit. |
+
+### Eigene Limits pro Minute {#separate-limits-per-minute}
+
+Diese Zähler nutzen auch bei geändertem `RATE_LIMIT_WINDOW_MS` eine Minute. Sie zählen pro Adresse, soweit nicht anders angegeben. IPv6-Adressen im selben /64 teilen sich einen Zähler.
+
+| Variable | Standard | Was sie zählt |
+|---|---|---|
+| `PANEL_PREFERENCE_RATE_LIMIT_MAX` | `30` | Speichervorgänge für das Layout pro angemeldetem Benutzer, sonst pro Adresse. |
+| `WIDGET_RATE_LIMIT_MAX` | `600` | Widget-Anfragen außer lesenden Anfragen angemeldeter Benutzer. |
+| `VIEWER_PAGE_RATE_LIMIT_MAX` | `120` | Aufrufe von Viewer-Seiten. Ohne Vorgabe gilt `RDCLIENT_PAGE_RATE_LIMIT_MAX`. |
+| `UPLOAD_RATE_LIMIT_MAX` | `30` | Upload-Anfragen. |
+| `FILE_ACCESS_RATE_LIMIT_MAX` | `120` | Dateizugriffe. |
+| `ND_REGISTER_RATE_LIMIT_MAX` | `20` | Registrierungen über die Konsolen-API. Der ID-Server zählt seine Registrierungen separat. |
 
 ## Metriken {#metrics}
 
@@ -223,10 +253,10 @@ unter **Einstellungen**, **Server**, **Zeit** setzen; siehe
 
 | Variable | Standard | Was sie bewirkt |
 |---|---|---|
-| `BILLING_REQUIRE_WORK_REPORT` | aus | Der erste Wert von **Arbeitsbericht erforderlich** unter Abrechnung, **Abrechnungseinstellungen**. An: Eine beendete abgerechnete Sitzung wartet auf einen Arbeitsbericht. Sobald die Einstellung in der Konsole gespeichert ist, gilt der Wert der Konsole. |
+| `BILLING_REQUIRE_WORK_REPORT` | bei den Installern für Linux und Windows an, ohne Vorgabe aus | Der erste Wert von **Arbeitsbericht erforderlich** unter Abrechnung, **Abrechnungseinstellungen**. An: Eine beendete abgerechnete Sitzung wartet auf einen Arbeitsbericht. Sobald die Einstellung in der Konsole gespeichert ist, gilt der Wert der Konsole. |
 | `BILLING_ROUNDING_MINUTES` | `1` | Der erste Wert von **Rundung neuer Pakete** unter Abrechnung, **Abrechnungseinstellungen**: der Schritt, mit dem ein neues Paket startet. Sobald die Einstellung in der Konsole gespeichert ist, gilt der Wert der Konsole. |
 | `SERVER_TIMEZONE` | `UTC` | Die Zeitzone des Servers, ein IANA-Name wie `Europe/Berlin`: Abrechnungsmonate, Wartungsfenster, geplante Berichte und Sicherungen, Alarm-Mails und Flottenpläne zählen in ihr. Ein unbekannter Name hält den Server beim Start an. Eine unter **Einstellungen**, **Server**, **Zeit** gespeicherte Zone hat Vorrang. |
 | `NTP_SERVERS` | `pool.ntp.org,time.google.com,time.cloudflare.com` | Die Zeitserver, mit denen der Server seine Uhr vergleicht, durch Kommas getrennt. |
 | `BILLING_REQUIRE_SYNCED_CLOCK` | an | Sitzungen zu Geräten mit Supportpaket ablehnen, solange die Uhr nicht synchronisiert ist. |
 | `BILLING_MAX_CLOCK_SKEW_MS` | `2000` | Wie weit die Uhr abweichen darf, in Millisekunden, bevor sie als nicht synchronisiert gilt. |
-| `BILLING_TRUST_OS_NTP` | unter Linux an, sonst aus | Den Abgleichstatus des Betriebssystems nehmen, wenn die Zeitserver nicht erreichbar sind. |
+| `BILLING_TRUST_OS_NTP` | bei beiden nativen Installern an, ohne Vorgabe nur unter Linux an | Antwortet kein Zeitserver, kann Linux den Abgleichstatus von `timedatectl` nutzen. Unter Windows gibt es diesen Rückgriff nicht. |

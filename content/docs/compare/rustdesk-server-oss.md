@@ -35,7 +35,7 @@ takes over their key, so your clients keep working.
 | Price | Free | Free |
 | Programs | One, `neodesk-server`: ID server, relay, client API and web console | Two: hbbs for ID, rendezvous and signaling, hbbr for the relay |
 | Install | Docker, a script for Linux with systemd, a script for 64-bit Windows | Docker (recommended), an install script hosted by Techahold, .deb packages, Windows with PM2 or NSSM, Synology. Release builds for Linux on x86 and ARM and for 64-bit Windows |
-| Ports clients need | 21115 to 21117 and 21121 over TCP, 21116 over UDP | 21115 to 21117 over TCP, 21116 over UDP. 21118 and 21119 only for the web client |
+| Ports clients need | 21115 to 21117 and 21121 over TCP, 21116 over UDP. TCP 21114 for RustDesk clients without an API address | 21115 to 21117 over TCP, 21116 over UDP. 21118 and 21119 only for the web client |
 | Web console, accounts, API, OIDC, LDAP, 2FA, device management | Yes | Not included. RustDesk's docs point to Server Pro for these |
 | Address book in the client | Yes, personal and shared per organization | RustDesk lists the address book among the reasons to choose Server Pro over OSS |
 | Command-line tools | `neodesk-server reset-password`, and the installers' update, status and backup commands | rustdesk-utils |

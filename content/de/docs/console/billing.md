@@ -157,7 +157,8 @@ Minuten werden. Eine Änderung gilt für Sitzungen, die nach dem Speichern enden
 
 Bis zum ersten Speichern hier nehmen **Arbeitsbericht erforderlich** und
 **Rundung neuer Pakete** ihre Werte aus `BILLING_REQUIRE_WORK_REPORT` und
-`BILLING_ROUNDING_MINUTES` in der Konfiguration des Servers.
+`BILLING_ROUNDING_MINUTES` in der Konfiguration des Servers. Bei einer Installation
+mit dem Linux- oder Windows-Installer sind Arbeitsberichte zunächst Pflicht.
 
 **E-Mail-Benachrichtigungen** gelten für Hilfeanfragen:
 

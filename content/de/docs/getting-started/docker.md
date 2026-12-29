@@ -179,7 +179,7 @@ curl -fsSL https://neode.sk/install.sh | sudo bash -s -- --help
 | `rollback` | Kehrt zum vorherigen Image und zum Backup vor dem Update zurück; mit `--yes` (`sudo bash neodesk-docker.sh rollback --yes`) ohne Rückfrage. |
 | `status` | Zeigt den Container, seinen Health-Status, die Version und die Werte für Clients. |
 | `logs` | Folgt dem Log des Containers. |
-| `backup` | Stoppt den Container, speichert die Daten-Volumes als `.tar.gz` in `backups` im Installationsordner und startet ihn wieder. Es behält die letzten fünf. |
+| `backup` | Stoppt den Container, speichert die Daten-Volumes als `.tar.gz` in `backups` im Installationsordner und startet ihn wieder. Bewahre [alle Dateien mit demselben Zeitstempel](/docs/operations/backup#cold-backup-of-a-docker-install) zusammen auf. Das Skript behält die letzten fünf Sicherungen. |
 | `reset-password` | Setzt für `admin` ein neues zufälliges Passwort und zeigt es einmal an. `--user <name>` wählt ein anderes Konto, und `--reset-two-factor` schaltet auch die Zwei-Faktor-Anmeldung des Kontos aus, für einen Admin, der Handy und Wiederherstellungscodes verloren hat. |
 | `postgres` | Zieht die Installation von SQLite auf PostgreSQL um; siehe [PostgreSQL](/docs/operations/postgresql). |
 | `uninstall` | Entfernt die Container. Die Volumes, das Image und der Ordner bleiben; `--purge` löscht nach einem Backup auch die Volumes. `--purge` lässt dich vorher `delete` eintippen; ohne Terminal, etwa in einem Skript, braucht es stattdessen `--yes`. |
@@ -362,9 +362,10 @@ curl -fsSL https://neode.sk/install.sh | sudo bash -s -- --domain <domain>
 ```
 
 Für eine Installation, die schon läuft, führst du das Skript mit demselben Wert
-für `<domain>` aus. Mit dem Image, das schon läuft, übernimmt es die Änderung,
-ohne NeoDesk anzuhalten und ohne Backup; nur bei einem neuen Image macht es
-vorher ein Backup und hält NeoDesk an, wie `update`:
+für `<domain>` aus. Mit dem Image, das schon läuft, übernimmt es die
+Einstellungen ohne Backup, und Compose kann Container mit geänderten
+Einstellungen neu erstellen; nur bei einem neuen Image macht es vorher ein
+Backup, wie `update`:
 
 ```bash
 sudo bash /opt/neodesk/docker/neodesk-docker.sh --domain <domain>
@@ -459,12 +460,14 @@ docker compose up -d --force-recreate traefik
 ```
 
 Um von Hand vom Staging- auf den Produktionsserver
-zu wechseln, stoppst du Traefik, löschst `acme.json` im Volume
-`neodesk-traefik-letsencrypt` und startest es wieder:
+zu wechseln, stoppst du Traefik, legst `acme.json` im Volume
+`neodesk-traefik-letsencrypt` beiseite und startest es wieder:
 
 ```bash
-docker compose stop traefik
-sudo rm "$(docker volume inspect -f '{{ .Mountpoint }}' neodesk-traefik-letsencrypt)/acme.json"
+mp=$(docker volume inspect -f '{{ .Mountpoint }}' neodesk-traefik-letsencrypt) &&
+test -n "$mp" &&
+docker compose stop traefik &&
+sudo mv "$mp/acme.json" "$mp/acme.json.staging-$(date +%Y%m%d-%H%M%S)" &&
 docker compose up -d
 ```
 

@@ -273,11 +273,11 @@ The Linux and Windows installers set this up on a new install with a self-signed
 
 ## Check the addresses clients get
 
-Open **Settings**, **Server**, **General**. Under **Public client endpoints**, enter the host name clients use for the ID server as **Public ID server**, and your API address as **Public API URL** if you proxied the API. **What clients get now** on the right shows the values the client setup, the QR codes and the install commands use.
+Open **Settings**, **Server**, **General**. Under **Public client endpoints**, enter the host name clients use for the ID server as **Public ID server**, and your API address as **Public API URL** if you proxied the API. After saving, check the address in each field or the fallback shown below an empty field. See **How a connection works** for the diagram.
 
 Without **Public ID server**, the console takes the host from `PANEL_PUBLIC_HOST`, then from the first address in `RELAY_SERVERS`, then from its API address, and last from the address the browser used. On Docker the installer writes the server's address into `RELAY_SERVERS`, so clients keep the address the installer printed, also behind Traefik with `--domain`. Without either variable, behind a proxy that is often the console's own host name. Clients then get that name for the ID server and relay, which works only when the name also leads straight to the server's ports 21115 to 21117. It doesn't when a CDN or a proxy on another machine answers for the name, or when the name has only an IPv6 address and clients come over IPv4. Then enter the server's own address, such as its public IP address, as **Public ID server**.
 
-![The General settings with the public client endpoints and what clients get now](shot:settings)
+![Public client endpoints in General settings](shot:settings)
 
 Then check the rest:
 

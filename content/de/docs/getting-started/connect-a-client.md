@@ -74,9 +74,8 @@ und füge ihn in das gleichnamige Feld ein: ID-Server, Relay-Server, API-Server
 und Schlüssel.
 
 Im normalen RustDesk-Client kann **API-Server** leer bleiben. Der Client
-schickt seine API-Aufrufe dann an Port 21114 auf dem Host des ID-Servers, und
-dort antwortet jede Installationsart mit der Client-API, sobald der Port offen
-ist; die Installer öffnen ihn. Eine Installation von vor der Zeit, als ihr
+nutzt dann den Host des ID-Servers und dessen Port minus zwei (Standard 21114).
+NeoDesk Desktop und Companion nutzen auch bei geändertem ID-Port 21121. Eine Installation von vor der Zeit, als ihr
 Installer 21114 öffnete, öffnet ihn, wenn du den Installer erneut ausführst,
 oder du legst die Regel selbst an, siehe [Ports](/docs/operations/ports).
 **API-Server** einzutragen, hier `http://desk.example.com:21121`, funktioniert
@@ -330,9 +329,13 @@ und seine Einstellungen.
 ::: note
 Ab NeoDesk Desktop 1.6.0-rc.3 und NeoDesk Companion 0.0.16 sind die Builds
 für macOS mit einer Developer ID signiert und notarisiert, macOS öffnet sie
-also ohne Warnung. Das erste Update von einem älteren Build fragt noch einmal
-nach Bildschirmaufnahme, Bedienungshilfen und Eingabeüberwachung; spätere
-Updates behalten die Berechtigungen. NeoDesk Client 1.5.0 ist nicht
+also ohne Warnung. Erlaube beim ersten Update von einem älteren Build nur die
+[macOS-Berechtigungen](/docs/getting-started/connect-a-client/macos-permissions),
+nach denen die App fragt. Companion braucht Bildschirmaufnahme und
+Bedienungshilfen. Desktop für ausgehende Verbindungen braucht nur die
+Eingabeüberwachung. Nimmt Desktop auch Verbindungen an, braucht es alle drei.
+Spätere Updates behalten die Berechtigungen.
+NeoDesk Client 1.5.0 ist nicht
 notarisiert: Beim ersten Start meldet macOS, dass es die App nicht prüfen
 kann, und du öffnest **Systemeinstellungen**, **Datenschutz & Sicherheit**
 und klickst auf **Dennoch öffnen**.
@@ -480,11 +483,7 @@ Geh diese Punkte der Reihe nach durch:
   jeder Client braucht den neuen Schlüssel.
 - **API-Server.** Er beginnt mit `http://` oder `https://` und endet mit dem
   Port, den **Start** zeigt, also 21121. Der eigene Port der Konsole, 3375
-  (5000 bei älteren Installationen), ist der falsche. Bleibt das Feld leer,
-  nutzt der Client 21114, und das muss auf dem Server und in jeder Firewall
-  davor offen sein. Verbindet sich das Gerät, zeigt in der Konsole aber keinen
-  Namen und kein Betriebssystem, ist das Feld meist leer und 21114 antwortet
-  nicht.
+  (5000 bei älteren Installationen), ist der falsche. Prüfe bei leerem Feld für NeoDesk TCP 21121 und für RustDesk den ID-Port minus zwei (meist 21114). Prüfe auch die Firewalls vor dem Server.
 - **`https://` mit Port.** NeoDesk Desktop und der Companion nutzen den Port
   einer `https://`-Adresse so, wie er dasteht, `https://desk.example.com:21114`
   eingeschlossen. Releases bis NeoDesk Desktop 1.6.0-rc.3 und NeoDesk

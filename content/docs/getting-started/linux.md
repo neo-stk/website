@@ -174,8 +174,8 @@ password and the summary.
 - Writes `neodesk-server.service`, starts it, and waits until the API, the
   console and the ports 21116 and 21117 answer.
 - Opens these ports in ufw or firewalld when one of them is active, or adds
-  iptables rules when neither is installed: 21115, 21116 for TCP and UDP,
-  21117, 21121, 21122 for CDAP device agents unless the env file sets
+  iptables rules when neither is installed: TCP 21114 to 21117, UDP 21116,
+  TCP 21121, 21122 for CDAP device agents unless the env file sets
   `CDAP_ENABLED=N`, 21123 for relay nodes unless it sets `NODE_CONTROL_PORT=0`,
   and the console's 3375 and 5443. A ufw or firewalld that
   is installed but switched off stays as it is, and the installer adds no rules

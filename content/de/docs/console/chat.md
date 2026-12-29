@@ -228,9 +228,7 @@ Die Konsole schickt sie über den Mailserver unter **Einstellungen**, **Integrat
 Die [Benachrichtigungskanäle](/docs/console/settings/notification-channels),
 die unter **Benachrichtigungskanäle** in den
 [Chat-Einstellungen](#chat-settings-for-this-server) angehakt sind, bekommen
-zur selben Zeit eine Nachricht, auch ohne Mailserver. Sie folgen den Minuten
-der Mail: Solange **Mail senden, wenn eine Person so viele Minuten auf Antwort
-wartet** auf 0 steht, bekommen sie auch nichts.
+zur selben Zeit eine Nachricht, auch ohne Mailserver. Für sie gilt dieselbe Wartezeit. Schaltest du **Mail, wenn jemand auf eine Antwort wartet** aus, bleiben auch diese Nachrichten aus.
 
 ## Chat-Einstellungen für diesen Server {#chat-settings-for-this-server}
 
@@ -240,7 +238,8 @@ findet sie auch, zum Beispiel mit „chat mit computern“.
 
 | Einstellung | Standard | Was sie tut |
 |---|---|---|
-| **Mail senden, wenn eine Person so viele Minuten auf Antwort wartet** | 15 | 0 schickt keine Mail. Höchstens 10080 (eine Woche). |
+| **Mail, wenn jemand auf eine Antwort wartet** | Ein | Schalte die Option aus, um die Benachrichtigungen zu stoppen. |
+| **Minuten bis zur Mail** | 15 | Gib eine ganze Zahl von 1 bis 10080 ein (eine Woche). |
 | **Den Anfang der wartenden Nachricht in der Mail zitieren** | Ein | Aus lässt das Zitat in der Mail weg. |
 | **Chat mit Computern** | Ein | Aus: Computer können den Chat nicht öffnen, und die Konsole erreicht die Personen daran nicht per Chat. |
 | **Benachrichtigungskanäle** | Keine | Die Kanäle, die eine Nachricht bekommen, wenn eine Person die Minuten oben gewartet hat. Einen hier anzuhaken hakt **Person wartet im Chat** im Kanal selbst an. |

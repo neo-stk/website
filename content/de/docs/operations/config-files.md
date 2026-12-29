@@ -20,13 +20,13 @@ Die Liste zeigt die Dateien in drei Gruppen:
 
 | Datei | Was sie ist | Wann eine Änderung wirkt |
 | --- | --- | --- |
-| **Konsolenumgebung (.env)** | Die Umgebungsdatei einer Linux- oder Windows-Installation, siehe [Konfiguration](/docs/operations/configuration) | Nach einem Neustart |
+| **Konsolenumgebung (.env)** | Die `.env` im Konsolenordner (`CONSOLE_DIR`). Sie bleibt dort, wenn du `DATA_DIR` änderst. Siehe [Konfiguration](/docs/operations/configuration#console-sessions-and-logs) | Nach einem Neustart |
 | **Konsolen-Überschreibungen (.env.local)** | Für Installationen älterer Versionen aufgeführt. Der Server liest diese Datei nicht, setze Einstellungen also in der Umgebungsdatei | |
 | **Konsolensitzungsgeheimnis (.session_secret)** | Das Geheimnis, das das Anmelde-Cookie signiert, wenn `SESSION_SECRET` nicht gesetzt ist | Nach einem Neustart |
 | **Sperrliste des Servers (blocklist.txt)** | Adressen und Geräte-IDs, die der Server ablehnt, siehe [Härtung](/docs/operations/security#block-addresses-and-devices) | Nach einem Neustart |
 | **Prüfprotokoll des Servers (audit.jsonl)** | Die eigenen Audit-Einträge des Servers, nur lesbar | |
 | **Konsolendienst (systemd)**, **Serverdienst (systemd)** | Die systemd-Units einer Linux-Installation | Nach `systemctl daemon-reload` und einem Neustart des Dienstes |
-| **Build-Umgebung von NeoDesk Companion (/etc/neodesk/build.env)** | Einstellungen für die eigenen Companion-Builds der Konsole, unter Linux | Sofort |
+| **Build-Umgebung von NeoDesk Companion (/etc/neodesk/build.env)** | Build-Einstellungen unter Linux. `NEODESK_BUILD_ENV_FILE` bestimmt den Pfad. Nur der erste Wert jedes Schlüssels zählt, der in der Prozessumgebung fehlt. | Beim Start des Generators. Starte NeoDesk nach dem Bearbeiten neu. |
 
 ## Eine Datei bearbeiten {#edit-a-file}
 

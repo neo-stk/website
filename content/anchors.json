@@ -2075,7 +2075,9 @@
 		"on-a-new-machine",
 		"scheduled-backups",
 		"backups-before-updates",
-		"check-a-backup-from-434-or-older"
+		"check-a-backup-from-434-or-older",
+		"script-install",
+		"manual-backup"
 	],
 	"operations/backup/offsite-recovery": [
 		"what-you-need",
@@ -2106,7 +2108,8 @@
 		"sign-in-and-rate-limits",
 		"mail",
 		"billing-and-time",
-		"metrics"
+		"metrics",
+		"separate-limits-per-minute"
 	],
 	"operations/device-audit-file": [
 		"switch-it-on",
@@ -2169,7 +2172,9 @@
 		"docker-with-the-script",
 		"docker-by-hand",
 		"linux-and-windows",
-		"back-up-the-database"
+		"back-up-the-database",
+		"restore-a-docker-script-sql-dump",
+		"restore-a-custom-format-dump"
 	],
 	"operations/reverse-proxy-tls": [
 		"what-goes-through-the-proxy",

@@ -65,6 +65,7 @@ Backups und Aufzeichnungen speichert. Vergrößerst du die virtuelle Festplatte
 im Hypervisor, erweitert die VM ihr Root-Dateisystem beim Start automatisch.
 Das Image startet mit UEFI oder BIOS, je nachdem, was dein Hypervisor anbietet.
 
+RustDesk-Clients mit leerem Feld **API-Server** brauchen zusätzlich TCP 21114.
 Clients brauchen die TCP-Ports 21115 bis 21117 und 21121 sowie UDP-Port 21116,
 dazu HTTPS für die Web-Konsole. Die vollständige Liste mit WebSocket-,
 Geräte-Agent- und Relay-Knoten-Ports steht unter
@@ -158,7 +159,7 @@ Web-Konsole, um NeoDesk zusammen mit seinen Appliance-Skripten und der
 Konfiguration mit einem Klick aus dem signierten Update-Paket
 (`neodesk-appliance-{{VERSION}}-linux-amd64.tar`) zu aktualisieren.
 Debian-Sicherheitsupdates des Betriebssystems laufen getrennt davon unter
-**Geplante Betriebssystem-Sicherheitsupdates** weiter unten. Bevor ein Update
+**Systemupdates** weiter unten. Bevor ein Update
 startet, prüft die VM den freien Speicherplatz, verifiziert Signatur und
 Prüfsummen des Pakets und legt automatisch ein Backup an. Kommt der
 aktualisierte Server nach dem Neustart nicht gesund hoch, rollt die VM
@@ -170,12 +171,11 @@ Zugriff auf GitHub lädst du auf derselben Seite das signierte
 Offline-Update-Paket (`neodesk-appliance-{{VERSION}}-linux-amd64.tar`) hoch.
 Details stehen unter [Aktualisieren](/docs/operations/updating#vm-image).
 
-### Geplante Betriebssystem-Sicherheitsupdates {#scheduled-os-security-updates}
+### Systemupdates {#scheduled-os-security-updates}
 
 Debian-Sicherheitsupdates für das Betriebssystem werden getrennt von
 NeoDesk-Appliance-Updates über `unattended-upgrades` eingespielt. Unter
-**Einstellungen**, **Sicherungen und Updates**, **Updates** legst du dafür ein
-nächtliches Wartungsfenster mit Startstunde (`0` bis `23`) und Dauer (`1` bis
+**Einstellungen**, **Sicherungen und Updates**, **Updates** öffnest du **Systemupdates**. Unter **Update-Fenster** legst du Startstunde (`0` bis `23`) und Dauer (`1` bis
 `8` Stunden) in der Zeitzone der VM fest. Dort kannst du auch den automatischen
 Neustart im Fenster einschalten, wenn ein Sicherheitsupdate einen Neustart
 verlangt, oder die VM mit **Jetzt neu starten** sofort neu starten.

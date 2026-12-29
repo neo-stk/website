@@ -58,7 +58,7 @@ These versions can't find updates by themselves, because NeoDesk moved on GitHub
 - **Docker**, installed with the script. For the development build, write `dev` instead of `latest`:
 
   ```bash
-  sudo curl -fsSL https://neode.sk/neodesk-docker.sh -o /opt/neodesk/docker/neodesk-docker.sh
+  sudo curl -fsSL https://neode.sk/neodesk-docker.sh -o /opt/neodesk/docker/neodesk-docker.sh &&
   sudo bash /opt/neodesk/docker/neodesk-docker.sh update --tag latest
   ```
 
@@ -238,7 +238,7 @@ In Docker the image tag is the channel: `latest` is the newest stable release, a
 In the folder with `docker-compose.yml` (`/opt/neodesk/docker` for an install made with the script):
 
 ```bash
-docker compose pull
+docker compose pull &&
 docker compose up -d
 ```
 
@@ -255,7 +255,7 @@ With the script, run it again or give it the `update` command:
 sudo bash /opt/neodesk/docker/neodesk-docker.sh update
 ```
 
-It keeps copies of `.env` and the compose files, pulls the image, stops the container, saves the data volumes with those copies as a `.tar.gz` in `backups` in the install folder, and starts the new image. If the new container is not healthy within three minutes, it puts the old settings back and goes back to the previous image, and if that does not start either, it puts the data from the backup back. When the image and the settings have not changed, it changes nothing. When only the settings changed, as with `--domain` or `--no-traefik`, it applies them without stopping NeoDesk and without a backup.
+The script pulls the image, stops the container, saves the data volumes in a `.tar.gz` and starts the new image. The copies of `.env` and the Compose files sit next to the archive in `backups` in the install folder. Keep [all files with the same timestamp](/docs/operations/backup#a-docker-cold-backup) together. If the new container is not healthy within three minutes, the script puts the old settings back and goes back to the previous image. If the previous image also fails, the script tries to restore the backup. Without a complete PostgreSQL dump it skips restoring both files and database. Restore an external database and its matching files yourself. When the image and the settings have not changed, it changes nothing. Settings changes, such as `--domain` or `--no-traefik`, can recreate containers without a backup.
 
 The script also replaces `docker-compose.yml` with the one of the release the image tag names, and itself with that release's `neodesk-docker.sh`, both checked against the release's `SHA256SUMS`. A compose file you changed by hand stays, and the new one is saved next to it as `docker-compose.yml.new`. Keep your own changes in `docker-compose.override.yml` in the same folder, which Docker Compose reads as well.
 
@@ -274,10 +274,8 @@ Custom Compose setups, Synology NAS installs and Kubernetes clusters do not use 
 An image built with `install/docker-compose.single.yml` is not pulled. Pull the repository and build again in the folder you cloned:
 
 ```bash
-git pull
-```
-
-```bash
+git pull &&
+git submodule update --init web-ui/kit &&
 NEODESK_COMMIT_SHA=$(git rev-parse HEAD) docker compose -f install/docker-compose.single.yml up -d --build
 ```
 
@@ -330,12 +328,12 @@ An install made by an older script ran the server through NSSM or as a scheduled
 
 ## VM image
 
-Open **Settings**, **Backups & updates**, **Updates** in the web console to update the VM image in one click. The update applies NeoDesk and its appliance scripts and configuration from the signed update bundle (`neodesk-appliance-{{VERSION}}-linux-amd64.tar`), without needing shell access to the host. Debian OS security packages are handled separately by **Scheduled OS security updates** (`unattended-upgrades`).
+Open **Settings**, **Backups & updates**, **Updates** in the web console to update the VM image in one click. The update applies NeoDesk and its appliance scripts and configuration from the signed update bundle (`neodesk-appliance-{{VERSION}}-linux-amd64.tar`), without needing shell access to the host. Debian OS security packages are handled separately under **System updates** (`unattended-upgrades`).
 
 - **Checks and automatic backup.** Before changing anything, the VM checks that enough free disk space is available, verifies the bundle's signature and checksums and creates an automatic backup.
 - **Automatic rollback and Go back.** If the updated server does not become healthy after restarting, the VM automatically rolls back to the previous version. To revert a completed update manually, click **Go back** on the **Updates** page.
 - **Offline update bundles.** On networks without direct access to GitHub, upload the signed offline update bundle (`neodesk-appliance-{{VERSION}}-linux-amd64.tar`) on the same page. The VM checks the bundle's signature before installing it.
-- **Scheduled OS security updates.** Configure `unattended-upgrades` on **Settings**, **Backups & updates**, **Updates** with a nightly start hour (`0` to `23`) and duration (`1` to `8` hours), an optional automatic restart during the window when a security update needs a reboot, and **Restart now** for an immediate reboot.
+- **System updates.** On the **Updates** page, open **System updates**. Under **Update window**, set the nightly start hour (`0` to `23`) and duration (`1` to `8` hours). You can allow automatic restarts during this window or choose **Restart now**.
 
 See [VM image](/docs/getting-started/vm-image) for first-time import and VM operations.
 
@@ -349,9 +347,15 @@ What it does:
 
 - **Check for updates** looks up the newest release of the update channel in neo-stk/neodesk, or in the repository that `UPDATE_GITHUB_OWNER` and `UPDATE_GITHUB_REPO` name. The side column shows the channel and the repository it asks.
 - **Install**, on a Linux or Windows install, downloads that release's binary for this machine into the data folder and checks its size, its SHA-256 and the release signature. It runs the binary to compare its version and commit with the release. With **Create backup before updating** ticked, it saves the running binary and a full backup of the data. Then it puts the new binary in place, keeps the old one as `neodesk-server.prev`, and the service starts the new one. If the new binary does not get ready within three starts, the fourth start puts the old one back and the page shows the failed update.
-- **One-click updates and Go back on the VM image and systemd Docker hosts.** On the VM image, the page updates NeoDesk and its appliance scripts and configuration from the signed update bundle (`neodesk-appliance-{{VERSION}}-linux-amd64.tar`), runs disk-space checks and automatic backups, supports uploading the same `.tar` bundle offline, and configures **Scheduled OS security updates** (`unattended-upgrades`: nightly start hour `0` to `23`, duration `1` to `8` hours, optional auto-restart and **Restart now**). On Docker Compose installs created with `install.sh` or `neodesk-docker.sh` on a systemd Linux host, it hands update and **Go back** requests through `${NEODESK_UPDATER_DIR:-./updater}:/app/data/host-updater` to the host systemd units `neodesk-docker-update.path` and `neodesk-docker-update.service`, with no `/var/run/docker.sock` inside the container.
+- **One-click updates and Go back on the VM image and systemd Docker hosts.** On the VM image, the page updates NeoDesk and its appliance scripts and configuration from the signed update bundle (`neodesk-appliance-{{VERSION}}-linux-amd64.tar`), runs disk-space checks and automatic backups, supports uploading the same `.tar` bundle offline, and lets you set the **Update window** under **System updates**. On Docker Compose installs created with `install.sh` or `neodesk-docker.sh` on a systemd Linux host, it hands update and **Go back** requests through `${NEODESK_UPDATER_DIR:-./updater}:/app/data/host-updater` to the host systemd units `neodesk-docker-update.path` and `neodesk-docker-update.service`, with no `/var/run/docker.sock` inside the container.
 - **Update channel** picks **Stable** or **Development**. The choice is saved as `UPDATE_GITHUB_BRANCH` in the env file.
 - **Before updates**, under **Settings**, **Backups & updates**, **Backups**, lists the backups each install made, with **Restore these files** to put that binary back (see [Backups before updates](/docs/operations/backup#backups-before-updates)). **Keep update backups** on the same page sets how many it keeps.
+
+The updater reads these environment variables:
+
+- `UPDATE_MIN_FREE_MB` sets the free space it requires in decimal MB. The default is 512, also for zero. The minimum is 64.
+- `UPDATE_GITHUB_CACHE_MS` sets how long it caches GitHub results in milliseconds. Zero uses the default of 120000. A negative value turns caching off.
+- In Docker, `NEODESK_UPDATE_MODE` selects `image` or `source`. Otherwise the updater detects the install type.
 
 Release signatures: the release key is built into the server. A release without a valid signature is refused. `UPDATE_MANIFEST_PUBLIC_KEY` adds keys, for example for a fork's own releases.
 
@@ -402,25 +406,35 @@ What it cannot do:
 
 ## Roll back
 
-On Linux and Windows the update keeps the previous binary as `neodesk-server.prev`. The `rollback` command puts it back and keeps the replaced one as `.prev`, so a second rollback undoes the first. Restart the service afterwards:
+On Linux and Windows the update keeps the previous binary as `neodesk-server.prev` (`neodesk-server.exe.prev` on Windows). The `rollback` command puts it back and keeps the replaced one as `.prev`, so a second rollback undoes the first. Check that the `.prev` file exists and restart the service afterwards:
 
 ```bash
-sudo /opt/neodesk/neodesk-server rollback
-sudo systemctl restart neodesk-server
+sudo /opt/neodesk/neodesk-server rollback &&
+sudo systemctl restart neodesk-server &&
+sudo systemctl status neodesk-server --no-pager
 ```
+
+You should see `active (running)`. If `rollback` fails (for example when `.prev` is missing), the running service is not restarted.
+
+On Windows, in PowerShell as Administrator:
 
 ```powershell
+if (-not (Test-Path 'C:\NeoDesk\neodesk-server.exe.prev')) { throw 'Previous binary not found' }
 Stop-Service NeoDeskServer
 & 'C:\NeoDesk\neodesk-server.exe' rollback
+if ($LASTEXITCODE -ne 0) { Start-Service NeoDeskServer; throw 'Rollback failed; started existing version again' }
 Start-Service NeoDeskServer
+Get-Service NeoDeskServer
 ```
 
-In Docker, script installs on systemd Linux hosts offer **Go back** directly on the console's **Updates** page, or you can roll back on the host with the command below.
+You should see `Running`. If `rollback` fails, the script starts the existing version again.
+
+In Docker, script installs on systemd Linux hosts offer **Go back** directly on the console's **Updates** page, or you can roll back on the host with the command below (omit `--yes` to confirm first).
 
 **Both also put the data back to the time before the update.** What changed since then is lost, such as new accounts, devices, settings and recordings. With `--postgres` this includes the database. When the update left no whole backup of it, or with a PostgreSQL server of your own, only the version goes back: the database and the files stay as they are, and the script says so.
 
 ```bash
-sudo bash neodesk-docker.sh rollback --yes
+sudo bash /opt/neodesk/docker/neodesk-docker.sh rollback --yes
 ```
 
 On custom Compose installs, pin the version you ran before in `.env`, in place of `<previous-version>`, and recreate the container:

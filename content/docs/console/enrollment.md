@@ -118,7 +118,7 @@ What the client prints, and what to do:
 | `{"error":"The device token is invalid, expired, revoked or used up"}` | Make a new token. For a rollout token whose places ran out, you can also raise **Computers allowed** on **Device tokens**. |
 | `{"error":"This device token belongs to another device"}` | The token deployed another computer already. Make a new one. |
 
-The client sends the request to its **API server**, or to port 21114 on the ID server's host when that field is empty, so that address has to answer from the computer, as for its other API calls. Each address may send 20 such requests a minute, counted together with device registrations; more block the address for five minutes. The activity log records each deploy as **Device enrolled**, and each refused one as **Device registration rejected** with the reason, such as `id_taken` or `deploy_token_rejected`.
+The client sends the request to its **API server**, or to the ID server's port minus two (21114 by default) on the same host when that field is empty, so that address has to answer from the computer, as for its other API calls. Each address may send 20 such requests a minute, counted together with device registrations; more block the address for five minutes. The activity log records each deploy as **Device enrolled**, and each refused one as **Device registration rejected** with the reason, such as `id_taken` or `deploy_token_rejected`.
 
 ## The list
 

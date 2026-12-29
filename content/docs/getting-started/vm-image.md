@@ -66,6 +66,7 @@ enlarge the virtual disk in your hypervisor, the VM grows its root filesystem
 automatically at boot. The image boots with UEFI or BIOS, whichever your
 hypervisor provides.
 
+RustDesk clients with an empty **API server** also need TCP 21114.
 Clients need TCP ports 21115 to 21117 and 21121 and UDP port 21116, plus HTTPS
 for the web console. See [Ports](/docs/operations/ports) for the full list,
 including WebSocket, device agent and relay node ports.
@@ -153,8 +154,7 @@ the Linux host.
 Open **Settings**, **Backups & updates**, **Updates** in the web console to
 update NeoDesk and its appliance scripts and configuration in one click from
 the signed update bundle (`neodesk-appliance-{{VERSION}}-linux-amd64.tar`).
-Debian OS security packages are handled separately under **Scheduled OS
-security updates** below. Before applying an update, the VM checks that enough
+Debian OS security packages are handled separately under **System updates** below. Before applying an update, the VM checks that enough
 disk space is free, verifies the bundle's signature and checksums and creates
 an automatic backup. If the updated server does not become healthy after
 restarting, the VM automatically rolls back to the previous version.
@@ -164,11 +164,11 @@ page. On networks without direct access to GitHub, upload the signed offline
 update bundle (`neodesk-appliance-{{VERSION}}-linux-amd64.tar`) on the same
 page. See [Updating](/docs/operations/updating#vm-image) for details.
 
-### Scheduled OS security updates
+### System updates {#scheduled-os-security-updates}
 
 Debian OS security packages are updated separately from NeoDesk appliance
 updates via `unattended-upgrades`. On **Settings**, **Backups & updates**,
-**Updates**, configure a nightly maintenance window with a start hour (`0` to
+**Updates**, open **System updates**. Under **Update window**, set the start hour (`0` to
 `23`) and duration (`1` to `8` hours) in the VM's time zone. You can also turn
 on automatic restarts during the window when a security update requires a
 reboot, or click **Restart now** to reboot the VM immediately.

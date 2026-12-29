@@ -22,13 +22,13 @@ The list shows the files in three groups:
 
 | File | What it is | When a change takes effect |
 | --- | --- | --- |
-| **Console environment (.env)** | The env file of a Linux or Windows install, see [Configuration](/docs/operations/configuration) | After a restart |
+| **Console environment (.env)** | The `.env` file in the console folder (`CONSOLE_DIR`). Changing `DATA_DIR` leaves it there. See [Configuration](/docs/operations/configuration#console-sessions-and-logs) | After a restart |
 | **Console overrides (.env.local)** | Listed for installs of older versions. The server doesn't read this file, so put settings in the env file instead | |
 | **Console session secret (.session_secret)** | The secret that signs the sign-in cookie, when `SESSION_SECRET` is not set | After a restart |
 | **Server blocklist (blocklist.txt)** | Addresses and device IDs the server refuses, see [Hardening](/docs/operations/security#block-addresses-and-devices) | After a restart |
 | **Server audit log (audit.jsonl)** | The server's own audit entries, read only | |
 | **Console service (systemd)**, **Server service (systemd)** | The systemd units of a Linux install | After `systemctl daemon-reload` and a restart of the service |
-| **NeoDesk Companion build environment (/etc/neodesk/build.env)** | Settings for the console's own Companion builds, on Linux | At once |
+| **NeoDesk Companion build environment (/etc/neodesk/build.env)** | Linux build settings. `NEODESK_BUILD_ENV_FILE` changes the path. Only the first value of each key missing from the process environment counts. | When the generator starts. Restart NeoDesk after editing. |
 
 ## Edit a file
 

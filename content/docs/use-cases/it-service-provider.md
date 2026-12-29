@@ -17,7 +17,7 @@ up the server to billing a session, with a link to the docs for each step.
 Install NeoDesk with [Docker](/docs/getting-started/docker), on
 [Linux](/docs/getting-started/linux) or on [Windows](/docs/getting-started/windows),
 on a machine your customers' computers reach over the internet. They connect
-on 21115 to 21117 and 21121 over TCP and on 21116 over UDP; see
+on 21115 to 21117 and 21121 over TCP and on 21116 over UDP. RustDesk clients with an empty **API server** also need TCP 21114. See
 [Ports](/docs/operations/ports). Put the console behind
 [a reverse proxy with TLS](/docs/operations/reverse-proxy-tls), because the
 links you send to customers use its address.

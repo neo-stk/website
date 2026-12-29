@@ -61,7 +61,7 @@ clock.
 | **Time servers** | pool.ntp.org, time.google.com, time.cloudflare.com | One host name or IP address per row, without a port. **Add a time server** adds a row. (`NTP_SERVERS`) |
 | **Require synchronized clock for billable sessions** | On | While the server clock is not synchronized, the server refuses remote sessions to devices that have a support package. Other devices aren't affected. (`BILLING_REQUIRE_SYNCED_CLOCK`) |
 | **Allowed difference (milliseconds)** | 2000 | How far the server clock may be off before it counts as not synchronized, from 1 to 600000. Under **Advanced**. (`BILLING_MAX_CLOCK_SKEW_MS`) |
-| **Trust the operating system's clock sync** | On on Linux, off elsewhere | When the time servers can't be reached, for example behind a firewall that blocks NTP, the server takes the operating system's own sync status instead. Under **Advanced**. (`BILLING_TRUST_OS_NTP`) |
+| **Trust the operating system's clock sync** | On with both native installers, on only on Linux if unset | If no time server answers, Linux can use the sync status from `timedatectl`. Windows still needs a reachable time server. Under **Advanced**. (`BILLING_TRUST_OS_NTP`) |
 
 **Save time settings** stores the tab. In Docker the server applies it right
 away. A server installed on Linux or Windows reads the env file only at start,

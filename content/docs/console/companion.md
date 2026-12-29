@@ -304,12 +304,12 @@ A Companion your server built with its settings compiled in needs no
 arguments. The Mac then belongs to that server: its server settings are fixed
 until an administrator uninstalls the service.
 
-Companions that your server builds with its settings compiled in (embedded
-mode of the [Companion generator](/docs/development/architecture#the-companion-generator))
-update the same way. When the server imports a new release, it builds each
-profile that a Companion used in the last 90 days again, at that release,
-and the Companions take the new build. Without `NEODESK_CLIENT_REF` the
-server builds them from the newest imported release.
+For automatic updates of [embedded Companions](/docs/development/architecture#the-companion-generator),
+set `NEODESK_CLIENT_GENERATOR_MODE=embedded` and `AGENT_BUILD_WORKER=on`.
+Leave `NEODESK_CLIENT_REF` empty. Each import then queues a build at the
+release's tag for every profile that sent a heartbeat in the last 90 days.
+The Linux and Windows templates disable the worker and set the ref to
+`main`. Any nonempty ref, including `main`, skips the rebuild on import.
 
 A server that sets its own release key in
 `NEODESK_COMPANION_RELEASE_PUBLIC_KEY` imports the official releases as well,

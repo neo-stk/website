@@ -20,6 +20,8 @@ The test loads the production server for up to 10 minutes, and devices may conne
 
 The test first measures the machine at rest for 10 seconds. Then every 5 seconds it adds 5 connections to the ID server and 3 relay sessions, each a pair of connections, until CPU, memory or disk reaches 80 %, 500 connections are open, more than 5 % of them fail, or 10 minutes are up. A disk that is already 75 % full at rest doesn't count. The test connects over the WebSocket ports of the ID server and the relay, 21118 and 21119 unless you moved them (see [Ports and firewall](/docs/operations/ports)). When it can't reach them, it estimates the result from CPU and memory at rest, and the result says so.
 
+If the WebSocket ports use TLS, as on a default Linux or Windows install, set `WS_USE_TLS=true` and restart the server. Use a host name and certificate the test can verify. Only `true` (in any letter case) selects `wss`. With `1` the test still uses `ws` and may give an estimate.
+
 ## The result
 
 **Last result** shows when the test ran, the number of connections, split into ID server connections and relay sessions, the tier, and CPU, memory and disk at the end. In Docker, CPU and memory can be the container's limits rather than the machine's. **Download report (JSON)** saves every step of the test.

@@ -62,7 +62,7 @@ seiner eigenen Uhr.
 | **Zeitserver** | pool.ntp.org, time.google.com, time.cloudflare.com | Ein Hostname oder eine IP-Adresse pro Zeile, ohne Port. **Zeitserver hinzufügen** legt eine Zeile an. (`NTP_SERVERS`) |
 | **Synchronisierte Uhr für abrechenbare Sitzungen erforderlich** | An | Solange die Serveruhr nicht synchronisiert ist, lehnt der Server Remote-Sitzungen zu Geräten mit Supportpaket ab. Andere Geräte betrifft das nicht. (`BILLING_REQUIRE_SYNCED_CLOCK`) |
 | **Erlaubte Abweichung (Millisekunden)** | 2000 | Wie weit die Serveruhr abweichen darf, bevor sie als nicht synchronisiert gilt, von 1 bis 600000. Unter **Erweitert**. (`BILLING_MAX_CLOCK_SKEW_MS`) |
-| **Dem Uhrzeitabgleich des Betriebssystems vertrauen** | Unter Linux an, sonst aus | Wenn die Zeitserver nicht erreichbar sind, etwa hinter einer Firewall, die NTP sperrt, nimmt der Server den Abgleichstatus des Betriebssystems. Unter **Erweitert**. (`BILLING_TRUST_OS_NTP`) |
+| **Dem Uhrzeitabgleich des Betriebssystems vertrauen** | Bei beiden nativen Installern an, ohne Vorgabe nur unter Linux an | Antwortet kein Zeitserver, kann Linux den Abgleichstatus von `timedatectl` nutzen. Windows braucht weiterhin einen erreichbaren Zeitserver. Unter **Erweitert**. (`BILLING_TRUST_OS_NTP`) |
 
 **Zeiteinstellungen speichern** legt den Tab ab. In Docker übernimmt der Server
 ihn sofort. Ein unter Linux oder Windows installierter Server liest die
