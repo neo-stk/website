@@ -2106,7 +2106,8 @@
 		"sign-in-and-rate-limits",
 		"mail",
 		"billing-and-time",
-		"metrics"
+		"metrics",
+		"separate-limits-per-minute"
 	],
 	"operations/device-audit-file": [
 		"switch-it-on",

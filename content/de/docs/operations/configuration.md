@@ -171,13 +171,13 @@ Die ersten sechs liefern die Anfangswerte für **Verbindungsstrategie** unter **
 
 ## Anmeldung und Ratenlimits {#sign-in-and-rate-limits}
 
-Diese Limits zählen nach der Adresse des Clients. Hinter einem Reverse Proxy setzt du `TRUST_PROXY`, sonst zählt jede Anfrage so, als käme sie vom Proxy.
+Die meisten Limits zählen Anfragen pro Client-Adresse, einige pro Konto. Hinter einem Reverse Proxy setzt du `TRUST_PROXY`, sonst zählt jede Anfrage so, als käme sie vom Proxy.
 
 | Variable | Standard | Was sie bewirkt |
 |---|---|---|
 | `LOGIN_RATE_LIMIT_MAX` | `5` | Anmeldeversuche und Codes für den zweiten Faktor pro Adresse und Zeitfenster. |
-| `RATE_LIMIT_WINDOW_MS` | `60000` | Das Zeitfenster des Anmeldelimits und von `RATE_LIMIT_MAX`. |
-| `RATE_LIMIT_MAX` | `100` | Andere Anfragen an die API der Konsole pro Adresse und Zeitfenster. |
+| `RATE_LIMIT_WINDOW_MS` | `60000` | Zeitfenster für Anmeldeversuche, `RATE_LIMIT_MAX` und `PANEL_READ_RATE_LIMIT_MAX`. |
+| `RATE_LIMIT_MAX` | `100` | Allgemeines Limit der Konsolen-API pro Adresse und Zeitfenster. Das Speichern des Layouts und lesende Anfragen angemeldeter Benutzer zählen hier nicht. |
 | `PANEL_READ_RATE_LIMIT_MAX` | `600` | Lesende Anfragen eines angemeldeten Kontos pro Zeitfenster. Sie zählen nicht zu `RATE_LIMIT_MAX`. |
 | `API_MAX_FAILED_ATTEMPTS` | `10` | Fehlgeschlagene Anmeldungen eines Kontos von einer Adresse innerhalb des Versuchsfensters, nach denen das Konto für diese Adresse gesperrt wird. |
 | `API_LOCKOUT_MINUTES` | `15` | Wie lange diese Sperre nach dem letzten Fehlversuch dauert. |
@@ -185,6 +185,19 @@ Diese Limits zählen nach der Adresse des Clients. Hinter einem Reverse Proxy se
 | `API_IP_RATE_LIMIT` | `30` | Fehlgeschlagene Anmeldungen von einer Adresse, für beliebige Konten, innerhalb des Fensters, bevor die Adresse abgewiesen wird. |
 | `SIGNAL_RATE_LIMIT_PER_IP` | `20` | Pro Adresse und Minute: neue Geräteregistrierungen und Verbindungen zum ID-Server von einer unbekannten Adresse (Flag `-signal-rate-limit-per-ip`). Eine Adresse, die in der letzten Stunde eine Sitzung hatte, bekommt 60-mal so viele Verbindungen. Erhöhe den Wert, wenn du viele Geräte hinter einer öffentlichen Adresse einrichtest; `0` schaltet das Limit aus. |
 | `RELAY_MAX_CONNS_PER_IP` | `20` | Offene Relay-Verbindungen pro Adresse ohne genehmigte Sitzung (Flag `-relay-max-conns-ip`). Eine Adresse kann 25-mal so viele genehmigte Sitzungen haben, also 500. `0` heißt kein Limit. |
+
+### Eigene Limits pro Minute {#separate-limits-per-minute}
+
+Diese Zähler nutzen auch bei geändertem `RATE_LIMIT_WINDOW_MS` eine Minute. Sie zählen pro Adresse, soweit nicht anders angegeben. IPv6-Adressen im selben /64 teilen sich einen Zähler.
+
+| Variable | Standard | Was sie zählt |
+|---|---|---|
+| `PANEL_PREFERENCE_RATE_LIMIT_MAX` | `30` | Speichervorgänge für das Layout pro angemeldetem Benutzer, sonst pro Adresse. |
+| `WIDGET_RATE_LIMIT_MAX` | `600` | Widget-Anfragen außer lesenden Anfragen angemeldeter Benutzer. |
+| `VIEWER_PAGE_RATE_LIMIT_MAX` | `120` | Aufrufe von Viewer-Seiten. Ohne Vorgabe gilt `RDCLIENT_PAGE_RATE_LIMIT_MAX`. |
+| `UPLOAD_RATE_LIMIT_MAX` | `30` | Upload-Anfragen. |
+| `FILE_ACCESS_RATE_LIMIT_MAX` | `120` | Dateizugriffe. |
+| `ND_REGISTER_RATE_LIMIT_MAX` | `20` | Registrierungen über die Konsolen-API. Der ID-Server zählt seine Registrierungen separat. |
 
 ## Metriken {#metrics}
 

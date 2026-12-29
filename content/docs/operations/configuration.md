@@ -172,13 +172,13 @@ The first six are the first defaults of **Connection strategy** under **Settings
 
 ## Sign-in and rate limits
 
-These limits count the client's address. Behind a reverse proxy, set `TRUST_PROXY`, or every request counts as coming from the proxy.
+Most limits count requests by client address. Some count by account. Behind a reverse proxy, set `TRUST_PROXY`, or every request counts as coming from the proxy.
 
 | Variable | Default | What it does |
 |---|---|---|
 | `LOGIN_RATE_LIMIT_MAX` | `5` | Sign-in attempts, and second-factor codes, per address per window. |
-| `RATE_LIMIT_WINDOW_MS` | `60000` | The window of the sign-in limit and of `RATE_LIMIT_MAX`. |
-| `RATE_LIMIT_MAX` | `100` | Other requests to the console's API per address per window. |
+| `RATE_LIMIT_WINDOW_MS` | `60000` | Window for sign-in attempts, `RATE_LIMIT_MAX` and `PANEL_READ_RATE_LIMIT_MAX`. |
+| `RATE_LIMIT_MAX` | `100` | General console API limit per address per window. Layout saves and signed-in reads are exempt. |
 | `PANEL_READ_RATE_LIMIT_MAX` | `600` | Reads by a signed-in account per window. They don't count toward `RATE_LIMIT_MAX`. |
 | `API_MAX_FAILED_ATTEMPTS` | `10` | Failed sign-ins of one account from one address within the attempt window that lock the account for that address. |
 | `API_LOCKOUT_MINUTES` | `15` | How long that lock lasts after the last failure. |
@@ -186,6 +186,19 @@ These limits count the client's address. Behind a reverse proxy, set `TRUST_PROX
 | `API_IP_RATE_LIMIT` | `30` | Failed sign-ins from one address, for any account, within the window before the address is refused. |
 | `SIGNAL_RATE_LIMIT_PER_IP` | `20` | Per address and minute: new device registrations, and connections to the ID server from an unknown address (flag `-signal-rate-limit-per-ip`). An address that had a session in the last hour gets 60 times as many connections. Raise it when you set up many devices behind one public address; `0` turns it off. |
 | `RELAY_MAX_CONNS_PER_IP` | `20` | Open relay connections per address without an approved session (flag `-relay-max-conns-ip`). An address can have 25 times as many approved sessions, so 500. `0` means no limit. |
+
+### Separate limits per minute
+
+These counters use one minute even if you change `RATE_LIMIT_WINDOW_MS`. They count by address unless noted. IPv6 addresses in the same /64 share a counter.
+
+| Variable | Default | What it counts |
+|---|---|---|
+| `PANEL_PREFERENCE_RATE_LIMIT_MAX` | `30` | Layout saves per signed-in user, otherwise per address. |
+| `WIDGET_RATE_LIMIT_MAX` | `600` | Widget requests except reads by signed-in users. |
+| `VIEWER_PAGE_RATE_LIMIT_MAX` | `120` | Viewer page requests. Falls back to `RDCLIENT_PAGE_RATE_LIMIT_MAX`. |
+| `UPLOAD_RATE_LIMIT_MAX` | `30` | Upload requests. |
+| `FILE_ACCESS_RATE_LIMIT_MAX` | `120` | File requests. |
+| `ND_REGISTER_RATE_LIMIT_MAX` | `20` | Registrations through the console API. The ID server counts its own registrations separately. |
 
 ## Metrics
 
