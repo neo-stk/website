@@ -2172,7 +2172,9 @@
 		"docker-with-the-script",
 		"docker-by-hand",
 		"linux-and-windows",
-		"back-up-the-database"
+		"back-up-the-database",
+		"restore-a-docker-script-sql-dump",
+		"restore-a-custom-format-dump"
 	],
 	"operations/reverse-proxy-tls": [
 		"what-goes-through-the-proxy",

@@ -142,46 +142,157 @@ Behalte die SQLite-Datei, bis du Geräte, Konten und Einstellungen in der Konsol
 
 ## Die Datenbank sichern {#back-up-the-database}
 
-`pg_dump` erstellt eine konsistente Kopie, während der Server läuft. Unter Docker, im Ordner mit `docker-compose.yml`:
+`pg_dump` erstellt eine konsistente Kopie, während der Server läuft. Verwende jedes Mal einen neuen Dateinamen mit `set -C`, damit ein fehlgeschlagener Befehl keinen früheren Dump überschreibt.
+
+Unter Docker, im Ordner mit `docker-compose.yml`:
 
 ```bash
-docker compose exec -T -u postgres postgres pg_dump -U neodesk -Fc neodesk > neodesk-db.dump
+file="neodesk-db-$(date +%Y%m%d-%H%M%S).dump"
+(set -C; docker compose exec -T -u postgres postgres pg_dump -U neodesk -Fc neodesk > "$file") &&
+docker compose exec -T postgres pg_restore --list < "$file" >/dev/null &&
+echo "Geprüft: $file"
 ```
 
-Der Befehl `backup` des Docker-Skripts schreibt für das mitgelieferte PostgreSQL eine eigene `.postgres.sql.gz` mit SQL-Befehlen. Sichere eine externe Datenbank separat und stelle sie auch separat wieder her.
-
-Lass NeoDesk bei der [Wiederherstellung eines kalten Docker-Backups](/docs/operations/backup#a-docker-cold-backup) gestoppt. Verwende das neue, leere PostgreSQL-Volume. Setze in Bash `dump=backups/neodesk-YYYYMMDD-HHMMSS.postgres.sql.gz` mit demselben Zeitstempel wie beim Dateiarchiv. Spiele den Dump mit `psql` ein. Brich bei einem Fehler ab und prüfe die Sicherung, bevor du NeoDesk startest.
-
-```bash
-(
-  set -eo pipefail
-  gzip -t "$dump"
-  gzip -dc "$dump" | tail -n 20 | grep 'PostgreSQL database dump complete'
-  docker compose up -d --wait postgres
-  gzip -dc "$dump" | docker compose exec -T postgres \
-    psql -X -v ON_ERROR_STOP=1 --single-transaction -U neodesk -d neodesk
-)
-```
+Du solltest `Geprüft:` gefolgt vom Dateinamen sehen. Schlägt der Dump fehl (etwa bei voller Platte), lösche das unvollständige `$file` und behalte deinen vorherigen Dump.
 
 Bei einer Linux-Installation mit der Datenbank auf demselben Rechner:
 
 ```bash
-sudo -u postgres pg_dump -Fc neodesk > neodesk-db.dump
+file="neodesk-db-$(date +%Y%m%d-%H%M%S).dump"
+(set -C; sudo -u postgres pg_dump -Fc neodesk > "$file") &&
+sudo -u postgres pg_restore --list < "$file" >/dev/null &&
+echo "Geprüft: $file"
 ```
 
-Verwende `pg_restore` nur für die oben mit `pg_dump -Fc` erstellten Dateien. Stoppe NeoDesk, starte bei Bedarf die Datenbank und spiele den Dump ein. Er ersetzt die vorhandenen Daten. Starte NeoDesk erst nach erfolgreicher Wiederherstellung.
+Du solltest `Geprüft:` gefolgt vom Dateinamen sehen.
 
-```bash
-docker compose stop neodesk &&
-docker compose up -d --wait postgres &&
-docker compose exec -T -u postgres postgres pg_restore -U neodesk -d neodesk --single-transaction --clean --if-exists < neodesk-db.dump
-```
+### Einen SQL-Dump des Docker-Skripts wiederherstellen {#restore-a-docker-script-sql-dump}
+
+Der Befehl `backup` des Docker-Skripts schreibt für das mitgelieferte PostgreSQL eine eigene `.postgres.sql.gz` mit SQL-Befehlen. Sichere eine externe Datenbank separat und stelle sie auch separat wieder her.
+
+Lass NeoDesk bei der [Wiederherstellung eines kalten Docker-Backups](/docs/operations/backup#a-docker-cold-backup) gestoppt und verweise für `postgres-data` auf das neue, leere PostgreSQL-Volume. Brich beim ersten Fehler ab.
+
+1. Setze im Compose-Ordner (bei einer Skriptinstallation in einer Bash als root) `dump` auf die `.postgres.sql.gz`-Datei mit demselben Zeitstempel wie beim Dateiarchiv und prüfe, ob sie vollständig ist:
+
+   ```bash
+   dump="backups/neodesk-20261201-020000.postgres.sql.gz"
+   gzip -t "$dump" &&
+   gzip -dc "$dump" | tail -n 20 | grep -F 'PostgreSQL database dump complete'
+   ```
+
+   Du solltest `-- PostgreSQL database dump complete` sehen. Erscheint nichts oder meldet `gzip` einen Fehler, brich ab und prüfe die Datei, bevor du NeoDesk startest.
+
+2. Starte nur PostgreSQL und warte, bis es gesund ist:
+
+   ```bash
+   docker compose up -d --wait postgres
+   ```
+
+   `postgres` sollte laufen und „healthy“ melden.
+
+3. Spiele den SQL-Dump in einer einzigen Transaktion ein:
+
+   ```bash
+   (
+     set -eo pipefail
+     gzip -dc "$dump" | docker compose exec -T postgres \
+       psql -X -v ON_ERROR_STOP=1 --single-transaction -U neodesk -d neodesk -f -
+   )
+   ```
+
+   Die Ausgabe endet mit `COMMIT` und Exit-Code 0. Schlägt eine Anweisung fehl, rollt PostgreSQL die Transaktion zurück; lass NeoDesk gestoppt und prüfe den Fehler.
+
+4. Gehe weiter zu Schritt 8 unter [Ein kaltes Docker-Backup](/docs/operations/backup#a-docker-cold-backup), um NeoDesk zu starten und die Anmeldung zu prüfen.
+
+### Einen Dump im Custom-Format wiederherstellen {#restore-a-custom-format-dump}
+
+Verwende `pg_restore` nur für die oben mit `pg_dump -Fc` erstellten Dateien. Stelle die Sicherung in einer neuen, leeren Datenbank wieder her und behalte die bisherige Datenbank sowie ihre Verbindungsdaten, bis du die Wiederherstellung geprüft hast. Brich beim ersten Fehler ab.
+
+Unter Docker:
+
+1. Prüfe die Dump-Datei, bevor du NeoDesk stoppst (das prüft nur Lesbarkeit und Format):
+
+   ```bash
+   dump="neodesk-db-20261201-020000.dump"
+   docker compose exec -T postgres pg_restore --list < "$dump" >/dev/null
+   ```
+
+   Es erscheint keine Ausgabe, und der Exit-Code ist 0. Schlägt der Befehl fehl, brich ab; NeoDesk läuft weiter.
+
+2. Stoppe NeoDesk, starte bei Bedarf PostgreSQL und lege eine neue, leere Datenbank an:
+
+   ```bash
+   docker compose stop neodesk &&
+   docker compose up -d --wait postgres &&
+   docker compose exec -T -u postgres postgres createdb -O neodesk neodesk_restore
+   ```
+
+   Es erscheinen keine Fehler. Existiert `neodesk_restore` schon, wähle einen anderen Datenbanknamen.
+
+3. Spiele den Dump in einer einzigen Transaktion in die neue Datenbank ein:
+
+   ```bash
+   docker compose exec -T -u postgres postgres pg_restore -U neodesk -d neodesk_restore --single-transaction < "$dump"
+   ```
+
+   Es erscheinen keine Fehler. Schlägt `pg_restore` fehl, bleibt die bisherige Datenbank `neodesk` unverändert; starte NeoDesk mit `docker compose start neodesk` wieder und prüfe `docker compose ps`.
+
+4. Sichere eine Kopie von `.env`, setze `DATABASE_URL` in `.env` auf `neodesk_restore` (oder bei einer externen Datenbank auf die neue Datenbank) und starte NeoDesk neu, damit es die geänderte `.env` liest:
+
+   ```bash
+   cp -p .env ".env.before-restore-$(date +%Y%m%d-%H%M%S)"
+   ```
+
+   Nachdem du `DATABASE_URL` in `.env` angepasst hast, führe aus:
+
+   ```bash
+   docker compose up -d neodesk &&
+   docker compose ps
+   ```
+
+   `neodesk` sollte als `Up` und „healthy“ erscheinen. Melde dich an und prüfe deine Geräte und Einstellungen, bevor du die alte Datenbank löschst. Schlägt etwas fehl, kopiere die gesicherte `.env` zurück, führe `docker compose up -d neodesk` aus und prüfe die Anmeldung. Bei einem kalten Docker-Backup auf ein neues, leeres PostgreSQL-Volume, in dem der Datenbankname `neodesk` bleibt, lädst du den Dump stattdessen in `neodesk` und gehst mit Schritt 8 unter [Ein kaltes Docker-Backup](/docs/operations/backup#a-docker-cold-backup) weiter.
 
 Unter Linux:
 
-```bash
-sudo systemctl stop neodesk-server &&
-sudo -u postgres pg_restore -d neodesk --single-transaction --clean --if-exists < neodesk-db.dump
-```
+1. Prüfe die Dump-Datei, bevor du NeoDesk stoppst (das prüft nur Lesbarkeit und Format):
+
+   ```bash
+   dump="neodesk-db-20261201-020000.dump"
+   sudo -u postgres pg_restore --list < "$dump" >/dev/null
+   ```
+
+   Es erscheint keine Ausgabe, und der Exit-Code ist 0. Schlägt der Befehl fehl, brich ab; NeoDesk läuft weiter.
+
+2. Stoppe `neodesk-server` und lege eine neue, leere Datenbank an:
+
+   ```bash
+   sudo systemctl stop neodesk-server &&
+   sudo -u postgres createdb -O neodesk neodesk_restore
+   ```
+
+   Es erscheinen keine Fehler. Existiert `neodesk_restore` schon, wähle einen anderen Datenbanknamen.
+
+3. Spiele den Dump in einer einzigen Transaktion in die neue Datenbank ein:
+
+   ```bash
+   sudo -u postgres pg_restore -d neodesk_restore --single-transaction < "$dump"
+   ```
+
+   Es erscheinen keine Fehler. Schlägt `pg_restore` fehl, bleibt die bisherige Datenbank `neodesk` unverändert; starte den Dienst mit `sudo systemctl start neodesk-server` wieder und prüfe `sudo systemctl status neodesk-server --no-pager`.
+
+4. Sichere eine Kopie von `/opt/NeoDeskConsole/.env`, setze `DATABASE_URL` auf `neodesk_restore` (oder bei einer externen Datenbank auf die neue Datenbank) und starte den Dienst:
+
+   ```bash
+   sudo cp -p /opt/NeoDeskConsole/.env "/root/neodesk-env-before-restore-$(date +%Y%m%d-%H%M%S)"
+   ```
+
+   Nachdem du `DATABASE_URL` in `/opt/NeoDeskConsole/.env` angepasst hast, führe aus:
+
+   ```bash
+   sudo systemctl start neodesk-server &&
+   sudo systemctl status neodesk-server --no-pager
+   ```
+
+   Der Dienst zeigt `active (running)`. Melde dich an und prüfe deine Geräte, bevor du die alte Datenbank löschst. Schlägt etwas fehl, stoppe den Dienst, lege die gesicherte `.env` zurück und starte ihn mit `sudo systemctl start neodesk-server`.
 
 **Sicherung herunterladen** unter **Einstellungen**, **Sicherungen und Updates**, **Sicherungen** enthält die Schlüssel und Dateien und einen Dump der Anwendungstabellen außer `server_private`. Ein Ersatzserver erzeugt den Heartbeat-Schlüssel neu. Für die Datenbank selbst verlass dich auf `pg_dump`.
