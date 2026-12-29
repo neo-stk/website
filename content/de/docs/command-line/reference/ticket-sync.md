@@ -1,13 +1,11 @@
 ---
 title: neodesk ticket-sync
-description: 13 Befehle. Zwei-Wege-Synchronisation von Tickets mit externen Ticketsystemen wie Zammad.
+description: Diese Befehle fehlen in NeoDesk Server 4.3.5. Zwei-Wege-Synchronisation von Tickets mit externen Ticketsystemen wie Zammad.
 order: 63
 quoted: true
 ---
 
-Zwei-Wege-Synchronisation von Tickets mit externen Ticketsystemen wie Zammad.
-
-Die Befehle stehen hier auf Englisch, so wie die Kommandozeile sie mit `neodesk ticket-sync --help` zeigt. Die Flags, die jeder Befehl kennt, stehen in der [Befehlsreferenz](/docs/command-line/reference#flags-for-every-command).
+**NeoDesk Server 4.3.5 hat keine Befehlsgruppe `ticket-sync`.** Die folgenden Befehle benötigen eine spätere Version. `neodesk --help` zeigt die Gruppen deiner Version. Ab wann es die Befehle gibt, steht unter [Ticket-Sync](/docs/console/ticket-sync).
 
 ## neodesk ticket-sync connections
 
