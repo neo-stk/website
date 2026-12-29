@@ -236,7 +236,12 @@ On Docker:
    docker compose exec -T -u postgres postgres pg_restore -U neodesk -d neodesk_restore --single-transaction < "$dump"
    ```
 
-   You should see no errors. If `pg_restore` fails, the original `neodesk` database is untouched; restart NeoDesk with `docker compose start neodesk` and check `docker compose ps`.
+   You should see no errors. If `pg_restore` fails, the original `neodesk` database is untouched. Start NeoDesk again:
+
+   ```bash
+   docker compose start neodesk &&
+   docker compose ps
+   ```
 
 4. Save a copy of `.env`, point `DATABASE_URL` in `.env` at `neodesk_restore` (or at the new database on an external server), and start NeoDesk so it picks up the updated `.env`:
 
@@ -251,7 +256,13 @@ On Docker:
    docker compose ps
    ```
 
-   You should see `neodesk` listed as `Up` and healthy. Sign in and verify your devices and settings before dropping the old database. If anything fails, copy the saved `.env` back, run `docker compose up -d neodesk` and check sign-in. For a cold Docker restore onto a new, empty PostgreSQL volume where the database name stays `neodesk`, load the dump into `neodesk` and return to step 8 of [A Docker cold backup](/docs/operations/backup#a-docker-cold-backup) instead.
+   You should see `neodesk` listed as `Up` and healthy. Sign in and verify your devices and settings before dropping the old database. If anything fails, copy the saved `.env` back, start NeoDesk with it and check sign-in:
+
+   ```bash
+   docker compose up -d neodesk
+   ```
+
+   For a cold Docker restore onto a new, empty PostgreSQL volume where the database name stays `neodesk`, load the dump into `neodesk` and return to step 8 of [A Docker cold backup](/docs/operations/backup#a-docker-cold-backup) instead.
 
 On Linux:
 
@@ -279,7 +290,12 @@ On Linux:
    sudo -u postgres pg_restore -d neodesk_restore --single-transaction < "$dump"
    ```
 
-   You should see no errors. If `pg_restore` fails, the original `neodesk` database is untouched; run `sudo systemctl start neodesk-server` and check `sudo systemctl status neodesk-server --no-pager`.
+   You should see no errors. If `pg_restore` fails, the original `neodesk` database is untouched. Start the service again:
+
+   ```bash
+   sudo systemctl start neodesk-server &&
+   sudo systemctl status neodesk-server --no-pager
+   ```
 
 4. Save a copy of `/opt/NeoDeskConsole/.env`, point `DATABASE_URL` at `neodesk_restore` (or at the new database on an external server), and start the service:
 
@@ -294,6 +310,10 @@ On Linux:
    sudo systemctl status neodesk-server --no-pager
    ```
 
-   You should see `active (running)`. Sign in and check your devices before dropping the old database. If anything fails, stop the service, put the saved `.env` back and run `sudo systemctl start neodesk-server`.
+   You should see `active (running)`. Sign in and check your devices before dropping the old database. If anything fails, stop the service, put the saved `.env` back and start it again:
+
+   ```bash
+   sudo systemctl start neodesk-server
+   ```
 
 The console's **Download backup** under **Settings**, **Backups & updates**, **Backups** includes the keys and files and a dump of the application tables except `server_private`. A replacement server generates a new heartbeat key. For the database itself, rely on `pg_dump`.

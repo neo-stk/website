@@ -165,11 +165,22 @@ Stop NeoDesk before copying its files so they match the database.
 
 ### Script install
 
-Run `sudo bash /opt/neodesk/docker/neodesk-docker.sh backup` (or `sudo bash neodesk-docker.sh backup` in `/opt/neodesk/docker`). It stops the `neodesk` container, saves both data volumes in one `.tar.gz` under `/opt/neodesk/docker/backups` (readable by root only), copies `.env`, `docker-compose.yml` and any `docker-compose.override.yml` next to it, and starts a container it stopped again. It keeps the last five backups.
+Run the script's backup:
+
+```bash
+sudo bash /opt/neodesk/docker/neodesk-docker.sh backup
+```
+
+It stops the `neodesk` container, saves both data volumes in one `.tar.gz` under `/opt/neodesk/docker/backups` (readable by root only), copies `.env`, `docker-compose.yml` and any `docker-compose.override.yml` next to it, and starts a container it stopped again. It keeps the last five backups.
 
 - Check that the backup set includes the matching `.env`, `docker-compose.yml` and any override you used, because file copies can fail without stopping the backup. Copy all files with the same timestamp off the host together.
 - For bundled PostgreSQL, check that the matching `.postgres.sql.gz` is present too.
-- For an external database, stop NeoDesk yourself first (`docker compose stop neodesk`) and leave it stopped until both the script backup and your database backup finish. Then run `docker compose start neodesk` and check `docker compose ps`.
+- For an external database, stop NeoDesk yourself first (`docker compose stop neodesk`) and leave it stopped until both the script backup and your database backup finish. Then start it again and check that it runs:
+
+  ```bash
+  docker compose start neodesk &&
+  docker compose ps
+  ```
 - If the script fails (for example on a full disk), it removes the partial archive and keeps earlier backups. Check `docker compose ps` to confirm NeoDesk is running again.
 
 These backups don't show under **Settings**, **Backups & updates**, **Backups** in the console, and they don't tick the setup guide's **Make a backup** step. See [Install with Docker](/docs/getting-started/docker#other-commands-of-the-script).
@@ -217,7 +228,12 @@ Work in the Compose folder as the account that manages this Docker install.
    )
    ```
 
-   You should see the containers stop and both `.tar.gz` files appear in `$dir` with no errors. If copying fails (for example on a full disk), keep your last complete backup, remove the incomplete `$dir` if needed, run `docker compose start` and check `docker compose ps`.
+   You should see the containers stop and both `.tar.gz` files appear in `$dir` with no errors. If copying fails (for example on a full disk), keep your last complete backup, remove the incomplete `$dir` if needed and start NeoDesk again:
+
+   ```bash
+   docker compose start &&
+   docker compose ps
+   ```
 
 5. With PostgreSQL, back up the database before starting NeoDesk. For the stopped bundled PostgreSQL volume:
 
@@ -256,7 +272,11 @@ Work in the Compose folder as the account that manages this Docker install.
    sudo tar czf "$file" /opt/neodesk /opt/NeoDeskConsole /etc/systemd/system/neodesk-server.service
    ```
 
-   You should see no errors (you can ignore `tar: Removing leading '/' from member names`). If archiving fails (for example on a full disk), remove the incomplete `$file`, keep your previous backup, and run `sudo systemctl start neodesk-server`.
+   You should see no errors (you can ignore `tar: Removing leading '/' from member names`). If archiving fails (for example on a full disk), remove the incomplete `$file`, keep your previous backup, and start the service again:
+
+   ```bash
+   sudo systemctl start neodesk-server
+   ```
 
 3. Start the service again and verify both the service and the new archive:
 
@@ -333,7 +353,11 @@ Stop at the first error. Keep the current volumes and settings until you can sig
      ' sh "${stamp:-}" "${dir:-}"
    ```
 
-   You should see two volume names printed and exit code 0. If extraction fails (for example on a full disk), remove the incomplete volumes with `docker volume rm "$data" "$console"` and fix the error; the running install is untouched.
+   You should see two volume names printed and exit code 0. If extraction fails (for example on a full disk), the running install is untouched. Remove the incomplete volumes and fix the error:
+
+   ```bash
+   docker volume rm "$data" "$console"
+   ```
 
 3. Confirm that both volume names exist (and create a third empty volume `pgdata` if you use bundled PostgreSQL):
 
@@ -406,9 +430,24 @@ Stop at the first error. Keep the current volumes and settings until you can sig
 
    You should see `neodesk` (and `postgres`, if used) listed as `Up` and healthy. Open the console, sign in and check your devices, settings and files.
 
-   If any step after stopping fails, stop the containers (`docker compose stop`), copy the original files from `config-before-restore/` back (including the original volume names), run `docker compose up -d --force-recreate` and check sign-in.
+   If any step after stopping fails, stop the containers (`docker compose stop`), copy the original files from `config-before-restore/` back (including the original volume names), start them again and check sign-in:
 
-The Docker script always backs up `neodesk-data` and `neodesk-console-data` by name. While you use the new names, back up those volumes by hand. To keep using the script, restore on a fresh Docker host with the standard volume names instead. Check that neither volume exists there (`docker volume inspect NAME` must fail) before creating them with `docker volume create NAME`.
+   ```bash
+   docker compose up -d --force-recreate
+   ```
+
+The Docker script always backs up `neodesk-data` and `neodesk-console-data` by name. While you use the new names, back up those volumes by hand. To keep using the script, restore on a fresh Docker host with the standard volume names instead. Check first that neither volume exists there. This has to print an error for both names:
+
+```bash
+docker volume inspect neodesk-data neodesk-console-data
+```
+
+Then create them:
+
+```bash
+docker volume create neodesk-data &&
+docker volume create neodesk-console-data
+```
 
 ### A Linux cold backup
 
@@ -433,7 +472,11 @@ Stop at the first error. Keep the current folders and unit file until you can si
    sudo test -s "$stage/opt/NeoDeskConsole/.env"
    ```
 
-   You should see no errors. If extraction fails (for example on a full disk), remove `$stage` with `sudo rm -rf "$stage"`; the running server is untouched.
+   You should see no errors. If extraction fails (for example on a full disk), the running server is untouched. Remove the staging folder:
+
+   ```bash
+   sudo rm -rf "${stage:?}"
+   ```
 
 3. Stop `neodesk-server`, move the current folders and service unit into a separate backup folder (so nothing is overwritten and no stale SQLite `-wal` or `-shm` files remain), and move the restored files into place:
 
@@ -463,7 +506,14 @@ Stop at the first error. Keep the current folders and unit file until you can si
 
    You should see `active (running)`. Sign in to the console and check your devices and files.
 
-   If startup or sign-in fails, stop `neodesk-server`, move the restored `/opt/neodesk` and `/opt/NeoDeskConsole` aside, move `$old/neodesk`, `$old/NeoDeskConsole` and `$old/neodesk-server.service` back into place, run `sudo systemctl daemon-reload && sudo systemctl start neodesk-server`, and check sign-in. Keep `$old` until everything works.
+   If startup or sign-in fails, stop `neodesk-server`, move the restored `/opt/neodesk` and `/opt/NeoDeskConsole` aside, move `$old/neodesk`, `$old/NeoDeskConsole` and `$old/neodesk-server.service` back into place, start the service again and check sign-in:
+
+   ```bash
+   sudo systemctl daemon-reload &&
+   sudo systemctl start neodesk-server
+   ```
+
+   Keep `$old` until everything works.
 
 ### On a new machine
 

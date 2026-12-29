@@ -163,11 +163,22 @@ Stoppe NeoDesk vor dem Kopieren, damit die Dateien zur Datenbank passen.
 
 ### Skriptinstallation {#script-install}
 
-Führe `sudo bash /opt/neodesk/docker/neodesk-docker.sh backup` aus (oder `sudo bash neodesk-docker.sh backup` in `/opt/neodesk/docker`). Das Skript stoppt den Container `neodesk`, sichert beide Daten-Volumes in einer `.tar.gz` unter `/opt/neodesk/docker/backups` (nur für root lesbar), kopiert `.env`, `docker-compose.yml` und gegebenenfalls `docker-compose.override.yml` daneben und startet einen selbst gestoppten Container wieder. Es behält die letzten fünf Backups.
+Starte das Backup des Skripts:
+
+```bash
+sudo bash /opt/neodesk/docker/neodesk-docker.sh backup
+```
+
+Das Skript stoppt den Container `neodesk`, sichert beide Daten-Volumes in einer `.tar.gz` unter `/opt/neodesk/docker/backups` (nur für root lesbar), kopiert `.env`, `docker-compose.yml` und gegebenenfalls `docker-compose.override.yml` daneben und startet einen selbst gestoppten Container wieder. Es behält die letzten fünf Backups.
 
 - Prüfe, ob die passenden Kopien von `.env`, `docker-compose.yml` und einer von dir verwendeten Override-Datei im Backup-Ordner liegen, denn beim Kopieren bricht das Skript nicht ab. Kopiere alle Dateien mit demselben Zeitstempel gemeinsam auf einen anderen Rechner.
 - Prüfe beim mitgelieferten PostgreSQL, ob die passende Datei `.postgres.sql.gz` vorliegt.
-- Stoppe NeoDesk bei einer externen Datenbank selbst (`docker compose stop neodesk`) und lass es gestoppt, bis sowohl das Skript-Backup als auch das Datenbank-Backup fertig sind. Starte NeoDesk danach mit `docker compose start neodesk` und prüfe `docker compose ps`.
+- Stoppe NeoDesk bei einer externen Datenbank selbst (`docker compose stop neodesk`) und lass es gestoppt, bis sowohl das Skript-Backup als auch das Datenbank-Backup fertig sind. Starte NeoDesk danach wieder und prüfe, ob es läuft:
+
+  ```bash
+  docker compose start neodesk &&
+  docker compose ps
+  ```
 - Schlägt das Skript fehl (etwa bei voller Platte), löscht es das unvollständige Archiv und behält frühere Backups. Prüfe mit `docker compose ps`, ob NeoDesk wieder läuft.
 
 Diese Backups erscheinen nicht unter **Einstellungen**, **Sicherungen und Updates**, **Sicherungen** in der Konsole und haken den Schritt **Sicherung erstellen** der Einrichtungsanleitung nicht ab. Siehe [Installation mit Docker](/docs/getting-started/docker#other-commands-of-the-script).
@@ -215,7 +226,12 @@ Arbeite im Compose-Ordner mit dem Konto, das diese Docker-Installation verwaltet
    )
    ```
 
-   Die Container stoppen, und beide `.tar.gz`-Dateien entstehen ohne Fehler in `$dir`. Schlägt das Kopieren fehl (etwa bei voller Platte), behalte die letzte vollständige Sicherung, entferne bei Bedarf das unvollständige `$dir`, starte die bisherigen Dienste mit `docker compose start` und prüfe `docker compose ps`.
+   Die Container stoppen, und beide `.tar.gz`-Dateien entstehen ohne Fehler in `$dir`. Schlägt das Kopieren fehl (etwa bei voller Platte), behalte die letzte vollständige Sicherung, entferne bei Bedarf das unvollständige `$dir` und starte NeoDesk wieder:
+
+   ```bash
+   docker compose start &&
+   docker compose ps
+   ```
 
 5. Sichere bei PostgreSQL die Datenbank, bevor du NeoDesk wieder startest. Für das gestoppte mitgelieferte PostgreSQL-Volume:
 
@@ -254,7 +270,11 @@ Arbeite im Compose-Ordner mit dem Konto, das diese Docker-Installation verwaltet
    sudo tar czf "$file" /opt/neodesk /opt/NeoDeskConsole /etc/systemd/system/neodesk-server.service
    ```
 
-   Es erscheinen keine Fehler (den Hinweis `tar: Removing leading '/' from member names` kannst du ignorieren). Schlägt das Archivieren fehl (etwa bei voller Platte), lösche das unvollständige `$file`, behalte das vorherige Backup und starte den Dienst mit `sudo systemctl start neodesk-server`.
+   Es erscheinen keine Fehler (den Hinweis `tar: Removing leading '/' from member names` kannst du ignorieren). Schlägt das Archivieren fehl (etwa bei voller Platte), lösche das unvollständige `$file`, behalte das vorherige Backup und starte den Dienst wieder:
+
+   ```bash
+   sudo systemctl start neodesk-server
+   ```
 
 3. Starte den Dienst wieder und prüfe Dienst und Archiv:
 
@@ -331,7 +351,11 @@ Brich beim ersten Fehler ab. Behalte die bisherigen Volumes und Einstellungen, b
      ' sh "${stamp:-}" "${dir:-}"
    ```
 
-   Es werden zwei Volume-Namen ausgegeben, und der Befehl endet mit Code 0. Schlägt das Entpacken fehl (etwa bei voller Platte), lösche die unvollständigen Volumes mit `docker volume rm "$data" "$console"` und behebe den Fehler; die laufende Installation bleibt unberührt.
+   Es werden zwei Volume-Namen ausgegeben, und der Befehl endet mit Code 0. Schlägt das Entpacken fehl (etwa bei voller Platte), bleibt die laufende Installation unberührt. Lösche die unvollständigen Volumes und behebe den Fehler:
+
+   ```bash
+   docker volume rm "$data" "$console"
+   ```
 
 3. Prüfe, dass beide Volume-Namen existieren (und lege beim mitgelieferten PostgreSQL ein drittes leeres Volume `pgdata` an):
 
@@ -404,9 +428,24 @@ Brich beim ersten Fehler ab. Behalte die bisherigen Volumes und Einstellungen, b
 
    `neodesk` (und bei Bedarf `postgres`) sollte als `Up` und „healthy“ erscheinen. Öffne die Konsole, melde dich an und prüfe deine Geräte, Einstellungen und Dateien.
 
-   Schlägt danach ein Schritt fehl, stoppe die Container (`docker compose stop`), stelle die alten Dateien und Volume-Namen aus `config-before-restore/` wieder her, führe `docker compose up -d --force-recreate` aus und prüfe die Anmeldung.
+   Schlägt danach ein Schritt fehl, stoppe die Container (`docker compose stop`), stelle die alten Dateien und Volume-Namen aus `config-before-restore/` wieder her, starte die Container wieder und prüfe die Anmeldung:
 
-Das Docker-Skript sichert immer die Volumes mit den Namen `neodesk-data` und `neodesk-console-data`. Sichere die neuen Volumes von Hand, solange du andere Namen verwendest. Willst du das Skript weiter nutzen, stelle die Daten auf einem neuen Docker-Host mit den Standardnamen wieder her. Prüfe dort vor dem Anlegen mit `docker volume create NAME`, dass `docker volume inspect NAME` fehlschlägt (der Name also frei ist).
+   ```bash
+   docker compose up -d --force-recreate
+   ```
+
+Das Docker-Skript sichert immer die Volumes mit den Namen `neodesk-data` und `neodesk-console-data`. Sichere die neuen Volumes von Hand, solange du andere Namen verwendest. Willst du das Skript weiter nutzen, stelle die Daten auf einem neuen Docker-Host mit den Standardnamen wieder her. Prüfe dort zuerst, dass es keines der beiden Volumes gibt. Der Befehl muss für beide Namen einen Fehler melden:
+
+```bash
+docker volume inspect neodesk-data neodesk-console-data
+```
+
+Lege sie dann an:
+
+```bash
+docker volume create neodesk-data &&
+docker volume create neodesk-console-data
+```
 
 ### Ein kaltes Linux-Backup {#a-linux-cold-backup}
 
@@ -431,7 +470,11 @@ Brich beim ersten Fehler ab. Behalte die bisherigen Ordner und die Dienstdatei, 
    sudo test -s "$stage/opt/NeoDeskConsole/.env"
    ```
 
-   Es erscheinen keine Fehler. Schlägt das Entpacken fehl (etwa bei voller Platte), lösche `$stage` mit `sudo rm -rf "$stage"`; der laufende Server bleibt unberührt.
+   Es erscheinen keine Fehler. Schlägt das Entpacken fehl (etwa bei voller Platte), bleibt der laufende Server unberührt. Lösche den Zwischenordner:
+
+   ```bash
+   sudo rm -rf "${stage:?}"
+   ```
 
 3. Stoppe `neodesk-server`, verschiebe die aktuellen Ordner und die Dienstdatei in einen eigenen Sicherungsordner (damit nichts überschrieben wird und keine alten SQLite-Dateien wie `-wal` oder `-shm` zurückbleiben) und verschiebe die entpackten Dateien an ihren Platz:
 
@@ -461,7 +504,14 @@ Brich beim ersten Fehler ab. Behalte die bisherigen Ordner und die Dienstdatei, 
 
    Der Dienst zeigt `active (running)`. Melde dich in der Konsole an und prüfe deine Geräte und Dateien.
 
-   Schlägt der Start oder die Anmeldung fehl, stoppe `neodesk-server`, verschiebe die neuen Ordner `/opt/neodesk` und `/opt/NeoDeskConsole` beiseite, verschiebe `$old/neodesk`, `$old/NeoDeskConsole` und `$old/neodesk-server.service` zurück, führe `sudo systemctl daemon-reload && sudo systemctl start neodesk-server` aus und prüfe die Anmeldung. Behalte `$old`, bis alles läuft.
+   Schlägt der Start oder die Anmeldung fehl, stoppe `neodesk-server`, verschiebe die neuen Ordner `/opt/neodesk` und `/opt/NeoDeskConsole` beiseite, verschiebe `$old/neodesk`, `$old/NeoDeskConsole` und `$old/neodesk-server.service` zurück, starte den Dienst wieder und prüfe die Anmeldung:
+
+   ```bash
+   sudo systemctl daemon-reload &&
+   sudo systemctl start neodesk-server
+   ```
+
+   Behalte `$old`, bis alles läuft.
 
 ### Auf einem neuen Server {#on-a-new-machine}
 

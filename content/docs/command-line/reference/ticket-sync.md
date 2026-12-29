@@ -6,7 +6,7 @@ quoted: true
 icon: cable
 ---
 
-**NeoDesk Server 4.3.5 has no `ticket-sync` command group.** The commands below require a later release. Run `neodesk --help` to see the groups in your version. See [Ticket sync](/docs/console/ticket-sync) for availability.
+**NeoDesk Server 4.3.5 has no `ticket-sync` command group.** The commands below require a later release. `neodesk --help` lists the groups in your version. See [Ticket sync](/docs/console/ticket-sync) for availability.
 
 ## neodesk ticket-sync connections
 
