@@ -124,7 +124,7 @@ To set the address for every client:
    enter the full address with `http://` or `https://`.
 4. Choose **Save changes**, then **Save addresses**.
 
-The side column, **What clients get now**, shows the result. The new addresses
+Under **Public client endpoints**, read each address in its field or below it if the field is empty. **How a connection works** shows the diagram. The new addresses
 apply right away to the client setup values, QR codes and install commands.
 Devices that are already set up keep their old address until you set them up
 again. While **Public ID server** has a value, the **Client server address**

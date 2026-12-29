@@ -178,7 +178,7 @@ Hinter einem Reverse Proxy ohne `TRUST_PROXY` teilen sich alle Menschen die Adre
 
 ## Clients zeigen „not ready“ oder bekommen keine Verbindung {#clients-show-not-ready-or-cannot-connect}
 
-- Vergleiche ID-Server und Schlüssel des Clients mit **Client-Einrichtung** auf **Start**. **Was Clients jetzt erhalten** unter **Einstellungen**, **Server**, **Allgemein** zeigt dieselben Adressen, aber nicht den Schlüssel. Siehe [Einen RustDesk-Client verbinden](/docs/getting-started/connect-a-client).
+- Vergleiche ID-Server und Schlüssel des Clients mit **Client-Einrichtung** auf **Start**. Prüfe unter **Einstellungen**, **Server**, **Allgemein** die **Öffentlichen Client-Endpunkte**. Die Adresse steht im jeweiligen Feld oder unter dem leeren Feld. Siehe [Einen RustDesk-Client verbinden](/docs/getting-started/connect-a-client).
 - Stelle sicher, dass das Netz des Clients Port 21116 über TCP und UDP erreicht, und 21115.
 - In den Beitrittsmodi `managed` und `locked` kann sich ein neues Gerät erst registrieren, wenn jemand es unter **Warten auf Beitritt** freigibt. Eine neue Installation startet in `managed`. Das Log zeigt `Rejected new peer <id> from <address> (enrollment policy)`. Siehe [Warten auf Beitritt](/docs/console/enrollment).
 - `Rate limited RegisterPk for new peer` im Log heißt, dass sich mehr als `SIGNAL_RATE_LIMIT_PER_IP` neue Geräte (20 pro Minute) von einer Adresse registriert haben. Erhöhe den Wert, wenn sich viele Geräte eine öffentliche Adresse teilen.

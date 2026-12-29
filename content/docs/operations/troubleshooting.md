@@ -179,7 +179,7 @@ Behind a reverse proxy without `TRUST_PROXY`, all people share the proxy's addre
 
 ## Clients show "not ready" or cannot connect
 
-- Compare the client's ID server and Key with **Client setup** on **Home**. **What clients get now** under **Settings**, **Server**, **General** shows the same addresses, but not the key. See [Connect a client](/docs/getting-started/connect-a-client).
+- Compare the client's ID server and Key with **Client setup** on **Home**. Under **Settings**, **Server**, **General**, check **Public client endpoints**. Read each address in its field or below the empty field. See [Connect a client](/docs/getting-started/connect-a-client).
 - Make sure the client's network reaches port 21116 over TCP and UDP, and 21115.
 - In the `managed` and `locked` join modes, a new device cannot register until someone approves it under **Waiting to join**. A new install starts in `managed`. The log shows `Rejected new peer <id> from <address> (enrollment policy)`. See [Waiting to join](/docs/console/enrollment).
 - `Rate limited RegisterPk for new peer` in the log means more than `SIGNAL_RATE_LIMIT_PER_IP` new devices (20 a minute) registered from one address. Raise it when many devices share a public address.

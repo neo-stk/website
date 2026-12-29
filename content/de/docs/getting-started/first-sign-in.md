@@ -132,7 +132,7 @@ So legst du die Adresse für alle Clients fest:
    oder `https://` ein.
 4. Wähle **Änderungen speichern**, dann **Adressen speichern**.
 
-Die Seitenspalte **Was Clients jetzt erhalten** zeigt das Ergebnis. Die neuen
+Unter **Öffentliche Client-Endpunkte** steht jede Adresse im Feld oder unter dem leeren Feld. Die Grafik heißt **So entsteht eine Verbindung**. Die neuen
 Adressen gelten sofort für die Werte der Client-Einrichtung, die QR-Codes und
 die Installationsbefehle. Geräte, die schon eingerichtet sind, behalten ihre
 alte Adresse, bis du sie neu einrichtest. Solange **Öffentlicher ID-Server**

@@ -271,11 +271,11 @@ Die Installer für Linux und Windows richten das bei einer neuen Installation mi
 
 ## Die Adressen prüfen, die Clients bekommen {#check-the-addresses-clients-get}
 
-Öffne **Einstellungen**, **Server**, **Allgemein**. Trage unter **Öffentliche Client-Endpunkte** den Hostnamen, den Clients für den ID-Server nutzen, als **Öffentlicher ID-Server** ein. Hast du die API über den Proxy geleitet, trage deine API-Adresse als **Öffentliche API-URL** ein. **Was Clients jetzt erhalten** rechts daneben zeigt die Werte, die die Client-Einrichtung, die QR-Codes und die Installationsbefehle nutzen.
+Öffne **Einstellungen**, **Server**, **Allgemein**. Trage unter **Öffentliche Client-Endpunkte** den Hostnamen, den Clients für den ID-Server nutzen, als **Öffentlicher ID-Server** ein. Hast du die API über den Proxy geleitet, trage deine API-Adresse als **Öffentliche API-URL** ein. Prüfe nach dem Speichern die Adresse in jedem Feld oder unter dem leeren Feld. Die Grafik heißt **So entsteht eine Verbindung**.
 
 Ohne **Öffentlicher ID-Server** nimmt die Konsole den Host aus `PANEL_PUBLIC_HOST`, dann aus der ersten Adresse in `RELAY_SERVERS`, dann aus ihrer API-Adresse und zuletzt aus der Adresse, die der Browser genutzt hat. Unter Docker schreibt der Installer die Adresse des Servers in `RELAY_SERVERS`, Clients behalten also die Adresse, die der Installer ausgegeben hat, auch hinter Traefik mit `--domain`. Ohne beide Variablen ist das hinter einem Proxy oft der eigene Hostname der Konsole. Clients bekommen diesen Namen dann für ID-Server und Relay, und das funktioniert nur, wenn der Name auch direkt zu den Ports 21115 bis 21117 des Servers führt. Das tut er nicht, wenn ein CDN oder ein Proxy auf einem anderen Rechner für den Namen antwortet, oder wenn der Name nur eine IPv6-Adresse hat und Clients über IPv4 kommen. Trage dann die eigene Adresse des Servers, etwa seine öffentliche IP-Adresse, als **Öffentlicher ID-Server** ein.
 
-![Die allgemeinen Einstellungen mit den öffentlichen Client-Endpunkten und dem, was Clients jetzt erhalten](shot:settings)
+![Öffentliche Client-Endpunkte in den allgemeinen Einstellungen](shot:settings)
 
 Prüfe dann den Rest:
 
