@@ -57,7 +57,7 @@ Die Web-Konsole läuft auf Port 3375 des Services `neodesk-web`. Mit `ingress.en
 | Teil | Was es tut |
 |---|---|
 | Deployment | Verteilt Replikate nach Möglichkeit auf verschiedene Nodes |
-| Service `neodesk` | `LoadBalancer` mit den Ports 21115 bis 21119 (21116 über TCP und UDP) und 21121, mit `externalTrafficPolicy: Local`, damit der Server die Adressen der Clients sieht |
+| Service `neodesk` | `LoadBalancer` mit TCP 21114 (`service.clientAPI`, standardmäßig an), 21115 bis 21119 und 21121, UDP 21116 und optional TCP 21122 (`service.cdap`), mit `externalTrafficPolicy: Local`, damit der Server die Adressen der Clients sieht |
 | Service `neodesk-web` | Konsole und API im Cluster, für einen Ingress |
 | Secret | Zufällige Werte für `API_KEY`, `SESSION_SECRET`, `JWT_SECRET`, `REMOTE_TARGET_VAULT_KEY` und das Cluster-Secret, die Updates überstehen. Oder ein eigenes Secret mit `secrets.existingSecret` |
 | Volume | Ein Claim für die Dateien von Server und Konsole, der beim Entfernen des Releases bleibt |
@@ -65,6 +65,16 @@ Die Web-Konsole läuft auf Port 3375 des Services `neodesk-web`. Mit `ingress.en
 | PodDisruptionBudget | Mindestens ein Replikat während Node-Wartungen |
 
 Optional: `keyPair.existingSecret` übernimmt ein vorhandenes Schlüsselpaar (von einem Server, den du nach Kubernetes umziehst, damit die Clients ihre Key-Einstellung behalten), `tls.existingSecret` bindet ein Zertifikat für Signal, Relay und API ein, `valkey.enabled=true` startet zum Testen ein Valkey ohne Persistenz und Passwort, und `autoscaling.enabled=true` legt einen HorizontalPodAutoscaler an.
+
+Gib TCP 21124 nur zwischen den Pods frei. Hinterlege bei `secrets.existingSecret` die oben genannten Schlüssel. Alle Pods brauchen denselben Wert für `NEODESK_CLUSTER_SECRET`. Für mehrere Replikate gehören auch `DATABASE_URL` und `VALKEY_URL` (ersatzweise `REDIS_URL`) ins Secret. Die Valkey-Adresse darf mit `redis://`, `rediss://`, `valkey://` oder `valkeys://` beginnen.
+
+Diese Variablen setzt das Chart direkt. Sie haben Vorrang vor den Werten im Secret:
+
+- `POD_NAME` und `POD_IP` kennzeichnen den Pod. Ohne sie nutzt der Server den Hostnamen und die erste Adresse außerhalb von Loopback.
+- `valkey.keyPrefix` setzt `NEODESK_KEY_PREFIX` (Standard `neodesk:`).
+- `shutdownGraceSeconds` setzt `NEODESK_SHUTDOWN_GRACE` (Standard `30s`). Der Server akzeptiert nichtnegative Sekundenwerte oder eine Go-Zeitdauer.
+
+`NEODESK_CLUSTER_PORT` ändert den internen TCP-Port (1 bis 65535). Gib bei einer Änderung diesen Port zwischen den Pods frei.
 
 ## Wie die Replikate die Arbeit teilen
 

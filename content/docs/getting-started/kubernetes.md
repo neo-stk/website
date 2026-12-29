@@ -57,7 +57,7 @@ The web console runs on port 3375 of the `neodesk-web` Service. Set `ingress.ena
 | Part | What it does |
 |---|---|
 | Deployment | Spreads replicas over nodes where possible |
-| Service `neodesk` | `LoadBalancer` with ports 21115 to 21119 (21116 over TCP and UDP) and 21121, with `externalTrafficPolicy: Local` so the server sees the clients' addresses |
+| Service `neodesk` | `LoadBalancer` with TCP 21114 (`service.clientAPI`, on by default), 21115 to 21119 and 21121, UDP 21116 and optionally TCP 21122 (`service.cdap`), with `externalTrafficPolicy: Local` so the server sees the clients' addresses |
 | Service `neodesk-web` | The console and the API inside the cluster, for an Ingress |
 | Secret | Random `API_KEY`, `SESSION_SECRET`, `JWT_SECRET`, `REMOTE_TARGET_VAULT_KEY` and cluster secret, kept across upgrades. Or bring your own with `secrets.existingSecret` |
 | Volume | One claim for the server's and the console's files, kept when the release is removed |
@@ -65,6 +65,16 @@ The web console runs on port 3375 of the `neodesk-web` Service. Set `ingress.ena
 | PodDisruptionBudget | At least one replica during node drains |
 
 Optional: `keyPair.existingSecret` brings an existing key pair (from a server you move to Kubernetes, so clients keep their Key setting), `tls.existingSecret` mounts a certificate for signal, relay and API, `valkey.enabled=true` starts a Valkey without persistence or password for tests, and `autoscaling.enabled=true` adds a HorizontalPodAutoscaler.
+
+Allow TCP 21124 between pods. Keep it internal. With `secrets.existingSecret`, supply the keys above, including the same `NEODESK_CLUSTER_SECRET` on all pods. For several replicas include `DATABASE_URL` and `VALKEY_URL` (fallback `REDIS_URL`). The latter accepts `redis://`, `rediss://`, `valkey://` and `valkeys://`.
+
+The chart sets these variables directly, ahead of the Secret:
+
+- `POD_NAME` and `POD_IP` identify each pod. Without them the server uses the host name and the first non-loopback address.
+- `valkey.keyPrefix` sets `NEODESK_KEY_PREFIX` (default `neodesk:`).
+- `shutdownGraceSeconds` sets `NEODESK_SHUTDOWN_GRACE` (default `30s`). The server accepts nonnegative seconds or a Go duration.
+
+`NEODESK_CLUSTER_PORT` changes the internal TCP port (1 to 65535). Allow that port between pods if you change it.
 
 ## How the replicas share the work
 
