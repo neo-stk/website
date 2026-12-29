@@ -90,10 +90,10 @@ Every client port answers on every replica, so the load balancer can send a clie
 
 With SQLite, without Valkey or Redis, or with a volume that only one pod can mount, [stop the old pod first](#updating-from-400-rc1-or-older) on **every upgrade**. Otherwise the new pod can wait for the volume or refuse to start while the old pod still runs. This also applies to restarts.
 
-Set `image.tag` to a different release tag for each upgrade. Reusing the same tag leaves the Deployment unchanged and `IfNotPresent` can reuse a cached image. For a cluster newer than 4.0.0-rc.1, replace `4.3.5` with the release you want:
+Set `image.tag` to a different release tag for each upgrade. Reusing the same tag leaves the Deployment unchanged and `IfNotPresent` can reuse a cached image. For a cluster newer than 4.0.0-rc.1, replace `{{VERSION}}` with the release you want:
 
 ```bash
-tag=4.3.5
+tag={{VERSION}}
 helm upgrade neodesk neodesk/deploy/helm/neodesk -n neodesk --reuse-values --set-string image.tag="${tag:?}" &&
 kubectl -n neodesk rollout status deployment/neodesk
 ```
@@ -104,10 +104,10 @@ You should see `deployment "neodesk" successfully rolled out`. Kubernetes replac
 
 Plan for downtime on the single-pod installs above and on any upgrade from 4.0.0-rc.1 or older. Those older pods cannot use the updated database. Use the account and Kubernetes context that manage this release.
 
-1. Back up the database and the persistent volume together first. Then check the namespace, record the current revision and replica count, and verify the chart path and target tag. Replace `4.3.5` with the release you want:
+1. Back up the database and the persistent volume together first. Then check the namespace, record the current revision and replica count, and verify the chart path and target tag. Replace `{{VERSION}}` with the release you want:
 
    ```bash
-   tag=4.3.5
+   tag={{VERSION}}
    helm -n neodesk status neodesk &&
    replicas=$(kubectl -n neodesk get deployment neodesk -o jsonpath='{.spec.replicas}') &&
    test "$replicas" -gt 0 &&
@@ -115,7 +115,7 @@ Plan for downtime on the single-pod installs above and on any upgrade from 4.0.0
    echo "replicas=$replicas tag=$tag"
    ```
 
-   You should see the release status with its revision, followed by `replicas=1 tag=4.3.5` (or your replica count). If any check fails, fix the context, path or tag before continuing.
+   You should see the release status with its revision, followed by `replicas=1 tag={{VERSION}}` (or your replica count). If any check fails, fix the context, path or tag before continuing.
 
 2. Scale the deployment to zero and check the pods of this release:
 

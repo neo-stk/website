@@ -42,7 +42,7 @@ Look at the points that fit your server before you update.
 
   The server's folders and its backups then belong to Administrators, and rights you gave other accounts there are taken away. A backup program needs an account in Administrators or Backup Operators. If the update stops and names an account, see [When the installer names an account](/docs/getting-started/windows#when-the-installer-names-an-account).
 - **VM image:** a new SSH key works only after a yes on the VM's own screen. If your provider gives you no screen, add your keys before the update. Keys that work today stay.
-- **Clusters:** update all servers together.
+- **Clusters:** update all servers in one go, on Kubernetes one pod after the other as usual. Billing and the caps of automatic actions follow the new rules once all of them run 4.3.6.
 - **A server that runs without its console** needs `CONSOLE_PORT=0`. Otherwise the apps get no answer from the API until a console has started.
 
 **Recordings and billing**

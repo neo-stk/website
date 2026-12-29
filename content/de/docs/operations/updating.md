@@ -39,7 +39,7 @@ Sieh dir vor dem Update die Punkte an, die zu deinem Server passen.
 
   Die Ordner des Servers und seine Backups gehören dann den Administratoren, und Rechte, die du dort anderen Konten gegeben hast, werden entzogen. Ein Backup-Programm braucht ein Konto in Administratoren oder Sicherungs-Operatoren. Hält das Update an und nennt ein Konto, siehe [Wenn der Installer ein Konto nennt](/docs/getting-started/windows#when-the-installer-names-an-account).
 - **VM-Image:** Ein neuer SSH-Schlüssel funktioniert erst nach einem Ja am Bildschirm der VM. Gibt dir dein Anbieter keinen Bildschirm, hinterlege deine Schlüssel vor dem Update. Schlüssel, die heute funktionieren, bleiben.
-- **Cluster:** Aktualisiere alle Server gemeinsam.
+- **Cluster:** Aktualisiere alle Server in einem Zug, unter Kubernetes wie sonst einen Pod nach dem anderen. Die Abrechnung und die Obergrenzen automatischer Aktionen folgen den neuen Regeln, sobald alle mit 4.3.6 laufen.
 - **Ein Server ohne seine Konsole** braucht `CONSOLE_PORT=0`. Sonst bekommen die Apps keine Antwort von der API, bis eine Konsole gestartet ist.
 
 **Aufzeichnungen und Abrechnung**
