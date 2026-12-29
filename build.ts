@@ -193,7 +193,7 @@ async function sumsOf(release: GitHubRelease): Promise<Map<string, string>> {
 }
 
 /**
- * The newest published server release (pre-releases included) and, when that release
+ * The newest published server release (a candidate only while there is no full one) and, when that release
  * carries VM image files, its VM downloads with hashes from SHA256SUMS.
  * ND_VERSION chooses the version directly; ND_SERVER_RELEASES=<file> reads the release
  * list from a local JSON file in GitHub's API shape instead of fetching GitHub.

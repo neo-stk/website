@@ -42,11 +42,11 @@ const SERVER_TAG = /^v(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)$/;
 const VM_IMAGE_FILE = /^neodesk-\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?-amd64\.(qcow2|ova|vhdx\.zip|raw\.xz)$/;
 const VM_PACKAGES_FILE = /^neodesk-\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?-amd64\.packages\.txt$/;
 
-/** The newest published server release (vX.Y.Z...), or the one matching `version` when given. */
+/** The newest published server release (vX.Y.Z), a full one before any candidate, or the one matching `version` when given. */
 export function pickServerRelease(releases: GitHubRelease[], version?: string): GitHubRelease | null {
 	const published = releases
 		.filter((r) => !r.draft && !!r.published_at && SERVER_TAG.test(r.tag_name))
-		.sort((a, b) => (a.published_at! < b.published_at! ? 1 : -1));
+		.sort((a, b) => Number(a.prerelease) - Number(b.prerelease) || (a.published_at! < b.published_at! ? 1 : -1));
 	if (version) return published.find((r) => r.tag_name === `v${version}`) ?? null;
 	return published[0] ?? null;
 }

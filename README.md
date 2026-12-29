@@ -73,7 +73,7 @@ public/img/releases/ the images of the release notes, one folder per tag
 `npm run serve` builds for `http://localhost:4173` unless `SITE_URL` is set.
 `DIST_DIR=<folder>` writes the build there instead of `dist/`.
 `ND_VERSION=3.6.0` sets the version by hand; without it the build reads the
-newest published release of neo-stk/neodesk, pre-releases included. `DOCS_DIR=<folder>` builds another content folder.
+newest full release of neo-stk/neodesk; a release candidate counts only while there is no full release. `DOCS_DIR=<folder>` builds another content folder.
 
 ## Two hosts
 
