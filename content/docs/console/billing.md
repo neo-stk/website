@@ -149,7 +149,8 @@ change applies to sessions that end after the save.
 
 Until the first save here, **Work report required** and **Rounding of new
 packages** take their values from `BILLING_REQUIRE_WORK_REPORT` and
-`BILLING_ROUNDING_MINUTES` in the server's configuration.
+`BILLING_ROUNDING_MINUTES` in the server's configuration. The Linux and
+Windows installers require work reports by default.
 
 **Email notifications** are for help requests:
 

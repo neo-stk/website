@@ -231,10 +231,10 @@ unter **Einstellungen**, **Server**, **Zeit** setzen; siehe
 
 | Variable | Standard | Was sie bewirkt |
 |---|---|---|
-| `BILLING_REQUIRE_WORK_REPORT` | aus | Der erste Wert von **Arbeitsbericht erforderlich** unter Abrechnung, **Abrechnungseinstellungen**. An: Eine beendete abgerechnete Sitzung wartet auf einen Arbeitsbericht. Sobald die Einstellung in der Konsole gespeichert ist, gilt der Wert der Konsole. |
+| `BILLING_REQUIRE_WORK_REPORT` | bei den Installern für Linux und Windows an, ohne Vorgabe aus | Der erste Wert von **Arbeitsbericht erforderlich** unter Abrechnung, **Abrechnungseinstellungen**. An: Eine beendete abgerechnete Sitzung wartet auf einen Arbeitsbericht. Sobald die Einstellung in der Konsole gespeichert ist, gilt der Wert der Konsole. |
 | `BILLING_ROUNDING_MINUTES` | `1` | Der erste Wert von **Rundung neuer Pakete** unter Abrechnung, **Abrechnungseinstellungen**: der Schritt, mit dem ein neues Paket startet. Sobald die Einstellung in der Konsole gespeichert ist, gilt der Wert der Konsole. |
 | `SERVER_TIMEZONE` | `UTC` | Die Zeitzone des Servers, ein IANA-Name wie `Europe/Berlin`: Abrechnungsmonate, Wartungsfenster, geplante Berichte und Sicherungen, Alarm-Mails und Flottenpläne zählen in ihr. Ein unbekannter Name hält den Server beim Start an. Eine unter **Einstellungen**, **Server**, **Zeit** gespeicherte Zone hat Vorrang. |
 | `NTP_SERVERS` | `pool.ntp.org,time.google.com,time.cloudflare.com` | Die Zeitserver, mit denen der Server seine Uhr vergleicht, durch Kommas getrennt. |
 | `BILLING_REQUIRE_SYNCED_CLOCK` | an | Sitzungen zu Geräten mit Supportpaket ablehnen, solange die Uhr nicht synchronisiert ist. |
 | `BILLING_MAX_CLOCK_SKEW_MS` | `2000` | Wie weit die Uhr abweichen darf, in Millisekunden, bevor sie als nicht synchronisiert gilt. |
-| `BILLING_TRUST_OS_NTP` | unter Linux an, sonst aus | Den Abgleichstatus des Betriebssystems nehmen, wenn die Zeitserver nicht erreichbar sind. |
+| `BILLING_TRUST_OS_NTP` | bei beiden nativen Installern an, ohne Vorgabe nur unter Linux an | Antwortet kein Zeitserver, kann Linux den Abgleichstatus von `timedatectl` nutzen. Unter Windows gibt es diesen Rückgriff nicht. |

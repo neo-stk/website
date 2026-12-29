@@ -230,10 +230,10 @@ on. The clock settings and the time zone can also be set under **Settings**, **S
 
 | Variable | Default | What it does |
 |---|---|---|
-| `BILLING_REQUIRE_WORK_REPORT` | off | The first value of **Work report required** under Billing, **Billing settings**. On: an ended billed session waits for a work report. Once the setting is saved in the console, the console's value counts. |
+| `BILLING_REQUIRE_WORK_REPORT` | on with the Linux and Windows installers, otherwise off if unset | The first value of **Work report required** under Billing, **Billing settings**. On: an ended billed session waits for a work report. Once the setting is saved in the console, the console's value counts. |
 | `BILLING_ROUNDING_MINUTES` | `1` | The first value of **Rounding of new packages** under Billing, **Billing settings**: the step a new package starts with. Once the setting is saved in the console, the console's value counts. |
 | `SERVER_TIMEZONE` | `UTC` | The server's time zone, an IANA name such as `Europe/Berlin`: billing months, maintenance windows, scheduled reports and backups, alert mails and fleet schedules count in it. An unknown name stops the server at start. A zone saved under **Settings**, **Server**, **Time** wins over it. |
 | `NTP_SERVERS` | `pool.ntp.org,time.google.com,time.cloudflare.com` | The time servers the server checks its clock against, comma-separated. |
 | `BILLING_REQUIRE_SYNCED_CLOCK` | on | Refuse sessions to devices with a support package while the clock is not synchronized. |
 | `BILLING_MAX_CLOCK_SKEW_MS` | `2000` | How far the clock may be off, in milliseconds, before it counts as not synchronized. |
-| `BILLING_TRUST_OS_NTP` | on on Linux, off elsewhere | Take the operating system's sync status when the time servers can't be reached. |
+| `BILLING_TRUST_OS_NTP` | on with both native installers, on only on Linux if unset | If no time server answers, Linux can use the sync status from `timedatectl`. Windows has no such fallback. |
