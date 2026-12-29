@@ -159,28 +159,112 @@ Eine vollständige Sicherung gibt `audit_log`, `peers` und `users` aus. Ohne Ger
 
 ## Kaltes Backup einer Docker-Installation {#cold-backup-of-a-docker-install}
 
-Stoppe NeoDesk vor dem Kopieren, damit die Dateien zur Datenbank passen. Bei einer Installation mit dem Skript führst du `sudo bash neodesk-docker.sh backup` aus. Es stoppt den Container, sichert beide Volumes in einer `.tar.gz` unter `backups` im Installationsordner und startet den Container wieder. Es legt Kopien von `.env`, `docker-compose.yml` und gegebenenfalls `docker-compose.override.yml` neben das Archiv. Kopiere alle Dateien mit demselben Zeitstempel zusammen. Prüfe beim mitgelieferten PostgreSQL, ob die passende Datei `.postgres.sql.gz` vorliegt. Sichere eine externe Datenbank separat, solange NeoDesk gestoppt ist. Es behält die letzten fünf Backups. Diese Backups erscheinen nicht unter **Einstellungen**, **Sicherungen und Updates**, **Sicherungen** in der Konsole und haken den Schritt **Sicherung erstellen** der Einrichtungsanleitung nicht ab. Siehe [Installation mit Docker](/docs/getting-started/docker#other-commands-of-the-script).
+Stoppe NeoDesk vor dem Kopieren, damit die Dateien zur Datenbank passen.
 
-Führe diese Befehle für ein manuelles Backup im Compose-Ordner aus. Kopiere bei PostgreSQL vor dem letzten Befehl auch das gestoppte Volume `neodesk-postgres-data` auf dieselbe Weise. Alternativ lässt du nur die Datenbank laufen und nutzt [`pg_dump`](/docs/operations/postgresql#back-up-the-database). Starte NeoDesk erst nach erfolgreicher Sicherung.
+### Skriptinstallation {#script-install}
 
-```bash
-(
-set -e
-docker compose stop
-mkdir -p backup
-docker run --rm -v neodesk-data:/data:ro -v "$PWD/backup":/backup alpine:3.22 tar czf /backup/neodesk-data.tar.gz -C /data .
-docker run --rm -v neodesk-console-data:/data:ro -v "$PWD/backup":/backup alpine:3.22 tar czf /backup/console-data.tar.gz -C /data .
-docker compose start
-)
-```
+Führe `sudo bash /opt/neodesk/docker/neodesk-docker.sh backup` aus (oder `sudo bash neodesk-docker.sh backup` in `/opt/neodesk/docker`). Das Skript stoppt den Container `neodesk`, sichert beide Daten-Volumes in einer `.tar.gz` unter `/opt/neodesk/docker/backups` (nur für root lesbar), kopiert `.env`, `docker-compose.yml` und gegebenenfalls `docker-compose.override.yml` daneben und startet einen selbst gestoppten Container wieder. Es behält die letzten fünf Backups.
+
+- Prüfe, ob die passenden Kopien von `.env`, `docker-compose.yml` und einer von dir verwendeten Override-Datei im Backup-Ordner liegen, denn beim Kopieren bricht das Skript nicht ab. Kopiere alle Dateien mit demselben Zeitstempel gemeinsam auf einen anderen Rechner.
+- Prüfe beim mitgelieferten PostgreSQL, ob die passende Datei `.postgres.sql.gz` vorliegt.
+- Stoppe NeoDesk bei einer externen Datenbank selbst (`docker compose stop neodesk`) und lass es gestoppt, bis sowohl das Skript-Backup als auch das Datenbank-Backup fertig sind. Starte NeoDesk danach mit `docker compose start neodesk` und prüfe `docker compose ps`.
+- Schlägt das Skript fehl (etwa bei voller Platte), löscht es das unvollständige Archiv und behält frühere Backups. Prüfe mit `docker compose ps`, ob NeoDesk wieder läuft.
+
+Diese Backups erscheinen nicht unter **Einstellungen**, **Sicherungen und Updates**, **Sicherungen** in der Konsole und haken den Schritt **Sicherung erstellen** der Einrichtungsanleitung nicht ab. Siehe [Installation mit Docker](/docs/getting-started/docker#other-commands-of-the-script).
+
+### Manuelles Backup {#manual-backup}
+
+Arbeite im Compose-Ordner mit dem Konto, das diese Docker-Installation verwaltet.
+
+1. Prüfe vor dem Stoppen, welche Container laufen und welche Volumes sie verwenden. Setze überall deine tatsächlichen Volume-Namen ein, wenn sie abweichen (zum Beispiel `install_neodesk-data`, wenn du aus dem Repository baust):
+
+   ```bash
+   docker compose ps &&
+   docker volume inspect neodesk-data neodesk-console-data >/dev/null
+   ```
+
+   Du solltest deine laufenden Container sehen und keinen Fehler von `docker volume inspect`. Fehlt ein Name, prüfe zuerst `docker compose config --volumes`. Ein falscher Name bei `docker run -v` legt ein neues leeres Volume an.
+
+2. Lege für jedes Backup einen neuen, leeren Ordner an, damit du kein früheres Backup überschreibst:
+
+   ```bash
+   dir="backup-$(date +%Y%m%d-%H%M%S)"
+   mkdir "$dir"
+   ```
+
+   Es erscheint keine Ausgabe, und der neue Ordner ist da. Meldet `mkdir`, dass der Ordner schon existiert, wähle einen anderen Namen.
+
+3. Kopiere die Compose-Dateien und die Umgebung vor dem Stoppen in diesen Ordner:
+
+   ```bash
+   cp -p docker-compose.yml "$dir/" &&
+   { [ ! -f .env ] || cp -p .env "$dir/"; } &&
+   { [ ! -f docker-compose.override.yml ] || cp -p docker-compose.override.yml "$dir/"; }
+   ```
+
+   Es erscheinen keine Fehler, und die Kopien liegen in `$dir`.
+
+4. Stoppe NeoDesk und archiviere beide Daten-Volumes nach `$dir`:
+
+   ```bash
+   (
+     set -e
+     docker compose stop
+     docker run --rm -v neodesk-data:/data:ro -v "$PWD/$dir":/backup alpine:3.22 tar czf /backup/neodesk-data.tar.gz -C /data .
+     docker run --rm -v neodesk-console-data:/data:ro -v "$PWD/$dir":/backup alpine:3.22 tar czf /backup/console-data.tar.gz -C /data .
+   )
+   ```
+
+   Die Container stoppen, und beide `.tar.gz`-Dateien entstehen ohne Fehler in `$dir`. Schlägt das Kopieren fehl (etwa bei voller Platte), behalte die letzte vollständige Sicherung, entferne bei Bedarf das unvollständige `$dir`, starte die bisherigen Dienste mit `docker compose start` und prüfe `docker compose ps`.
+
+5. Sichere bei PostgreSQL die Datenbank, bevor du NeoDesk wieder startest. Für das gestoppte mitgelieferte PostgreSQL-Volume:
+
+   ```bash
+   docker volume inspect neodesk-postgres-data >/dev/null &&
+   docker run --rm -v neodesk-postgres-data:/data:ro -v "$PWD/$dir":/backup alpine:3.22 tar czf /backup/postgres-data.tar.gz -C /data .
+   ```
+
+   Alternativ startest du nur PostgreSQL (`docker compose up -d --wait postgres`) und nutzt [`pg_dump`](/docs/operations/postgresql#back-up-the-database), während NeoDesk gestoppt bleibt. Sichere eine externe Datenbank jetzt, solange NeoDesk gestoppt ist.
+
+6. Starte NeoDesk wieder und prüfe, ob es läuft und die neuen Archive lesbar sind:
+
+   ```bash
+   docker compose start &&
+   docker compose ps &&
+   gzip -t "$dir"/neodesk-data.tar.gz "$dir"/console-data.tar.gz
+   ```
+
+   `neodesk` (und bei Bedarf `postgres`) sollte als `Up` und „healthy“ erscheinen, und `gzip -t` gibt keinen Fehler aus. Behalte das vorherige Backup, bis diese Prüfung besteht.
 
 ## Kaltes Backup einer Linux-Installation {#cold-backup-of-a-linux-install}
 
-```bash
-sudo systemctl stop neodesk-server
-sudo tar czf /root/neodesk-backup.tar.gz /opt/neodesk /opt/NeoDeskConsole /etc/systemd/system/neodesk-server.service
-sudo systemctl start neodesk-server
-```
+1. Wähle einen neuen Dateinamen, damit du kein früheres Backup überschreibst, und prüfe, dass er noch frei ist:
+
+   ```bash
+   file="/root/neodesk-backup-$(date +%Y%m%d-%H%M%S).tar.gz"
+   sudo test ! -e "$file" && echo "$file"
+   ```
+
+   Der Pfad wird ausgegeben. Schlägt `test` fehl, wähle einen anderen Namen.
+
+2. Stoppe `neodesk-server` und archiviere seine Ordner und die Dienstdatei. Sichere bei PostgreSQL vor dem Neustart auch [die Datenbank](/docs/operations/postgresql#back-up-the-database):
+
+   ```bash
+   sudo systemctl stop neodesk-server &&
+   sudo tar czf "$file" /opt/neodesk /opt/NeoDeskConsole /etc/systemd/system/neodesk-server.service
+   ```
+
+   Es erscheinen keine Fehler (den Hinweis `tar: Removing leading '/' from member names` kannst du ignorieren). Schlägt das Archivieren fehl (etwa bei voller Platte), lösche das unvollständige `$file`, behalte das vorherige Backup und starte den Dienst mit `sudo systemctl start neodesk-server`.
+
+3. Starte den Dienst wieder und prüfe Dienst und Archiv:
+
+   ```bash
+   sudo systemctl start neodesk-server &&
+   sudo systemctl status neodesk-server --no-pager &&
+   sudo gzip -t "$file"
+   ```
+
+   Der Dienst zeigt `active (running)`, und `gzip -t` meldet keinen Fehler.
 
 Der Menüpunkt **Backup** des Installers, den jedes Update als Erstes ausführt, funktioniert bei laufendem Server. Er schreibt `/opt/neodesk-backups/neodesk_backup_<time>.tar.gz` mit demselben Archiv wie **Sicherung herunterladen** auf der Seite **Sicherungen** der Konsole (unter SQLite wie unter PostgreSQL) und dazu eine Kopie des Schlüsselpaars, des API-Schlüssels und von `.admin_credentials`. Die systemd-Unit, `.device_vault_key` und `.integrations_key` lässt er weg. Nur root kann die Backups lesen: Der Ordner hat 0700 und jedes Archiv 0600. Die neuesten fünf bleiben, ältere werden entfernt; `BACKUP_KEEP=<number>` in der Umgebung des Installers behält eine andere Zahl, `BACKUP_KEEP=0` alle. Ein Update, das das Release schon installiert vorfindet, macht kein Backup. Bis 3.6.0-rc.4 landeten die Backups in `/opt/rustdesk-backups`; der erste Lauf des neuen Installers als root verschiebt sie nach `/opt/neodesk-backups`. Unter Windows schreibt derselbe Menüpunkt eine ZIP-Datei nach `C:\NeoDesk-Backups`, die nur Administratoren und SYSTEM öffnen können.
 
@@ -200,47 +284,184 @@ Die letzten drei brauchen einen Neustart des Dienstes. Eine ältere `.json`-Eins
 
 ### Ein kaltes Docker-Backup {#a-docker-cold-backup}
 
-Arbeite im Compose-Ordner. Brich beim ersten Fehler ab. Behalte die bisherigen Volumes und Einstellungen, bis du dich wieder anmelden kannst und deine Geräte und Dateien siehst.
+Öffne bei einer Skriptinstallation zuerst eine Bash als root (`sudo -i`) und wechsle nach `/opt/neodesk/docker`, bevor du die Variablen unten setzt, weil Skript-Backups nur für root lesbar sind. Verwende sonst das Konto, das diese Docker-Installation verwaltet und das Backup lesen kann, im Compose-Ordner.
 
-1. Prüfe jedes Archiv mit `gzip -t DATEI` und `tar tzf DATEI`. Bei den beiden manuellen Backups müssen die Serverschlüssel im Datenarchiv und die Konsolendateien im anderen Archiv liegen. Setze in Bash `backup=manual`. Prüfe bei einem Skript-Backup, ob `neodesk/` und `console/` enthalten sind. Setze `backup=neodesk-YYYYMMDD-HHMMSS.tar.gz` mit dem richtigen Dateinamen.
-2. Entpacke die Dateien in zwei neue Volumes. Merke dir die ausgegebenen Namen. Bei einem Skript-Backup bis einschließlich 3.6.0-rc.4 ersetze `neodesk` durch `rustdesk` im Einhängepfad, in der Liste der zu entpackenden Ordner und bei der Prüfung des Schlüssels.
+Brich beim ersten Fehler ab. Behalte die bisherigen Volumes und Einstellungen, bis du dich wieder anmelden kannst und deine Geräte und Dateien siehst.
 
-```bash
-(
-  set -e
-  data=$(docker volume create)
-  console=$(docker volume create)
-  echo "neodesk-data: $data"
-  echo "console-data: $console"
-  docker run --rm -v "$data":/restore/neodesk -v "$console":/restore/console \
-    -v "$PWD":/in:ro alpine:3.22 sh -ec '
-      cd /restore
-      if [ "$1" = manual ]; then
-        tar xzf /in/backup/neodesk-data.tar.gz -C neodesk
-        tar xzf /in/backup/console-data.tar.gz -C console
-      else
-        tar xzf "/in/backups/$1" neodesk console
-      fi
-      test -s neodesk/id_ed25519
-      test -n "$(ls -A console)"
-    ' sh "$backup"
-)
-```
+1. Setze die Variablen und prüfe vor dem Stoppen jedes Archiv und die zugehörigen Konfigurationsdateien. Ersetze bei einem Skript-Backup `20261201-020000` durch den tatsächlichen Zeitstempel (suche bei Archiven bis einschließlich 3.6.0-rc.4 nach `rustdesk/` statt `neodesk/`):
 
-3. Vergleiche den Inhalt der neuen Volumes mit den Dateilisten der Archive. Stoppe die bisherige Installation mit `docker compose stop`. Bewahre die aktuellen Einstellungen getrennt auf. Lege die Kopien mit dem Zeitstempel des Archivs als `.env`, `docker-compose.yml` und gegebenenfalls `docker-compose.override.yml` zurück. Lass eine neuere Override-Datei außerhalb des Ordners. Trage in der Compose-Datei unter `volumes` auf der obersten Ebene für `neodesk-data` und `console-data` jeweils den ausgegebenen Namen bei `name` ein. Prüfe die Zuordnung mit `docker compose config`.
-4. Verweise bei PostgreSQL auch für `postgres-data` auf ein neues Volume. [Spiele den passenden Dump](/docs/operations/postgresql#back-up-the-database) in die leere Datenbank ein. Hast du stattdessen das gestoppte Datenbank-Volume gesichert, entpacke es vor dem Start von PostgreSQL in das neue Volume. Prüfe `PG_VERSION` und verwende dieselbe PostgreSQL-Hauptversion. Stelle eine externe Datenbank aus der passenden separaten Sicherung wieder her und prüfe `DATABASE_URL`.
-5. Führe `docker compose up -d --force-recreate` aus und prüfe `docker compose ps`. Schlägt der Start fehl, stoppe die Container und stelle die alten Einstellungen und Volume-Namen wieder her, bevor du die Container neu erstellst.
+   ```bash
+   unset dir
+   stamp="backups/neodesk-20261201-020000"
+   gzip -t "${stamp}.tar.gz" &&
+   tar tzf "${stamp}.tar.gz" | head -n 40 &&
+   ls -la "${stamp}".*
+   ```
 
-Das Docker-Skript sichert immer die Volumes mit den Namen `neodesk-data` und `neodesk-console-data`. Sichere die neuen Volumes von Hand, solange du andere Namen verwendest. Willst du das Skript weiter nutzen, stelle die Daten auf einem neuen Docker-Host mit den Standardnamen wieder her. Prüfe dort vor dem Anlegen mit `docker volume create NAME`, dass beide Namen frei sind.
+   Setze bei einem manuellen Backup stattdessen `dir` auf deinen Backup-Ordner und prüfe dessen Dateien:
+
+   ```bash
+   unset stamp
+   dir="backup-20261201-020000"
+   gzip -t "$dir/neodesk-data.tar.gz" "$dir/console-data.tar.gz" &&
+   tar tzf "$dir/neodesk-data.tar.gz" | grep -F id_ed25519 &&
+   ls -la "$dir"
+   ```
+
+   Ein Skript-Archiv muss `neodesk/` (oder `rustdesk/`) und `console/` enthalten, ein manuelles `neodesk-data.tar.gz` die Datei `id_ed25519`. Prüfe außerdem, ob die passende `.env`, `docker-compose.yml` und eine von dir verwendete `docker-compose.override.yml` vorhanden sind. Beschaffe fehlende Dateien zuerst, bevor du weitermachst.
+
+2. Entpacke die Dateien in zwei neue Volumes, während die laufende Installation unverändert bleibt. Merke dir die beiden ausgegebenen Volume-Namen. Ersetze bei einem Skript-Backup bis einschließlich 3.6.0-rc.4 `neodesk` durch `rustdesk` im Einhängepfad, in der Liste der Ordner und bei der Prüfung des Schlüssels:
+
+   ```bash
+   data=$(docker volume create) &&
+   console=$(docker volume create) &&
+   echo "neodesk-data: $data" &&
+   echo "console-data: $console" &&
+   docker run --rm -v "$data":/restore/neodesk -v "$console":/restore/console \
+     -v "$PWD":/in:ro alpine:3.22 sh -ec '
+       cd /restore
+       if [ -n "$2" ]; then
+         tar xzf "/in/$2/neodesk-data.tar.gz" -C neodesk
+         tar xzf "/in/$2/console-data.tar.gz" -C console
+       else
+         tar xzf "/in/${1}.tar.gz" neodesk console
+       fi
+       test -s neodesk/id_ed25519
+       test -n "$(ls -A console)"
+     ' sh "${stamp:-}" "${dir:-}"
+   ```
+
+   Es werden zwei Volume-Namen ausgegeben, und der Befehl endet mit Code 0. Schlägt das Entpacken fehl (etwa bei voller Platte), lösche die unvollständigen Volumes mit `docker volume rm "$data" "$console"` und behebe den Fehler; die laufende Installation bleibt unberührt.
+
+3. Prüfe, dass beide Volume-Namen existieren (und lege beim mitgelieferten PostgreSQL ein drittes leeres Volume `pgdata` an):
+
+   ```bash
+   docker volume inspect "$data" "$console" >/dev/null
+   ```
+
+   Es erscheint keine Ausgabe, und der Exit-Code ist 0. Führe beim mitgelieferten PostgreSQL außerdem `pgdata=$(docker volume create) && echo "postgres-data: $pgdata"` aus.
+
+4. Bereite die Compose-Dateien und die Umgebung in einer separaten Kopie vor, bevor du die alte Installation stoppst. Lege `.env`, `docker-compose.yml` und gegebenenfalls `docker-compose.override.yml` aus dem Backup in einen neuen Ordner `restore-config` und lass eine neuere Override-Datei weg:
+
+   ```bash
+   mkdir restore-config &&
+   if [ -n "${dir:-}" ]; then
+     cp -p "$dir/docker-compose.yml" restore-config/docker-compose.yml &&
+     { [ ! -f "$dir/.env" ] || cp -p "$dir/.env" restore-config/.env; } &&
+     { [ ! -f "$dir/docker-compose.override.yml" ] || cp -p "$dir/docker-compose.override.yml" restore-config/docker-compose.override.yml; }
+   else
+     cp -p "${stamp}.docker-compose.yml" restore-config/docker-compose.yml &&
+     { [ ! -f "${stamp}.env" ] || cp -p "${stamp}.env" restore-config/.env; } &&
+     { [ ! -f "${stamp}.docker-compose.override.yml" ] || cp -p "${stamp}.docker-compose.override.yml" restore-config/docker-compose.override.yml; }
+   fi
+   ```
+
+   Setze in `restore-config/docker-compose.yml` unter `volumes:` auf oberster Ebene für `neodesk-data`, `console-data` (und beim mitgelieferten PostgreSQL auch `postgres-data`) jeweils `external: true` und übernimm bei `name:` genau den oben ausgegebenen Namen. Mit `external: true` legt Compose bei einem Tippfehler kein leeres Volume an.
+
+5. Prüfe die vorbereitete Konfiguration, bevor du die alte Installation stoppst:
+
+   ```bash
+   docker compose --project-directory restore-config config
+   ```
+
+   Die Ausgabe muss `external: true` und genau die Volume-Namen aus `docker volume inspect` zeigen. Meldet `docker compose config` einen Fehler, korrigiere die Dateien in `restore-config/`, bevor du etwas stoppst.
+
+6. Sichere die aktuellen Einstellungen in einem neuen Ordner, stoppe die alte Installation und kopiere die geprüften Dateien in den Compose-Ordner. Bleibe im selben Ordner (oder behalte `COMPOSE_PROJECT_NAME` bei), damit sich der Compose-Projektname nicht ändert:
+
+   ```bash
+   mkdir config-before-restore &&
+   cp -p docker-compose.yml config-before-restore/ &&
+   { [ ! -f .env ] || cp -p .env config-before-restore/; } &&
+   { [ ! -f docker-compose.override.yml ] || cp -p docker-compose.override.yml config-before-restore/; } &&
+   docker compose stop &&
+   rm -f docker-compose.override.yml &&
+   cp -p restore-config/docker-compose.yml docker-compose.yml &&
+   { [ ! -f restore-config/.env ] || cp -p restore-config/.env .env; } &&
+   { [ ! -f restore-config/docker-compose.override.yml ] || cp -p restore-config/docker-compose.override.yml docker-compose.override.yml; }
+   ```
+
+   Die Container stoppen, und es erscheinen keine Fehler.
+
+7. Stelle bei PostgreSQL die passende Datenbank wieder her, bevor du NeoDesk startest:
+   - Spiele den `.postgres.sql.gz`-Dump eines Skript-Backups mit `psql` [in das neue, leere PostgreSQL-Volume](/docs/operations/postgresql#back-up-the-database) ein und fahre dann mit Schritt 8 fort.
+   - Hast du stattdessen das gestoppte Volume `neodesk-postgres-data` gesichert, entpacke es vor dem Start von PostgreSQL nach `"$pgdata"`, prüfe `PG_VERSION` im Archiv und verwende dieselbe PostgreSQL-Hauptversion:
+
+     ```bash
+     docker run --rm -v "$pgdata":/restore -v "$PWD/$dir":/in:ro alpine:3.22 sh -ec '
+       tar xzf /in/postgres-data.tar.gz -C /restore
+       cat /restore/PG_VERSION
+     '
+     ```
+
+   - Stelle eine externe Datenbank aus ihrer passenden Sicherung in einer neuen, leeren Datenbank wieder her und setze `DATABASE_URL` in `.env` darauf. Behalte die alte Datenbank, bis alles geprüft ist.
+
+8. Starte NeoDesk und prüfe, ob es gesund startet:
+
+   ```bash
+   docker compose up -d --force-recreate &&
+   docker compose ps
+   ```
+
+   `neodesk` (und bei Bedarf `postgres`) sollte als `Up` und „healthy“ erscheinen. Öffne die Konsole, melde dich an und prüfe deine Geräte, Einstellungen und Dateien.
+
+   Schlägt danach ein Schritt fehl, stoppe die Container (`docker compose stop`), stelle die alten Dateien und Volume-Namen aus `config-before-restore/` wieder her, führe `docker compose up -d --force-recreate` aus und prüfe die Anmeldung.
+
+Das Docker-Skript sichert immer die Volumes mit den Namen `neodesk-data` und `neodesk-console-data`. Sichere die neuen Volumes von Hand, solange du andere Namen verwendest. Willst du das Skript weiter nutzen, stelle die Daten auf einem neuen Docker-Host mit den Standardnamen wieder her. Prüfe dort vor dem Anlegen mit `docker volume create NAME`, dass `docker volume inspect NAME` fehlschlägt (der Name also frei ist).
 
 ### Ein kaltes Linux-Backup {#a-linux-cold-backup}
 
-```bash
-sudo systemctl stop neodesk-server
-sudo tar xzf /root/neodesk-backup.tar.gz -C /
-sudo systemctl daemon-reload
-sudo systemctl start neodesk-server
-```
+Brich beim ersten Fehler ab. Behalte die bisherigen Ordner und die Dienstdatei, bis du dich wieder anmelden kannst und deine Geräte siehst.
+
+1. Setze `file` auf dein Archiv und prüfe es, bevor du etwas stoppst:
+
+   ```bash
+   file="/root/neodesk-backup-20261201-020000.tar.gz"
+   sudo gzip -t "$file" && sudo tar tzf "$file" >/dev/null
+   ```
+
+   Es erscheint keine Ausgabe, und der Exit-Code ist 0. Schlägt ein Befehl fehl, brich ab; der laufende Server bleibt unberührt.
+
+2. Entpacke das Archiv zuerst in einen neuen, leeren Ordner und prüfe, ob Serverschlüssel und `.env` vorhanden sind:
+
+   ```bash
+   stage="/root/neodesk-restore-$(date +%Y%m%d-%H%M%S)"
+   sudo mkdir -m 700 "$stage" &&
+   sudo tar xzf "$file" -C "$stage" &&
+   sudo test -s "$stage/opt/neodesk/id_ed25519" &&
+   sudo test -s "$stage/opt/NeoDeskConsole/.env"
+   ```
+
+   Es erscheinen keine Fehler. Schlägt das Entpacken fehl (etwa bei voller Platte), lösche `$stage` mit `sudo rm -rf "$stage"`; der laufende Server bleibt unberührt.
+
+3. Stoppe `neodesk-server`, verschiebe die aktuellen Ordner und die Dienstdatei in einen eigenen Sicherungsordner (damit nichts überschrieben wird und keine alten SQLite-Dateien wie `-wal` oder `-shm` zurückbleiben) und verschiebe die entpackten Dateien an ihren Platz:
+
+   ```bash
+   old="/root/neodesk-before-restore-$(date +%Y%m%d-%H%M%S)"
+   sudo systemctl stop neodesk-server &&
+   sudo mkdir -m 700 "$old" &&
+   sudo mv /opt/neodesk "$old/neodesk" &&
+   sudo mv /opt/NeoDeskConsole "$old/NeoDeskConsole" &&
+   sudo cp -p /etc/systemd/system/neodesk-server.service "$old/neodesk-server.service" &&
+   sudo mv "$stage/opt/neodesk" /opt/neodesk &&
+   sudo mv "$stage/opt/NeoDeskConsole" /opt/NeoDeskConsole &&
+   sudo mv "$stage/etc/systemd/system/neodesk-server.service" /etc/systemd/system/neodesk-server.service
+   ```
+
+   Es erscheinen keine Fehler.
+
+4. Spiele bei PostgreSQL vor dem Start [den passenden Datenbank-Dump](/docs/operations/postgresql#back-up-the-database) in eine neue, leere Datenbank ein und setze `DATABASE_URL` in `/opt/NeoDeskConsole/.env` darauf.
+
+5. Lade systemd neu, starte `neodesk-server` und prüfe den Status:
+
+   ```bash
+   sudo systemctl daemon-reload &&
+   sudo systemctl start neodesk-server &&
+   sudo systemctl status neodesk-server --no-pager
+   ```
+
+   Der Dienst zeigt `active (running)`. Melde dich in der Konsole an und prüfe deine Geräte und Dateien.
+
+   Schlägt der Start oder die Anmeldung fehl, stoppe `neodesk-server`, verschiebe die neuen Ordner `/opt/neodesk` und `/opt/NeoDeskConsole` beiseite, verschiebe `$old/neodesk`, `$old/NeoDeskConsole` und `$old/neodesk-server.service` zurück, führe `sudo systemctl daemon-reload && sudo systemctl start neodesk-server` aus und prüfe die Anmeldung. Behalte `$old`, bis alles läuft.
 
 ### Auf einem neuen Server {#on-a-new-machine}
 
