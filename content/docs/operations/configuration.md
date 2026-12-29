@@ -87,7 +87,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File C:\NeoDesk\neodesk.ps1 -SetC
 | `NEODESK_API_URL`, `HBBS_API_URL` | local server API | | Internal API address the console calls. The first nonempty value wins. |
 | `RUSTDESK_API_PROXY` | on | | Pass client API requests from the console to the server. |
 | `WS_HBBS_HOST`, `WS_HBBR_HOST` | `localhost` | | Hosts the console uses for the ID server and relay. |
-| `WS_HBBS_PORT`, `WS_HBBR_PORT` | signal and relay ports | | Override the ports the console uses. Check both after a port change. The browser viewer uses the WebSocket ports two above them. |
+| `WS_HBBS_PORT`, `WS_HBBR_PORT` | signal and relay ports | | Override the signal and relay ports the console uses for the browser viewer and server checks. Check both after a port change. The capacity test connects to the WebSocket ports two above them. |
 | `RUSTDESK_API_TLS` | `auto` | | In the environment, `http` and all off values select plain HTTP. Otherwise the port serves HTTPS only if the console loads its certificate. The installer accepts only `auto`, `true` and `false`. The installers set `false` when they make their self-signed certificate. |
 | `PUBLIC_SERVER_ID`, `PUBLIC_RELAY_SERVER`, `PUBLIC_API_URL` | | | The addresses clients get, the same as **Public client endpoints** in **Settings**, **Server**, **General**. A value saved there wins, unless `PUBLIC_ENDPOINTS_ENV_OVERRIDE` is on. |
 | `PANEL_PUBLIC_HOST` | | | Host name of the console. The console uses it for client setup when nothing more specific is set, and as the target of its HTTPS redirect. The installers set it to the address clients use, unless the env file has one. |
