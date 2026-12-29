@@ -329,9 +329,13 @@ und seine Einstellungen.
 ::: note
 Ab NeoDesk Desktop 1.6.0-rc.3 und NeoDesk Companion 0.0.16 sind die Builds
 für macOS mit einer Developer ID signiert und notarisiert, macOS öffnet sie
-also ohne Warnung. Das erste Update von einem älteren Build fragt noch einmal
-nach Bildschirmaufnahme, Bedienungshilfen und Eingabeüberwachung; spätere
-Updates behalten die Berechtigungen. NeoDesk Client 1.5.0 ist nicht
+also ohne Warnung. Erlaube beim ersten Update von einem älteren Build nur die
+[macOS-Berechtigungen](/docs/getting-started/connect-a-client/macos-permissions),
+nach denen die App fragt. Companion braucht Bildschirmaufnahme und
+Bedienungshilfen. Desktop für ausgehende Verbindungen braucht nur die
+Eingabeüberwachung. Nimmt Desktop auch Verbindungen an, braucht es alle drei.
+Spätere Updates behalten die Berechtigungen.
+NeoDesk Client 1.5.0 ist nicht
 notarisiert: Beim ersten Start meldet macOS, dass es die App nicht prüfen
 kann, und du öffnest **Systemeinstellungen**, **Datenschutz & Sicherheit**
 und klickst auf **Dennoch öffnen**.

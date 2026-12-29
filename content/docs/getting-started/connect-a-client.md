@@ -313,9 +313,12 @@ Agent. The computer keeps its ID, its server and its settings.
 ::: note
 From NeoDesk Desktop 1.6.0-rc.3 and NeoDesk Companion 0.0.16 on, the macOS
 builds are signed with a Developer ID and notarised, so macOS opens them
-without a warning. The first update from an older build asks for Screen
-Recording, Accessibility and Input Monitoring once more; later updates keep
-them. NeoDesk Client 1.5.0 is not notarised: on its first start macOS says it
+without a warning. On the first update from an older build, allow only the
+[macOS permissions](/docs/getting-started/connect-a-client/macos-permissions)
+the app asks for. Companion needs screen recording and accessibility.
+Outgoing-only Desktop needs only input monitoring. Desktop that both takes
+and starts connections needs all three. Later updates keep these permissions.
+NeoDesk Client 1.5.0 is not notarised: on its first start macOS says it
 can't check the app, and you open **System Settings**, **Privacy & Security**
 and click **Open Anyway**.
 :::
