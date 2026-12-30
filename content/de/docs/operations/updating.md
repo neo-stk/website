@@ -8,16 +8,18 @@ Wie du aktualisierst, hängt davon ab, wie du installiert hast. Eine Docker-Inst
 
 ## Von 4.3.6 oder älter aktualisieren {#update-from-436-or-older}
 
+- **Alarmregeln für CPU, Arbeitsspeicher und Festplatte lösen jetzt aus.** Bei Computern mit NeoDesk Desktop, Companion oder Headless haben sie das nie getan. Sieh dir deine [Regeln](/docs/console/alerts-and-automation#alert-rules) vor dem Update an, vor allem die, die einen Workflow starten oder einen Computer isolieren. Löst eine Regel bei vielen Computern auf einmal aus, kommen die ersten zehn Warnungen einzeln und die übrigen in einer Mail.
 - **Benachrichtigungskanäle, die auf eine Organisation oder eine Gerätegruppe beschränkt sind,** bekommen nur, was ihre Geräte betrifft, auch aus Regeln und Workflows, die sie nennen. Sie bekommen keine Zusammenfassung mit Wazuh-Alarmen und keine Nachricht eines Workflow-Schritts ohne Geräte, außer der Workflow gehört zu dieser Organisation. Nimm dafür einen Kanal ohne Beschränkung.
 - **Linux mit SQLite, Platz für das Backup:** Das Update legt sein Backup zuerst in `/opt/neodesk` an und braucht dort so viel freien Platz, wie die Datenbank groß ist. Reicht er nicht, hält es an, sagt, wie viel fehlt, und ändert nichts.
 - **Linux, ein eigenes Serverprogramm:** Ist das installierte Programm nicht die Datei seines Releases, tritt das neueste Release an seine Stelle, und deins bleibt daneben als `neodesk-server.replaced`. Programme, die du ab jetzt mit dem Installer baust, bleiben.
 - **Linux mit Let's Encrypt:** Das erste Update sagt, aus welchem Ordner es das Zertifikat erneuert. Prüfe, ob es der dieses Servers ist.
 - **Linux, eine Datenbank im Menü des Installers umziehen:** Leg die SQLite-Datei vorher in den Ordner des Servers. Das Konto `neodesk` muss sie lesen können.
 - **Linux ohne OpenSSL 3, im Entwicklungskanal oder mit Releases von einer anderen Stelle:** `neodesk-setup` bleibt vielleicht, wie es ist, mit einer Warnung. Der Server selbst wird aktualisiert.
-- **Reverse Proxy vor Port 21114 oder 21121:** Seine Adresse muss in `TRUSTED_PROXIES` stehen, und er muss `X-Forwarded-For` und `X-Forwarded-Proto` senden. Das zählt jetzt auch für Chat, Tickets und Aufzeichnungen, siehe [Dem Proxy vertrauen](/docs/operations/reverse-proxy-tls#trusting-the-proxy).
 - **Windows, ein Server, der ohne den Installer gestartet wird:** Such im Log nach „is used, but“ und „is not used“, siehe [Ordner ohne Einstellung](/docs/getting-started/windows#folders-without-a-setting).
+- **Windows mit dem Client-Builder:** Werkzeuge in `C:\tools` oder `C:\vcpkg` brauchen `NEODESK_CLIENT_TOOLCHAIN_ROOT`, `NEODESK_CLIENT_LLVM_ROOT` oder `VCPKG_ROOT`, wenn andere Konten diese Ordner ändern dürfen, siehe [Konfiguration](/docs/operations/configuration#windows).
+- **Reverse Proxy vor den Ports der Apps (21114 oder 21121):** Seine Adresse muss in `TRUSTED_PROXIES` stehen, und er muss `X-Forwarded-For` und `X-Forwarded-Proto` senden. Das zählt jetzt auch für Chat, Tickets, Aufzeichnungen und die Frage nach einem Anrufer, siehe [Dem Proxy vertrauen](/docs/operations/reverse-proxy-tls#trusting-the-proxy).
 - **Enddatum:** Offene Sitzungen im Browser enden jetzt mit dem Enddatum des Kontos.
-- **Skripte:** Schalter in der API nehmen nur `true` oder `false`. Alles andere, etwa `"true"` oder `0`, bekommt 400 mit `invalid_value`. `PUT /api/config/<key>` schreibt nur die Einstellungen, die die Konsole darüber speichert, und antwortet bei jedem anderen Schlüssel mit 400.
+- **Skripte:** Schalter in der API nehmen nur `true` oder `false`. Alles andere, etwa `"true"` oder `0`, bekommt 400 mit `invalid_value`. `PUT /api/config/<key>` schreibt nur die Einstellungen, die die Konsole darüber speichert, und antwortet bei jedem anderen Schlüssel mit 400. Ein Feld, das du beim Speichern des Verbindungsmodus oder der Client-Sitzungen weglässt, bleibt, wie es ist. `neodesk-server backup` endet mit 1, wenn dem Backup etwas fehlt.
 - **Cluster:** Aktualisiere alle Knoten zusammen.
 
 ## Von 4.3.5 oder älter aktualisieren {#update-from-435-or-older}
