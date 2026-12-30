@@ -18,10 +18,10 @@ Both SDKs have the same example, a simulated greenhouse with a temperature, a hu
 
 ## Python SDK
 
-The package `neodesk_cdap` is in [`sdks/python`](https://github.com/neo-stk/neodesk/tree/main/sdks/python). It needs Python 3.9 or newer and `websockets` 12 or newer. Install it from a checkout of the repository and start the example, with your server's address in place of `<server-address>` and a CDAP API key in place of `<api-key>`:
+The package is [`neodesk-cdap` on PyPI](https://pypi.org/project/neodesk-cdap/), from [`sdks/python`](https://github.com/neo-stk/neodesk/tree/main/sdks/python). It needs Python 3.9 or newer and `websockets` 12 or newer. Install it, and start the example from a checkout of the repository, with your server's address in place of `<server-address>` and a CDAP API key in place of `<api-key>`:
 
 ```bash
-pip install ./sdks/python
+pip install neodesk-cdap
 CDAP_SERVER=ws://<server-address>:21122/cdap CDAP_API_KEY=<api-key> python sdks/python/examples/greenhouse.py
 ```
 
@@ -79,19 +79,19 @@ The [package README](https://github.com/neo-stk/neodesk/blob/main/sdks/python/RE
 
 ## Node.js SDK
 
-The package `neodesk-cdap` in [`sdks/nodejs`](https://github.com/neo-stk/neodesk/tree/main/sdks/nodejs) is written in TypeScript and needs Node.js 22 or newer (22.18 or newer for the example, which Node runs as TypeScript). Build it and start the example, with your server's address in place of `<server-address>` and a CDAP API key in place of `<api-key>`:
+The package is [`neodesk-cdap` on npm](https://www.npmjs.com/package/neodesk-cdap), from [`sdks/nodejs`](https://github.com/neo-stk/neodesk/tree/main/sdks/nodejs). It is written in TypeScript and needs Node.js 22 or newer:
+
+```bash
+npm install neodesk-cdap
+```
+
+The example needs Node.js 22.18 or newer, which runs it as TypeScript. Start it from a checkout of the repository, with your server's address in place of `<server-address>` and a CDAP API key in place of `<api-key>`:
 
 ```bash
 cd sdks/nodejs
 npm ci
 npm run build
 CDAP_SERVER=ws://<server-address>:21122/cdap CDAP_API_KEY=<api-key> node examples/greenhouse.mts
-```
-
-To use it in your project, run this there after the build, with the path of your checkout in place of `<checkout>`:
-
-```bash
-npm install <checkout>/sdks/nodejs
 ```
 
 A small device:
@@ -156,7 +156,7 @@ A sender gives it as `Authorization: Bearer <secret>`, as the password in the ad
 To start one, install the SDK and the bridge's packages, copy the example config, set `server`, `api_key` and `device_id` in it and run the script with it:
 
 ```bash
-pip install ./sdks/python
+pip install neodesk-cdap
 cd bridges/modbus
 pip install -r requirements.txt
 cp config.example.json config.json
