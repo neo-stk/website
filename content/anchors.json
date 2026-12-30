@@ -1493,7 +1493,8 @@
 		"in-the-audit-log",
 		"older-and-newer-versions",
 		"windows-server",
-		"update-it"
+		"update-it",
+		"remove-it"
 	],
 	"console/settings": [
 		"the-tabs",
