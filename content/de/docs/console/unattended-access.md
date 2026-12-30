@@ -15,6 +15,10 @@ Die Konsole setzt das permanente Passwort eines aktuellen NeoDesk Desktop oder N
 
 Desktop muss installiert sein: Ein nicht installiertes NeoDesk Desktop nimmt Verbindungen nur an, solange sein Fenster offen ist. Eine Einladung installiert es, wenn die Seite auf NeoDesk Desktop umgestellt ist.
 
+Installierst du Desktop unter Linux oder auf dem Mac zum ersten Mal, übernimmt es, was die Person eingestellt hatte, die es installiert. Das permanente Passwort, die Zwei-Faktor-Authentifizierung und andere gesperrte Einstellungen kommen nur von einem Administrator mit. Die Startseite sagt, wenn etwas fehlt, und ein Administrator legt es in den Einstellungen noch einmal fest. Einen Proxy, der fehlt, trägt er unter **Einstellungen**, **Server** ein. Einstellungen, die den Zugriff nur einschränken, etwa erlaubte Adressen oder **Sitzung mit einem Klick bestätigen**, kommen von allen mit. Ändere sie am Computer selbst, wenn du aus der Ferne nicht mehr hineinkommst. Ein Update behält alles.
+
+Administratoren sind unter Linux root und die Mitglieder von `sudo` oder `wheel`. Ein Konto, das nur in sudoers steht, zählt nicht dazu.
+
 1. Öffne in NeoDesk Desktop **Einstellungen**, dann **Sicherheit**. In einem installierten Desktop ist die Seite zuerst gesperrt: Klicke auf **Entsperren** und bestätige mit Administratorrechten oder, wenn eine gesetzt ist, mit deiner PIN.
 2. Wähle im Abschnitt **Passwort**, wie eine Sitzung angenommen wird. **Sitzung mit Klick und Passwort bestätigen**, der Standard, nimmt das Passwort oder einen Klick auf **Erlauben** am Computer. **Sitzung mit Passwort bestätigen** nimmt nur das Passwort. **Sitzung mit einem Klick bestätigen** nimmt gar kein Passwort, dann muss jemand am Computer sein.
 3. Wähle, welches Passwort gilt: **Permanentes Passwort verwenden** oder **Beide Passwörter verwenden**, der Standard, bei dem das Einmalpasswort weiter gilt.
@@ -77,7 +81,7 @@ Abgesehen von der Richtlinie der Organisation entscheidet der Client auf dem Ger
 
 ## Terminal unter Linux {#terminal-on-linux}
 
-Eine Terminal-Sitzung auf einem Linux-Computer läuft als das Konto, das am Bildschirm des Computers angemeldet ist. Solange der Computer den Anmeldebildschirm zeigt, öffnet NeoDesk Desktop überhaupt kein Terminal, egal unter welchem Konto der Anmeldebildschirm läuft, und die Sitzung endet mit „Für den Fernzugriff aufs Terminal muss eine Desktop-Sitzung aktiv sein". Ein root-Terminal öffnet sich nur, solange root selbst am Bildschirm des Computers angemeldet ist. [NeoDesk Headless](/docs/console/servers-without-a-desktop) öffnet seine Terminals weiter als sein Shell-Konto.
+Eine Terminal-Sitzung auf einem Linux-Computer läuft als das Konto, das am Bildschirm des Computers angemeldet ist. Solange der Computer den Anmeldebildschirm zeigt, öffnet NeoDesk Desktop überhaupt kein Terminal, egal unter welchem Konto der Anmeldebildschirm läuft, und die Sitzung endet mit „Für den Fernzugriff aufs Terminal muss eine Desktop-Sitzung aktiv sein". Ein root-Terminal öffnet sich nur, solange root selbst am Bildschirm des Computers angemeldet ist. [NeoDesk Headless](/docs/console/servers-without-a-desktop) öffnet seine Terminals als sein Shell-Konto.
 
 ## Wake-on-LAN {#wake-on-lan}
 

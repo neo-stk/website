@@ -33,6 +33,10 @@ In NeoDesk Companion gilt ein in der Konsole festgelegtes
 Passwort genauso wie das **Zulassen** der Person. Ohne ein solches Passwort
 lässt der Companion außerhalb einer Hilfe-Sitzung weiterhin niemanden mit Passwort
 herein.
+Ein Companion, der [aus einer Einladung](/docs/console/companion#install-it-from-an-invite)
+installiert wurde, nimmt ein Passwort erst an, wenn ein Administrator des Computers
+deinen Server erlaubt hat. Hast du vorher schon eines gesetzt, setze es danach noch
+einmal.
 
 ## Berechtigungen {#permissions}
 

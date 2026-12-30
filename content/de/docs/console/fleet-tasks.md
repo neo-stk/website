@@ -35,7 +35,9 @@ Aufgaben laufen mit vollen Rechten. Deshalb muss ein Administrator des
 Computers den Server erst erlauben: auf einem installierten Windows-Computer
 ab Version 1.7.1 der Apps, unter Linux, macOS und bei NeoDesk ohne Installation
 ab 1.7.2. Eine Installation oder ein Server, der mit Administratorrechten
-eingerichtet wird, bringt das mit.
+eingerichtet wird, bringt das mit. Ohne HTTPS zeigt ein Beitritt erst den Server
+und seinen Schlüssel und fragt einen Administrator, siehe
+[Auf der Kommandozeile beitreten](/docs/getting-started/connect-a-client#join-from-the-command-line).
 Stellt jemand ohne diese Rechte den Server in der App ein, funktionieren
 Sitzungen, und Aufgaben schlagen fehl. In der Ausgabe steht dann, dass das
 Gerät keine Aufgaben ausführen kann, die Administratorrechte brauchen.
@@ -80,6 +82,44 @@ sudo neodesk --allow-server
 - Ein Server, der mit einem Rollout-Token (`--enroll`) oder von einem
   Installationsprogramm mit eingebautem Server kommt, ist immer erlaubt, weil
   ihn nur ein Administrator so einstellen kann.
+- Entfernst du NeoDesk von einem Linux-Computer und installierst es neu, gehört
+  der Computer weiter zu deinem Server, aber ein Administrator muss den Server
+  noch einmal erlauben. Bei einem Update ist das nicht nötig.
+
+### Einen Linux-Desktop verwalten {#manage-a-linux-desktop}
+
+Ab NeoDesk Desktop 1.8.0 kann dein Server einen Linux-Desktop verwalten, so wie
+einen [Mac](/docs/console/companion#manage-a-mac). Lass den Computer mit einem
+Einladungslink beitreten, der mit `https://` beginnt:
+
+```bash
+sudo neodesk --join "https://<server-address>/join/<invite-code>"
+```
+
+Der einzeilige Installationsbefehl aus
+[Computer hinzufügen](/docs/console/add-a-computer#on-linux) macht das auch, wenn
+deine Konsole HTTPS hat. Mit einem Link, der mit `http://` beginnt, oder nur mit
+dem Code tritt der Computer bei, ohne dass der Server ihn verwaltet.
+
+Genehmige danach den Hintergrunddienst des Computers in der Konsole: Öffne das
+Gerät und klicke unter **Hintergrunddienst** auf **Genehmigen**. Der Befehl gibt
+den Fingerabdruck des Schlüssels aus, den der Dienst hat. Genehmige nur, wenn die
+Konsole denselben zeigt. Bis dahin warten Aufgaben mit Administratorrechten.
+
+Ab dann gilt:
+
+- Aufgaben mit Administratorrechten laufen, auch wenn niemand angemeldet ist.
+  Skripte laufen mit den Rechten der angemeldeten Person.
+- Du kannst den Computer [isolieren und seinen Bildschirm sperren](/docs/operations/wazuh/response).
+
+Willst du das beenden, führe auf dem Computer aus:
+
+```bash
+sudo neodesk --leave-server
+```
+
+Entfernst du NeoDesk und installierst es neu, lass den Computer noch einmal mit
+seinem https-Link beitreten. Bei einem Update ist das nicht nötig.
 
 ## Ressourcen {#resources}
 
@@ -160,9 +200,11 @@ nicht mit diesen Rechten ausführen kann, siehst du den Grund im fehlgeschlagene
   Neustarts und das Kopieren von Dateien als root aus. Ein Paket aus
   Homebrew installiert er mit dem Konto, dem Homebrew gehört. Skripte und
   Compliance-Scans laufen mit den Rechten der angemeldeten Person.
-- Unter Linux läuft ein verwalteter Companion normalerweise mit den Rechten
-  der angemeldeten Person. Bei einer Standardinstallation läuft NeoDesk
-  Headless als root und kann Aufgaben mit Administratorrechten ausführen.
+- Auf einem [verwalteten Linux-Desktop](#manage-a-linux-desktop) führt der
+  Hintergrunddienst von NeoDesk Desktop Aufgaben mit Administratorrechten als
+  root aus, Skripte laufen mit den Rechten der angemeldeten Person. NeoDesk
+  Headless läuft als root und nimmt solche Aufgaben ebenfalls an. NeoDesk
+  Companion für Linux nimmt keine Aufgaben an.
 
 Ein `field:`-Eintrag kann nur ein Feld nennen, das du sehen kannst. Konten,
 die das Feld nicht sehen, etwa ein eingeschränktes, zeigt die Aufgabe den

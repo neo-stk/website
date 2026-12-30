@@ -31,7 +31,10 @@ stores it, like a password typed in the client's settings.
 
 On NeoDesk Companion, a password set from the console works as well as the
 person's **Allow**. Without one, the Companion still lets nobody in
-with a password outside a Get help session.
+with a password outside a Get help session. A Companion installed
+[from an invite](/docs/console/companion#install-it-from-an-invite) takes a password
+only once an administrator of the computer allowed your server. If you set one
+before that, set it again afterwards.
 
 ## Permissions
 

@@ -15,6 +15,12 @@ team can send [scheduled tasks](/docs/console/fleet-tasks) without opening a
 support session. On a Mac, an administrator has to allow this once with their
 password; tasks can then also install software.
 
+On Windows, **Get help** may say that your support team can connect without you,
+set a password or run tasks only after an administrator chooses **Allow**. You
+don't have to do anything about it: getting help, messages and tickets work
+without it. If you are the administrator of this computer, ask your support team
+before you click **Allow**.
+
 ## Open the app
 
 The app has an icon in the notification area, at the bottom right of the

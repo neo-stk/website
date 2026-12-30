@@ -141,11 +141,47 @@ die noch aktiv sind, und lässt dich einen davon
 widerrufen. Die Schaltfläche **Mit Code koppeln** erscheint nur bei Konten, die
 neue Geräte genehmigen dürfen.
 
+## Auf der Kommandozeile beitreten {#join-from-the-command-line}
+
+Ein installiertes NeoDesk Desktop oder NeoDesk Headless tritt auch mit einem
+Befehl bei. Nimm den Link aus **Computer hinzufügen**, mit der Adresse deiner
+Konsole für `<server-address>` und dem Code des Links für `<invite-code>`. Unter
+Linux:
+
+```bash
+sudo neodesk --join "https://<server-address>/join/<invite-code>"
+```
+
+Unter Linux kann dein Server mit einem https-Link außerdem
+[den Desktop verwalten](/docs/console/fleet-tasks#manage-a-linux-desktop), sobald
+das jemand in der Konsole genehmigt hat.
+
+Ohne HTTPS beweist nichts, welcher Server antwortet. Beginnt der Link mit
+`http://`, zeigt der Befehl deshalb den Server und seinen Schlüssel und fragt
+einen Administrator, bevor der Server den Computer verwalten darf. Vergleiche den
+Schlüssel mit dem unter **Verwalten**, **Geräte hinzufügen**, **Manuelle
+Einrichtung**.
+
+In einem Skript kann niemand antworten. Nenne den Schlüssel dann im Befehl, an
+der Stelle von `<key>`:
+
+```bash
+sudo neodesk --join "http://<server-address>/join/<invite-code>" --key <key>
+```
+
+Stimmt der Schlüssel, kommt keine Frage. Stimmt er nicht, tritt der Computer
+nicht bei. Liegt die API auf einem anderen Host als der Link, ergänze `--api` und
+ihre Adresse. Ab NeoDesk Server 4.3.6 steht der Schlüssel schon in den Befehlen
+der Konsole. Computer, die ihren Server schon erlauben, behalten das bei, und für
+Server mit HTTPS ändert sich nichts.
+
 ## Aus dem Paket-Repository installieren {#install-from-the-package-repository}
 
 NeoDesk Desktop für Linux gibt es auch aus einem signierten
 Paket-Repository unter pkg.neode.sk, für amd64 (x86_64) und arm64 (aarch64).
-Dein System aktualisiert NeoDesk dann mit seinen normalen Updates. Dieselben
+Dein System aktualisiert NeoDesk dann mit seinen normalen Updates. Für Server
+ohne Desktop finden apt und dnf dort auch `neodesk-headless`, siehe
+[Server ohne Desktop](/docs/console/servers-without-a-desktop#install-it). Dieselben
 Pakete gibt es als Dateien auf der [Download-Seite](/de/download/). Der
 Schlüssel des Repositorys hat den Fingerabdruck
 `D9D7 D06A FB85 0424 31C6 08AB 79E8 A31B 2625 AA7B` und gilt bis zum
@@ -153,7 +189,7 @@ Schlüssel des Repositorys hat den Fingerabdruck
 
 Nach der Installation lässt du den Computer mit dem Code einer Einladung deinem
 Server beitreten: in NeoDesk unter **Einstellungen**, **Server**, **Server
-beitreten**.
+beitreten**, oder [auf der Kommandozeile](#join-from-the-command-line).
 
 ### Debian und Ubuntu {#debian-and-ubuntu}
 
@@ -284,6 +320,17 @@ sudo zypper remove neodesk
 sudo zypper removerepo neodesk neodesk-testing
 ```
 
+Installierst du NeoDesk später neu, gehört der Computer weiter zu deinem Server,
+aber ein Administrator muss den Server noch einmal erlauben:
+
+```bash
+sudo neodesk --allow-server
+```
+
+Ein [verwalteter Linux-Desktop](/docs/console/fleet-tasks#manage-a-linux-desktop)
+tritt stattdessen noch einmal mit seinem https-Link bei. Bei einem Update ist
+beides nicht nötig.
+
 ## Die Apps aktualisieren {#update-the-apps}
 
 Ein installiertes NeoDesk Desktop unter Windows und macOS aktualisiert sich
@@ -301,7 +348,9 @@ jedes neue Companion-Release, und die Companions holen es dort ab. Unter
 macOS braucht das den Hintergrunddienst des Companions. Siehe
 [Updates](/docs/console/companion#updates) auf der Seite zum Companion.
 
-NeoDesk Headless aktualisiert sich nicht selbst, siehe
+NeoDesk Headless aus dem Paket-Repository aktualisieren apt und dnf. Unter
+Windows, und unter Linux ohne Paket, kann es sich selbst aktualisieren, sobald du
+das einschaltest, siehe
 [Aktualisieren](/docs/console/servers-without-a-desktop#update-it).
 
 NeoDesk Desktop und NeoDesk Companion installieren sich über eine vorhandene
@@ -321,8 +370,8 @@ und seine Einstellungen.
   aktualisiert die Paketverwaltung es wie jedes andere Paket, aus dem
   Paket-Repository oder aus einer heruntergeladenen Datei.
 - **macOS:** Die Apps heißen `NeoDesk Desktop.app` und
-  `NeoDesk Companion.app`. Das erste Update von NeoDesk Client 1.5.0 machst
-  du von Hand: das neue Disk-Image herunterladen, NeoDesk Desktop in
+  `NeoDesk Companion.app`. NeoDesk Client 1.5.0 kann sich nicht selbst
+  aktualisieren, dieses erste Update machst du von Hand: das neue Disk-Image herunterladen, NeoDesk Desktop in
   Programme ziehen und öffnen. Es bietet an, seinen Dienst neu zu
   installieren, und entfernt die alte `NeoDesk Client.app`.
 
@@ -490,6 +539,11 @@ Geh diese Punkte der Reihe nach durch:
   Companion 0.0.17 ließen `:21114` weg und gingen auf 443. Steht ein Reverse
   Proxy auf 443 vor der API, schreib die Adresse ohne Port,
   `https://desk.example.com`.
+- **Proxy.** Steht in den Einstellungen ein Proxy, verbindet sich NeoDesk nur
+  über ihn, auch für den Support-Chat. Ist der Proxy falsch, bleibt der Computer
+  offline, bis die Einstellung stimmt, und die Startseite der App sagt das. Prüfe
+  ihn unter **Einstellungen**, **Server**. Eine Adresse ohne Protokoll, etwa
+  `proxy.example.com:1080`, zählt als SOCKS5-Proxy.
 - **Eine öffentliche Adresse.** Erreichen mehrere Computer in einem Büro den
   Server über dieselbe öffentliche Adresse, kann eine Sitzung, die einer von
   ihnen startet, mit „ID does not exist“ fehlschlagen (im deutschen Client

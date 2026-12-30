@@ -30,41 +30,48 @@ Lade das Paket für dein System von der
 Release von NeoDesk Desktop enthält NeoDesk Headless in derselben Version, in
 seinen signierten `SHA256SUMS`. Der Dienst startet sofort und bei jedem
 Hochfahren. Verwende für jedes Release einen eigenen leeren Ordner.
-Ersetze `1.7.2` überall durch die heruntergeladene Version.
+Ersetze `1.8.0` überall durch die heruntergeladene Version.
 
 ```sh
 # Debian, Ubuntu
-sudo apt install ./neodesk-headless_1.7.2_amd64.deb
+sudo apt install ./neodesk-headless_1.8.0_amd64.deb
 
 # RHEL, Fedora, Rocky Linux, AlmaLinux
-sudo dnf install ./neodesk-headless-1.7.2.x86_64.rpm
+sudo dnf install ./neodesk-headless-1.8.0.x86_64.rpm
 
 # Jedes andere Linux mit systemd: das portable Paket
-tar xzf neodesk-headless-1.7.2-linux-x86_64.tar.gz &&
-sudo ./neodesk-headless-1.7.2/install.sh
+tar xzf neodesk-headless-1.8.0-linux-x86_64.tar.gz &&
+sudo ./neodesk-headless-1.8.0/install.sh
 ```
 
 Die Pakete für ARM-Server enden auf `arm64.deb`, `aarch64.rpm` und
 `linux-aarch64.tar.gz`. NeoDesk Headless und das Paket von NeoDesk Desktop
 lassen sich nicht auf demselben Computer installieren.
 
+NeoDesk Headless gibt es auch im signierten Paket-Repository unter
+pkg.neode.sk. Füge das Repository wie für NeoDesk Desktop hinzu, siehe
+[Aus dem Paket-Repository installieren](/docs/getting-started/connect-a-client#install-from-the-package-repository),
+und installiere `neodesk-headless` statt `neodesk`. apt und dnf aktualisieren es
+dann mit dem übrigen System. Für openSUSE gibt es kein Headless-Paket.
+
 ### Windows Server {#windows-server}
 
 NeoDesk Headless läuft auf Windows Server 2019 und neuer, auch auf Server
-Core. Lade `neodesk-headless-1.7.2-windows-x86_64.zip` von der
+Core. Lade `neodesk-headless-1.8.0-windows-x86_64.zip` von der
 [Download-Seite](/de/download/#headless) herunter, öffne eine PowerShell mit Administratorrechten im
 Ordner des Downloads und führe aus:
 
 ```powershell
-Expand-Archive .\neodesk-headless-1.7.2-windows-x86_64.zip -DestinationPath . -ErrorAction Stop
-powershell -ExecutionPolicy Bypass -File .\neodesk-headless-1.7.2-windows-x86_64\install.ps1
+Expand-Archive .\neodesk-headless-1.8.0-windows-x86_64.zip -DestinationPath . -ErrorAction Stop
+powershell -ExecutionPolicy Bypass -File .\neodesk-headless-1.8.0-windows-x86_64\install.ps1
 ```
 
 Um schon bei der Installation beizutreten, ergänze den
 `powershell`-Befehl oben um eine der folgenden Optionen. Die Werte findest du
 unter [Mit deinem Server verbinden](#join-it-to-your-server).
 
-- `-Join "<invite>"` übernimmt einen Einladungslink oder Code.
+- `-Join "<invite>"` übernimmt einen Einladungslink oder Code. Beginnt der Link
+  mit `http://`, ergänze `-Key <key>` mit dem Schlüssel des Servers.
 - `-Enroll -Server <host> -Key <key> -Token <token>` nutzt ein Rollout-Token.
   Du kannst `-Api <url>` und `-Group <folder>` ergänzen.
 
@@ -97,10 +104,76 @@ des Kontos fragen.
 Die Geräteseite und die Geräteliste markieren eine NeoDesk-Headless-Installation,
 die älter als das neueste NeoDesk-Release ist, und verlinken hierher.
 Die Richtlinie **Updates automatisch installieren** gilt für Headless nicht.
+
+Egal, wie du aktualisierst: Der Server behält seine ID, seinen Beitritt, den
+Shell-Benutzer und seine Einstellungen. Der Dienst startet neu, dabei enden
+offene Terminals und Dateisitzungen.
+
+**Mit apt oder dnf**
+
+Ein Server, der das
+[Paket-Repository](/docs/getting-started/connect-a-client#install-from-the-package-repository)
+hat, aktualisiert NeoDesk Headless mit dem übrigen System:
+
+```sh
+# Debian, Ubuntu
+sudo apt update && sudo apt upgrade
+
+# RHEL, Fedora, Rocky Linux, AlmaLinux
+sudo dnf upgrade
+```
+
+Hast du ein heruntergeladenes `.deb` oder `.rpm` installiert, füge das
+Repository einmal hinzu, dann kommen die nächsten Updates von dort.
+
+Unter Debian und Ubuntu nimmt `unattended-upgrades` nur die Quellen der
+Distribution, bis du andere erlaubst. Damit NeoDesk dabei ist, schreib das hier
+in eine Datei wie `/etc/apt/apt.conf.d/52neodesk`:
+
+```text
+Unattended-Upgrade::Origins-Pattern {
+  "origin=NeoDesk,codename=stable";
+};
+```
+
+**Es sich selbst aktualisieren lassen**
+
+Unter Windows und mit dem portablen Paket unter Linux kann NeoDesk Headless
+sich selbst aktualisieren. Das tut es erst, wenn du es auf dem Server selbst
+einschaltest. Unter Linux:
+
+```sh
+sudo neodesk --option allow-headless-auto-update Y
+```
+
+Unter Windows, in einer PowerShell mit Administratorrechten:
+
+```powershell
+& "$env:ProgramFiles\NeoDesk Headless\neodesk.exe" --option allow-headless-auto-update Y
+```
+
+Es sucht dann alle sechs Stunden auf GitHub nach einem neuen Release und wartet,
+bis kein Terminal, keine Dateisitzung und keine Aufgabe mehr offen ist. Nach dem
+Update prüft es, ob die neue Version läuft und sich bei deinem Server
+registriert. Wenn nicht, kommt die alte Version zurück.
+
+Eine Installation bis 1.7.2 musst du vorher einmal von Hand aktualisieren:
+
+- **Windows:** Führe das `install.ps1` aus dem Zip von 1.8.0 aus. Ersetze nicht
+  nur `neodesk.exe`.
+- **Linux, portables Paket:** Führe das `install.sh` aus dem Paket von 1.8.0
+  aus.
+
+Lässt deine Windows-Firewall nur das installierte Programm nach außen, erreicht
+das Update deinen Server nicht. Es wird dann abgebrochen, und das steht im Log.
+Gib auch `C:\Program Files\NeoDesk Headless\update\stage\old\neodesk.exe` nach
+außen frei, oder führe `install.ps1 -FirewallRules 1` aus, das diese Regel
+anlegt.
+
+**Von Hand**
+
 Lade das neue Paket in einen leeren Ordner und folge den Schritten unter
-[Installieren](#install-it). Setze in jedem Dateinamen die neue Version ein.
-Das Paket oder Installationsskript startet den Dienst selbst neu. Dabei enden
-offene Terminals. Der Server behält seine ID und bleibt verbunden.
+[Installieren](#install-it), mit der neuen Version in jedem Dateinamen.
 
 ## Mit deinem Server verbinden {#join-it-to-your-server}
 
@@ -135,6 +208,7 @@ des Links für `<invite-code>`:
 | Option | Was sie tut |
 |---|---|
 | `--shell-user <account>` | Das Konto, unter dem Terminal- und Dateisitzungen laufen. Ohne Angabe: das Konto, das `sudo` ausgeführt hat, unter Windows das Konto der PowerShell mit Administratorrechten. Ohne beides bleibt die Shell zu, bis du in der Konsole eines setzt. Unter Windows ein lokales Konto (`admin`) oder ein Konto der Domäne (`CORP\admin`). |
+| `--key <key>` | Der Schlüssel des Servers, für einen Link, der mit `http://` beginnt. Siehe [Auf der Kommandozeile beitreten](/docs/getting-started/connect-a-client#join-from-the-command-line). |
 | `--allow-root-shell` | Erlaubt der Konsole, den Shell-Benutzer später auf root zu stellen, unter Windows auf SYSTEM. `--shell-user root` erlaubt das ebenfalls, unter Windows `--shell-user system`. |
 
 Der Link funktioniert einmal, 24 Stunden lang.

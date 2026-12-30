@@ -137,7 +137,10 @@ On Windows the page says what Windows asks before the setup installs. For the
 installer (`.exe`), the prompt names Windows Command Processor, by Microsoft
 Windows, and the page says that this is the NeoDesk Companion setup installing itself.
 For the MSI, the prompt names NeoDesk Companion, and the page asks the person to check
-the publisher it names. On a Mac the page adds the Mac's own steps: drag
+the publisher it names. Before the setup installs the Companion, it names your
+server and says what still needs an administrator of the computer; see
+[Install it from an invite](/docs/console/companion#install-it-from-an-invite).
+On a Mac the page adds the Mac's own steps: drag
 NeoDesk Companion into Applications, open it, come back and click **Open NeoDesk
 Companion**, and allow Screen Recording and Accessibility.
 
@@ -172,7 +175,9 @@ otherwise the command says so and installs nothing.
 When the console's address starts with `http://`, the command names the server's
 key with `--key`, and the API address with `--api` when it is on another host.
 The commands for Windows servers and Macs do the same. With an `https://`
-address they name neither.
+address they name neither, and your server can
+[manage the Linux desktop](/docs/console/fleet-tasks#manage-a-linux-desktop) once
+somebody approved its background service in the console.
 
 If the computer has not shown up after the install, have the person open
 NeoDesk Companion and type the code and the server address from the page. In
@@ -244,7 +249,7 @@ entry a minute, which counts the refusals since the last one.
 
 ## A computer that comes from another server {alias=from-another-server}
 
-A computer can move from one NeoDesk server to another with a new invite. The app asks first whether to leave the old server. What the old server set up on the computer then goes different ways.
+A computer can move from one NeoDesk server to another with a new invite. The app asks first whether to leave the old server. An installed Companion on Windows that opens the new server's setup file also needs an administrator to confirm. What the old server set up on the computer then goes different ways.
 
 **Ends with the move**
 
