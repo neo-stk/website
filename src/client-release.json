@@ -1,358 +1,358 @@
 {
 	"main": {
-		"tag": "desktop-v1.8.0",
-		"version": "1.8.0",
+		"tag": "desktop-v1.8.1",
+		"version": "1.8.1",
 		"prerelease": false,
-		"published": "2026-12-30T07:32:10Z",
-		"page": "https://github.com/neo-stk/neodesk-client/releases/tag/desktop-v1.8.0",
-		"sums": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.8.0/SHA256SUMS",
+		"published": "2026-12-30T15:50:11Z",
+		"page": "https://github.com/neo-stk/neodesk-client/releases/tag/desktop-v1.8.1",
+		"sums": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.8.1/SHA256SUMS",
 		"files": [
 			{
-				"name": "neodesk-1.8.0-linux-aarch64-portable.tar.gz",
+				"name": "neodesk-1.8.1-linux-aarch64-portable.tar.gz",
 				"os": "linux",
 				"arch": "arm64",
 				"kind": "portable",
-				"size": 36701643,
-				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.8.0/neodesk-1.8.0-linux-aarch64-portable.tar.gz",
-				"sha256": "2e9ce616cc3038c9e79bc2f719881116a15c4df533e6f53ac26bb5991becc8ed"
+				"size": 36701793,
+				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.8.1/neodesk-1.8.1-linux-aarch64-portable.tar.gz",
+				"sha256": "266d01ea590fdd21f4560c1551c2e1bab6874dc66ec467e15447f215c14a24c1"
 			},
 			{
-				"name": "neodesk-1.8.0-linux-aarch64-suse.rpm",
+				"name": "neodesk-1.8.1-linux-aarch64-suse.rpm",
 				"os": "linux",
 				"arch": "arm64",
 				"kind": "suse",
-				"size": 36662512,
-				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.8.0/neodesk-1.8.0-linux-aarch64-suse.rpm",
-				"sha256": "c4944f0e0a38713d502a9e95a855e73ba2624a95acaed25f4578a556a7113443"
+				"size": 36662340,
+				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.8.1/neodesk-1.8.1-linux-aarch64-suse.rpm",
+				"sha256": "03139217aaf6fdd6a5a74da601b00b7de104891985cf2968c06464410c7000e6"
 			},
 			{
-				"name": "neodesk-1.8.0-linux-aarch64.deb",
+				"name": "neodesk-1.8.1-linux-aarch64.deb",
 				"os": "linux",
 				"arch": "arm64",
 				"kind": "deb",
-				"size": 25281192,
-				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.8.0/neodesk-1.8.0-linux-aarch64.deb",
-				"sha256": "d0bca1ac97e8a02040c620eacb361b34563a58223e6a6280dd1a94cfa9c8a1aa"
+				"size": 25268984,
+				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.8.1/neodesk-1.8.1-linux-aarch64.deb",
+				"sha256": "d7de02a452f8fce666abdf460c0a465a68f62d6d80300b9f80b91f618d630751"
 			},
 			{
-				"name": "neodesk-1.8.0-linux-aarch64.rpm",
+				"name": "neodesk-1.8.1-linux-aarch64.rpm",
 				"os": "linux",
 				"arch": "arm64",
 				"kind": "rpm",
-				"size": 36662521,
-				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.8.0/neodesk-1.8.0-linux-aarch64.rpm",
-				"sha256": "a2d14d94fa16fd4f2a5ed796d2f1f7d52d8a7ac7b4a9f8be40fb063c666b57eb"
+				"size": 36662311,
+				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.8.1/neodesk-1.8.1-linux-aarch64.rpm",
+				"sha256": "39ccf7790f69d2cf26ad993a3e832bf44cf4ca9f11e766d9c9fd40cf14ac8514"
 			},
 			{
-				"name": "neodesk-1.8.0-linux-x86_64-portable.tar.gz",
+				"name": "neodesk-1.8.1-linux-x86_64-portable.tar.gz",
 				"os": "linux",
 				"arch": "x64",
 				"kind": "portable",
-				"size": 37452132,
-				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.8.0/neodesk-1.8.0-linux-x86_64-portable.tar.gz",
-				"sha256": "18315c6dfd7bd56b88d68f981c2199432f0d4a2c34bfcbb7989903ebed6b5352"
+				"size": 37451349,
+				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.8.1/neodesk-1.8.1-linux-x86_64-portable.tar.gz",
+				"sha256": "1e526f1f4fdede4df8fa7ad7cd5f5ae849dedaf11501626963873b883e1eb86c"
 			},
 			{
-				"name": "neodesk-1.8.0-linux-x86_64-suse.rpm",
+				"name": "neodesk-1.8.1-linux-x86_64-suse.rpm",
 				"os": "linux",
 				"arch": "x64",
 				"kind": "suse",
-				"size": 37285579,
-				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.8.0/neodesk-1.8.0-linux-x86_64-suse.rpm",
-				"sha256": "21ed755b541af841af022ba364564462e9ad907e5299c21b216eaba20d8bc324"
+				"size": 37286384,
+				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.8.1/neodesk-1.8.1-linux-x86_64-suse.rpm",
+				"sha256": "b1a8d5412b68c293b1bacb618896358c779145eea2d96b909c40863c4ef0a86b"
 			},
 			{
-				"name": "neodesk-1.8.0-linux-x86_64.deb",
+				"name": "neodesk-1.8.1-linux-x86_64.deb",
 				"os": "linux",
 				"arch": "x64",
 				"kind": "deb",
-				"size": 27064372,
-				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.8.0/neodesk-1.8.0-linux-x86_64.deb",
-				"sha256": "b3f6afdf28c8e7313b1b7a4c15b61e890e328c4ba22d5f3fae235b9992c625f9"
+				"size": 27091456,
+				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.8.1/neodesk-1.8.1-linux-x86_64.deb",
+				"sha256": "0dad1001464cf42b247ef38cf223aa521f07143fb71a9d83a8c2a24c94984183"
 			},
 			{
-				"name": "neodesk-1.8.0-linux-x86_64.rpm",
+				"name": "neodesk-1.8.1-linux-x86_64.rpm",
 				"os": "linux",
 				"arch": "x64",
 				"kind": "rpm",
-				"size": 37285535,
-				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.8.0/neodesk-1.8.0-linux-x86_64.rpm",
-				"sha256": "6a93563936b5fb7253a0fe39ca417e7ab60977dfbd281ef89136cadbd9da78b2"
+				"size": 37286316,
+				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.8.1/neodesk-1.8.1-linux-x86_64.rpm",
+				"sha256": "a4a39c2fffc9c52070dcb97f6f16fe5b33159eb07ea1f7585f5e2b3cc7265047"
 			},
 			{
-				"name": "neodesk-1.8.0-macos-aarch64-portable.zip",
+				"name": "neodesk-1.8.1-macos-aarch64-portable.zip",
 				"os": "macos",
 				"arch": "arm64",
 				"kind": "portable",
-				"size": 35850573,
-				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.8.0/neodesk-1.8.0-macos-aarch64-portable.zip",
-				"sha256": "3eef5247f682ba84cc02b43f149b576730448d858e2a43b6a0d3093e61dbfe4a"
+				"size": 35850327,
+				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.8.1/neodesk-1.8.1-macos-aarch64-portable.zip",
+				"sha256": "2eb2ab89bbbf32bd70aa7af2c3d0cde0da807dc4388a70b6b54b0fc2b8c85f0f"
 			},
 			{
-				"name": "neodesk-1.8.0-macos-aarch64.dmg",
+				"name": "neodesk-1.8.1-macos-aarch64.dmg",
 				"os": "macos",
 				"arch": "arm64",
 				"kind": "dmg",
-				"size": 35672970,
-				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.8.0/neodesk-1.8.0-macos-aarch64.dmg",
-				"sha256": "2598990910cb273185d396c145f1ee488ee648a8792bd68c77eb6d1f83634cec"
+				"size": 35672548,
+				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.8.1/neodesk-1.8.1-macos-aarch64.dmg",
+				"sha256": "23eb36a194c223541253a772095a3ef6c8a0419675516f2fe94ea17f32eb6985"
 			},
 			{
-				"name": "neodesk-1.8.0-macos-x86_64-portable.zip",
+				"name": "neodesk-1.8.1-macos-x86_64-portable.zip",
 				"os": "macos",
 				"arch": "x64",
 				"kind": "portable",
-				"size": 43383090,
-				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.8.0/neodesk-1.8.0-macos-x86_64-portable.zip",
-				"sha256": "bb54684ff997ebb31d7862bf44b1f82da5297fb4fc7a9ab8dd8287455c7188cb"
+				"size": 43383293,
+				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.8.1/neodesk-1.8.1-macos-x86_64-portable.zip",
+				"sha256": "4d49c155c540138e744b27ffa9ec2d201998f844c9d4f1bc21ba77ecdc34ecfa"
 			},
 			{
-				"name": "neodesk-1.8.0-macos-x86_64.dmg",
+				"name": "neodesk-1.8.1-macos-x86_64.dmg",
 				"os": "macos",
 				"arch": "x64",
 				"kind": "dmg",
-				"size": 43123352,
-				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.8.0/neodesk-1.8.0-macos-x86_64.dmg",
-				"sha256": "fce4cce282ded48f8302bb80cfcf6df5b9a452c566ea89fb0b47cee6e406162b"
+				"size": 43122787,
+				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.8.1/neodesk-1.8.1-macos-x86_64.dmg",
+				"sha256": "18ad79968a030f5519ca26e20f58390e6a5c8b1cfc16d64e9a2ea7fc7e412761"
 			},
 			{
-				"name": "neodesk-1.8.0-windows-aarch64.exe",
+				"name": "neodesk-1.8.1-windows-aarch64.exe",
 				"os": "windows",
 				"arch": "arm64",
 				"kind": "exe",
-				"size": 25534736,
-				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.8.0/neodesk-1.8.0-windows-aarch64.exe",
-				"sha256": "c73beeb9ca3f9c078df9df8b7fb452dac6a4f88ef4cca9dcf10e9fc032d38728"
+				"size": 25598224,
+				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.8.1/neodesk-1.8.1-windows-aarch64.exe",
+				"sha256": "3efbbc2ca000455fcff357bd528496afcc9d1dc78bdcc4b2768525ea39376231"
 			},
 			{
-				"name": "neodesk-1.8.0-windows-aarch64.msi",
+				"name": "neodesk-1.8.1-windows-aarch64.msi",
 				"os": "windows",
 				"arch": "arm64",
 				"kind": "msi",
-				"size": 28155904,
-				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.8.0/neodesk-1.8.0-windows-aarch64.msi",
-				"sha256": "4ad78b2c37fa7a145d35e79708c1157f053c2e25ccda8517d771861caf920eb5"
+				"size": 28221440,
+				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.8.1/neodesk-1.8.1-windows-aarch64.msi",
+				"sha256": "18dbc7b811c49cb0261b4e6aecaefc35c9cc7e2f34e4c161070cea06999856ef"
 			},
 			{
-				"name": "neodesk-1.8.0-windows-aarch64.tar.gz",
+				"name": "neodesk-1.8.1-windows-aarch64.tar.gz",
 				"os": "windows",
 				"arch": "arm64",
 				"kind": "portable",
-				"size": 35206613,
-				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.8.0/neodesk-1.8.0-windows-aarch64.tar.gz",
-				"sha256": "8be84c15722a5a127155412a446949c30f26b065cb59f927c11c1932d5cf67fe"
+				"size": 35305102,
+				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.8.1/neodesk-1.8.1-windows-aarch64.tar.gz",
+				"sha256": "b08cc314492959f001d299559b98c830719db4a607bf3756310afe0fefd0c1a3"
 			},
 			{
-				"name": "neodesk-1.8.0-windows-x86_64.exe",
+				"name": "neodesk-1.8.1-windows-x86_64.exe",
 				"os": "windows",
 				"arch": "x64",
 				"kind": "exe",
-				"size": 27755408,
-				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.8.0/neodesk-1.8.0-windows-x86_64.exe",
-				"sha256": "ec8e140c02aac585494cdab690c50805c128057a914b09ad233614f3fa412c91"
+				"size": 27824528,
+				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.8.1/neodesk-1.8.1-windows-x86_64.exe",
+				"sha256": "bef98bf21e8d3a400c051e7172acedcbcbf000396d54efc3389a14baccb22bee"
 			},
 			{
-				"name": "neodesk-1.8.0-windows-x86_64.msi",
+				"name": "neodesk-1.8.1-windows-x86_64.msi",
 				"os": "windows",
 				"arch": "x64",
 				"kind": "msi",
-				"size": 30244864,
-				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.8.0/neodesk-1.8.0-windows-x86_64.msi",
-				"sha256": "31fc3e5396e67d3e141e215d6f9625276e66f0ab280c9d3e48c98ba9e6c7a487"
+				"size": 30318592,
+				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.8.1/neodesk-1.8.1-windows-x86_64.msi",
+				"sha256": "6ce64a3613f77185b2e7371346785d01fd07c88aa5cdead406f72340f8de8b42"
 			},
 			{
-				"name": "neodesk-1.8.0-windows-x86_64.tar.gz",
+				"name": "neodesk-1.8.1-windows-x86_64.tar.gz",
 				"os": "windows",
 				"arch": "x64",
 				"kind": "portable",
-				"size": 37384794,
-				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.8.0/neodesk-1.8.0-windows-x86_64.tar.gz",
-				"sha256": "3a2a0fe5a07af9a76456e16c95cea4110881c5aabac329e90d1ee6ce7315511c"
+				"size": 37485272,
+				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.8.1/neodesk-1.8.1-windows-x86_64.tar.gz",
+				"sha256": "4c65e39b753abd87259f38b4bad412b936c3d170ba32f5f6bec3ca67775d0250"
 			}
 		],
 		"headless": [
 			{
-				"name": "neodesk-headless-1.8.0-linux-aarch64.tar.gz",
+				"name": "neodesk-headless-1.8.1-linux-aarch64.tar.gz",
 				"os": "linux",
 				"arch": "arm64",
 				"kind": "portable",
-				"size": 20545251,
-				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.8.0/neodesk-headless-1.8.0-linux-aarch64.tar.gz",
-				"sha256": "7259021a5ca94edfdc6222cff196b9e864aa62517f003d301bd1439d86cc5716"
+				"size": 20547017,
+				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.8.1/neodesk-headless-1.8.1-linux-aarch64.tar.gz",
+				"sha256": "2880260a6da75fc6b74836eca8dc2df53409556a182b5957a9a5ebca06856316"
 			},
 			{
-				"name": "neodesk-headless-1.8.0-linux-x86_64.tar.gz",
+				"name": "neodesk-headless-1.8.1-linux-x86_64.tar.gz",
 				"os": "linux",
 				"arch": "x64",
 				"kind": "portable",
-				"size": 20801834,
-				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.8.0/neodesk-headless-1.8.0-linux-x86_64.tar.gz",
-				"sha256": "8d22c38cb54bf855645387da705a86fa50a33099c41341ae337f7ccde80f695c"
+				"size": 20799773,
+				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.8.1/neodesk-headless-1.8.1-linux-x86_64.tar.gz",
+				"sha256": "f3c432b9713e00731cf1529ffb4608169d5674831f864ee4edd65bbaaaec079d"
 			},
 			{
-				"name": "neodesk-headless-1.8.0-windows-x86_64.zip",
+				"name": "neodesk-headless-1.8.1-windows-x86_64.zip",
 				"os": "windows",
 				"arch": "x64",
 				"kind": "portable",
-				"size": 17264382,
-				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.8.0/neodesk-headless-1.8.0-windows-x86_64.zip",
-				"sha256": "a29aa9f6ca6c384c1f30da0cb9f605766d83c4f9f0f03895567b5e06f87f1943"
+				"size": 17369863,
+				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.8.1/neodesk-headless-1.8.1-windows-x86_64.zip",
+				"sha256": "eda23ee6490cb600e19ff363dde9bffdab05453fe4dafc630065b4437bb6377c"
 			},
 			{
-				"name": "neodesk-headless-1.8.0.aarch64.rpm",
+				"name": "neodesk-headless-1.8.1.aarch64.rpm",
 				"os": "linux",
 				"arch": "arm64",
 				"kind": "rpm",
-				"size": 20489239,
-				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.8.0/neodesk-headless-1.8.0.aarch64.rpm",
-				"sha256": "0a25d1a6712f18a31fedece5509124bf1544c651f3a85384a237469c40b5100f"
+				"size": 20490498,
+				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.8.1/neodesk-headless-1.8.1.aarch64.rpm",
+				"sha256": "06f149c5de1439e96db7b1bc6bcf427bcc5bca1511cf43797fe70a40087632cd"
 			},
 			{
-				"name": "neodesk-headless-1.8.0.x86_64.rpm",
+				"name": "neodesk-headless-1.8.1.x86_64.rpm",
 				"os": "linux",
 				"arch": "x64",
 				"kind": "rpm",
-				"size": 20660842,
-				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.8.0/neodesk-headless-1.8.0.x86_64.rpm",
-				"sha256": "fd5f4532af10c710909e89d5dc7c89dec80b459bd83f93ee196b96074daae67d"
+				"size": 20659168,
+				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.8.1/neodesk-headless-1.8.1.x86_64.rpm",
+				"sha256": "205d6152db3d063634ebbfda5c46e50e3307def44b1cbab88033d51c844e4bd9"
 			},
 			{
-				"name": "neodesk-headless_1.8.0_amd64.deb",
+				"name": "neodesk-headless_1.8.1_amd64.deb",
 				"os": "linux",
 				"arch": "x64",
 				"kind": "deb",
-				"size": 14798128,
-				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.8.0/neodesk-headless_1.8.0_amd64.deb",
-				"sha256": "f9b0ad0d3e02dea94652b9a3964effaea668e3f05f06ac8ae6cdbdde3754aa51"
+				"size": 14797644,
+				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.8.1/neodesk-headless_1.8.1_amd64.deb",
+				"sha256": "7ba07b250e56e40ca3eabb0a05463f66dc243a3af091c65cf1203e73b27ae033"
 			},
 			{
-				"name": "neodesk-headless_1.8.0_arm64.deb",
+				"name": "neodesk-headless_1.8.1_arm64.deb",
 				"os": "linux",
 				"arch": "arm64",
 				"kind": "deb",
-				"size": 13797080,
-				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.8.0/neodesk-headless_1.8.0_arm64.deb",
-				"sha256": "42031cfd0ac1b726dd92b3054ef9adbeab0a2c632869d2eb4adf9425b0435f4c"
+				"size": 13784372,
+				"url": "https://github.com/neo-stk/neodesk-client/releases/download/desktop-v1.8.1/neodesk-headless_1.8.1_arm64.deb",
+				"sha256": "c6158b6ca2510c672d15788532f9a03261577b3fb4f4fecfb02eb1832a63054e"
 			}
 		]
 	},
 	"preview": null,
 	"companion": {
 		"main": {
-			"tag": "companion-v1.8.0",
-			"version": "1.8.0",
+			"tag": "companion-v1.8.1",
+			"version": "1.8.1",
 			"prerelease": false,
-			"published": "2026-12-30T07:15:58Z",
-			"page": "https://github.com/neo-stk/neodesk-client/releases/tag/companion-v1.8.0",
-			"sums": "https://github.com/neo-stk/neodesk-client/releases/download/companion-v1.8.0/SHA256SUMS",
+			"published": "2026-12-30T15:44:31Z",
+			"page": "https://github.com/neo-stk/neodesk-client/releases/tag/companion-v1.8.1",
+			"sums": "https://github.com/neo-stk/neodesk-client/releases/download/companion-v1.8.1/SHA256SUMS",
 			"files": [
 				{
-					"name": "NeoDesk-Companion-1.8.0-arm64.exe",
+					"name": "NeoDesk-Companion-1.8.1-arm64.exe",
 					"os": "windows",
 					"arch": "arm64",
 					"kind": "exe",
-					"size": 25532176,
-					"url": "https://github.com/neo-stk/neodesk-client/releases/download/companion-v1.8.0/NeoDesk-Companion-1.8.0-arm64.exe",
-					"sha256": "aaf66c001b5f4afb4f2842477862279883f70149197a9cf6255beebec75aa3f8"
+					"size": 25599768,
+					"url": "https://github.com/neo-stk/neodesk-client/releases/download/companion-v1.8.1/NeoDesk-Companion-1.8.1-arm64.exe",
+					"sha256": "dcb74a9b0766fa421f71bf53017a66e538fbd7264ca57135e607f3737cc325e7"
 				},
 				{
-					"name": "NeoDesk-Companion-1.8.0-arm64.msi",
+					"name": "NeoDesk-Companion-1.8.1-arm64.msi",
 					"os": "windows",
 					"arch": "arm64",
 					"kind": "msi",
-					"size": 28151808,
-					"url": "https://github.com/neo-stk/neodesk-client/releases/download/companion-v1.8.0/NeoDesk-Companion-1.8.0-arm64.msi",
-					"sha256": "ff36ef94f3fceb48f43c669a297a4b37608a47e7084c64ee00f29ee3f400fef9"
+					"size": 28221440,
+					"url": "https://github.com/neo-stk/neodesk-client/releases/download/companion-v1.8.1/NeoDesk-Companion-1.8.1-arm64.msi",
+					"sha256": "6b9ce4a1a63e23b5d9590284c7636c068560e490f02e2d476255e4d7d9e6efdf"
 				},
 				{
-					"name": "NeoDesk-Companion-1.8.0-arm64.zip",
+					"name": "NeoDesk-Companion-1.8.1-arm64.zip",
 					"os": "windows",
 					"arch": "arm64",
 					"kind": "portable",
-					"size": 35224667,
-					"url": "https://github.com/neo-stk/neodesk-client/releases/download/companion-v1.8.0/NeoDesk-Companion-1.8.0-arm64.zip",
-					"sha256": "8c3ad0fc112b786283a31fdbb5104c2fa7988ed58b589000be8714ab512c9888"
+					"size": 35314625,
+					"url": "https://github.com/neo-stk/neodesk-client/releases/download/companion-v1.8.1/NeoDesk-Companion-1.8.1-arm64.zip",
+					"sha256": "77d47f6cd90ea3fe8499ee861c16a0d1659be339df476f967a6a364e35657fbe"
 				},
 				{
-					"name": "NeoDesk-Companion-1.8.0-Linux-arm64.tar.gz",
+					"name": "NeoDesk-Companion-1.8.1-Linux-arm64.tar.gz",
 					"os": "linux",
 					"arch": "arm64",
 					"kind": "portable",
-					"size": 36801298,
-					"url": "https://github.com/neo-stk/neodesk-client/releases/download/companion-v1.8.0/NeoDesk-Companion-1.8.0-Linux-arm64.tar.gz",
-					"sha256": "6c01401c543150c295c25e25e2b25aae1f7b24938bf404ba837b201a66254ee8"
+					"size": 36801720,
+					"url": "https://github.com/neo-stk/neodesk-client/releases/download/companion-v1.8.1/NeoDesk-Companion-1.8.1-Linux-arm64.tar.gz",
+					"sha256": "59032385a1bbfcb8abfe285fdb3c81df973447ca4890eac001e61de8cb66af6c"
 				},
 				{
-					"name": "NeoDesk-Companion-1.8.0-Linux-x64.tar.gz",
+					"name": "NeoDesk-Companion-1.8.1-Linux-x64.tar.gz",
 					"os": "linux",
 					"arch": "x64",
 					"kind": "portable",
-					"size": 37558819,
-					"url": "https://github.com/neo-stk/neodesk-client/releases/download/companion-v1.8.0/NeoDesk-Companion-1.8.0-Linux-x64.tar.gz",
-					"sha256": "63ec0e2e7d7653384b4814802129b2b0bdcc2050a01f9e530c5a5c5f9ec28214"
+					"size": 37558635,
+					"url": "https://github.com/neo-stk/neodesk-client/releases/download/companion-v1.8.1/NeoDesk-Companion-1.8.1-Linux-x64.tar.gz",
+					"sha256": "c61d65bbf018fe7061149fa76fab7de1ab1cf3d20e1d7cf8ed62f6399ea513f9"
 				},
 				{
-					"name": "NeoDesk-Companion-1.8.0-macOS-arm64.dmg",
+					"name": "NeoDesk-Companion-1.8.1-macOS-arm64.dmg",
 					"os": "macos",
 					"arch": "arm64",
 					"kind": "dmg",
-					"size": 35674513,
-					"url": "https://github.com/neo-stk/neodesk-client/releases/download/companion-v1.8.0/NeoDesk-Companion-1.8.0-macOS-arm64.dmg",
-					"sha256": "169bcbb294267976d5000d8f6bde885dd4b97f015d0877d77fdbb444491f394e"
+					"size": 35674586,
+					"url": "https://github.com/neo-stk/neodesk-client/releases/download/companion-v1.8.1/NeoDesk-Companion-1.8.1-macOS-arm64.dmg",
+					"sha256": "f6bb39e3405b12de63dc3183160d370197ef8161a8427f6aa285459527bb74a9"
 				},
 				{
-					"name": "NeoDesk-Companion-1.8.0-macOS-arm64.tar.gz",
+					"name": "NeoDesk-Companion-1.8.1-macOS-arm64.tar.gz",
 					"os": "macos",
 					"arch": "arm64",
 					"kind": "portable",
-					"size": 35802428,
-					"url": "https://github.com/neo-stk/neodesk-client/releases/download/companion-v1.8.0/NeoDesk-Companion-1.8.0-macOS-arm64.tar.gz",
-					"sha256": "84f74631c6689be0b663f7ed54ad15aa36e5c8322a3d636bab8156503e7127e7"
+					"size": 35802630,
+					"url": "https://github.com/neo-stk/neodesk-client/releases/download/companion-v1.8.1/NeoDesk-Companion-1.8.1-macOS-arm64.tar.gz",
+					"sha256": "474175898dce2eea8a09ae40bf8918c94cc32f2eec4fcf846a3e32413fe0c157"
 				},
 				{
-					"name": "NeoDesk-Companion-1.8.0-macOS-x64.dmg",
+					"name": "NeoDesk-Companion-1.8.1-macOS-x64.dmg",
 					"os": "macos",
 					"arch": "x64",
 					"kind": "dmg",
-					"size": 43121592,
-					"url": "https://github.com/neo-stk/neodesk-client/releases/download/companion-v1.8.0/NeoDesk-Companion-1.8.0-macOS-x64.dmg",
-					"sha256": "aadfa0c2898ae464ec9c0a6ed282dce2b38bb7e2fc036ade9e424b64f678460b"
+					"size": 43126114,
+					"url": "https://github.com/neo-stk/neodesk-client/releases/download/companion-v1.8.1/NeoDesk-Companion-1.8.1-macOS-x64.dmg",
+					"sha256": "8c36848c738b4a57ae0716945a36e1753c67acd7a36b93bb72fb95c0f21eabf0"
 				},
 				{
-					"name": "NeoDesk-Companion-1.8.0-macOS-x64.tar.gz",
+					"name": "NeoDesk-Companion-1.8.1-macOS-x64.tar.gz",
 					"os": "macos",
 					"arch": "x64",
 					"kind": "portable",
-					"size": 43310141,
-					"url": "https://github.com/neo-stk/neodesk-client/releases/download/companion-v1.8.0/NeoDesk-Companion-1.8.0-macOS-x64.tar.gz",
-					"sha256": "5b1202518a8b4dbb98070128747a2b0a540b6c40205beea20bb589b04bd7c7ff"
+					"size": 43308482,
+					"url": "https://github.com/neo-stk/neodesk-client/releases/download/companion-v1.8.1/NeoDesk-Companion-1.8.1-macOS-x64.tar.gz",
+					"sha256": "7fc39952c646be61a3ec57205fb40072bf738dc9c7742f46fde44034a37dcdc6"
 				},
 				{
-					"name": "NeoDesk-Companion-1.8.0-x64.exe",
+					"name": "NeoDesk-Companion-1.8.1-x64.exe",
 					"os": "windows",
 					"arch": "x64",
 					"kind": "exe",
-					"size": 27754904,
-					"url": "https://github.com/neo-stk/neodesk-client/releases/download/companion-v1.8.0/NeoDesk-Companion-1.8.0-x64.exe",
-					"sha256": "339b06e2ee634609d55bc502963b5fa3684900eb3c09b208fc33b48bd6c98862"
+					"size": 27823000,
+					"url": "https://github.com/neo-stk/neodesk-client/releases/download/companion-v1.8.1/NeoDesk-Companion-1.8.1-x64.exe",
+					"sha256": "917f24413d445bd202d510d16650a9c52914a7e34a82ce0e1916a0498e1bff8a"
 				},
 				{
-					"name": "NeoDesk-Companion-1.8.0-x64.msi",
+					"name": "NeoDesk-Companion-1.8.1-x64.msi",
 					"os": "windows",
 					"arch": "x64",
 					"kind": "msi",
-					"size": 30236672,
-					"url": "https://github.com/neo-stk/neodesk-client/releases/download/companion-v1.8.0/NeoDesk-Companion-1.8.0-x64.msi",
-					"sha256": "8aecc30dbfc33812959d3d4a87c04abe96158152b2044632066e95ede36f4fcf"
+					"size": 30314496,
+					"url": "https://github.com/neo-stk/neodesk-client/releases/download/companion-v1.8.1/NeoDesk-Companion-1.8.1-x64.msi",
+					"sha256": "2c4765ffaf252839997cbfaf180c6254840c33aa348cc146beac33635435d87e"
 				},
 				{
-					"name": "NeoDesk-Companion-1.8.0-x64.zip",
+					"name": "NeoDesk-Companion-1.8.1-x64.zip",
 					"os": "windows",
 					"arch": "x64",
 					"kind": "portable",
-					"size": 37400832,
-					"url": "https://github.com/neo-stk/neodesk-client/releases/download/companion-v1.8.0/NeoDesk-Companion-1.8.0-x64.zip",
-					"sha256": "588da514c57b869de2ce462c0df7c6760b3d322e5d5153ed8de41e69ef0338d5"
+					"size": 37501687,
+					"url": "https://github.com/neo-stk/neodesk-client/releases/download/companion-v1.8.1/NeoDesk-Companion-1.8.1-x64.zip",
+					"sha256": "dde3ce7a742f7398c04217aa900ec2d5ce9424b85cefef6e637c34920ad7f3db"
 				}
 			]
 		},

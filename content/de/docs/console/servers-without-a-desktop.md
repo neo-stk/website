@@ -30,18 +30,18 @@ Lade das Paket für dein System von der
 Release von NeoDesk Desktop enthält NeoDesk Headless in derselben Version, in
 seinen signierten `SHA256SUMS`. Der Dienst startet sofort und bei jedem
 Hochfahren. Verwende für jedes Release einen eigenen leeren Ordner.
-Ersetze `1.8.0` überall durch die heruntergeladene Version.
+Ersetze `1.8.1` überall durch die heruntergeladene Version.
 
 ```sh
 # Debian, Ubuntu
-sudo apt install ./neodesk-headless_1.8.0_amd64.deb
+sudo apt install ./neodesk-headless_1.8.1_amd64.deb
 
 # RHEL, Fedora, Rocky Linux, AlmaLinux
-sudo dnf install ./neodesk-headless-1.8.0.x86_64.rpm
+sudo dnf install ./neodesk-headless-1.8.1.x86_64.rpm
 
 # Jedes andere Linux mit systemd: das portable Paket
-tar xzf neodesk-headless-1.8.0-linux-x86_64.tar.gz &&
-sudo ./neodesk-headless-1.8.0/install.sh
+tar xzf neodesk-headless-1.8.1-linux-x86_64.tar.gz &&
+sudo ./neodesk-headless-1.8.1/install.sh
 ```
 
 Die Pakete für ARM-Server enden auf `arm64.deb`, `aarch64.rpm` und
@@ -59,13 +59,13 @@ dann mit dem übrigen System. Für openSUSE gibt es kein Headless-Paket.
 ### Windows Server {#windows-server}
 
 NeoDesk Headless läuft auf Windows Server 2019 und neuer, auch auf Server
-Core. Lade `neodesk-headless-1.8.0-windows-x86_64.zip` von der
+Core. Lade `neodesk-headless-1.8.1-windows-x86_64.zip` von der
 [Download-Seite](/de/download/#headless) herunter, öffne eine PowerShell mit Administratorrechten im
 Ordner des Downloads und führe aus:
 
 ```powershell
-Expand-Archive .\neodesk-headless-1.8.0-windows-x86_64.zip -DestinationPath . -ErrorAction Stop
-powershell -ExecutionPolicy Bypass -File .\neodesk-headless-1.8.0-windows-x86_64\install.ps1
+Expand-Archive .\neodesk-headless-1.8.1-windows-x86_64.zip -DestinationPath . -ErrorAction Stop
+powershell -ExecutionPolicy Bypass -File .\neodesk-headless-1.8.1-windows-x86_64\install.ps1
 ```
 
 Um schon bei der Installation beizutreten, ergänze den
@@ -162,9 +162,9 @@ registriert. Wenn nicht, kommt die alte Version zurück.
 
 Eine Installation bis 1.7.2 musst du vorher einmal von Hand aktualisieren:
 
-- **Windows:** Führe das `install.ps1` aus dem Zip von 1.8.0 aus. Ersetze nicht
+- **Windows:** Führe das `install.ps1` aus dem Zip von 1.8.1 aus. Ersetze nicht
   nur `neodesk.exe`.
-- **Linux, portables Paket:** Führe das `install.sh` aus dem Paket von 1.8.0
+- **Linux, portables Paket:** Führe das `install.sh` aus dem Paket von 1.8.1
   aus.
 
 Lässt deine Windows-Firewall nur das installierte Programm nach außen, erreicht

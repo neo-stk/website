@@ -28,19 +28,19 @@ Download the package for your system from the
 [download page](/download/#headless) and install it. Each release of NeoDesk
 Desktop carries NeoDesk Headless of the same version, in its signed
 `SHA256SUMS`. The service starts at once and at every boot.
-Use a separate, empty folder for each release. Replace `1.8.0` throughout
+Use a separate, empty folder for each release. Replace `1.8.1` throughout
 with the version you downloaded.
 
 ```sh
 # Debian, Ubuntu
-sudo apt install ./neodesk-headless_1.8.0_amd64.deb
+sudo apt install ./neodesk-headless_1.8.1_amd64.deb
 
 # RHEL, Fedora, Rocky Linux, AlmaLinux
-sudo dnf install ./neodesk-headless-1.8.0.x86_64.rpm
+sudo dnf install ./neodesk-headless-1.8.1.x86_64.rpm
 
 # Any other Linux with systemd: the portable package
-tar xzf neodesk-headless-1.8.0-linux-x86_64.tar.gz &&
-sudo ./neodesk-headless-1.8.0/install.sh
+tar xzf neodesk-headless-1.8.1-linux-x86_64.tar.gz &&
+sudo ./neodesk-headless-1.8.1/install.sh
 ```
 
 The packages for ARM servers end in `arm64.deb`, `aarch64.rpm` and
@@ -58,13 +58,13 @@ it with the rest of the system. There is no Headless package for openSUSE.
 ### Windows Server
 
 NeoDesk Headless runs on Windows Server 2019 and later, Server Core
-included. Download `neodesk-headless-1.8.0-windows-x86_64.zip` from the
+included. Download `neodesk-headless-1.8.1-windows-x86_64.zip` from the
 [download page](/download/#headless), open an elevated PowerShell in the folder of the download and
 run:
 
 ```powershell
-Expand-Archive .\neodesk-headless-1.8.0-windows-x86_64.zip -DestinationPath . -ErrorAction Stop
-powershell -ExecutionPolicy Bypass -File .\neodesk-headless-1.8.0-windows-x86_64\install.ps1
+Expand-Archive .\neodesk-headless-1.8.1-windows-x86_64.zip -DestinationPath . -ErrorAction Stop
+powershell -ExecutionPolicy Bypass -File .\neodesk-headless-1.8.1-windows-x86_64\install.ps1
 ```
 
 To join during installation, append one of these options to the
@@ -158,9 +158,9 @@ comes back.
 
 An install up to 1.7.2 needs one update by hand before it can do this:
 
-- **Windows:** run the `install.ps1` from the 1.8.0 zip. Don't only replace
+- **Windows:** run the `install.ps1` from the 1.8.1 zip. Don't only replace
   `neodesk.exe`.
-- **Linux, portable package:** run the `install.sh` from the 1.8.0 package.
+- **Linux, portable package:** run the `install.sh` from the 1.8.1 package.
 
 If your Windows firewall lets only the installed program out, the update can't
 reach your server. It is then called off, and the log says so. Allow
