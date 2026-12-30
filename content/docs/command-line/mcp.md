@@ -82,13 +82,14 @@ what only with `--allow-agent-confirm`, see
 
 `--allow-secrets` alone adds 9 tools, although 22 commands answer with
 secrets. `neodesk mcp` counts a command as reading only when it calls a GET
-route. The other 13 call a POST route, because they make a device token or a
-link, take a one-time password, or ask a device for its screen or a file:
+route. The other 13 call a POST or PUT route, because they make a token, link,
+installer or account, save integration secrets, take a one-time password, or
+ask a device for its screen or a file: `companion silent-installer`,
 `device-control screenshot`, `device-files read`, `device-tokens create`,
 `device-tokens create-many`, `devices device-token`, `guest-links create`,
-`mesh share`, `support device-password` and `support password`. They count as
-changes, so they come only with `--allow-writes` and `--allow-secrets`
-together.
+`mesh share`, `neopbx set`, `sites node-token`, `support device-password`,
+`support password` and `users import`. They count as changes, so they come
+only with `--allow-writes` and `--allow-secrets` together.
 
 - `--groups` with a list of groups, such as `--groups devices,users`, offers
   only the commands of those groups.

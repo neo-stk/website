@@ -84,14 +84,15 @@ ausführen oder ändern, wer was darf, nur mit `--allow-agent-confirm`, siehe
 
 `--allow-secrets` allein gibt 9 Werkzeuge frei, obwohl 22 Befehle mit
 Geheimnissen antworten. `neodesk mcp` zählt einen Befehl nur dann als lesend,
-wenn er eine GET-Route aufruft. Die anderen 13 rufen eine POST-Route auf, weil sie
-ein Geräte-Token oder einen Link erzeugen, ein Einmalpasswort abholen oder ein
-Gerät nach seinem Bildschirm oder einer Datei fragen:
+wenn er eine GET-Route aufruft. Die anderen 13 rufen eine POST- oder PUT-Route
+auf, weil sie ein Token, einen Link, einen Installer oder Konten anlegen,
+Integrationsgeheimnisse speichern, ein Einmalpasswort abholen oder ein Gerät
+nach seinem Bildschirm oder einer Datei fragen: `companion silent-installer`,
 `device-control screenshot`, `device-files read`, `device-tokens create`,
 `device-tokens create-many`, `devices device-token`, `guest-links create`,
-`mesh share`, `support device-password` und `support password`. Sie zählen als
-Änderungen und kommen deshalb nur mit `--allow-writes` und `--allow-secrets`
-zusammen.
+`mesh share`, `neopbx set`, `sites node-token`, `support device-password`,
+`support password` und `users import`. Sie zählen als Änderungen und kommen
+deshalb nur mit `--allow-writes` und `--allow-secrets` zusammen.
 
 - `--groups` mit einer Liste von Gruppen, etwa `--groups devices,users`, bietet
   nur die Befehle dieser Gruppen an.
