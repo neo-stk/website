@@ -14,7 +14,7 @@ der Seite, auf der du gerade bist.
 
 ## Wer ihn nutzen kann {#who-can-use-it}
 
-Vier Berechtigungen bestimmen, was ein Konto im Chat darf:
+Fünf Berechtigungen bestimmen, was ein Konto im Chat darf:
 
 | Berechtigung | Was sie erlaubt | Rollen, die sie von Anfang an haben |
 |---|---|---|
@@ -22,6 +22,7 @@ Vier Berechtigungen bestimmen, was ein Konto im Chat darf:
 | **Team-Chat nutzen** | Kollegen schreiben und in Gruppen mitschreiben | Super-Admin, Globaler Administrator, Remote-Operator, Betrachter |
 | **Unterhaltungen zuweisen** | Eine Unterhaltung übernehmen, an Kollegen übergeben, jede Unterhaltung abschließen | Super-Admin, Globaler Administrator, Remote-Operator |
 | **Textbausteine verwalten** | Die Textbausteine pflegen, die alle nutzen | Super-Admin, Globaler Administrator |
+| **Teams verwalten** | Teams im Team-Chat aus Personen und Benutzergruppen anlegen, ändern und löschen | Super-Admin, Globaler Administrator |
 
 Ein Konto sieht die Unterhaltung eines Computers nur, wenn es diesen Computer
 sehen kann, nach denselben Gerätezugriffen wie in der Geräteliste. Die
