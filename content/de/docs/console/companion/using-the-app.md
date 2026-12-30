@@ -87,6 +87,8 @@ Code? Klick auf **Nachricht schreiben** und frag deinen Support.
 Deine Firma kann ihrem Support auch erlauben, sich ohne Nachfrage zu
 verbinden. Dann sagt die App das unter **Hilfe holen**; siehe
 [Wenn sich der Support ohne Nachfrage verbindet](#when-support-connects-without-asking).
+Teilt dieser Computer mit, wie lange ihn niemand benutzt hat oder welche
+Programme laufen, steht auch das unter **Hilfe holen**.
 
 ## Nachrichten {#messages}
 

@@ -43,25 +43,24 @@ Klicke auf **Regel erstellen** und fülle aus:
 | Bedingung | Geprüft |
 |---|---|
 | **Offline-Dauer (Sekunden)** | Einmal pro Minute, für jedes Gerät. Geräte, die online, gesperrt oder gelöscht sind, und RDP- und VNC-Ziele bleiben außen vor. |
-| **CPU-Auslastung (%)**, **Speicherauslastung (%)** | Mit jedem Auslastungsbericht, den der Agent eines Geräts an die Konsole sendet |
-| **Festplattenauslastung (%)** | Wenn der Agent eines Geräts sein Inventar sendet; es zählt das vollste Laufwerk |
-| **Leerlaufdauer (Sekunden)** | Mit jedem Aktivitätsbericht, den der Agent eines Geräts sendet |
+| **CPU-Auslastung (%)**, **Speicherauslastung (%)** | Mit jedem Auslastungsbericht eines Geräts, aus den Heartbeats von NeoDesk Desktop, Companion und Headless sowie von Agenten |
+| **Festplattenauslastung (%)** | Mit jedem Auslastungsbericht eines Geräts. NeoDesk-Apps ab 1.8.0 melden das vollste eigene Laufwerk des Computers. Ältere Apps senden einen gemeinsamen Wert für alle Laufwerke zusammen: Bei **Größer als** und **Größer oder gleich** prüft der Server diesen gemeinsamen Wert und markiert die Warnung als **Festplattenauslastung, alle Laufwerke zusammen (%)** (Wechseldatenträger sowie SMB- und sshfs-Einbindungen unter Linux zählen darin mit); andere Vergleiche warten auf ein Update der App. |
+| **Leerlaufdauer (Sekunden)** | Mit jedem Auslastungsbericht eines Geräts, das seine Leerlaufzeit teilt (NeoDesk Desktop oder Companion ab 1.8.0, eingeschaltet über eine Richtlinie oder in den Einstellungen der App). Regeln für die Apps von NeoDesk nehmen nur **Größer als** und mindestens 600 Sekunden (10 Minuten); andere Regeln zeigen **Läuft nicht für die Apps von NeoDesk**. |
 | **Datumsfeld** | Einmal am Tag und direkt nachdem die Regel gespeichert wurde. Siehe [Datumsfelder](#date-fields). |
 | **Benutzerdefiniert** | Nie. Eine benutzerdefinierte Regel hat keinen Wert, den der Server messen kann, und löst daher von selbst keine Warnungen aus. |
 | **Wazuh-Alarm** | Jedes Mal, wenn NeoDesk Alarme aus Wazuh liest. Siehe [NeoDesk-Alarme aus Wazuh-Alarmen](/docs/operations/wazuh/device-data#neodesk-alerts-from-wazuh-alerts). |
 
-Regeln für CPU, Speicher, Festplatte und Leerlauf lösen bei Computern mit
-NeoDesk Desktop, Companion oder Headless noch nicht aus
-([Issue 1491](https://github.com/neo-stk/neodesk/issues/1491)). Die Werte der Apps
-füllen die Diagramme unter [Metriken](/docs/console/device-details#metrics) des
-Geräts, werden aber nicht gegen diese Regeln geprüft. **Offline-Dauer**
-funktioniert für jedes Gerät.
-
-Eine Regel löst pro Gerät höchstens alle fünf Minuten eine Warnung aus.
-Solange ein [Wartungsfenster](/docs/console/maintenance-windows) ein Gerät
-zurückhält, werden seine Alarme geschrieben, aber nicht gesendet. Ein
-Gerät, das offline geht, löst pro Regel eine Warnung aus, egal wie lange es
-weg bleibt.
+Eine Regel löst pro Gerät höchstens alle fünf Minuten eine Warnung aus, und
+ein Zeitraum über einer Grenze löst pro Regel und Gerät eine Warnung aus,
+egal wie lange er dauert, wie bei einer Offline-Phase. Messwerte, die mehr
+als zehn Minuten von der Serveruhr abweichen, bleiben außen vor. Solange ein
+[Wartungsfenster](/docs/console/maintenance-windows) ein Gerät zurückhält,
+werden seine Alarme geschrieben, aber nicht gesendet. Damit NeoDesk-Apps die
+Leerlaufzeit einer Organisation teilen, schalte in den
+[Richtlinien](/docs/console/policies) **Leerlaufzeit mit dem Server teilen**
+ein, oder lass Personen es in NeoDesk Desktop unter **Einstellungen**,
+**Sicherheit**, **Berechtigungen** einschalten (der Server bewahrt die Zeit
+nur in einer Warnung auf, die er auslöst).
 
 ### Datumsfelder {#date-fields}
 
@@ -165,6 +164,14 @@ schickt sie an die Kanäle und [Webhooks](/docs/console/settings/webhooks), die
 ändern**. Auf der Kommandozeile setzt `neodesk automation rule-update` die
 `notify_emails` und `neodesk integrations rule-channels-set` die Kanäle; siehe
 die [Befehlsreferenz](/docs/command-line/reference/integrations).
+
+Löst eine Regel für viele Geräte gleichzeitig aus, gehen die ersten 10
+Warnungen innerhalb von 5 Minuten einzeln raus. Weitere Warnungen danach
+sammelt der Server und schickt sie etwa 5 Minuten später in einer Mail und
+einer Nachricht pro Kanal (auch eine Mail, die die Warteschlange aus 500
+wartenden Mails voll vorfindet, kommt in diese Liste). Workflows, Webhooks
+und Weiterleitungen bekommen weiterhin jede Warnung einzeln, und Regeln vom
+Typ **Wazuh-Alarm** behalten ihre eigene Bremse.
 
 ### Sicherheitswarnungen {#security-alerts}
 

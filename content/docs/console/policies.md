@@ -65,6 +65,7 @@ The filter field above the groups finds a setting by its name.
 | Security | **People can remove the app** | On or off |
 | Security | **Shell on devices without a desktop** | On or off, see [Servers without a desktop](/docs/console/servers-without-a-desktop#policy) |
 | Security | **Sign-in for shell and files** | **Console account** or **Device password** |
+| Security | **Share idle time with the server** | On or off. On: apps tell the server how long ago keyboard or mouse was last used, for idle-time alert rules; the server keeps the time only in an alert it raises. Off: people can't turn it on. Not set leaves it to each device, where it starts off. |
 | Network | **Always connect through a relay server** | On or off |
 | Network | **Allowed relay servers** | A list of host names or addresses, with a port if needed |
 | Network | **Allowed IP ranges** | A list of addresses or ranges such as `192.168.1.0/24` |
@@ -102,7 +103,10 @@ rustdesk.com don't read the policy.
   [Session approval from the policy](/docs/console/unattended-access#session-approval-from-the-policy).
 - NeoDesk Desktop and installed NeoDesk Companions apply **Install updates
   automatically**, and Desktop also applies **Update channel**. The apps get
-  both with their next heartbeat.
+  both with their next heartbeat. From version 1.8.0, both also apply
+  **Share idle time with the server**; when it is not set, Desktop lets a
+  person turn it on under **Settings**, **Security**, **Permissions** (and
+  turns it off again if the computer moves to another server).
 - [NeoDesk on a server without a desktop](/docs/console/servers-without-a-desktop#policy)
   applies **Shell on devices without a desktop**, **Sign-in for shell and
   files**, **Allow file transfer** for its file sessions and **Allowed IP

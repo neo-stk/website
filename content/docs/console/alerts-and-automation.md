@@ -40,24 +40,23 @@ Click **Create rule** and fill in:
 | Condition | Checked |
 |---|---|
 | **Time offline (seconds)** | Once a minute, for every device. Online, banned and deleted devices and RDP and VNC targets are left out. |
-| **CPU use (%)**, **Memory use (%)** | With each usage report a device's agent sends to the console |
-| **Disk use (%)** | When a device's agent sends its inventory; the fullest disk counts |
-| **Time idle (seconds)** | With each activity report a device's agent sends |
+| **CPU use (%)**, **Memory use (%)** | With each usage report a device sends, from NeoDesk Desktop, Companion and Headless heartbeats and from agents |
+| **Disk use (%)** | With each usage report a device sends. NeoDesk apps from 1.8.0 report the computer's fullest own disk. Older apps send one combined value for all disks together: for **Greater than** and **Greater or equal**, the server checks that combined value and marks the alert **Disk use, all disks together (%)** (removable disks, and SMB and sshfs mounts on Linux, are part of it); other comparisons wait for an app update. |
+| **Time idle (seconds)** | With each usage report from a device that shares its idle time (NeoDesk Desktop or Companion 1.8.0 or newer, turned on by policy or in the app's settings). Rules for NeoDesk's apps only take **Greater than** and at least 600 seconds (10 minutes); rules outside that say **Doesn't run for NeoDesk's apps**. |
 | **Date field** | Once a day, and right after the rule is saved. See [Date fields](#date-fields). |
 | **Custom** | Never. A custom rule has no value the server can measure, so it raises no alerts by itself. |
 | **Wazuh alert** | Each time NeoDesk reads alerts from Wazuh. See [NeoDesk alerts from Wazuh alerts](/docs/operations/wazuh/device-data#neodesk-alerts-from-wazuh-alerts). |
 
-Rules for CPU, memory, disk and idle time don't fire yet for computers with
-NeoDesk Desktop, Companion or Headless
-([issue 1491](https://github.com/neo-stk/neodesk/issues/1491)). The apps' readings
-fill the device's [Metrics](/docs/console/device-details#metrics) charts but
-aren't checked against these rules. **Time offline** works for every device.
-
-A rule raises an alert at most once every five minutes per device. While a
+A rule raises an alert at most once every five minutes per device, and one
+stretch over a limit raises one alert per rule and device, however long it
+lasts, as one stretch offline does. Readings more than ten minutes away from
+the server's clock are left out. While a
 [maintenance window](/docs/console/maintenance-windows) holds a device, its
-alerts are written but not sent. An offline
-device raises one alert per rule for each time it goes offline, however long
-it stays away.
+alerts are written but not sent. To let NeoDesk apps share idle time for an
+organization, turn on **Share idle time with the server** under
+[Policies](/docs/console/policies), or let people turn it on in NeoDesk
+Desktop under **Settings**, **Security**, **Permissions** (the server keeps
+the time only in an alert it raises).
 
 ### Date fields {#date-fields}
 
@@ -155,6 +154,13 @@ them to the channels and [webhooks](/docs/console/settings/webhooks) that take
 command line, `neodesk automation rule-update` sets `notify_emails` and
 `neodesk integrations rule-channels-set` the channels; see the
 [command reference](/docs/command-line/reference/integrations).
+
+When a rule goes off for many devices at once, the first 10 alerts within
+5 minutes go out one by one. Alerts after them are collected into one mail
+and one message per channel about 5 minutes later (a mail that finds the
+queue of 500 waiting mails full goes into the collected list too). Workflows,
+webhooks and forwarding still get every alert by itself, and **Wazuh alert**
+rules keep their own brake.
 
 ### Security alerts {#security-alerts}
 

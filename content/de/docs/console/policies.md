@@ -70,6 +70,7 @@ Das Filterfeld über den Gruppen findet eine Einstellung über ihren Namen.
 | Sicherheit | **Personen können die App entfernen** | An oder aus |
 | Sicherheit | **Shell auf Geräten ohne Desktop** | An oder aus, siehe [Server ohne Desktop](/docs/console/servers-without-a-desktop#policy) |
 | Sicherheit | **Anmeldung für Shell und Dateien** | **Konsolenkonto** oder **Gerätepasswort** |
+| Sicherheit | **Leerlaufzeit mit dem Server teilen** | An oder aus. An: Die Apps teilen dem Server mit, wie lange Tastatur und Maus nicht benutzt wurden, für Warnregeln zur Leerlaufzeit; der Server bewahrt die Zeit nur in einer Warnung auf, die er auslöst. Aus: Niemand kann es am Gerät einschalten. Nicht festgelegt überlässt es jedem Gerät, dort ist es anfangs aus. |
 | Netzwerk | **Immer über einen Relay-Server verbinden** | An oder aus |
 | Netzwerk | **Erlaubte Relay-Server** | Eine Liste von Hostnamen oder Adressen, bei Bedarf mit Port |
 | Netzwerk | **Erlaubte IP-Bereiche** | Eine Liste von Adressen oder Bereichen wie `192.168.1.0/24` |
@@ -111,7 +112,11 @@ Version, und dass RustDesk-Apps von rustdesk.com die Richtlinie nicht lesen.
   [Freigabe von Sitzungen aus der Richtlinie](/docs/console/unattended-access#session-approval-from-the-policy).
 - NeoDesk Desktop und installierte NeoDesk Companions wenden **Updates
   automatisch installieren** an, Desktop außerdem **Update-Kanal**. Die Apps
-  bekommen beides mit ihrem nächsten Heartbeat.
+  bekommen beides mit ihrem nächsten Heartbeat. Ab Version 1.8.0 wenden beide
+  auch **Leerlaufzeit mit dem Server teilen** an; ist es nicht festgelegt,
+  kann man es in NeoDesk Desktop unter **Einstellungen**, **Sicherheit**,
+  **Berechtigungen** einschalten (zieht der Computer auf einen anderen Server
+  um, schaltet sich die Einstellung wieder aus).
 - [NeoDesk auf einem Server ohne Desktop](/docs/console/servers-without-a-desktop#policy)
   wendet **Shell auf Geräten ohne Desktop**, **Anmeldung für Shell und
   Dateien**, für seine Dateisitzungen **Dateiübertragung erlauben** und
