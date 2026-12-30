@@ -33,8 +33,10 @@ laid out and exported.
 Tasks run with full rights, so an administrator of the computer has to allow
 its server first: on an installed Windows computer from version 1.7.1 of the
 apps, on Linux, macOS and with NeoDesk that isn't installed from 1.7.2. An
-install or a server setup with administrator rights does that by itself. When a
-person without those rights sets the server in the app, sessions work, and
+install or a server setup with administrator rights does that by itself. Without
+HTTPS a join first shows the server and its key and asks an administrator, see
+[Join from the command line](/docs/getting-started/connect-a-client#join-from-the-command-line).
+When a person without those rights sets the server in the app, sessions work, and
 tasks fail with "This device can't run tasks that need administrator rights."
 
 To allow the server afterwards, open **Settings**, **Server** in the app and
@@ -72,6 +74,45 @@ sudo neodesk --allow-server
 - A server set with a rollout token (`--enroll`) or by an installer with its
   server built in is always allowed, because only an administrator can set it
   that way.
+- After you remove NeoDesk from a Linux computer and install it again, the
+  computer is still joined, and an administrator has to allow the server again.
+  An update doesn't need that.
+
+### Manage a Linux desktop
+
+From NeoDesk Desktop 1.8.0 on, your server can manage a Linux desktop as it
+manages a [Mac](/docs/console/companion#manage-a-mac). Join the computer with an
+invite link that starts with `https://`, with your console's address for
+`<server-address>` and the link's code for `<invite-code>`:
+
+```bash
+sudo neodesk --join "https://<server-address>/join/<invite-code>"
+```
+
+The one-line install command from
+[Add a computer](/docs/console/add-a-computer#on-linux) does this too when your
+console has HTTPS. A link that starts with `http://`, or the code alone, joins
+the computer without letting the server manage it.
+
+Then approve the computer's background service in the console: open the device
+and click **Approve** under **Background service**. The command prints the
+fingerprint of the service's key. Approve only when the console shows the same
+one. Until then, tasks with administrator rights wait.
+
+From then on:
+
+- Tasks that need administrator rights run, also while nobody is signed in.
+  Scripts run as the person who is signed in.
+- You can [isolate the computer and lock its screen](/docs/operations/wazuh/response).
+
+To end it, run this on the computer:
+
+```bash
+sudo neodesk --leave-server
+```
+
+After you remove NeoDesk and install it again, join the computer with its https
+link again. An update doesn't need that.
 
 ## Resources
 
@@ -145,9 +186,10 @@ rights.
   background service runs install, update, restart and copy file tasks as
   root. A Homebrew package installs as the account Homebrew belongs to.
   Scripts and compliance scans run as the signed-in user.
-- On Linux, a managed Companion normally runs as the signed-in user. In a
-  standard Linux installation, NeoDesk Headless runs as root and can take
-  administrator tasks.
+- On a [managed Linux desktop](#manage-a-linux-desktop), the background service of
+  NeoDesk Desktop runs the tasks that need administrator rights as root, and
+  scripts run as the signed-in user. NeoDesk Headless runs as root and takes
+  administrator tasks as well. NeoDesk Companion for Linux takes no tasks.
 
 A `field:` entry can only name a field you can see. To accounts that don't see
 the field, such as a restricted one, the task shows the entry as

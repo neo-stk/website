@@ -144,7 +144,11 @@ Unter Windows sagt die Seite, was Windows fragt, bevor sich die Einrichtung
 installiert. Beim Installationsprogramm (`.exe`) nennt die Abfrage den
 Windows-Befehlsprozessor von Microsoft Windows, und die Seite sagt, dass das die
 Einrichtung von NeoDesk Companion ist. Beim MSI nennt die Abfrage NeoDesk Companion, und die Seite
-bittet die Person, den genannten Herausgeber zu prüfen. Auf dem Mac ergänzt die
+bittet die Person, den genannten Herausgeber zu prüfen. Bevor die Einrichtung den
+Companion installiert, nennt sie deinen Server und sagt, wofür noch ein
+Administrator des Computers gebraucht wird; siehe
+[Aus einer Einladung installieren](/docs/console/companion#install-it-from-an-invite).
+Auf dem Mac ergänzt die
 Seite die Schritte für den Mac: NeoDesk Companion in Programme ziehen, öffnen,
 zurückkommen und **NeoDesk Companion öffnen** klicken, und Bildschirmaufnahme und
 Bedienungshilfen erlauben.
@@ -182,7 +186,9 @@ sagt der Befehl das und installiert nichts.
 Beginnt die Adresse der Konsole mit `http://`, nennt der Befehl mit `--key` den
 Schlüssel des Servers und mit `--api` die API-Adresse, wenn sie auf einem anderen
 Host liegt. Die Befehle für Windows-Server und Macs machen es genauso. Bei einer
-Adresse mit `https://` nennen sie beides nicht.
+Adresse mit `https://` nennen sie beides nicht, und dein Server kann
+[den Linux-Desktop verwalten](/docs/console/fleet-tasks#manage-a-linux-desktop),
+sobald jemand den Hintergrunddienst in der Konsole genehmigt hat.
 
 Ist der Computer nach der Installation nicht aufgetaucht, lass die Person
 NeoDesk Companion öffnen und den Code und die Serveradresse von der Seite
@@ -266,7 +272,7 @@ letzten mitzählt.
 
 ## Ein Computer, der von einem anderen Server kommt {#from-another-server}
 
-Ein Computer kann mit einer neuen Einladung von einem NeoDesk-Server zu einem anderen wechseln. Die App fragt vorher, ob er den alten Server verlassen soll. Was der alte Server auf dem Computer eingerichtet hat, geht dann verschiedene Wege.
+Ein Computer kann mit einer neuen Einladung von einem NeoDesk-Server zu einem anderen wechseln. Die App fragt vorher, ob er den alten Server verlassen soll. Öffnet ein installierter Companion unter Windows die Setup-Datei des neuen Servers, muss das auch ein Administrator bestätigen. Was der alte Server auf dem Computer eingerichtet hat, geht dann verschiedene Wege.
 
 **Endet mit dem Wechsel**
 

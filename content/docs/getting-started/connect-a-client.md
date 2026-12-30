@@ -132,17 +132,54 @@ mode applies to the device as to any other.
 are still active and lets you revoke one. The
 **Pair with code** button only shows for accounts that may approve new devices.
 
+## Join from the command line
+
+An installed NeoDesk Desktop or NeoDesk Headless also joins with a command. Take
+the link from **Add a computer**, with your console's address for
+`<server-address>` and the link's code for `<invite-code>`. On Linux:
+
+```bash
+sudo neodesk --join "https://<server-address>/join/<invite-code>"
+```
+
+On Linux an https link also lets your server
+[manage the desktop](/docs/console/fleet-tasks#manage-a-linux-desktop), once
+somebody approved it in the console.
+
+Without HTTPS nothing proves which server answers. When the link starts with
+`http://`, the command therefore shows the server and its key and asks an
+administrator before the server may manage the computer. Compare the key with
+the one under **Manage**, **Add devices**, **Manual setup**.
+
+In a script nobody can answer, so name the key in the command. Put it in for
+`<key>`, and the address and the code for `<server-address>` and `<invite-code>`
+as above:
+
+```bash
+sudo neodesk --join "http://<server-address>/join/<invite-code>" --key <key>
+```
+
+With the right key nothing is asked. With another one the computer doesn't
+join. When the API is on another host than the link, add `--api` and its
+address. From NeoDesk Server 4.3.6 on, the commands in the console carry the key
+already. Computers that already allow their server keep it that way, and nothing
+changes for servers with HTTPS.
+
 ## Install from the package repository
 
 NeoDesk Desktop for Linux also comes from a signed package repository at
 pkg.neode.sk, for amd64 (x86_64) and arm64 (aarch64). Your system then updates
-NeoDesk with its normal updates. The same packages are on the
+NeoDesk with its normal updates. For servers without a desktop, apt and dnf also
+find `neodesk-headless` there, see
+[Servers without a desktop](/docs/console/servers-without-a-desktop#install-it).
+The same packages are on the
 [download page](/download/) as files. The repository key has the fingerprint
 `D9D7 D06A FB85 0424 31C6 08AB 79E8 A31B 2625 AA7B` and is valid until
 22 November 2029.
 
 After the install, join the computer to your server with the code of an
-invite: in NeoDesk, **Settings**, **Server**, **Join a server**.
+invite: in NeoDesk, **Settings**, **Server**, **Join a server**, or
+[from the command line](#join-from-the-command-line).
 
 ### Debian and Ubuntu
 
@@ -272,6 +309,16 @@ sudo zypper remove neodesk
 sudo zypper removerepo neodesk neodesk-testing
 ```
 
+If you install NeoDesk again later, the computer is still joined, but an
+administrator has to allow the server again:
+
+```bash
+sudo neodesk --allow-server
+```
+
+A [managed Linux desktop](/docs/console/fleet-tasks#manage-a-linux-desktop) joins
+again with its https link instead. An update needs neither.
+
 ## Update the apps
 
 Installed NeoDesk Desktop on Windows and macOS updates itself. It installs a
@@ -288,7 +335,8 @@ Companion release, and the Companions take it from there. On macOS this
 needs the Companion's background service. See
 [Updates](/docs/console/companion#updates) on the Companion page.
 
-NeoDesk Headless doesn't update itself, see
+apt and dnf update NeoDesk Headless from the package repository. On Windows, and
+on Linux without a package, it can update itself once you turn that on, see
 [Update it](/docs/console/servers-without-a-desktop#update-it).
 
 NeoDesk Desktop and NeoDesk Companion install over an installed copy, also
@@ -306,7 +354,7 @@ Agent. The computer keeps its ID, its server and its settings.
   manager updates it like any other package, from the package repository or
   from a downloaded file.
 - **macOS:** the apps are `NeoDesk Desktop.app` and `NeoDesk Companion.app`.
-  The first update from NeoDesk Client 1.5.0 is done by hand: download the new
+  NeoDesk Client 1.5.0 can't update itself, so do that first update by hand: download the new
   disk image, drag NeoDesk Desktop into Applications and open it. It offers
   to install its service again and removes the old `NeoDesk Client.app`.
 
@@ -460,6 +508,11 @@ Go through these in order:
   included. Releases up to NeoDesk Desktop 1.6.0-rc.3 and NeoDesk Companion
   0.0.17 dropped `:21114` and went to 443. With a reverse proxy on 443 in
   front of the API, write the address without the port, `https://desk.example.com`.
+- **Proxy.** With a proxy in its settings, NeoDesk connects only through it, and
+  the support chat does too. When the proxy is wrong, the computer is offline
+  until the setting is right, and the app's home page says so. Check it under
+  **Settings**, **Server**. An address without a protocol, such as
+  `proxy.example.com:1080`, counts as a SOCKS5 proxy.
 - **One public address.** When several computers in one office reach the
   server through the same public address, a session started from one of them
   can fail with "ID does not exist". See

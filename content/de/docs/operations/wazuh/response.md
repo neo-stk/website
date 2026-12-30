@@ -62,13 +62,13 @@ Das Gerät schreibt das in die [Audit-Datei des Geräts](/docs/operations/device
 
 ### Welches Gerät was kann {#which-device-can-do-what}
 
-| Aktion | Windows | Linux, NeoDesk Headless | [Verwalteter Mac](/docs/console/companion#manage-a-mac) | NeoDesk Desktop unter Linux und macOS |
-|---|---|---|---|---|
-| Sitzungen beenden | Ja | Ja | Ja | Ja |
-| Neue Sitzungen sperren | Auf dem Gerät und am Server | Auf dem Gerät und am Server | Nur am Server; jede Sitzung kommt über ihn | Nur am Server |
-| Bildschirm sperren | Ja | Ja | Ja | Nein |
-| Nachricht senden | Ja | Nein | Ja | Ja, unter Linux mit zenity oder kdialog |
-| Isolieren | Ja | Ja, mit nftables | Ja | Nein |
+| Aktion | Windows | Linux, NeoDesk Headless | [Verwalteter Mac](/docs/console/companion#manage-a-mac) | [Verwalteter Linux-Desktop](/docs/console/fleet-tasks#manage-a-linux-desktop) | Andere NeoDesk Desktops unter Linux und macOS |
+|---|---|---|---|---|---|
+| Sitzungen beenden | Ja | Ja | Ja | Ja | Ja |
+| Neue Sitzungen sperren | Auf dem Gerät und am Server | Auf dem Gerät und am Server | Nur am Server; jede Sitzung kommt über ihn | Nur am Server | Nur am Server |
+| Bildschirm sperren | Ja | Ja | Ja | Ja | Unter Linux, für die Person, unter der NeoDesk läuft |
+| Nachricht senden | Ja | Nein | Ja | Ja, mit zenity oder kdialog | Ja, unter Linux mit zenity oder kdialog |
+| Isolieren | Ja | Ja, mit nftables | Ja | Ja, mit nftables | Nein |
 
 Die App auf dem Gerät braucht eine Version, die die Reaktionen kennt. Der Abschnitt nennt die Aktionen, die ein Gerät nicht kann.
 

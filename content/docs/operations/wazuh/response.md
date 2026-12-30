@@ -62,13 +62,13 @@ The device writes this to the [device audit file](/docs/operations/device-audit-
 
 ### Which device can do what
 
-| Action | Windows | Linux, NeoDesk Headless | [Managed Mac](/docs/console/companion#manage-a-mac) | NeoDesk Desktop on Linux and macOS |
-|---|---|---|---|---|
-| End sessions | Yes | Yes | Yes | Yes |
-| Block new sessions | On the device and the server | On the device and the server | The server only; every session comes through it | The server only |
-| Lock screen | Yes | Yes | Yes | No |
-| Send message | Yes | No | Yes | Yes, on Linux with zenity or kdialog |
-| Isolate | Yes | Yes, with nftables | Yes | No |
+| Action | Windows | Linux, NeoDesk Headless | [Managed Mac](/docs/console/companion#manage-a-mac) | [Managed Linux desktop](/docs/console/fleet-tasks#manage-a-linux-desktop) | Other NeoDesk Desktops on Linux and macOS |
+|---|---|---|---|---|---|
+| End sessions | Yes | Yes | Yes | Yes | Yes |
+| Block new sessions | On the device and the server | On the device and the server | The server only; every session comes through it | The server only | The server only |
+| Lock screen | Yes | Yes | Yes | Yes | On Linux, for the person who runs NeoDesk |
+| Send message | Yes | No | Yes | Yes, with zenity or kdialog | Yes, on Linux with zenity or kdialog |
+| Isolate | Yes | Yes, with nftables | Yes | Yes, with nftables | No |
 
 The app on the device needs a version that has the response actions. The section names the actions a device can't take.
 

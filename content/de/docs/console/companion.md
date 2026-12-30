@@ -43,13 +43,16 @@ Der Companion läuft auf drei Arten:
 
 Diese Seite beschreibt den installierten Companion unter Windows. Unter
 macOS lässt sich der Companion nach Programme kopieren und aktualisiert sich
-selbst, sobald sein Hintergrunddienst läuft; siehe [Updates](#updates).
+selbst, sobald sein Hintergrunddienst läuft; siehe [Updates](#updates). Für Linux
+siehe [Der Companion für Linux](#the-companion-for-linux).
 
 ## Flottenaufgaben {#fleet-tasks}
 
 Ein verwalteter Companion nimmt [geplante Aufgaben](/docs/console/fleet-tasks)
 von deinem Server an wie NeoDesk Desktop. Ein Companion, den du unter Windows
-mit dem Rollout-Installationspaket installierst, ist verwaltet. Allgemeine
+mit dem Rollout-Installationspaket installierst, ist verwaltet. Einer, der
+[aus einer Einladung](#install-it-from-an-invite) installiert wurde, ist es auch und
+nimmt Aufgaben an, sobald ein Administrator deinen Server erlaubt hat. Allgemeine
 Builds für eingehende Verbindungen und Schnellhilfe-Sitzungen nehmen keine
 Aufgaben an. Aktualisiere ältere verwaltete Companions, bevor du ihnen Aufgaben
 zuweist.
@@ -58,9 +61,10 @@ Der Windows-Dienst führt Aufgaben als LocalSystem aus. Auf einem Mac, den
 dein Server [verwaltet](#manage-a-mac), führt der Hintergrunddienst des
 Companions Installationen, Aktualisierungen, Neustarts und das Kopieren von
 Dateien als root aus. Skripte und Compliance-Scans laufen im Companion mit den
-Rechten der angemeldeten Person. Ein verwalteter Companion unter Linux läuft normalerweise mit den
-Rechten der angemeldeten Person. Bei einer Standardinstallation läuft NeoDesk
-Headless als root.
+Rechten der angemeldeten Person. Der Companion für Linux nimmt keine Aufgaben an;
+dort kann dein Server
+[NeoDesk Desktop verwalten](/docs/console/fleet-tasks#manage-a-linux-desktop). Bei
+einer Standardinstallation läuft NeoDesk Headless als root.
 
 ## Verteilen {#deploy-it}
 
@@ -166,6 +170,44 @@ hat Vorrang vor einer Eigenschaft; das Release von NeoDesk Companion hat
 keine, für sein MSI sind die Eigenschaften also die einzigen
 Servereinstellungen.
 
+## Aus einer Einladung installieren {#install-it-from-an-invite}
+
+Unter Windows installiert die Setup-Datei, die jemand mit einer Einladung aus
+[Computer hinzufügen](/docs/console/add-a-computer) herunterlädt, ab Version 1.8.0
+einen verwalteten Companion. Dein Server legt seine Regeln fest, und **Hilfe
+holen** und Support-Links öffnen sich in dieser einen App, mit der eigenen ID des
+Computers. Die Seite vor der Installation nennt deinen Server.
+
+Manches wartet, bis ein Administrator des Computers es erlaubt:
+
+- verbinden, ohne dass dort jemand auf **Erlauben** klickt
+- ein Gerätepasswort aus der Konsole
+- [Aufgaben](#fleet-tasks)
+- die Sperre gegen das Entfernen der App
+
+Das sagen das Ende des Beitritts und **Hilfe holen**. **Erlauben** fragt dort
+Windows nach Administratorrechten, zeigt deinen Server und seinen Schlüssel und
+fragt einmal nach. Hast du vorher schon ein Gerätepasswort gesetzt, setze es
+danach in der Konsole noch einmal.
+
+Computer, die mit einer älteren Version beigetreten sind, bleiben, wie sie sind,
+auch nach einem Update. Eine Ausnahme gibt es unter Windows: Hat nur eine Person
+ohne Administratorrechte den Server eingetragen, kann er nach dem Update auf
+1.8.0 auf **Erlauben** warten, siehe [Updates](#updates).
+
+Öffnet jemand auf einem Computer mit installiertem Companion die Setup-Datei eines
+anderen Servers, fragt der Companion, bevor der Computer wechselt, und ein Administrator muss das
+bestätigen. Ohne ein Ja ändert sich nichts.
+
+### Wenn dein Server kein HTTPS hat {#when-your-server-has-no-https}
+
+Ohne HTTPS beweist nichts, welcher Server antwortet. Ein Beitritt und die
+Installation nach der [Schnellhilfe](#the-offer-after-quick-support) zeigen dann
+den Server und seinen Schlüssel und fragen einen Administrator, bevor der Server
+den Computer verwalten darf. Vergleiche den Schlüssel mit dem unter
+**Verwalten**, **Geräte hinzufügen**, **Manuelle Einrichtung**. Sagt der
+Administrator vor der Installation Nein, wird nichts installiert.
+
 ## Was auf dem Computer passiert {#what-happens-on-the-computer}
 
 Das MSI installiert den Companion nach `C:\Program Files\NeoDesk Companion\`
@@ -216,6 +258,27 @@ installieren. Jede App hat eine eigene ID, und der Computer erscheint unter
   Auf einem Mac, wo macOS jede der beiden Apps starten kann, reicht jede App
   die Links der anderen weiter.
 
+### Hinter einem Proxy {#behind-a-proxy}
+
+Ist auf dem Computer ein Proxy eingestellt, verbindet sich der Companion nur über
+ihn, auch für den Support-Chat. Mit einem falschen Proxy bleibt der Computer
+offline, bis die Einstellung stimmt. Prüfe ihn deshalb, bevor du auf 1.8.0
+aktualisierst.
+
+### Der Companion für Linux {#the-companion-for-linux}
+
+Ab 1.8.0 gibt es einen Companion für Linux, als tar.gz für x64 und ARM64 auf der
+[Download-Seite](/de/download/#companion). Entpacke es, starte
+`root/usr/share/neodesk/neodesk` und tritt mit einer Einladung bei. Ein Paket zum
+Installieren gibt es nicht: Dein Support erreicht den Computer, solange das
+Fenster offen ist, und zum Aktualisieren lädst du das neuere tar.gz herunter.
+
+Der Linux-Download, der bis 1.7.3 Companion hieß, war NeoDesk Desktop. Computer,
+die ihn haben, bleiben bei NeoDesk Desktop, behalten ihre Einstellungen und werden
+so aktualisiert. Willst du dort den Companion, installiere ihn neu und tritt noch
+einmal bei. Aktualisiere vorher deinen Server auf 4.3.6: Sein einzeiliger
+Installationsbefehl für Linux installiert NeoDesk Desktop, wie bisher.
+
 ## Updates {#updates}
 
 Ein installierter Companion aktualisiert sich über deinen Server, nie direkt
@@ -224,6 +287,8 @@ deinen Server, und du entscheidest, welche Version ausgerollt wird. Wie
 NeoDesk Desktop installiert der Companion eine neue Version nur direkt nach
 dem Start des Computers oder einer Anmeldung und wartet, solange eine Sitzung
 läuft.
+
+Version 1.8.0 behebt ein Sicherheitsproblem in den Updates des Companions 1.7.1 bis 1.7.3 unter Windows, siehe [die Sicherheitsmeldung](https://github.com/neo-stk/neodesk-client/security/advisories/GHSA-wgjq-gp87-qwhc).
 
 ![Der Tab NeoDesk Companion: die importierte Version, automatische Updates und die installierten Companions](shot:companion-updates)
 
@@ -353,6 +418,7 @@ Was sich nicht selbst aktualisiert:
 - Releases, die dein Server importiert hat, bevor er Updates anbot. Die
   Companions aktualisieren sich ab dem nächsten Release, das er importiert.
 - Ein Companion unter macOS ohne seinen Hintergrunddienst.
+- Der Companion für Linux.
 
 ## Unbeaufsichtigter Zugriff {#unattended-access}
 
@@ -385,6 +451,9 @@ Frage mit **Erlauben**, und ist niemand da, kommt niemand hinein.
   Über einfaches HTTP bekommt jeder die Frage mit **Erlauben**. Steht ein
   Reverse Proxy vor der Konsole, beachte den Hinweis zu `TRUSTED_PROXIES`
   unter [Still installieren](#install-it-silently).
+- Ein Companion, der [aus einer Einladung](#install-it-from-an-invite) installiert
+  wurde, lässt niemanden ohne Nachfrage hinein, bis ein Administrator des
+  Computers deinen Server erlaubt hat.
 - Mitarbeiter, die sich aus NeoDesk Desktop verbinden, brauchen eine
   aktuelle Version davon. Eine ältere Version bekommt die Frage mit
   **Erlauben**.
@@ -514,7 +583,9 @@ entfernen** in den Richtlinien der Organisation der Computer aus, unter
 ihren Eintrag in **Installierte Apps** und in Programme und Features aus und
 nimmt ihre Verknüpfung zum Deinstallieren aus dem Startmenü. Ist der Schalter
 an oder nicht festgelegt, ist das Entfernen erlaubt. Ein Administrator kann
-die App mit `msiexec /x` trotzdem entfernen.
+die App mit `msiexec /x` trotzdem entfernen. Bei einem Companion, der
+[aus einer Einladung](#install-it-from-an-invite) installiert wurde, gilt der
+Schalter, sobald ein Administrator des Computers deinen Server erlaubt hat.
 
 ## Das Angebot nach der Schnellhilfe {#the-offer-after-quick-support}
 

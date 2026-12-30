@@ -1237,7 +1237,11 @@
 		"pilot-groups",
 		"next-to-neodesk-desktop",
 		"fleet-tasks",
-		"manage-a-mac"
+		"manage-a-mac",
+		"install-it-from-an-invite",
+		"when-your-server-has-no-https",
+		"behind-a-proxy",
+		"the-companion-for-linux"
 	],
 	"console/companion/using-the-app": [
 		"open-the-app",
@@ -1330,7 +1334,8 @@
 		"workflows",
 		"compliance",
 		"send-alert-and-send-message",
-		"let-a-server-manage-a-windows-computer"
+		"let-a-server-manage-a-windows-computer",
+		"manage-a-linux-desktop"
 	],
 	"console/help-requests": [
 		"where-help-requests-come-from",
@@ -1896,7 +1901,8 @@
 		"remove",
 		"sign-in-through-the-browser",
 		"sign-in-with-a-password",
-		"update-the-apps"
+		"update-the-apps",
+		"join-from-the-command-line"
 	],
 	"getting-started/connect-a-client/linux-login-screen": [
 		"how-it-works",

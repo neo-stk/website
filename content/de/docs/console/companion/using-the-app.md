@@ -14,6 +14,12 @@ Support-Team [geplante Aufgaben](/docs/console/fleet-tasks) schicken, ohne eine
 Support-Sitzung zu öffnen. Auf einem Mac muss ein Administrator das einmal mit
 seinem Passwort erlauben; Aufgaben können dann auch Software installieren.
 
+Unter Windows steht unter **Hilfe holen** vielleicht, dass sich dein Support erst
+ohne dich verbinden, ein Passwort setzen oder Aufgaben ausführen kann, wenn ein
+Administrator **Erlauben** wählt. Darum musst du dich nicht kümmern: Hilfe,
+Nachrichten und Tickets funktionieren auch so. Bist du selbst der Administrator
+dieses Computers, frag deinen Support, bevor du auf **Erlauben** klickst.
+
 ## Die App öffnen {#open-the-app}
 
 Die App hat ein Symbol im Infobereich, unten rechts auf dem Bildschirm neben
