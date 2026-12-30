@@ -167,7 +167,7 @@ Alle, die Geräte sehen dürfen, können die Liste durchsuchen, filtern und öff
 | Aktion | Rollen |
 |---|---|
 | Bearbeiten, Tags, Ordner, Gruppen, **In Ordner verschieben**, **Issue a new token** | Super-Admin, Administrator, Globaler Administrator, Remote-Operator |
-| **Gastzugriff-Link** | Super-Admin, Administrator, Globaler Administrator, Remote-Operator |
+| **Gastzugriff-Link** | Super-Admin, Administrator, Globaler Administrator, Remote-Operator, Gastlink-Aussteller |
 | **Feld setzen** und Feldwerte | Super-Admin, Administrator, Globaler Administrator, Remote-Operator |
 | **Sperren**, **Löschen**, **ID ändern** | Super-Admin, Administrator, Globaler Administrator |
 | **Computer hinzufügen** | Super-Admin, Administrator, Globaler Administrator |
