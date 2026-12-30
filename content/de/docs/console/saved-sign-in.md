@@ -156,8 +156,9 @@ Gerätepasswörter, die das Adressbuch einer Organisation speichert, siehe
 - Pass auf die Datei so gut auf wie auf den Schlüssel des Servers: Datei und
   eine Kopie der Datenbank zusammen öffnen die Daten.
 
-Ändert sich die ID eines Geräts oder wird es endgültig gelöscht, ist auch seine
-gespeicherte Anmeldung weg.
+Ändert sich die ID eines Geräts, wird ein neuer Schlüssel für das Gerät
+genehmigt oder wird es endgültig gelöscht, ist auch seine gespeicherte
+Anmeldung weg.
 
 ## Das Audit-Protokoll {#the-audit-log}
 

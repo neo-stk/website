@@ -145,7 +145,8 @@ device passwords an organization's address book stores, see
 - Keep the file as safe as the server's key: the file and a copy of the
   database together open the details.
 
-Changing a device's ID or deleting it for good deletes its saved sign-in.
+Changing a device's ID, approving a new key for it or deleting it for good
+deletes its saved sign-in.
 
 ## The audit log
 
