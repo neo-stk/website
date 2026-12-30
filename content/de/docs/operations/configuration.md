@@ -154,6 +154,7 @@ Die ersten sechs liefern die Anfangswerte für **Verbindungsstrategie** unter **
 | `STATUS_SYNC_INTERVAL` | `15` | Sekunden zwischen den Prüfungen des Onlinestatus. Außerhalb von 1 bis 86400 gilt der Standardwert. |
 | `HEARTBEAT_STALE_THRESHOLD` | `90` | Liegt der letzte Kontakt länger als diese Anzahl Sekunden zurück, setzt die Prüfung das Gerät auf offline. Außerhalb von 1 bis 2592000 gilt der Standardwert. |
 | `NEODESK_COMPANION_AUTO_IMPORT` | an | `off` hält die Konsole davon ab, alle 6 Stunden neue Releases von NeoDesk Companion zu importieren; siehe [Companion-Updates](/docs/console/companion#updates). |
+| `NEODESK_CLIENT_RELEASE_DIR` | | Lokaler Ordner, aus dem ein Server ohne Zugriff auf GitHub die Release-Dateien der Clients und des Companions liest (der Server bietet jeweils die neueste Version im Ordner an). Nur der eigene Benutzer des Servers oder ein Administrator darf dort schreiben, und die Dateien müssen direkt darin liegen: symbolischen Links folgt der Server nicht. |
 | `DEFAULT_LANGUAGE` | `en` | Sprache für einen Browser, der keine verlangt. |
 | `LOG_LEVEL` | `info` | `error`, `warn`, `info` oder `debug`, für den ganzen Prozess. Die env-Datei der Installer setzt `info`. |
 | `LOG_FORMAT` | `text` | `text` oder `json`. |

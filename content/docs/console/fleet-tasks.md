@@ -23,6 +23,9 @@ NeoDesk Desktop. Generic incoming-only builds and Quick Support sessions
 cannot take fleet tasks. The server skips those devices when a group,
 organization or other selection includes them. If a managed Companion is
 refused because its app is older, update it and wait for its next heartbeat.
+If a Windows Companion still waits for an administrator on the computer to
+choose **Allow**, the console refuses tasks for it with a notice saying so;
+after **Allow**, it takes a few seconds before tasks run.
 
 When the server has no fleet functions, a notice at the top says so. The
 forms still open, so you can see what can be set, and a workflow can still be

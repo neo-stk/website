@@ -23,7 +23,10 @@ an wie NeoDesk Desktop. Allgemeine Builds für eingehende Verbindungen und
 Schnellhilfe-Sitzungen nehmen keine Flottenaufgaben an. Der Server überspringt
 diese Geräte, wenn sie zu einer Gruppe, Organisation oder einer anderen Auswahl
 gehören. Wenn der Server einen verwalteten Companion wegen einer älteren App
-ablehnt, aktualisiere ihn und warte auf seinen nächsten Heartbeat.
+ablehnt, aktualisiere ihn und warte auf seinen nächsten Heartbeat. Wartet ein
+Windows-Companion noch darauf, dass ein Administrator auf dem Computer
+**Erlauben** wählt, lehnt die Konsole Aufgaben dafür mit einem Hinweis ab; nach
+**Erlauben** dauert es noch ein paar Sekunden, bis Aufgaben laufen.
 
 Hat der Server keine Flottenfunktionen, sagt das ein Hinweis oben. Die
 Formulare öffnen sich trotzdem, damit du siehst, was sich einstellen lässt, und

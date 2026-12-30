@@ -179,8 +179,11 @@ administrator can also allow the server from an elevated PowerShell:
 & "$env:ProgramFiles\NeoDesk Companion\neodesk.exe" --allow-server
 ```
 
-If you set a device password before that, set it again in the console
-afterwards.
+If you set a device password before that, the server holds it and sends it once
+an administrator allows the server (on Server 4.3.6 or older, set it again in
+the console afterwards). While a computer waits, its **Overview**, **Access
+policy** and **Device password** sheet in the console say so, and fleet tasks
+refuse it until then; after **Allow**, it takes a few seconds.
 
 Computers that joined with an older version stay as they are, also after an
 update. One exception on Windows: when only a person without administrator
@@ -292,8 +295,9 @@ When updating from those versions on Windows:
    & "$env:ProgramFiles\NeoDesk Companion\neodesk.exe" --allow-server
    ```
 
-3. If you set a device password from the console before allowing the server,
-   set it again afterwards.
+3. On Server 4.3.6 or older, if you set a device password from the console
+   before allowing the server, set it again afterwards (from 4.3.7 on, the
+   server holds and sends it once allowed).
 
 ![The NeoDesk Companion tab: the imported release, automatic updates and the installed Companions](shot:companion-updates)
 
@@ -341,6 +345,12 @@ knows groups, from 0.0.15 on. To test a release:
 To go back, choose an older release in a group's row and click **Roll back**.
 After you confirm, the group's Companions on the current release may install
 the older one; the row says from which version the roll back is allowed.
+
+Turn on **Require approval before rollout** if you want **Unassigned**
+Companions to wait for your approval instead of taking every new import. They
+then follow the **Production** pin. Turning it on pins **Production** to the
+newest imported release only when **Production** has no release pinned yet; an
+existing Production pin stays.
 
 On macOS the Companion updates through its background service, which has
 launchd jobs of its own next to NeoDesk Desktop's. Its window offers to install the service with

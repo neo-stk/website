@@ -194,8 +194,12 @@ mit Administratorrechten erlauben:
 & "$env:ProgramFiles\NeoDesk Companion\neodesk.exe" --allow-server
 ```
 
-Hast du vorher schon ein Gerätepasswort gesetzt, setze es danach in der Konsole
-noch einmal.
+Hast du vorher schon ein Gerätepasswort gesetzt, hält der Server es zurück und
+schickt es, sobald ein Administrator den Server erlaubt hat (auf Server 4.3.6
+oder älter setze es danach in der Konsole noch einmal). Solange ein Computer
+wartet, sagen **Übersicht**, **Zugriffsrichtlinie** und das Blatt
+**Gerätepasswort** in der Konsole das, und Flottenaufgaben lehnen ihn bis dahin
+ab; nach **Erlauben** dauert es ein paar Sekunden.
 
 Computer, die mit einer älteren Version beigetreten sind, bleiben, wie sie sind,
 auch nach einem Update. Eine Ausnahme gibt es unter Windows: Hat nur eine Person
@@ -315,8 +319,9 @@ Beim Update von diesen Versionen unter Windows:
    & "$env:ProgramFiles\NeoDesk Companion\neodesk.exe" --allow-server
    ```
 
-3. Hast du ein Gerätepasswort aus der Konsole gesetzt, bevor der Server erlaubt
-   war, setze es danach noch einmal.
+3. Auf Server 4.3.6 oder älter: Hast du ein Gerätepasswort aus der Konsole
+   gesetzt, bevor der Server erlaubt war, setze es danach noch einmal (ab 4.3.7
+   hält der Server es zurück und schickt es, sobald er erlaubt ist).
 
 ![Der Tab NeoDesk Companion: die importierte Version, automatische Updates und die installierten Companions](shot:companion-updates)
 
@@ -368,6 +373,13 @@ Um zurückzugehen, wähle in der Zeile einer Gruppe ein älteres Release und
 klicke auf **Rollback freigeben**. Nachdem du bestätigt hast, dürfen die
 Companions der Gruppe mit dem aktuellen Release das ältere installieren; die
 Zeile sagt, ab welcher Version der Rollback freigegeben ist.
+
+Schalte **Vor dem Rollout Genehmigung verlangen** ein, wenn Companions **Ohne
+Gruppe** nicht jedes neu importierte Release übernehmen, sondern auf deine
+Freigabe warten sollen. Sie folgen dann der festgelegten Version von
+**Produktion**. Beim Einschalten legt der Server **Produktion** nur dann auf
+das neueste importierte Release fest, wenn **Produktion** noch keine Version
+hat; eine bereits festgelegte Version bleibt.
 
 Unter macOS aktualisiert sich der Companion über seinen Hintergrunddienst,
 der eigene launchd-Jobs neben denen von NeoDesk Desktop hat. Sein Fenster bietet mit
