@@ -1241,7 +1241,8 @@
 		"install-it-from-an-invite",
 		"when-your-server-has-no-https",
 		"behind-a-proxy",
-		"the-companion-for-linux"
+		"the-companion-for-linux",
+		"terminal-and-files-while-nobody-is-signed-in"
 	],
 	"console/companion/using-the-app": [
 		"open-the-app",
