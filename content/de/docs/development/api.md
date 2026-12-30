@@ -206,7 +206,7 @@ Diese Routen wirken auf Geräte, auf denen der MeshCentral-Agent läuft; siehe [
 | `POST /api/mesh/devices/<id>/group` | Server konfigurieren | `{"group_id": "..."}` verschiebt das Gerät in eine Gruppe |
 | `POST /api/mesh/devices/<id>/power` | Ein-/Ausschalten von MeshCentral-Agenten | `{"action": "wake"}`, oder `sleep`, `off`, `reset` |
 | `POST /api/mesh/devices/<id>/exec` | Terminal auf MeshCentral-Agenten | `{"command": "whoami", "shell": true}` |
-| `POST /api/mesh/devices/<id>/share` | Mit Geräten verbinden | Ein Link für eine Remote-Sitzung, siehe unten |
+| `POST /api/mesh/devices/<id>/share` | Mit Geräten verbinden und Gastzugangslinks erstellen | Ein Link für eine Remote-Sitzung, siehe unten |
 | `POST /api/mesh/devices/<id>/tcp`, `.../udp` | Mit Geräten verbinden | `{"host": "127.0.0.1", "port": 3389}` öffnet ein Port-Relay und antwortet mit `relay_id` und `browser_url` |
 | `GET /api/mesh/recordings` | Geräte anzeigen | Die Desktop-Sitzungen, die der Server aufgezeichnet hat |
 | `GET /api/mesh/recordings/<id>` | Mit Geräten verbinden | Lädt eine Aufzeichnung herunter |

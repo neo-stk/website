@@ -207,7 +207,7 @@ These routes act on devices that run the MeshCentral agent; see [MeshAgent devic
 | `POST /api/mesh/devices/<id>/group` | Server configuration | `{"group_id": "..."}` moves the device to a group |
 | `POST /api/mesh/devices/<id>/power` | Power actions on MeshCentral agents | `{"action": "wake"}`, or `sleep`, `off`, `reset` |
 | `POST /api/mesh/devices/<id>/exec` | Terminal on MeshCentral agents | `{"command": "whoami", "shell": true}` |
-| `POST /api/mesh/devices/<id>/share` | Connect to devices | A link for a remote session, see below |
+| `POST /api/mesh/devices/<id>/share` | Connect to devices and Create guest access links | A link for a remote session, see below |
 | `POST /api/mesh/devices/<id>/tcp`, `.../udp` | Connect to devices | `{"host": "127.0.0.1", "port": 3389}` opens a port relay and answers `relay_id` and `browser_url` |
 | `GET /api/mesh/recordings` | View devices | The desktop sessions the server recorded |
 | `GET /api/mesh/recordings/<id>` | Connect to devices | Downloads one recording |
