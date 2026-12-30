@@ -619,8 +619,8 @@ bestehende Installation um. Wie du das von Hand machst, steht unter
 
 Installationen, die mit `install.sh` oder `neodesk-docker.sh` auf einem
 Linux-Host mit systemd eingerichtet wurden, kannst du mit einem Klick über die
-Seite **Updates** der Web-Konsole aktualisieren und dort auch **Zurück**
-("Go back") nutzen. Der Container schreibt Update-Anfragen in den
+Seite **Updates** der Web-Konsole aktualisieren; ein Super-Admin kann dort auch
+**Zurück** ("Go back") nutzen. Der Container schreibt Update-Anfragen in den
 eingebundenen Ordner `${NEODESK_UPDATER_DIR:-./updater}:/app/data/host-updater`,
 und die systemd-Units `neodesk-docker-update.path` und
 `neodesk-docker-update.service` auf dem Host führen das Update aus, ohne

@@ -405,7 +405,7 @@ What it does:
 - **Install**, on a Linux or Windows install, downloads that release's binary for this machine into the data folder and checks its size, its SHA-256 and the release signature. It runs the binary to compare its version and commit with the release. With **Create backup before updating** ticked, it saves the running binary and a full backup of the data. Then it puts the new binary in place, keeps the old one as `neodesk-server.prev`, and the service starts the new one. If the new binary does not get ready within three starts, the fourth start puts the old one back and the page shows the failed update.
 - **One-click updates and Go back on the VM image and systemd Docker hosts.** On the VM image, the page updates NeoDesk and its appliance scripts and configuration from the signed update bundle (`neodesk-appliance-{{VERSION}}-linux-amd64.tar`), runs disk-space checks and automatic backups, supports uploading the same `.tar` bundle offline, and lets you set the **Update window** under **System updates**. On Docker Compose installs created with `install.sh` or `neodesk-docker.sh` on a systemd Linux host, it hands update and **Go back** requests through `${NEODESK_UPDATER_DIR:-./updater}:/app/data/host-updater` to the host systemd units `neodesk-docker-update.path` and `neodesk-docker-update.service`, with no `/var/run/docker.sock` inside the container.
 - **Update channel** picks **Stable** or **Development**. The choice is saved as `UPDATE_GITHUB_BRANCH` in the env file.
-- **Before updates**, under **Settings**, **Backups & updates**, **Backups**, lists the backups each install made, with **Restore these files** to put that binary back (see [Backups before updates](/docs/operations/backup#backups-before-updates)). **Keep update backups** on the same page sets how many it keeps.
+- **Before updates**, under **Settings**, **Backups & updates**, **Backups**, lists the backups each install made, with **Restore these files** for a super admin to put that binary back (see [Backups before updates](/docs/operations/backup#backups-before-updates)). **Keep update backups** on the same page sets how many it keeps.
 
 The updater reads these environment variables:
 
@@ -505,7 +505,7 @@ NEODESK_IMAGE_TAG=<previous-version>
 docker compose up -d
 ```
 
-On the VM image, failed updates roll back automatically; to revert a completed update manually, click **Go back** under **Settings**, **Backups & updates**, **Updates**.
+On the VM image, failed updates roll back automatically; to revert a completed update manually, a super admin clicks **Go back** under **Settings**, **Backups & updates**, **Updates**.
 
 For an image built from the repository, check out the commit you ran before and build again, and check out your branch again before the next update.
 

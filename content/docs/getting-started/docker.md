@@ -589,8 +589,8 @@ PostgreSQL in a second container: `--postgres` installs on it, and the script's
 ## Updating
 
 Installs set up with `install.sh` or `neodesk-docker.sh` on a systemd Linux host
-can update and use **Go back** in one click from the web console's **Updates**
-page. The container writes update requests to the bind-mounted folder
+can update in one click from the web console's **Updates** page, where a super
+admin can also use **Go back**. The container writes update requests to the bind-mounted folder
 `${NEODESK_UPDATER_DIR:-./updater}:/app/data/host-updater`, and the host
 systemd units `neodesk-docker-update.path` and `neodesk-docker-update.service`
 run the update on the host without exposing `/var/run/docker.sock` inside the

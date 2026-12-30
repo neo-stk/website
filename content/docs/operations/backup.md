@@ -61,7 +61,7 @@ A Windows install uses `C:\NeoDesk` and `C:\NeoDeskConsole` the same way. On Lin
 
 ![The Backups page with Make a backup, Scheduled backups and Before updates](shot:backups)
 
-A full backup holds every secret of the server, so only Super admin and Administrator accounts may download, restore or schedule one, or test its folder. Other accounts with **Change server settings**, such as Server admin, see the update backups and what a backup holds; the page tells them that only a super admin can download, schedule or restore full backups, and the server refuses the requests with "Only a super admin can download, restore or send a full backup: it holds every secret of the server".
+A full backup holds every secret of the server, so only Super admin and Administrator accounts may download, restore or schedule one, or test its folder. Other accounts with **Change server settings**, such as Server admin, see the update backups (without restoring them) and what a backup holds; the page tells them that only a super admin can download, schedule or restore full backups, and the server refuses the requests with "Only a super admin can download, restore or send a full backup: it holds every secret of the server".
 
 **Download backup**, under **Make a backup**, saves one `.tar.gz` file on your computer with:
 
@@ -92,7 +92,7 @@ Each archive is checked after it is written and gets its SHA-256 in a file next 
 
 ### Backups before updates
 
-Each install from the console's [Updates page](/docs/operations/updating#the-updates-page-in-the-console) saves the files it replaces. **Before updates** lists these update backups with **Restore these files** to put them back. **Keep update backups** saves a count from 0 to 1000. Until you save a count, `BACKUP_RETENTION_COUNT` applies. Zero or no value keeps all backups. The next update applies the limit. When there are more than that, **Delete older update backups…** at the end of the page deletes the oldest at once. These backups hold only the replaced files, not the data.
+Each install from the console's [Updates page](/docs/operations/updating#the-updates-page-in-the-console) saves the files it replaces. **Before updates** lists these update backups; a Super admin or Administrator can click **Restore these files** to put them back. **Keep update backups** saves a count from 0 to 1000. Until you save a count, `BACKUP_RETENTION_COUNT` applies. Zero or no value keeps all backups. The next update applies the limit. When there are more than that, **Delete older update backups…** at the end of the page deletes the oldest at once. These backups hold only the replaced files, not the data.
 
 ### Back up to a network share
 
@@ -309,7 +309,7 @@ The last three need a restart of the service. An older `.json` settings file res
 What a restore of the **Console data** does to access:
 
 - **Everyone is signed out,** you too: console sessions, the apps' sign-ins and the API's tokens end. Links to set a password have to be sent again.
-- **On the server the backup was made on,** what you revoked, disabled, removed or used up since stays that way: API tokens, accounts, invites, device tokens and guest links. Your own account stays as it is now, with its password and passkeys. Accounts deleted since the backup come back disabled, and the page names them so you can enable them. An organization's own account comes back without a password.
+- **On the server the backup was made on,** what you revoked, disabled, removed or used up since stays that way: API tokens, accounts, invites, device tokens and guest links. Your own account stays as it is now, with its password and passkeys. Accounts deleted since the backup come back disabled, and the page names them so you can enable them. A deleted organization account comes back without a password.
 - **On another server** nothing is known about what ended after the backup. Sign in with an account and password from the backup, and check the API tokens, accounts, invites and device tokens. A clone of a server counts as the same server.
 
 If no account from the backup can sign in, set a new password on the server with [`reset-password`](/docs/people/users-and-roles#password-rules).

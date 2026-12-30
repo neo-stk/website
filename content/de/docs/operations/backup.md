@@ -59,7 +59,7 @@ Eine Windows-Installation nutzt `C:\NeoDesk` und `C:\NeoDeskConsole` auf dieselb
 
 ![Die Seite Sicherungen mit Sicherung erstellen, Geplante Sicherungen und Vor Updates](shot:backups)
 
-Eine vollständige Sicherung enthält jedes Geheimnis des Servers. Deshalb dürfen nur Konten mit der Rolle Super-Admin oder Administrator eine herunterladen, wiederherstellen oder planen oder ihren Ordner testen. Andere Konten mit **Servereinstellungen ändern**, etwa Serveradministratoren, sehen die Update-Sicherungen und was eine Sicherung enthält; die Seite sagt ihnen, dass nur ein Super-Admin vollständige Sicherungen herunterladen, planen oder wiederherstellen kann, und der Server lehnt die Anfragen mit „Only a super admin can download, restore or send a full backup: it holds every secret of the server“ ab.
+Eine vollständige Sicherung enthält jedes Geheimnis des Servers. Deshalb dürfen nur Konten mit der Rolle Super-Admin oder Administrator eine herunterladen, wiederherstellen oder planen oder ihren Ordner testen. Andere Konten mit **Servereinstellungen ändern**, etwa Serveradministratoren, sehen die Update-Sicherungen (ohne sie wiederherzustellen) und was eine Sicherung enthält; die Seite sagt ihnen, dass nur ein Super-Admin vollständige Sicherungen herunterladen, planen oder wiederherstellen kann, und der Server lehnt die Anfragen mit „Nur ein Super-Admin kann ein vollständiges Backup herunterladen, wiederherstellen oder senden: Es enthält alle Secrets des Servers“ ab.
 
 **Sicherung herunterladen** unter **Sicherung erstellen** speichert eine `.tar.gz`-Datei auf deinem Computer mit:
 
@@ -90,7 +90,7 @@ Jedes Archiv wird nach dem Schreiben geprüft und bekommt seinen SHA-256-Hash in
 
 ### Sicherungen vor Updates {#backups-before-updates}
 
-Jede Installation über die [Seite Updates](/docs/operations/updating#the-updates-page-in-the-console) der Konsole speichert die Dateien, die sie ersetzt. **Vor Updates** listet diese Update-Sicherungen mit **Diese Dateien wiederherstellen**, um sie zurückzuholen. **Update-Sicherungen behalten** speichert eine Anzahl von 0 bis 1000. Solange du keine Anzahl speicherst, gilt `BACKUP_RETENTION_COUNT`. Bei 0 oder ohne Angabe bleiben alle Sicherungen. Das Limit greift beim nächsten Update. Sind es mehr, löscht **Ältere Update-Sicherungen löschen…** am Ende der Seite die ältesten sofort. Diese Sicherungen enthalten nur die ersetzten Dateien, nicht die Daten.
+Jede Installation über die [Seite Updates](/docs/operations/updating#the-updates-page-in-the-console) der Konsole speichert die Dateien, die sie ersetzt. **Vor Updates** listet diese Update-Sicherungen; ein Super-Admin oder Administrator kann sie mit **Diese Dateien wiederherstellen** zurückholen. **Update-Sicherungen behalten** speichert eine Anzahl von 0 bis 1000. Solange du keine Anzahl speicherst, gilt `BACKUP_RETENTION_COUNT`. Bei 0 oder ohne Angabe bleiben alle Sicherungen. Das Limit greift beim nächsten Update. Sind es mehr, löscht **Ältere Update-Sicherungen löschen…** am Ende der Seite die ältesten sofort. Diese Sicherungen enthalten nur die ersetzten Dateien, nicht die Daten.
 
 ### Auf eine Netzwerkfreigabe sichern {#back-up-to-a-network-share}
 
@@ -307,7 +307,7 @@ Die letzten drei brauchen einen Neustart des Dienstes. Eine ältere `.json`-Eins
 Was das Wiederherstellen der **Konsolendaten** mit den Zugängen macht:
 
 - **Alle werden abgemeldet,** auch du: Sitzungen der Konsole, die Anmeldungen der Apps und die Tokens der API enden. Links zum Setzen eines Passworts müssen neu verschickt werden.
-- **Auf dem Server, auf dem die Sicherung entstand,** bleibt, was du seitdem widerrufen, deaktiviert, entfernt oder aufgebraucht hast: API-Tokens, Konten, Einladungen, Gerätetokens und Gastlinks. Dein eigenes Konto bleibt, wie es jetzt ist, mit Passwort und Passkeys. Seit der Sicherung gelöschte Konten kommen deaktiviert zurück, und die Seite nennt sie, damit du sie aktivieren kannst. Das eigene Konto einer Organisation kommt ohne Passwort zurück.
+- **Auf dem Server, auf dem die Sicherung entstand,** bleibt, was du seitdem widerrufen, deaktiviert, entfernt oder aufgebraucht hast: API-Tokens, Konten, Einladungen, Gerätetokens und Gastlinks. Dein eigenes Konto bleibt, wie es jetzt ist, mit Passwort und Passkeys. Seit der Sicherung gelöschte Konten kommen deaktiviert zurück, und die Seite nennt sie, damit du sie aktivieren kannst. Ein gelöschtes eigenes Konto einer Organisation kommt ohne Passwort zurück.
 - **Auf einem anderen Server** ist nichts darüber bekannt, was nach der Sicherung geendet hat. Melde dich mit einem Konto und Passwort aus der Sicherung an und prüfe API-Tokens, Konten, Einladungen und Gerätetokens. Ein Klon eines Servers zählt als derselbe Server.
 
 Kommst du mit keinem Konto aus der Sicherung hinein, setze auf dem Server mit [`reset-password`](/docs/people/users-and-roles#password-rules) ein neues Passwort.
