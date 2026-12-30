@@ -302,12 +302,19 @@ NeoDesk Desktop installiert der Companion eine neue Version nur direkt nach
 dem Start des Computers oder einer Anmeldung und wartet, solange eine Sitzung
 läuft.
 
+Version 1.8.1 behebt ein Sicherheitsproblem von NeoDesk unter Windows, im
+Companion und in Desktop, siehe [die Sicherheitsmeldung](https://github.com/neo-stk/neodesk-client/security/advisories/GHSA-vr8v-f3r2-r9cm).
+Aktualisiere Windows-Computer bald. Hieß die App dort früher NeoDesk Client oder
+NeoDesk Support Agent und wurde ihr alter Einstellungsordner seitdem gelöscht,
+musst du den Server vielleicht noch einmal erlauben und das Gerätepasswort neu
+setzen.
+
 Version 1.8.0 behebt ein Sicherheitsproblem in den Updates des Companions 1.7.1
 bis 1.7.3 unter Windows, siehe
 [die Sicherheitsmeldung](https://github.com/neo-stk/neodesk-client/security/advisories/GHSA-wgjq-gp87-qwhc).
 Beim Update von diesen Versionen unter Windows:
 
-1. Importiere Companion 1.8.0 im Tab **Companion**, damit installierte
+1. Importiere Companion 1.8.1 im Tab **Companion**, damit installierte
    Companions darauf aktualisieren.
 2. Auf Windows-Computern, auf denen nur eine Person ohne Administratorrechte
    den Server eingetragen hat, kann der Server nach dem Update auf einen
