@@ -88,7 +88,7 @@ Every client port answers on every replica, so the load balancer can send a clie
 
 ## Upgrades and restarts
 
-With SQLite, without Valkey or Redis, or with a volume that only one pod can mount, [stop the old pod first](#updating-from-400-rc1-or-older) on **every upgrade**. Otherwise the new pod can wait for the volume or refuse to start while the old pod still runs. This also applies to restarts.
+With SQLite, without Valkey or Redis, or with a volume that only one pod can mount, the server is away for a moment on every upgrade and restart: the chart stops the old pod before it starts the new one. The chart of 4.3.6 or older doesn't, so [stop the old pod yourself](#updating-from-400-rc1-or-older) as long as you use that one.
 
 Set `image.tag` to a different release tag for each upgrade. Reusing the same tag leaves the Deployment unchanged and `IfNotPresent` can reuse a cached image. For a cluster newer than 4.0.0-rc.1, replace `{{VERSION}}` with the release you want:
 

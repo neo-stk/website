@@ -88,7 +88,7 @@ Jeder Client-Port antwortet auf jedem Replikat, der Load Balancer kann einen Cli
 
 ## Updates und Neustarts
 
-Bei SQLite, ohne Valkey oder Redis oder mit einem Volume, das nur ein Pod einbinden kann, [stoppe zuerst den alten Pod](#updating-from-400-rc1-or-older). Das gilt bei **jedem Update** und Neustart. Sonst wartet der neue Pod auf das Volume oder verweigert den Start, solange der alte Pod läuft.
+Bei SQLite, ohne Valkey oder Redis oder mit einem Volume, das nur ein Pod einbinden kann, ist der Server bei jedem Update und Neustart kurz weg: Das Chart stoppt den alten Pod, bevor es den neuen startet. Das Chart von 4.3.6 oder älter tut das nicht. Solange du es verwendest, [stoppe den alten Pod selbst](#updating-from-400-rc1-or-older).
 
 Setze `image.tag` bei jedem Update auf die konkrete neue Release-Version. Derselbe Tag ändert das Deployment nicht und `IfNotPresent` kann ein lokal gespeichertes Image wiederverwenden. Ersetze bei einem Cluster mit einer neueren Version als 4.0.0-rc.1 `{{VERSION}}` durch die gewünschte Version:
 
