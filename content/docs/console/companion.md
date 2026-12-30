@@ -176,7 +176,9 @@ administrator rights, shows your server and its key, and asks once. If you set a
 device password before that, set it again in the console afterwards.
 
 Computers that joined with an older version stay as they are, also after an
-update.
+update. One exception on Windows: when only a person without administrator
+rights joined the server, it may wait for **Allow** after the update to 1.8.0,
+see [Updates](#updates).
 
 When somebody opens another server's setup file on a computer with an installed
 Companion, it asks before the computer moves, and an administrator has to confirm.
@@ -265,7 +267,7 @@ decide which version goes out. Like NeoDesk Desktop, the Companion installs
 a new version only right after the computer starts or someone signs in, and
 waits while a session is open.
 
-Version 1.8.0 fixes a security problem in the updates of the Companion 1.7.1 to 1.7.3 on Windows, see [the advisory](https://github.com/neodeskapp/neodesk-client/security/advisories/GHSA-wgjq-gp87-qwhc).
+Version 1.8.0 fixes a security problem in the updates of the Companion 1.7.1 to 1.7.3 on Windows, see [the advisory](https://github.com/neo-stk/neodesk-client/security/advisories/GHSA-wgjq-gp87-qwhc).
 
 ![The NeoDesk Companion tab: the imported release, automatic updates and the installed Companions](shot:companion-updates)
 

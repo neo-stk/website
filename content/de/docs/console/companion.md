@@ -191,7 +191,9 @@ fragt einmal nach. Hast du vorher schon ein Gerätepasswort gesetzt, setze es
 danach in der Konsole noch einmal.
 
 Computer, die mit einer älteren Version beigetreten sind, bleiben, wie sie sind,
-auch nach einem Update.
+auch nach einem Update. Eine Ausnahme gibt es unter Windows: Hat nur eine Person
+ohne Administratorrechte den Server eingetragen, kann er nach dem Update auf
+1.8.0 auf **Erlauben** warten, siehe [Updates](#updates).
 
 Öffnet jemand auf einem Computer mit installiertem Companion die Setup-Datei eines
 anderen Servers, fragt der Companion, bevor der Computer wechselt, und ein Administrator muss das
@@ -286,7 +288,7 @@ NeoDesk Desktop installiert der Companion eine neue Version nur direkt nach
 dem Start des Computers oder einer Anmeldung und wartet, solange eine Sitzung
 läuft.
 
-Version 1.8.0 behebt ein Sicherheitsproblem in den Updates des Companions 1.7.1 bis 1.7.3 unter Windows, siehe [die Sicherheitsmeldung](https://github.com/neodeskapp/neodesk-client/security/advisories/GHSA-wgjq-gp87-qwhc).
+Version 1.8.0 behebt ein Sicherheitsproblem in den Updates des Companions 1.7.1 bis 1.7.3 unter Windows, siehe [die Sicherheitsmeldung](https://github.com/neo-stk/neodesk-client/security/advisories/GHSA-wgjq-gp87-qwhc).
 
 ![Der Tab NeoDesk Companion: die importierte Version, automatische Updates und die installierten Companions](shot:companion-updates)
 
