@@ -11,7 +11,7 @@ This page goes through the settings that make a server on the internet safer and
 
 The console speaks plain HTTP on port 3375 (5000 on Linux and Windows installs from before 3.6.0-rc.5). The Linux and Windows installers add HTTPS on 5443 with a self-signed certificate, which browsers warn about. Put a reverse proxy with a certificate in front of it and let only the proxy reach the port; see [Keep the console local](/docs/operations/reverse-proxy-tls#keep-the-console-local).
 
-Set `TRUST_PROXY` only when nobody but the proxy can reach the console. With it on, whoever reaches the console directly can claim any client address, and the sign-in limits count that address. The server's API is stricter and believes only the addresses in `TRUSTED_PROXIES`. See [Trusting the proxy](/docs/operations/reverse-proxy-tls#trusting-the-proxy).
+Set `TRUST_PROXY` together with `TRUSTED_PROXIES` so the console and the server's API both trust forwarded headers only from your proxy's address. Without `TRUSTED_PROXIES`, whoever reaches the console directly can claim any client address, and the sign-in limits count that address. See [Trusting the proxy](/docs/operations/reverse-proxy-tls#trusting-the-proxy).
 
 The console sends `Strict-Transport-Security` only when it serves HTTPS itself, and Traefik sends it on Docker with `--domain`. Behind a proxy of your own, add the header there, as the [nginx](/docs/operations/reverse-proxy-tls#nginx) and [Caddy](/docs/operations/reverse-proxy-tls#caddy) examples do. In nginx:
 
@@ -51,7 +51,7 @@ For CDAP device agents, `CDAP_TLS_REQUIRED=Y` with `TLS_CERT` and `TLS_KEY` turn
 - **Settings**, **Sign-in**, **Require two-factor sign-in** makes a local account without two-factor sign-in set it up right after its next password sign-in. Directory and single sign-on accounts are left to their provider. Accounts with the [role](/docs/people/users-and-roles#roles) Pro license are not held to it, because they can't sign in to the console, where the set-up happens. See [Two-factor sign-in](/docs/people/two-factor).
 - **Settings**, **Sign-in**, **Roles that must use a passkey** makes the accounts of those roles sign in with a passkey or security key, which a phishing site can't use. **Sign in with a passkey alone** decides whether a passkey signs in without the password. See [Passkeys and security keys](/docs/people/passkeys).
 - An account can be signed in on up to 10 browsers at once; a sign-in beyond that signs out the one used longest ago. To allow one session per account, turn on **One session per account** under **Settings**, **Sign-in**. Everyone checks their own browsers under **Signed-in devices** and signs out the ones they don't know; see [Your account](/docs/people/your-account). A session ends after 30 minutes without activity and 24 hours after sign-in; one signed in with **Remember me** lasts 30 days. `SESSION_MAX_PER_USER`, `SESSION_IDLE_TIMEOUT`, `SESSION_MAX_AGE` and `SESSION_REMEMBER_MAX_AGE` change that; see [Configuration](/docs/operations/configuration#console-sessions-and-logs). The **Hardening** tab under **Manage**, **Monitoring**, **Security checks** shows the values the server runs with.
-- The sign-in limits and lockouts are in [Sign-in and rate limits](/docs/operations/configuration#sign-in-and-rate-limits). Behind a proxy they need `TRUST_PROXY`.
+- The sign-in limits and lockouts are in [Sign-in and rate limits](/docs/operations/configuration#sign-in-and-rate-limits). Behind a proxy they need `TRUST_PROXY` and `TRUSTED_PROXIES`.
 
 ## Allowed networks
 
@@ -61,7 +61,7 @@ For CDAP device agents, `CDAP_TLS_REQUIRED=Y` with `TLS_CERT` and `TLS_KEY` turn
 
 - A sign-in from any other address is refused before the password is checked: password, directory (LDAP), the second factor, passkeys, OIDC and SAML. The sign-in page says `You can't sign in to this console from your network.`, the same for every account, and the audit log gets **Sign-in refused: network not allowed**.
 - It applies at once. A browser that is signed in from outside the list is signed out at its next request, and the sign-in page says why.
-- The address is the one the [sign-in limits](/docs/operations/configuration#sign-in-and-rate-limits) count. Behind a reverse proxy, set `TRUST_PROXY`, or every request comes from the proxy's address.
+- The address is the one the [sign-in limits](/docs/operations/configuration#sign-in-and-rate-limits) count. Behind a reverse proxy, set `TRUST_PROXY` and `TRUSTED_PROXIES`, or every request comes from the proxy's address.
 - API tokens, NeoDesk Desktop and the devices are not affected. For scripts on the API port, `API_ALLOW_FROM` does the same; see [Configuration](/docs/operations/configuration#security).
 - The row shows the address the console sees you at. A list that leaves it out is not saved, so you can't lock yourself out from the console. Saving writes **Allowed networks changed** to the audit log, with the old and the new list.
 - `CONSOLE_ALLOW_FROM` in the env file, with commas between the entries, decides over the list in the console. The field then shows it and can't be changed there. An entry that is not an address or range lets only the server itself sign in, and the field says why.
