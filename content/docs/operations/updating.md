@@ -9,6 +9,17 @@ icon: update
 
 How you update depends on how you installed. A Docker install pulls a newer image, and installs set up with `install.sh` or `neodesk-docker.sh` on a systemd Linux host can update and use **Go back** from the browser. The Linux and Windows installers replace the server binary and keep your data and settings, the VM image updates NeoDesk and its appliance scripts and configuration in one click from the console (while Debian OS security packages update separately on a schedule), and the console's **Updates** page can run updates on all of those installs. All of them take their releases from neo-stk/neodesk on GitHub. Each release carries its installers and compose files, and an update takes the new installer from the release it installs.
 
+## Update from 4.3.6 or older
+
+Look at the points that fit your server before you update.
+
+- **Alert rules for CPU, memory, disk and idle time:** these rules now run against the usage reports of NeoDesk Desktop, Companion and Headless. Check any rules you saved while they were silent. When a rule triggers for many devices at once, alerts beyond the first 10 within 5 minutes are collected into one mail and one channel message. See [Alerts and automation](/docs/console/alerts-and-automation).
+- **Notification channels limited to an organization or device group:** the device limit now applies also when an alert rule or a workflow step picks the channel, and accounts that don't see every device can only pick unlimited channels or those of their own scope. See [Notification channels](/docs/console/settings/notification-channels#events-and-quick-picks).
+- **Backups:** if a table or file can't be read, **Make a backup now** and scheduled backups save the rest as `-incomplete.tar.gz` without removing complete backups; **Download backup** and pre-update backups still stop and name what failed. Before a restore, the console checks which tables are missing, keeps what this server already has in missing tables, and asks before restoring a backup with no accounts. See [Backup and restore](/docs/operations/backup#the-backup-page-in-the-console).
+- **Account end dates:** when an account reaches its end date, its open console sessions end.
+- **Recordings after an app downgrade:** if a computer running a current NeoDesk app goes back to an older app and its recording uploads stop, install the current app again; to keep the older app, leave the current app online for two minutes before going back.
+- **Scripts and your own programs:** `PUT /api/settings/connection-mode`, `/api/settings/client-sessions`, `/api/settings/enrollment`, `/api/settings/console-sessions` and the API port's settings routes accept only JSON `true` or `false` for on/off switches (not strings or numbers), and fields left out of `connection-mode`, `client-sessions` and `enrollment` stay as they are. On the command line, `neodesk backups check` checks a backup before restoring, and `neodesk backups restore` takes `--allow-missing-accounts` when the archive holds no accounts.
+
 ## Update from 4.3.5 or older
 
 Look at the points that fit your server before you update.
