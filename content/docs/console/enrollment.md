@@ -52,7 +52,7 @@ The setting is about the encryption of the app's channel to the server. An app t
 
 Both kinds can name a **Folder** and **Policies**: a computer that joins with the token goes into that folder and gets the [policies](/docs/console/policies) of that organization. On **Device tokens**, a rollout token shows how many computers joined and how many places are left, for example "12 joined, 88 left". You can raise its limit later but not its expiry. Revoking it stops new computers from joining; computers that already joined keep working.
 
-An account can make tokens, invites and installers only for the folders and organizations it may put computers into. A folder with an access list is open to the accounts on that list, and a Server admin makes tokens for an organization as its member. An account limited to some folders sees only the tokens for those. When the maker of a token may no longer open its folder, computers that join with the token still join, but without the folder.
+An account can make tokens, invites and installers only for the folders and organizations it may put computers into. A folder with an access list is open to the accounts on that list, and a Server admin makes tokens for an organization as its member. An account limited to some folders sees only the tokens for those. When a token names no folder and a computer asks for one (for example with `GROUP` in the MSI or `--group`), that folder counts only if it is open to the token's maker; otherwise the computer still joins, without the folder.
 
 In **Open** mode an expired, revoked or used-up token doesn't turn the computer away: it joins as any computer would there, without the token's folder and policies.
 
