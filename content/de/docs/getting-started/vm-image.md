@@ -166,7 +166,7 @@ aktualisierte Server nach dem Neustart nicht gesund hoch, rollt die VM
 automatisch auf die vorherige Version zurück.
 
 Willst du nach einem abgeschlossenen Update von Hand zurückkehren, wählt ein
-Super-Admin auf der Seite **Updates** **Zurück** ("Go back"). In Netzwerken ohne direkten
+Super-Admin auf der Seite **Updates** **Zurück zu …**. In Netzwerken ohne direkten
 Zugriff auf GitHub lädst du auf derselben Seite das signierte
 Offline-Update-Paket (`neodesk-appliance-{{VERSION}}-linux-amd64.tar`) hoch.
 Details stehen unter [Aktualisieren](/docs/operations/updating#vm-image).

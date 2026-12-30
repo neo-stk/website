@@ -69,7 +69,7 @@ Was das Skript macht:
 - Auf Linux-Hosts mit systemd richtet es `neodesk-docker-update.path` und
   `neodesk-docker-update.service` ein und bindet
   `${NEODESK_UPDATER_DIR:-./updater}:/app/data/host-updater` in den Container
-  ein, damit Ein-Klick-Updates und **Zurück** ("Go back") im Browser
+  ein, damit Ein-Klick-Updates und **Zurück zu …** im Browser
   funktionieren, ohne `/var/run/docker.sock` in den Container zu mounten.
 - Es lädt das Image, startet den Container und wartet bis zu drei Minuten,
   bis API und Konsole antworten.
@@ -620,7 +620,7 @@ bestehende Installation um. Wie du das von Hand machst, steht unter
 Installationen, die mit `install.sh` oder `neodesk-docker.sh` auf einem
 Linux-Host mit systemd eingerichtet wurden, kannst du mit einem Klick über die
 Seite **Updates** der Web-Konsole aktualisieren; ein Super-Admin kann dort auch
-**Zurück** ("Go back") nutzen. Der Container schreibt Update-Anfragen in den
+**Zurück zu …** nutzen. Der Container schreibt Update-Anfragen in den
 eingebundenen Ordner `${NEODESK_UPDATER_DIR:-./updater}:/app/data/host-updater`,
 und die systemd-Units `neodesk-docker-update.path` und
 `neodesk-docker-update.service` auf dem Host führen das Update aus, ohne
