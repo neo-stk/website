@@ -189,7 +189,10 @@ endet mit dem Admin-Passwort und der Zusammenfassung.
   es ist, und der Installer legt dann gar keine Regeln an. Wählst du danach
   bei der TLS-Frage einen Reverse Proxy auf demselben Server, schließt es die
   Ports der Konsole wieder. Ein Proxy auf einem anderen Rechner braucht sie:
-  Beschränke ihre Regeln selbst auf die Adresse des Proxys. Firewalls
+  Beschränke ihre Regeln selbst auf die Adresse des Proxys und gib dem Installer
+  diese Adresse an, wenn er danach fragt, damit sie in
+  [`TRUSTED_PROXIES`](/docs/operations/reverse-proxy-tls#trusting-the-proxy)
+  landet. Firewalls
   außerhalb des Servers, etwa die eines Cloud-Anbieters, sind deine Sache; das
   Skript gibt die Liste aus.
 - Speichert sich selbst als `/usr/local/sbin/neodesk-setup` und eine Kopie des
