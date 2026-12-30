@@ -28,7 +28,7 @@ NeoPBX.
 | **Integrationen und E-Mail**, **MeshCentral** | MeshAgent-Geräte: der Zustand, die Mesh-Gruppen und die .msh-Datei | [MeshAgent-Geräte](/docs/console/meshagent) |
 | **Gerätestandards**, **Schnellhilfe-Formular** | Das Rückmeldeformular nach einer Schnellhilfe-Sitzung | [Rückmeldung nach der Schnellhilfe](/docs/console/quick-support/feedback) |
 | **Gerätestandards**, **Aufzeichnung** | Wer aufgezeichnet wird, das Wasserzeichen, und wie lange und wo Aufzeichnungen bleiben | [Aufzeichnungseinstellungen](/docs/console/settings/recordings) |
-| **Integrationen und E-Mail**, **Benachrichtigungskanäle** | Webhooks und Benachrichtigungskanäle für Slack, Microsoft Teams, Discord, ntfy, Gotify und Pushover, dazu die Verbindung zu einer NeoPBX-Telefonanlage | [Webhooks](/docs/console/settings/webhooks), [Benachrichtigungskanäle](/docs/console/settings/notification-channels), [NeoPBX](/docs/console/settings/neopbx) |
+| **Integrationen und E-Mail**, **Benachrichtigungskanäle** | Webhooks, Benachrichtigungskanäle für Slack, Microsoft Teams, Discord, ntfy, Gotify und Pushover, Ticket-Sync und die Verbindung zu einer NeoPBX-Telefonanlage | [Webhooks](/docs/console/settings/webhooks), [Benachrichtigungskanäle](/docs/console/settings/notification-channels), [Ticket-Sync](/docs/console/ticket-sync), [NeoPBX](/docs/console/settings/neopbx) |
 | **Gerätestandards**, **Gerätefelder** | Die Felder, die jedes Gerät hat, etwa der Kunde oder das Vertragsende | [Gerätefelder](/docs/console/device-fields) |
 
 Die übrigen Tabs unter **Einstellungen** sind Seiten mit eigener Adresse:
