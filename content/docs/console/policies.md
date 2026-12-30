@@ -64,6 +64,7 @@ The filter field above the groups finds a setting by its name.
 | Security | **Staff who may connect without asking** | A list of account usernames, one per row |
 | Security | **People can remove the app** | On or off |
 | Security | **Shell on devices without a desktop** | On or off, see [Servers without a desktop](/docs/console/servers-without-a-desktop#policy) |
+| Security | **Terminal and files while nobody is signed in to a Mac** | On or off, off when not set, see [NeoDesk Companion](/docs/console/companion#terminal-and-files-while-nobody-is-signed-in) |
 | Security | **Sign-in for shell and files** | **Console account** or **Device password** |
 | Network | **Always connect through a relay server** | On or off |
 | Network | **Allowed relay servers** | A list of host names or addresses, with a port if needed |
@@ -94,7 +95,9 @@ rustdesk.com don't read the policy.
 - [NeoDesk Companion](/docs/console/companion#unattended-access) applies
   **Session approval**, **Staff who may connect without asking** and
   **People can remove the app**, and from version 0.0.15 the **Features**
-  and **Allowed IP ranges**. It asks for its policy every five minutes.
+  and **Allowed IP ranges**. It asks for its policy every five minutes. A
+  managed Mac also applies
+  [Terminal and files while nobody is signed in to a Mac](/docs/console/companion#terminal-and-files-while-nobody-is-signed-in).
 - NeoDesk Desktop applies **Session approval** and **Staff who may
   connect without asking**, and from version 1.6.0-rc.2 the **Features** and
   **Allowed IP ranges**, only when it is enrolled and the console is on
