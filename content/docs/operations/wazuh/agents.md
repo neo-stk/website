@@ -12,7 +12,7 @@ NeoDesk reads the agents of a [Wazuh connection](/docs/operations/wazuh) and lin
 
 Open the connection under **Settings**, **Integrations & mail**, **Notification channels**, section **Wazuh** and switch on **Sync agents from Wazuh** in the **Wazuh agents** block. It is off on a new connection. The sync reads the manager's agents every 5 minutes, or from one agent group when you enter it under **Wazuh agent group**. An agent that two complete syncs no longer found is marked removed and kept for 7 days with its link. The manager's own agent (000) is never linked to a device.
 
-Seeing a device's agent, in its **Security** tab, needs the permission **See security data of devices**. Super admin, Administrator and Server admin have it by default, operators don't.
+Seeing a device's agent, in its **Security** tab, needs the permission **See security data of devices**. Super admin, Administrator, Server admin and Global admin have it by default, operators don't.
 
 ## Links between agents and devices
 
