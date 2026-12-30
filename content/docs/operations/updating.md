@@ -14,6 +14,9 @@ How you update depends on how you installed. A Docker install pulls a newer imag
 - **Notification channels limited to an organization or a device group** get only what concerns their devices, also from rules and workflows that name them. They get no summary with Wazuh alerts, and no message of a workflow step without devices unless the workflow belongs to that organization. Take a channel without a limit for those.
 - **Linux with SQLite, room for the backup:** the update makes its backup in `/opt/neodesk` first and needs as much free space there as the database has. Without it the update stops, says how much is missing and changes nothing.
 - **Linux, a server program of your own:** when the installed program isn't the file of its release, the newest release takes its place, and yours stays beside it as `neodesk-server.replaced`. Programs you build with the installer from now on stay.
+- **Linux with Let's Encrypt:** the first update says which folder it renews the certificate from. Check that it is this server's.
+- **Linux, moving a database in the installer's menu:** put the SQLite file into the server's folder first. The account `neodesk` has to be able to read it.
+- **Linux without OpenSSL 3, on the development channel or with releases from another place:** `neodesk-setup` can stay as it is, with a warning. The server itself is updated.
 - **Reverse proxy in front of port 21114 or 21121:** its address has to be in `TRUSTED_PROXIES`, and it has to send `X-Forwarded-For` and `X-Forwarded-Proto`. That now counts for chat, tickets and recordings too, see [Trusting the proxy](/docs/operations/reverse-proxy-tls#trusting-the-proxy).
 - **Windows, a server started without the installer:** look for "is used, but" and "is not used" in the log, see [Folders without a setting](/docs/getting-started/windows#folders-without-a-setting).
 - **End date:** open browser sessions of an account now end with its end date.
