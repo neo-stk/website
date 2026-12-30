@@ -318,6 +318,10 @@ The browser viewer's answer to a device's password question; it needs the device
 
 - `POST /api/devices/{id}/connect-password/answer`
 
+The client API: the apps call it with their own sign-in.
+
+- `GET /api/peers/{id}`
+
 The console's SAML metadata, for the identity provider to read.
 
 - `GET /api/auth/saml/metadata`

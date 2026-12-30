@@ -128,11 +128,20 @@ Needs server.config; changes something: needs a token with read and write access
 
 Set how clients connect (may need a restart).
 
-Give the request body with -f key=value (text), -F key=json (numbers, true or false, lists) or --data JSON (or --data @file.json). The answer to a wrong body names what is missing.
+A setting you leave out stays as it is.
 
 ```text quoted
 neodesk settings connection-mode-set [flags]
 ```
+
+| Flag | What it is |
+|---|---|
+| `--mode p2p_first\|relay_only` | p2p_first tries a direct connection first, relay_only always uses the relay |
+| `--p2p-fallback-ms N` | milliseconds until a client takes the relay, 0 to 30000 |
+| `--same-nat-relay` | use the relay when both computers have the same public address |
+| `--allow-shared-nat-initiator` | let devices that share a public address start sessions without signing in |
+| `--logged-in-only-initiator` | only apps signed in to an account can start sessions |
+| `--operator-only-outbound` | only accounts that may connect to devices can start sessions |
 
 Needs server.config; changes something: needs a token with read and write access. Calls `PUT /api/settings/connection-mode`.
 
@@ -242,6 +251,9 @@ neodesk settings enrollment-set [flags]
 | Flag | What it is |
 |---|---|
 | `--mode open\|managed\|locked` | open, managed or locked |
+| `--require-approval` | true sets managed, false open |
+| `--rich-approve` | full approval form with name, folder, groups and tags |
+| `--tag-picker` | pick tags from the list when a device is approved |
 
 Needs server.config and enrollment.manage; changes something: needs a token with read and write access. Calls `PUT /api/settings/enrollment`.
 

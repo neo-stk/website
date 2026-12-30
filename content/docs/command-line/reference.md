@@ -9,7 +9,7 @@ icon: menu_book
 
 The command line of NeoDesk: every action of the web console, on top of API tokens.
 
-This reference is made from the server's command table: 863 commands in 70 groups. Each group has a page with its commands, their arguments and flags, the permission each needs and the console route it calls.
+This reference is made from the server's command table: 864 commands in 70 groups. Each group has a page with its commands, their arguments and flags, the permission each needs and the console route it calls.
 
 ```bash quoted
 neodesk <group> <action> [arguments] [flags]
@@ -45,7 +45,7 @@ For an AI agent, `neodesk mcp` serves the commands as MCP tools: read only, with
 | [attestation](/docs/command-line/reference/attestation) | The server's performance test and its badge | 6 |
 | [audit](/docs/command-line/reference/audit) | The audit log and the security overview | 11 |
 | [automation](/docs/command-line/reference/automation) | Alert rules, alerts, queued device commands and alert mail | 23 |
-| [backups](/docs/command-line/reference/backups) | Full backups, the backup schedule and restores | 10 |
+| [backups](/docs/command-line/reference/backups) | Full backups, the backup schedule and restores | 11 |
 | [billing](/docs/command-line/reference/billing) | Billing: packages, contracts, sessions, reports and the clock | 28 |
 | [branding](/docs/command-line/reference/branding) | The console's look: logo, colors, profiles and fonts | 18 |
 | [cdap](/docs/command-line/reference/cdap) | CDAP devices, their widgets and commands | 10 |
