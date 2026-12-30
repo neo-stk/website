@@ -183,7 +183,12 @@ Alarmregel oder ein Workflow-Schritt ihm ausdrücklich schickt; siehe
 **Welche Geräte** beschränkt den Kanal auf die Ereignisse von **Eine
 Organisation** oder **Eine Gerätegruppe**. Ereignisse, die zu keinem Gerät und
 keiner Organisation gehören, etwa ein Ticket ohne Gerät, erreichen ihn dann
-nicht.
+nicht. Diese Grenze gilt überall, wo der Kanal genutzt wird: für seine eigenen
+Ereignisse, wenn ihn eine Alarmregel nennt, in gesammelten Warnungen, in
+Zusammenfassungen nach Ruhezeiten (er bekommt seinen Teil der Zusammenfassung)
+und in Workflow-Schritten (**Warnung senden** und **Nachricht senden**, die
+zur Organisation ihres Workflows gehören). Passt kein Gerät einer Nachricht
+zur Grenze, bekommt der Kanal nichts.
 
 ## Sprache und Zeitzone {#language-and-time-zone}
 
@@ -225,6 +230,13 @@ dasselbe wie seine Ereignisse hier.
 
 Ein ausgeschalteter Kanal bekommt nichts, auch wenn eine Regel oder ein
 Schritt ihn nennt. Die Auswahllisten markieren ihn als „ausgeschaltet“.
+
+Die Auswahllisten zeigen auch, worauf ein Kanal begrenzt ist („nur Geräte von
+…“). Ein Konto, das nicht jedes Gerät sieht, sieht und wählt nur unbegrenzte
+Kanäle und die seiner eigenen Organisationen und Gerätegruppen; eine Regel
+oder einen Workflow mit einem anderen Kanal speichert der Server nicht. Ein
+gespeicherter Kanal, den das Konto nicht wählen kann, erscheint als **Kanal
+einer anderen Organisation** und bleibt dabei, bis du den Haken herausnimmst.
 
 ## Einen Test senden {#send-a-test}
 

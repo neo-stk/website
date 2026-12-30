@@ -146,7 +146,11 @@ A rule's alerts go to the recipients under **Recipients** in the rule form.
 - **Channels**: the [notification channels](/docs/console/settings/notification-channels)
   that get a message for each alert of the rule. A channel that subscribes to
   **Alert raised** gets every alert anyway, so it needs no tick here; a
-  channel that is ticked and subscribes gets the alert once.
+  channel that is ticked and subscribes gets the alert once. A channel limited
+  to an organization or a device group still gets only the alerts of its own
+  devices here, and its part of collected alerts and quiet hours summaries.
+  Accounts that don't see every device can pick only unlimited channels and
+  those of their own organizations and device groups.
 
 A rule without recipients still raises alerts in **Alert history** and sends
 them to the channels and [webhooks](/docs/console/settings/webhooks) that take

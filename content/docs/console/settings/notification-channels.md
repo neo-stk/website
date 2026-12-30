@@ -164,7 +164,12 @@ or a workflow step sends to it by name; see
 
 **Which devices** limits the channel to the events of **One organization** or
 **One device group**. Events that belong to no device or organization, such as
-a ticket without a device, then don't reach it.
+a ticket without a device, then don't reach it. The limit holds wherever the
+channel is used: for its own events, when an alert rule names it, in collected
+alerts, in quiet hours summaries (it gets its own part of each summary), and
+in workflow steps (**Send alert** and **Send message**, which belong to their
+workflow's organization). If no device in a message fits the limit, the
+channel gets nothing.
 
 ## Language and time zone
 
@@ -202,6 +207,13 @@ its events here.
 
 A channel that is switched off gets nothing, even when a rule or a step names
 it. The pickers mark it "switched off".
+
+The pickers also show what a channel is limited to ("only devices of ...").
+An account that doesn't see every device sees and picks only unlimited
+channels and those of its own organizations and device groups; saving a rule
+or workflow with another channel is refused. A saved channel the account can't
+pick shows as **Another organization's channel** and stays until you untick
+it.
 
 ## Send a test
 

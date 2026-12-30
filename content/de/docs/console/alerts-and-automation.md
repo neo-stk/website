@@ -156,7 +156,11 @@ Formular der Regel.
   die zu jeder Warnung der Regel eine Nachricht bekommen. Ein Kanal, der
   **Alarm ausgelöst** abonniert, bekommt ohnehin jede Warnung und braucht hier
   keinen Haken; ein Kanal, der angehakt ist und abonniert, bekommt die Warnung
-  einmal.
+  einmal. Ein Kanal, der auf eine Organisation oder eine Gerätegruppe begrenzt
+  ist, bekommt auch hier nur die Warnungen seiner eigenen Geräte und seinen
+  Teil gesammelter Warnungen und Zusammenfassungen nach Ruhezeiten. Konten,
+  die nicht jedes Gerät sehen, können nur unbegrenzte Kanäle und die ihrer
+  eigenen Organisationen und Gerätegruppen auswählen.
 
 Eine Regel ohne Empfänger löst trotzdem Warnungen im **Alarmverlauf** aus und
 schickt sie an die Kanäle und [Webhooks](/docs/console/settings/webhooks), die
