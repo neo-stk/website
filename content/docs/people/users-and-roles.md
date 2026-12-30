@@ -155,6 +155,9 @@ These are the default permissions. Super admin and Administrator have all of the
 | Change device connection mode | No | Yes | Yes | No |
 | Edit device fields | No | Yes | Yes | No |
 | See restricted device fields | No | Yes | No | No |
+| See security data of devices | Yes | Yes | No | No |
+| End sessions, lock and message devices | No | Yes | No | No |
+| Isolate devices from the network | No | Yes | No | No |
 | Use saved sign-in | No | No | No | No |
 | Manage saved sign-in | No | No | No | No |
 | Set device passwords | No | No | No | No |
@@ -179,10 +182,12 @@ These are the default permissions. Super admin and Administrator have all of the
 | Assign conversations | No | Yes | Yes | No |
 | Manage canned replies, Manage teams | No | Yes | No | No |
 | View the audit log, View metrics | Yes | Yes | No | Yes |
+| Check the audit log's hash chain | Yes | Yes | No | No |
 | Edit blocklist | Yes | No | No | No |
 | Change server settings | Yes | No | No | No |
 | Manage server API keys | Yes | No | No | No |
 | Run capacity tests | Yes | No | No | No |
+| Manage Wazuh connections | No | No | No | No |
 | Change appearance and branding | No | Yes | No | No |
 | View billing | No | Yes | No | No |
 | Write work reports | No | Yes | Yes | No |

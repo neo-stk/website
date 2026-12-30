@@ -154,6 +154,9 @@ Das sind die Standardberechtigungen. Super-Admin und Administrator haben alle. D
 | Verbindungsmodus des Geräts ändern | Nein | Ja | Ja | Nein |
 | Gerätefelder bearbeiten | Nein | Ja | Ja | Nein |
 | Eingeschränkte Gerätefelder sehen | Nein | Ja | Nein | Nein |
+| Sicherheitsdaten von Geräten sehen | Ja | Ja | Nein | Nein |
+| Sitzungen beenden, Geräte sperren und Nachrichten senden | Nein | Ja | Nein | Nein |
+| Geräte vom Netzwerk isolieren | Nein | Ja | Nein | Nein |
 | Gespeicherte Anmeldung verwenden | Nein | Nein | Nein | Nein |
 | Gespeicherte Anmeldung verwalten | Nein | Nein | Nein | Nein |
 | Gerätepasswörter festlegen | Nein | Nein | Nein | Nein |
@@ -178,10 +181,12 @@ Das sind die Standardberechtigungen. Super-Admin und Administrator haben alle. D
 | Unterhaltungen zuweisen | Nein | Ja | Ja | Nein |
 | Textbausteine verwalten, Teams verwalten | Nein | Ja | Nein | Nein |
 | Audit-Protokoll ansehen, Metriken anzeigen | Ja | Ja | Nein | Ja |
+| Hash-Kette des Audit-Protokolls prüfen | Ja | Ja | Nein | Nein |
 | Sperrliste bearbeiten | Ja | Nein | Nein | Nein |
 | Servereinstellungen ändern | Ja | Nein | Nein | Nein |
 | API-Schlüssel des Servers verwalten | Ja | Nein | Nein | Nein |
 | Kapazitätstests ausführen | Ja | Nein | Nein | Nein |
+| Wazuh-Verbindungen verwalten | Nein | Nein | Nein | Nein |
 | Darstellung und Branding ändern | Nein | Ja | Nein | Nein |
 | Abrechnung ansehen | Nein | Ja | Nein | Nein |
 | Arbeitsberichte schreiben | Nein | Ja | Ja | Nein |
