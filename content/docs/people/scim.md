@@ -21,7 +21,7 @@ The console speaks SCIM 2.0 at `/scim/v2` on its address, for example `https://d
 
 **SCIM provisioning** next to the list shows the SCIM address to give the provider, with a copy button.
 
-The token acts as your account. Your account needs the permissions to see, make, change and delete accounts (**View users**, **Create users**, **Edit users**, **Delete users**), which Super admin, Administrator and Global admin have by default. The token changes only accounts whose role your account may give, as on the People page: a Global admin's SCIM token can't deactivate a Server admin. Every change it makes is in the audit log under your account.
+The token acts as your account. Your account needs the permissions to see, make, change and delete accounts (**View users**, **Create users**, **Edit users**, **Delete users**), which Super admin, Administrator and Global admin have by default. The token changes only accounts whose role your account may give, as on the People page: a Global admin's SCIM token can't deactivate a Server admin. The same goes for groups: a change that adds or removes an account your account may not change is refused with 403, and so is one that adds or removes yourself. When administrators are in the groups your provider sends, make the token with a Super admin account. Every change it makes is in the audit log under your account; for a group it names who joined and who left.
 
 A SCIM token reaches nothing but `/scim/v2`, and no other token reaches `/scim/v2`. If your account is disabled or deleted, its tokens stop working, and provisioning with them.
 

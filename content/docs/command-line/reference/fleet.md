@@ -68,7 +68,7 @@ neodesk fleet remediate <device_id> [flags]
 |---|---|
 | `<device_id>` | The device ID |
 
-Needs org.manage_devices; changes something: needs a token with read and write access. Calls `POST /api/panel/fleet/compliance/{device_id}/remediate`.
+Needs org.manage_devices; changes something: needs a token with read and write access; runs something on a device or the server. Calls `POST /api/panel/fleet/compliance/{device_id}/remediate`.
 
 ## neodesk fleet resource-create
 
@@ -188,7 +188,7 @@ Give the request body with -f key=value (text), -F key=json (numbers, true or fa
 neodesk fleet task-create [flags]
 ```
 
-Needs org.manage_devices; changes something: needs a token with read and write access. Calls `POST /api/panel/fleet/tasks`.
+Needs org.manage_devices; changes something: needs a token with read and write access; runs something on a device or the server. Calls `POST /api/panel/fleet/tasks`.
 
 ## neodesk fleet task-delete
 
@@ -232,7 +232,7 @@ neodesk fleet task-retry <task_id> [flags]
 |---|---|
 | `<task_id>` | The task id |
 
-Needs org.manage_devices; changes something: needs a token with read and write access. Calls `POST /api/panel/fleet/tasks/{task_id}/retry`.
+Needs org.manage_devices; changes something: needs a token with read and write access; runs something on a device or the server. Calls `POST /api/panel/fleet/tasks/{task_id}/retry`.
 
 ## neodesk fleet task-run
 
@@ -248,7 +248,7 @@ neodesk fleet task-run <task_id> [flags]
 |---|---|
 | `<task_id>` | The task id |
 
-Needs org.manage_devices; changes something: needs a token with read and write access. Calls `POST /api/panel/fleet/tasks/{task_id}/run`.
+Needs org.manage_devices; changes something: needs a token with read and write access; runs something on a device or the server. Calls `POST /api/panel/fleet/tasks/{task_id}/run`.
 
 ## neodesk fleet task-set
 
@@ -264,7 +264,7 @@ neodesk fleet task-set <task_id> [flags]
 |---|---|
 | `<task_id>` | The task id |
 
-Needs org.manage_devices; changes something: needs a token with read and write access. Calls `PUT /api/panel/fleet/tasks/{task_id}`.
+Needs org.manage_devices; changes something: needs a token with read and write access; runs something on a device or the server. Calls `PUT /api/panel/fleet/tasks/{task_id}`.
 
 ## neodesk fleet tasks
 
@@ -300,7 +300,7 @@ Give the request body with -f key=value (text), -F key=json (numbers, true or fa
 neodesk fleet workflow-create [flags]
 ```
 
-Needs org.manage_devices; changes something: needs a token with read and write access. Calls `POST /api/panel/fleet/workflows`.
+Needs org.manage_devices; changes something: needs a token with read and write access; runs something on a device or the server. Calls `POST /api/panel/fleet/workflows`.
 
 ## neodesk fleet workflow-delete
 
@@ -360,7 +360,7 @@ neodesk fleet workflow-set <workflow_id> [flags]
 |---|---|
 | `<workflow_id>` | The workflow id |
 
-Needs org.manage_devices; changes something: needs a token with read and write access. Calls `PUT /api/panel/fleet/workflows/{workflow_id}`.
+Needs org.manage_devices; changes something: needs a token with read and write access; runs something on a device or the server. Calls `PUT /api/panel/fleet/workflows/{workflow_id}`.
 
 ## neodesk fleet workflows
 

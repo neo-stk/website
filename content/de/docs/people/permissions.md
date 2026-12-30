@@ -12,7 +12,7 @@ Nur Konten mit der Rolle Super-Admin oder Administrator sehen diese Seite. Öffn
 
 ![Die Seite Rollen mit der ausgewählten Rolle Serveradministrator](shot:permissions)
 
-Wähle unter **Rolle, die du änderst** eine Rolle aus. Daneben siehst du, was die Rolle darf, und eine Zeile wie „Erlaubt: 10 von 61 Berechtigungen. Vom Standard geändert: 0.“ Die Berechtigungen sind in Gruppen eingeteilt: Geräte, RDP- und VNC-Ziele, Benutzer, Organisationen, Registrierung, Chat, Protokoll und Überwachung, Serververwaltung, Erscheinungsbild, Abrechnung, IoT-Geräte (CDAP), MeshCentral-Agenten und NeoDesk-Agenten. Jede Zeile zeigt den Namen der Berechtigung und darunter ihren Codenamen, etwa `device.view`.
+Wähle unter **Rolle, die du änderst** eine Rolle aus. Daneben siehst du, was die Rolle darf, und eine Zeile wie „Erlaubt: 12 von 70 Berechtigungen. Vom Standard geändert: 0.“ Die Berechtigungen sind in Gruppen eingeteilt: Verbinden und steuern, Geräte sehen und verwalten, Support, Personen und Organisationen, Server und Sicherheit, Abrechnung und Aufzeichnungen. Jede Zeile zeigt den Namen der Berechtigung und darunter ihren Codenamen, etwa `device.view`.
 
 ### Berechtigung ändern {#change-a-permission}
 

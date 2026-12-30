@@ -51,6 +51,8 @@ Die Einstellung betrifft die Verschlüsselung des Kanals einer App zum Server. E
 
 Beide Arten können einen **Ordner** und **Richtlinien** nennen: Ein Computer, der mit dem Token beitritt, kommt in diesen Ordner und bekommt die [Richtlinien](/docs/console/policies) dieser Organisation. Auf **Gerätetokens** zeigt ein Rollout-Token, wie viele Computer beigetreten sind und wie viele Plätze übrig sind, etwa „12 beigetreten, 88 übrig“. Das Limit kannst du später erhöhen, den Ablauf nicht. Widerrufst du es, kommen keine neuen Computer mehr dazu; die schon beigetretenen arbeiten weiter.
 
+Ein Konto erstellt Tokens, Einladungen und Installer nur für die Ordner und Organisationen, in die es Computer legen darf. Ein Ordner mit Zugriffsliste steht den Konten auf dieser Liste offen, und ein Serveradministrator erstellt Tokens für eine Organisation als deren Mitglied. Ein Konto, das auf einige Ordner begrenzt ist, sieht nur die Tokens für diese. Nennt ein Token keinen Ordner und fragt ein Computer selbst nach einem (etwa mit `GROUP` in der MSI oder `--group`), zählt dieser Ordner nur, wenn er dem Ersteller des Tokens offensteht; sonst tritt der Computer weiter bei, aber ohne den Ordner.
+
 Im Modus **Offen** weist ein abgelaufenes, widerrufenes oder aufgebrauchtes Token den Computer nicht ab: Er tritt bei wie jeder Computer dort, ohne Ordner und Richtlinien des Tokens.
 
 ### Gerätefelder auf einem Token {#token-field-presets}

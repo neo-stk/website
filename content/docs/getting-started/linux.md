@@ -58,10 +58,17 @@ neo-stk/neodesk for this processor.
 
 Before it installs a download, the script checks its SHA-256 against the
 release's `SHA256SUMS` and the release's signed manifest against the release key.
-It refuses a release without a valid signature. If this machine's openssl can't
-check the signature (it needs OpenSSL 3), the script says so and installs after
-the SHA-256 check; from the next update on, the installed server checks the
-signature itself.
+It refuses a release without a valid signature. If this machine can't check the
+signature (that takes OpenSSL 3, which Debian 11, Ubuntu 20.04 and version 8 of
+RHEL, AlmaLinux and Rocky Linux don't have), a first install stops before
+installing NeoDesk. Run it again with `--skip-verify` to take the release by its
+SHA-256 alone:
+
+```bash
+curl -fsSL https://neode.sk/neodesk.sh | sudo bash -s -- --skip-verify
+```
+
+Updates don't need the option: the installed server checks their signature.
 
 | Option | Where the server comes from |
 |--------|-----------------------------|
@@ -182,7 +189,8 @@ password and the summary.
   at all then. When you then choose a reverse proxy
   on the same server at the TLS question, it closes the console's ports again.
   A proxy on another machine needs them: limit their rules to the proxy's
-  address yourself. Firewalls outside the server, such as a cloud provider's,
+  address yourself, and give the installer that address when it asks, so it goes
+  into [`TRUSTED_PROXIES`](/docs/operations/reverse-proxy-tls#trusting-the-proxy). Firewalls outside the server, such as a cloud provider's,
   are up to you; the script prints the list.
 - Saves itself as `/usr/local/sbin/neodesk-setup`, and a copy of the server
   binary as `/usr/local/bin/neodesk`, the command line, which every user on the

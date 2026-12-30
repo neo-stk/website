@@ -150,7 +150,7 @@ Das Menü hat zwei Spalten. Die schmale Leiste links trägt die drei Bereiche
 unten **Hilfe** und das Kontomenü. Neben der Leiste stehen die Einträge des
 Bereichs als eine Liste. Wählst du einen Eintrag, wird sein Name zum
 Seitentitel, darunter steht eine Reihe Tabs für seine Seiten. **Einstellungen**
-zeigt statt der Liste seine neun Abschnitte. So sieht es ein Super-Admin;
+zeigt statt der Liste seine sieben Abschnitte. So sieht es ein Super-Admin;
 andere Konten sehen die Seiten, die ihre Rolle erlaubt, siehe
 [Benutzer und Rollen](/docs/people/users-and-roles). Ein Konto, das nur Seiten
 in einem Bereich hat, etwa ein Techniker, bekommt keine Bereichsschaltflächen.

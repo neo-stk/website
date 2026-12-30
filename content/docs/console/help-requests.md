@@ -24,6 +24,9 @@ A device sends a help request to the server with its own credentials:
   `POST /api/nd/help-request` on the console. The console's route keeps the
   first 500 characters.
 
+A computer can send at most 5 help requests a minute across all of these paths
+together; further requests in that minute get 429 and are not stored.
+
 NeoDesk Desktop and [NeoDesk Companion](/docs/console/companion) don't send
 help requests. The person at such a computer writes to you under
 **Messages**, which lands in [Chat](/docs/console/chat), or reports a problem

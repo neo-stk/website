@@ -90,7 +90,7 @@ Ein abgelehnter `PunchHoleRequest` bekommt eine `PunchHoleResponse` mit dem Fehl
 
 `rustdesk://` gehört dem normalen RustDesk, mit seinen Verbindungslinks und dem `rustdesk://config/...` des QR-Codes. NeoDesk Desktop hat sein eigenes Schema, `neodesk://`, unter Windows, macOS und Linux. `rustdesk://` übernimmt er nur unter Windows, und nur auf einem Computer, auf dem kein normales RustDesk installiert ist und kein anderes Programm das Schema hat. Einen Handler, der auf ein anderes Programm zeigt, überschreibt oder entfernt er nie, und wenn er entfernt wird, löscht er seinen `rustdesk://`-Eintrag, solange dieser noch NeoDesk startet. Unter Linux und macOS registriert er `rustdesk://` nie. Ein Computer mit beiden öffnet die Links von RustDesk also weiter in RustDesk.
 
-Die eigenen Links der Konsole, die ein Gerät in einer App öffnen, nutzen `rustdesk://`; siehe [Links, die die App öffnen](/docs/getting-started/connect-a-client#links-that-open-the-app).
+Die eigenen Links der Konsole, die ein Gerät in einer App öffnen, nutzen `neodesk://` für NeoDesk Desktop und `rustdesk://` für RustDesk; siehe [Links, die die App öffnen](/docs/getting-started/connect-a-client#links-that-open-the-app).
 
 ## Was die Apps von NeoDesk brauchen {#what-needs-neodesks-apps alias=what-needs-neodesks-client}
 

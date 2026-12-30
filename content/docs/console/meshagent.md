@@ -59,7 +59,7 @@ While the agent is online, the row menu and the **Actions** tab of the [device p
 | **File browser** | Opens the device's files in the Viewer's file transfer, in a new tab |
 | **Run command** | Sends one command to the agent, with **Run in shell** to run it in a shell. The console says when the agent took it; it doesn't show the output |
 | **Link to RustDesk/CDAP peer on same host** | Links the agent to the RustDesk or CDAP device on the same computer, by its ID. Leave the ID empty to unlink |
-| **Guest desktop link** | A view-only link to the device's screen for someone without a console account, valid for 15 to 1440 minutes, 120 by default |
+| **Guest desktop link** | A view-only link to the device's screen for someone without a console account, valid for 15 to 1440 minutes, 120 by default. Needs **Connect to devices** and **Create guest access links**; listed with other [guest access links](/docs/console/device-details#guest-access-links) and revocable there |
 | **TCP port relay**, **UDP port relay** | Opens a connection from the agent to a host and port as seen from the device (`127.0.0.1` is the device itself), shows what comes back and sends text you type. Closing the panel ends the connection |
 | **Wake**, **Sleep**, **Reset**, **Power off** | Power commands, each after a confirmation |
 

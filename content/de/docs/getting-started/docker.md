@@ -50,7 +50,9 @@ Was das Skript macht:
   des Release und die Signatur dieser Liste gegen den Release-Schlüssel, und es
   bricht ab, ohne etwas zu ändern, wenn die Signatur nicht passt.
   `--skip-verify` nimmt das Release eines Forks allein nach seinen
-  SHA-256-Summen.
+  SHA-256-Summen. Kann es die Signatur nicht prüfen, siehe
+  [Ein System ohne OpenSSL 3](#without-openssl-3).
+- Es holt das Image über den Digest aus der signierten Liste des Release.
 - Es prüft, ob die Ports frei sind und ob es `ghcr.io` erreicht.
 - Es schreibt `docker-compose.yml` und `.env` nach `/opt/neodesk/docker`.
 - Es ermittelt die Adresse, unter der Clients diesen Server erreichen, und
@@ -67,7 +69,7 @@ Was das Skript macht:
 - Auf Linux-Hosts mit systemd richtet es `neodesk-docker-update.path` und
   `neodesk-docker-update.service` ein und bindet
   `${NEODESK_UPDATER_DIR:-./updater}:/app/data/host-updater` in den Container
-  ein, damit Ein-Klick-Updates und **Zurück** ("Go back") im Browser
+  ein, damit Ein-Klick-Updates und **Zurück zu …** im Browser
   funktionieren, ohne `/var/run/docker.sock` in den Container zu mounten.
 - Es lädt das Image, startet den Container und wartet bis zu drei Minuten,
   bis API und Konsole antworten.
@@ -80,6 +82,16 @@ Kopiere es.
 
 Um die Installation später zu aktualisieren, führe das Skript erneut aus;
 siehe [Aktualisieren](/docs/operations/updating).
+
+### Ein System ohne OpenSSL 3 {#without-openssl-3}
+
+Die Signatur eines Release zu prüfen braucht OpenSSL 3. Debian 11, Ubuntu 20.04, RHEL, AlmaLinux und Rocky Linux 8, Amazon Linux 2, CentOS 7 und Macs mit Docker Desktop haben es nicht. Eine erste Installation hält dort an, bevor sie etwas ändert, und nennt die Option, mit der es allein mit den SHA-256-Summen weitergeht:
+
+```bash
+curl -fsSL https://neode.sk/install.sh | sudo bash -s -- --skip-verify
+```
+
+Updates brauchen die Option nicht: Das Image, das schon läuft, prüft ihre Signatur.
 
 ### Die Firewall des Hosts {#the-host-firewall}
 
@@ -249,6 +261,7 @@ docker compose up -d
 | `NEODESK_UPDATER_DIR` | Ordner auf dem Host, der für Browser-Updates auf systemd-Linux-Hosts unter `/app/data/host-updater` eingebunden wird (standardmäßig `./updater`). |
 | `ADMIN_PASSWORD` | Das Passwort des Admins beim ersten Start. |
 | `TRUST_PROXY` | `1`, wenn die Konsole hinter genau einem Reverse Proxy steht. |
+| `TRUSTED_PROXIES` | Die Adresse dieses Proxys, oder sein Docker-Netz, wenn er ein Container ist. Siehe [Dem Proxy vertrauen](/docs/operations/reverse-proxy-tls#trusting-the-proxy). |
 
 [Konfiguration](/docs/operations/configuration) listet weitere Einstellungen.
 
@@ -328,7 +341,7 @@ Weiter geht es mit [Die erste Anmeldung](/docs/getting-started/first-sign-in).
 ::: note
 Port 3375 hat kein TLS. Bevor die Konsole aus dem Internet erreichbar ist, gib
 ihr HTTPS: mit `--domain` wie unten oder mit einem eigenen Reverse Proxy davor
-und `TRUST_PROXY=1`. Siehe
+sowie `TRUST_PROXY=1` und `TRUSTED_PROXIES`. Siehe
 [Reverse Proxy und TLS](/docs/operations/reverse-proxy-tls).
 :::
 
@@ -606,8 +619,8 @@ bestehende Installation um. Wie du das von Hand machst, steht unter
 
 Installationen, die mit `install.sh` oder `neodesk-docker.sh` auf einem
 Linux-Host mit systemd eingerichtet wurden, kannst du mit einem Klick über die
-Seite **Updates** der Web-Konsole aktualisieren und dort auch **Zurück**
-("Go back") nutzen. Der Container schreibt Update-Anfragen in den
+Seite **Updates** der Web-Konsole aktualisieren; ein Super-Admin kann dort auch
+**Zurück zu …** nutzen. Der Container schreibt Update-Anfragen in den
 eingebundenen Ordner `${NEODESK_UPDATER_DIR:-./updater}:/app/data/host-updater`,
 und die systemd-Units `neodesk-docker-update.path` und
 `neodesk-docker-update.service` auf dem Host führen das Update aus, ohne
@@ -624,8 +637,9 @@ docker compose up -d
 ```
 
 Das lädt das neueste Image deines Tags und erstellt den Container neu; die
-Volumes bleiben. `neodesk-docker.sh update` auf dem Host macht dasselbe mit
-einem Backup vorher. [Aktualisieren](/docs/operations/updating) hat die
+Volumes bleiben. `neodesk-docker.sh update` auf dem Host macht vorher ein
+Backup und nimmt das Image über den Digest, mit dem das Release signiert wurde;
+`docker compose pull` nimmt es über sein Tag, ohne diese Prüfung. [Aktualisieren](/docs/operations/updating) hat die
 Details.
 
 ## Das Image aus dem Repository bauen {#build-the-image-from-the-repository}

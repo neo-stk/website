@@ -111,7 +111,7 @@ Solange eine Sitzung ihren Bildschirm zeigt, steht die Sitzungssteuerung am Ende
 
 **Entferntes Gerät neu starten** fragt nach, bevor es das Gerät neu startet. Danach meldet dir die Konsole, wenn das Gerät wieder online ist: mit einem Eintrag unter der Glocke in der oberen Leiste, mit einer Meldung im Viewer, wenn er noch offen ist, und mit einer Mail an die Adresse deines Kontos, wenn du in der Nachfrage **Mir auch eine Mail schicken** ankreuzt. Das Gerät gilt als zurück, sobald der Server gesehen hat, dass es offline ging und sich wieder verbunden hat; ein Gerät, das in etwa einer halben Minute neu startet, löst deshalb keine Meldung aus. Eine Sitzung über einen Gastlink bekommt auch keine. NeoDesk Desktop macht dasselbe bei einem Neustart aus einer seiner Sitzungen: Es zeigt die Benachrichtigung selbst und bietet die Mail an, solange es am Server angemeldet ist.
 
-Solange eine Einstellung an ist, steht sie auch am Anfang der Steuerungen: **Recording**, **Nur ansehen**, **Input blocked**, **Privatsphäre-Modus** oder **Sound off**. Ein Klick darauf schaltet sie wieder aus.
+Solange eine Einstellung an ist, steht sie auch am Anfang der Steuerungen: **Aufnahme läuft**, **Nur ansehen**, **Eingabe gesperrt**, **Privatsphäre-Modus** oder **Ton aus**. Ein Klick darauf schaltet sie wieder aus.
 
 Wird die Leiste zu schmal, weichen die Steuerungen Schritt für Schritt: Zuerst wandern das Supportpaket des Geräts und seine Restzeit in **Mehr**, dann gehen die Namen unter den Symbolen in die Tooltips (**Trennen** behält seinen Namen), dann wandern **Chat** und **Dateiübertragung** in **Mehr** und zuletzt **Vollbild**. Der Tab des Geräts und **Trennen** bleiben immer in der Leiste.
 
@@ -119,7 +119,9 @@ Wird die Leiste zu schmal, weichen die Steuerungen Schritt für Schritt: Zuerst 
 
 Dateien gehen über **Dateiübertragung** in beide Richtungen, Text und Bilder über die Zwischenablage, siehe [Kopieren und Einfügen](#copy-and-paste).
 
-**Sitzung aufzeichnen** unter **Einstellungen** zeichnet den Bildschirm im Browser auf. Wenn du die Aufnahme stoppst, mit demselben Schalter oder mit **Recording** am Anfang der Steuerung, wird sie als WebM-Datei auf diesen Computer heruntergeladen. In einer MeshAgent-Sitzung schaltet **Sitzung aufzeichnen** stattdessen die Aufzeichnung auf dem Server ein oder aus, und die Sitzung verbindet sich neu.
+Die Dateiübertragungen eines Computers belegen auf dem Server höchstens 8 GB gleichzeitig. Das sind etwa 8 GB pro Stunde über die Konsole.
+
+**Sitzung aufzeichnen** unter **Einstellungen** zeichnet den Bildschirm im Browser auf. Wenn du die Aufnahme stoppst, mit demselben Schalter oder mit **Aufnahme läuft** am Anfang der Steuerung, wird sie als WebM-Datei auf diesen Computer heruntergeladen. In einer MeshAgent-Sitzung schaltet **Sitzung aufzeichnen** stattdessen die Aufzeichnung auf dem Server ein oder aus, und die Sitzung verbindet sich neu.
 
 Nicht jede Steuerung funktioniert bei jeder Verbindung. **Text eintippen** funktioniert in RustDesk- und CDAP-Sitzungen und meldet in den anderen, dass es nicht verfügbar ist. Was eine RDP- oder VNC-Sitzung kann, steht in [RDP- und VNC-Ziele](/docs/console/remote-targets#in-the-viewer). Ein Gastlink nur zum Ansehen bietet weder **Tastatur** noch **Chat** oder **Dateien**.
 

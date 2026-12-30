@@ -25,6 +25,10 @@ Server:
   `POST /api/nd/help-request` an der Konsole. Der Weg über die Konsole behält
   die ersten 500 Zeichen.
 
+Ein Computer kann über alle diese Wege zusammen höchstens 5 Hilfeanfragen pro
+Minute senden; weitere Anfragen in derselben Minute erhalten 429 und werden
+nicht gespeichert.
+
 NeoDesk Desktop und [NeoDesk Companion](/docs/console/companion) schicken
 keine Hilfeanfragen. Die Person an so einem Computer schreibt dir unter
 **Nachrichten**, was im [Chat](/docs/console/chat) ankommt, oder meldet ein

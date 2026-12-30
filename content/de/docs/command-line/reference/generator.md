@@ -149,13 +149,13 @@ Needs enrollment.approve or enrollment.manage; changes something: needs a token 
 
 Install the generator module.
 
-In embedded mode it syncs the client source (repo, ref or tag); without embedded mode it answers 409 embedded_builds_required. Give the request body with -f key=value (text), -F key=json (numbers, true or false, lists) or --data JSON (or --data @file.json). The answer to a wrong body names what is missing.
+In embedded mode it syncs the client source, whose repository and ref are set on the server's host. Then rebuild the bundles that were prepared for another commit (generator rebuild). Without embedded mode it answers 409 embedded_builds_required.
 
 ```text quoted
 neodesk generator install [flags]
 ```
 
-Needs a signed-in account; changes something: needs a token with read and write access. Calls `POST /api/generator/module/install`.
+Needs server.config; changes something: needs a token with read and write access. Calls `POST /api/generator/module/install`.
 
 ## neodesk generator install-local
 

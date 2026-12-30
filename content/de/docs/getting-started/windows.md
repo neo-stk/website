@@ -187,6 +187,7 @@ Installation. Diese Parameter ändern, was es tut:
 | `-PgUri <uri>` | Nutzt diese vorhandene PostgreSQL-Datenbank statt SQLite. |
 | `-Minimal` | Installiert den Server mit ausgeschalteter Web-Konsole. |
 | `-RunAsRoot` | Betreibt den Dienst als LocalSystem statt unter seinem eigenen Konto. |
+| `-TakeOverFolders` | Mit `-Auto`, `-Update` oder `-Node`: macht weiter, wenn die Ordner des Servers oder etwas darin einem Konto gehören, das kein Administrator ist. Siehe [Wenn der Installer ein Konto nennt](#when-the-installer-names-an-account). |
 | `-Channel dev`, `-FromSource`, `-Binary <path>` | Woher der Server kommt, siehe oben. |
 
 Willst du mit deinem eigenen Admin-Passwort starten, setze es zuerst im selben
@@ -288,9 +289,13 @@ Weiter geht es dann mit
 | `C:\NeoDesk-Backups` | Backups, die das Skript anlegt, zum Beispiel vor einem Update |
 
 Nur Administratoren, SYSTEM und das Dienstkonto `NT SERVICE\NeoDeskServer`
-können die drei Ordner öffnen. Eine Installation von einem älteren Skript
-bekommt diese Rechte beim nächsten Update oder mit `-RepairPermissions`. Die
-Kommandozeile `neodesk` liest den API-Schlüssel in `C:\NeoDesk`, führe sie also
+haben Rechte in den drei Ordnern, und die Ordner gehören den Administratoren.
+Der Installer prüft das bei jeder Installation und jedem Update, bevor er dort
+etwas ausführt oder liest, und auch mit `-RepairPermissions`. Rechte anderer
+Konten entzieht er und sagt, wessen sie waren. Ein Backup-Programm braucht also
+ein Konto in Administratoren oder Sicherungs-Operatoren. Die Seite **Updates**
+der Konsole prüft die Ordner nicht. Sie müssen auf einem Laufwerk dieses
+Rechners mit NTFS liegen. Die Kommandozeile `neodesk` liest den API-Schlüssel in `C:\NeoDesk`, führe sie also
 in einem Fenster aus, das als Administrator gestartet ist.
 
 Der Server schreibt sein Log selbst nach `C:\NeoDesk\logs\server.log` und
@@ -334,6 +339,22 @@ Die env-Datei setzt **Verwaltet** nur als ersten Beitrittsmodus. Ein
 Modus, den du in der Konsole wählst, bleibt nach einem Neustart erhalten. Was
 die Modi bewirken, steht unter
 [Warten auf Beitritt](/docs/console/enrollment).
+
+### Wenn der Installer ein Konto nennt {#when-the-installer-names-an-account}
+
+Der Installer hält an, wenn einer der Ordner oder etwas darin einem Konto gehört, das nicht Mitglied der Gruppe Administratoren dieses Rechners ist. Er nennt das Konto und die Datei und hat dort nichts ausgeführt und nichts gelesen. Mitglieder über eine Domänengruppe erkennt er nicht.
+
+1. Sieh dir den Ordner an. Bei einem neuen Server benennst du ihn mit `Rename-Item` um und startest erneut.
+2. Gehört das Konto zu deinen Administratoren oder zu einem früheren Windows auf diesem Laufwerk, öffne `C:\NeoDeskConsole\.env` und prüfe, ob das deine Einstellungen sind.
+3. Starte den Installer erneut mit `-TakeOverFolders`, bei einem Update mit der heruntergeladenen Datei:
+
+   ```powershell
+   powershell -NoProfile -ExecutionPolicy Bypass -File $env:TEMP\neodesk.ps1 -Update -TakeOverFolders
+   ```
+
+Einstellungen, Schlüssel und Datenbank bleiben. Die Programme in den Ordnern bleiben nicht: Der Installer benennt sie um und legt neue dorthin. Sagt er, dass andere Konten Dateien des Servers ändern konnten, sieh dir `.env` an, ändere das Admin-Passwort und starte Windows einmal neu, denn ein Programm, das noch eine Datei offen hat, behält bis dahin seinen Zugriff.
+
+Einen Ordner, der ein Link so eines Kontos ist, übernimmt er nicht. Er sagt, wohin der Link führt: Kopiere von dort, was der Server braucht, lösche den Link und starte erneut.
 
 ## Später: aktualisieren, Diagnose und deinstallieren {#later-update-and-uninstall}
 

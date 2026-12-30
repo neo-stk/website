@@ -49,6 +49,7 @@ Das Menü der Zeile eines Kontos gruppiert, was du damit tun kannst. Es zeigt nu
   - **Entsperren** für ein Konto, das fehlgeschlagene Anmeldungen gesperrt haben (siehe [Sitzungen und fehlgeschlagene Anmeldungen](#sessions-and-failed-sign-ins)).
   - **Zwei-Faktor-Anmeldung verlangen** oder **Zwei-Faktor-Anmeldung nicht mehr verlangen** für ein Passwortkonto.
   - **Zwei-Faktor-Anmeldung ausschalten…** oder **Zwei-Faktor-Anmeldung zurücksetzen…** und **Wiederherstellungscodes ungültig machen…** für ein Konto mit eingeschalteter Zwei-Faktor-Anmeldung (siehe [Zwei-Faktor-Anmeldung](/docs/people/two-factor#when-someone-has-lost-the-phone)).
+  - **Single-Sign-on-Verknüpfung lösen…** für ein Konto, das an eine OpenID-Connect- oder SAML-Identität gebunden ist, damit sich bei der nächsten Anmeldung eine andere Identität verknüpfen kann; beendet alle Sitzungen des Kontos (siehe [Wann eine Verknüpfung weg muss](/docs/people/oidc#clear-a-link)).
   - **Angemeldete Geräte…** listet die Browser, auf denen die Person angemeldet ist, mit **Abmelden** für jeden und **Überall abmelden** (siehe [Dein Konto](/docs/people/your-account#for-administrators)).
 - **Deaktivieren oder löschen**: **Einladung zurückziehen…** (löscht ein eingeladenes Konto, das sich nie angemeldet hat), **Konto deaktivieren…**, **Löschen…** und **Konto restlos löschen…**.
 
@@ -126,7 +127,7 @@ Dein eigenes Konto und das letzte Konto mit der Rolle Super-Admin oder Administr
 | --- | --- | --- |
 | Super-Admin | `super_admin` | Alles, auch Benutzer hinzufügen und Servereinstellungen ändern. |
 | Administrator | `admin` | Der ältere Name für Super-Admin, mit denselben Berechtigungen. |
-| Serveradministrator | `server_admin` | Servereinstellungen, die Sperrliste und Registrierungstokens; listet und löscht API-Schlüssel. Sieht Benutzer und Geräte, kann sich nicht mit Geräten verbinden und keine Benutzer ändern. Sieht den API-Schlüssel des Servers nicht ganz und kann keine vollständigen Sicherungen herunterladen, wiederherstellen oder planen. |
+| Serveradministrator | `server_admin` | Servereinstellungen, die Sperrliste und Registrierungstokens; listet und löscht API-Schlüssel. Sieht Benutzer und Geräte, kann sich nicht mit Geräten verbinden und keine Benutzer ändern. Liest die Einstellungen für LDAP, Single Sign-on, den Mailserver und die Umgebung, kann sie aber nicht speichern. Sieht den API-Schlüssel des Servers nicht ganz, kann nicht auf eine frühere Version zurückgehen und keine vollständigen Sicherungen herunterladen, wiederherstellen oder planen. |
 | Globaler Administrator | `global_admin` | Benutzer, Organisationen und Geräte, auch Sperren, Abrechnung sowie Terminal und Dateien der NeoDesk-Agenten. Keine Servereinstellungen. |
 | Remote-Operator | `operator` | Mit Geräten verbinden, Gerätedetails bearbeiten, Gastlinks erstellen, Chat und Arbeitsberichte. Sieht nur die Support-Seiten: keine Personen, keine Abrechnung, keine Protokolle und keine Überwachung. Kein Terminal und keine Dateien auf NeoDesk-Agenten. |
 | Betrachter | `viewer` | Geräte, Aktivitätsprotokolle und Metriken sehen, Chat. Kann sich nicht verbinden und nichts ändern. |
@@ -153,6 +154,9 @@ Das sind die Standardberechtigungen. Super-Admin und Administrator haben alle. D
 | Verbindungsmodus des Geräts ändern | Nein | Ja | Ja | Nein |
 | Gerätefelder bearbeiten | Nein | Ja | Ja | Nein |
 | Eingeschränkte Gerätefelder sehen | Nein | Ja | Nein | Nein |
+| Sicherheitsdaten von Geräten sehen | Ja | Ja | Nein | Nein |
+| Sitzungen beenden, Geräte sperren und Nachrichten senden | Nein | Ja | Nein | Nein |
+| Geräte vom Netzwerk isolieren | Nein | Ja | Nein | Nein |
 | Gespeicherte Anmeldung verwenden | Nein | Nein | Nein | Nein |
 | Gespeicherte Anmeldung verwalten | Nein | Nein | Nein | Nein |
 | Gerätepasswörter festlegen | Nein | Nein | Nein | Nein |
@@ -177,10 +181,12 @@ Das sind die Standardberechtigungen. Super-Admin und Administrator haben alle. D
 | Unterhaltungen zuweisen | Nein | Ja | Ja | Nein |
 | Textbausteine verwalten, Teams verwalten | Nein | Ja | Nein | Nein |
 | Audit-Protokoll ansehen, Metriken anzeigen | Ja | Ja | Nein | Ja |
+| Hash-Kette des Audit-Protokolls prüfen | Ja | Ja | Nein | Nein |
 | Sperrliste bearbeiten | Ja | Nein | Nein | Nein |
 | Servereinstellungen ändern | Ja | Nein | Nein | Nein |
 | API-Schlüssel des Servers verwalten | Ja | Nein | Nein | Nein |
 | Kapazitätstests ausführen | Ja | Nein | Nein | Nein |
+| Wazuh-Verbindungen verwalten | Nein | Nein | Nein | Nein |
 | Darstellung und Branding ändern | Nein | Ja | Nein | Nein |
 | Abrechnung ansehen | Nein | Ja | Nein | Nein |
 | Arbeitsberichte schreiben | Nein | Ja | Ja | Nein |
@@ -195,7 +201,7 @@ Das sind die Standardberechtigungen. Super-Admin und Administrator haben alle. D
 | Terminal auf NeoDesk-Agenten, Dateien auf NeoDesk-Agenten | Nein | Ja | Nein | Nein |
 | Shell auf Geräten öffnen ([Server ohne Desktop](/docs/console/servers-without-a-desktop)) | Nein | Ja | Nein | Nein |
 
-Mit **Arbeitsberichte schreiben** kann ein Konto den Arbeitsbericht einer Sitzung abgeben, die es selbst geöffnet hat. Für die Sitzung eines anderen Kontos braucht es zusätzlich **Benutzer bearbeiten**.
+Mit **Arbeitsberichte schreiben** kann ein Konto den Arbeitsbericht einer Sitzung abgeben, die es selbst geöffnet hat. Für die Sitzung eines anderen Kontos braucht es zusätzlich **Benutzer bearbeiten**. Das Testen eines RDP- oder VNC-Ziels braucht sowohl **RDP- und VNC-Ziele testen** als auch **RDP- und VNC-Ziele hinzufügen und bearbeiten**, sodass ein Remote-Operator Ziele standardmäßig nicht testen kann.
 
 Auf einem Gerät mit dem NeoDesk-Agenten brauchen die Werkzeuge im Seitenbereich des Geräts diese Berechtigungen:
 

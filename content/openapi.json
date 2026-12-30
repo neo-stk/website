@@ -428,6 +428,10 @@
    "description": "Tickets by mail: the mailboxes the server reads, their test and their log"
   },
   {
+   "name": "ticket-sync",
+   "description": "Two-way ticket synchronization with external ticket systems such as Zammad"
+  },
+  {
    "name": "recordings",
    "description": "Session recordings kept on the server: list, download, delete, legal holds, rules and storage"
   },
@@ -2141,19 +2145,27 @@
            },
            "per_hour_count": {
             "type": "integer",
-            "description": "Automatic isolations of the whole installation within an hour, 1 to 1000, 10 by default"
+            "description": "Automatic isolations of the whole installation within an hour, 1 to 1000, 50 by default"
+           },
+           "per_org_hour_count": {
+            "type": "integer",
+            "description": "Automatic isolations of one organization's devices within an hour, at most per_hour_count, 10 by default; devices in no organization count together"
            },
            "per_source_hour_count": {
             "type": "integer",
-            "description": "Automatic isolations of one rule or workflow within an hour, at most per_hour_count, 5 by default"
+            "description": "Automatic isolations of one rule or workflow on one organization's devices within an hour, at most per_org_hour_count, 5 by default"
            },
            "actions_per_hour_count": {
             "type": "integer",
-            "description": "Other automatic actions (end sessions, block, lock, message) of the whole installation within an hour, 1 to 1000, 60 by default"
+            "description": "Other automatic actions (end sessions, block, lock, message) of the whole installation within an hour, 1 to 1000, 300 by default"
+           },
+           "actions_per_org_hour_count": {
+            "type": "integer",
+            "description": "Other automatic actions on one organization's devices within an hour, at most actions_per_hour_count, 60 by default; devices in no organization count together"
            },
            "actions_per_source_hour_count": {
             "type": "integer",
-            "description": "Other automatic actions of one rule or workflow within an hour, at most actions_per_hour_count, 20 by default"
+            "description": "Other automatic actions of one rule or workflow on one organization's devices within an hour, at most actions_per_org_hour_count, 20 by default"
            },
            "ban_failed_signins": {
             "type": "boolean",
@@ -2171,8 +2183,10 @@
           "required": [
            "auto_isolate",
            "per_hour_count",
+           "per_org_hour_count",
            "per_source_hour_count",
            "actions_per_hour_count",
+           "actions_per_org_hour_count",
            "actions_per_source_hour_count",
            "ban_failed_signins",
            "ban_minutes",
@@ -2297,7 +2311,7 @@
    "put": {
     "operationId": "automationResponseFence",
     "summary": "Switch automatic isolation on or off and set the caps of automatic actions",
-    "description": "Switching it on needs confirm: true and device.isolate as well: rules and workflows may then cut devices off the network by themselves, within the caps, never a protected host, for at most 24 hours each. Changing any cap needs device.isolate too, whether automatic isolation is on or off; switching it off needs only server.config. Switching the ban after many failed sign-ins on, or changing its length, needs device.isolate and switching it on needs confirm too. Isolations count under per_hour_count and per_source_hour_count; ending sessions, blocking, locking and messages under actions_per_hour_count and actions_per_source_hour_count. When a cap is hit NeoDesk takes no more of those actions for the hour, raises an alert and writes device_response_capped. Writes response_fence_changed.",
+    "description": "Switching it on needs confirm: true and device.isolate as well: rules and workflows may then cut devices off the network by themselves, within the caps, never a protected host, for at most 24 hours each. Changing any cap needs device.isolate too, whether automatic isolation is on or off; switching it off needs only server.config. Switching the ban after many failed sign-ins on, or changing its length, needs device.isolate and switching it on needs confirm too. Isolations count under per_hour_count, per_org_hour_count and per_source_hour_count; ending sessions, blocking, locking and messages under actions_per_hour_count, actions_per_org_hour_count and actions_per_source_hour_count. A change of the installation's cap alone also lowers an organization's that is above it. When a cap is hit NeoDesk takes no more of those actions for the hour, raises an alert and writes device_response_capped. Writes response_fence_changed.",
     "tags": [
      "automation"
     ],
@@ -2316,12 +2330,22 @@
           "minimum": 1,
           "maximum": 1000
          },
+         "per_org_hour_count": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+         },
          "per_source_hour_count": {
           "type": "integer",
           "minimum": 1,
           "maximum": 1000
          },
          "actions_per_hour_count": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+         },
+         "actions_per_org_hour_count": {
           "type": "integer",
           "minimum": 1,
           "maximum": 1000
@@ -2370,19 +2394,27 @@
            },
            "per_hour_count": {
             "type": "integer",
-            "description": "Automatic isolations of the whole installation within an hour, 1 to 1000, 10 by default"
+            "description": "Automatic isolations of the whole installation within an hour, 1 to 1000, 50 by default"
+           },
+           "per_org_hour_count": {
+            "type": "integer",
+            "description": "Automatic isolations of one organization's devices within an hour, at most per_hour_count, 10 by default; devices in no organization count together"
            },
            "per_source_hour_count": {
             "type": "integer",
-            "description": "Automatic isolations of one rule or workflow within an hour, at most per_hour_count, 5 by default"
+            "description": "Automatic isolations of one rule or workflow on one organization's devices within an hour, at most per_org_hour_count, 5 by default"
            },
            "actions_per_hour_count": {
             "type": "integer",
-            "description": "Other automatic actions (end sessions, block, lock, message) of the whole installation within an hour, 1 to 1000, 60 by default"
+            "description": "Other automatic actions (end sessions, block, lock, message) of the whole installation within an hour, 1 to 1000, 300 by default"
+           },
+           "actions_per_org_hour_count": {
+            "type": "integer",
+            "description": "Other automatic actions on one organization's devices within an hour, at most actions_per_hour_count, 60 by default; devices in no organization count together"
            },
            "actions_per_source_hour_count": {
             "type": "integer",
-            "description": "Other automatic actions of one rule or workflow within an hour, at most actions_per_hour_count, 20 by default"
+            "description": "Other automatic actions of one rule or workflow on one organization's devices within an hour, at most actions_per_org_hour_count, 20 by default"
            },
            "ban_failed_signins": {
             "type": "boolean",
@@ -2400,8 +2432,10 @@
           "required": [
            "auto_isolate",
            "per_hour_count",
+           "per_org_hour_count",
            "per_source_hour_count",
            "actions_per_hour_count",
+           "actions_per_org_hour_count",
            "actions_per_source_hour_count",
            "ban_failed_signins",
            "ban_minutes",
@@ -2602,7 +2636,7 @@
            },
            "brake_per_hour_count": {
             "type": "integer",
-            "description": "How many alerts the rule may raise within an hour, 1 to 10000, 60 by default. Above it the rule pauses itself with no end (paused_by brake), writes alert_rule_paused to the audit log and raises one alert about that; a person resumes it"
+            "description": "How many alerts the rule may raise within an hour, 1 to 10000, 60 by default. Above it the rule pauses itself with no end (paused_by brake) for the Wazuh connection, and with a connection of the server the organization, the alerts came from, writes alert_rule_paused to the audit log and raises one alert about that; a person resumes it"
            },
            "actions": {
             "type": "array",
@@ -2967,7 +3001,7 @@
            },
            "brake_per_hour_count": {
             "type": "integer",
-            "description": "How many alerts the rule may raise within an hour, 1 to 10000, 60 by default. Above it the rule pauses itself with no end (paused_by brake), writes alert_rule_paused to the audit log and raises one alert about that; a person resumes it"
+            "description": "How many alerts the rule may raise within an hour, 1 to 10000, 60 by default. Above it the rule pauses itself with no end (paused_by brake) for the Wazuh connection, and with a connection of the server the organization, the alerts came from, writes alert_rule_paused to the audit log and raises one alert about that; a person resumes it"
            },
            "actions": {
             "type": "array",
@@ -3130,7 +3164,7 @@
    "put": {
     "operationId": "automationSmtpSet",
     "summary": "Set the mail settings for alerts",
-    "description": "Replaces the SMTP settings. A missing, empty or masked (\"********\") password keeps the stored one, but only for the same host, port and user and while the certificate check stays on; otherwise the request is refused.",
+    "description": "Replaces the SMTP settings. A missing, empty or masked (\"********\") password keeps the stored one, but only for the same host, port and user and while the certificate check stays on; otherwise the request is refused. Only a super admin may change them.",
     "tags": [
      "automation"
     ],
@@ -14023,6 +14057,16 @@
      },
      "404": {
       "$ref": "#/components/responses/ConsoleNotFound"
+     },
+     "502": {
+      "description": "The server refused the change",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ConsoleError"
+        }
+       }
+      }
      }
     },
     "security": [
@@ -19248,33 +19292,10 @@
    "post": {
     "operationId": "generatorInstall",
     "summary": "Install the generator module",
-    "description": "Syncs the client source of embedded mode from repo and ref or tag, after making sure a signing key exists. It can take minutes and runs on when the caller stops waiting; module status shows the result. Without embedded mode it answers 409. Admins only: super_admin, admin, global_admin or server_admin.",
+    "description": "Syncs the client source of embedded mode after making sure a signing key exists. The repository and the ref are set on the server's host (NEODESK_CLIENT_REPO, NEODESK_CLIENT_REF); without a ref it is the newest imported Companion release. A bundle that was prepared for another commit is built from the synced one after POST /api/generator/bundles/{bundle_id}/rebuild. It can take minutes and runs on when the caller stops waiting; module status shows the result. Without embedded mode it answers 409. Admins only: super_admin, admin or server_admin.",
     "tags": [
      "generator"
     ],
-    "requestBody": {
-     "content": {
-      "application/json": {
-       "schema": {
-        "type": "object",
-        "properties": {
-         "repo": {
-          "type": "string",
-          "description": "The GitHub repository, owner/name"
-         },
-         "tag": {
-          "type": "string",
-          "description": "The tag to sync, when ref is not given"
-         },
-         "ref": {
-          "type": "string",
-          "description": "The branch, tag or commit to sync"
-         }
-        }
-       }
-      }
-     }
-    },
     "responses": {
      "200": {
       "description": "Done",
@@ -19299,7 +19320,7 @@
       }
      },
      "400": {
-      "description": "custom_client_signing_seed_required",
+      "description": "custom_client_signing_seed_required, or host_only_key: the body names a repo, ref or tag",
       "content": {
        "application/json": {
         "schema": {
@@ -19324,7 +19345,7 @@
       "$ref": "#/components/responses/ConsoleUnauthorized"
      },
      "403": {
-      "description": "Admin access required: the route needs the super_admin, admin, global_admin or server_admin role",
+      "description": "Admin access required, or the account lacks server.config",
       "content": {
        "application/json": {
         "schema": {
@@ -19410,6 +19431,7 @@
       "csrfToken": []
      }
     ],
+    "x-permission": "server.config",
     "x-command": "neodesk generator install"
    }
   },
@@ -21332,6 +21354,804 @@
     },
     "x-permission": "server.config",
     "x-command": "neodesk integrations events"
+   }
+  },
+  "/api/integrations/ticket-sync/connectors": {
+   "get": {
+    "operationId": "ticketSyncConnectors",
+    "summary": "List supported ticket sync connectors",
+    "tags": [
+     "ticket-sync"
+    ],
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "success": {
+           "const": true
+          },
+          "data": {
+           "type": "object",
+           "properties": {
+            "connectors": {
+             "type": "array",
+             "items": {
+              "type": "object"
+             }
+            }
+           },
+           "required": [
+            "connectors"
+           ]
+          }
+         },
+         "required": [
+          "success",
+          "data"
+         ]
+        }
+       }
+      }
+     },
+     "401": {
+      "$ref": "#/components/responses/ConsoleUnauthorized"
+     },
+     "403": {
+      "$ref": "#/components/responses/ConsoleForbidden"
+     }
+    },
+    "x-permission": "server.config",
+    "x-command": "neodesk ticket-sync connectors"
+   }
+  },
+  "/api/integrations/ticket-sync/connections": {
+   "get": {
+    "operationId": "ticketSyncList",
+    "summary": "List ticket sync connections",
+    "tags": [
+     "ticket-sync"
+    ],
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "success": {
+           "const": true
+          },
+          "data": {
+           "type": "object",
+           "properties": {
+            "connections": {
+             "type": "array",
+             "items": {
+              "$ref": "#/components/schemas/TicketSyncConnection"
+             }
+            }
+           },
+           "required": [
+            "connections"
+           ]
+          }
+         },
+         "required": [
+          "success",
+          "data"
+         ]
+        }
+       }
+      }
+     },
+     "401": {
+      "$ref": "#/components/responses/ConsoleUnauthorized"
+     },
+     "403": {
+      "$ref": "#/components/responses/ConsoleForbidden"
+     }
+    },
+    "x-permission": "server.config",
+    "x-command": "neodesk ticket-sync connections"
+   },
+   "post": {
+    "operationId": "ticketSyncCreate",
+    "summary": "Create a ticket sync connection",
+    "description": "Creates a ticket sync connection and returns the generated webhook signing secret once. Writes ticket_sync_created to the audit log.",
+    "tags": [
+     "ticket-sync"
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/TicketSyncConnectionInput"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "success": {
+           "const": true
+          },
+          "data": {
+           "$ref": "#/components/schemas/TicketSyncConnection"
+          }
+         },
+         "required": [
+          "success",
+          "data"
+         ]
+        }
+       }
+      }
+     },
+     "401": {
+      "$ref": "#/components/responses/ConsoleUnauthorized"
+     },
+     "403": {
+      "$ref": "#/components/responses/ConsoleForbidden"
+     },
+     "400": {
+      "$ref": "#/components/responses/ConsoleBadRequest"
+     }
+    },
+    "x-permission": "server.config",
+    "x-command": "neodesk ticket-sync create"
+   }
+  },
+  "/api/integrations/ticket-sync/connections/{id}": {
+   "get": {
+    "operationId": "ticketSyncShow",
+    "summary": "Show one ticket sync connection",
+    "tags": [
+     "ticket-sync"
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The connection ID (see ticket-sync connections)"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "success": {
+           "const": true
+          },
+          "data": {
+           "$ref": "#/components/schemas/TicketSyncConnection"
+          }
+         },
+         "required": [
+          "success",
+          "data"
+         ]
+        }
+       }
+      }
+     },
+     "401": {
+      "$ref": "#/components/responses/ConsoleUnauthorized"
+     },
+     "403": {
+      "$ref": "#/components/responses/ConsoleForbidden"
+     },
+     "404": {
+      "$ref": "#/components/responses/ConsoleNotFound"
+     }
+    },
+    "x-permission": "server.config",
+    "x-command": "neodesk ticket-sync show"
+   },
+   "patch": {
+    "operationId": "ticketSyncUpdate",
+    "summary": "Update a ticket sync connection",
+    "description": "Updates fields of a connection. Masked secret values stay unchanged unless the server origin changes or TLS verification is turned off.",
+    "tags": [
+     "ticket-sync"
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The connection ID (see ticket-sync connections)"
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/TicketSyncConnectionInput"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "success": {
+           "const": true
+          },
+          "data": {
+           "$ref": "#/components/schemas/TicketSyncConnection"
+          }
+         },
+         "required": [
+          "success",
+          "data"
+         ]
+        }
+       }
+      }
+     },
+     "401": {
+      "$ref": "#/components/responses/ConsoleUnauthorized"
+     },
+     "403": {
+      "$ref": "#/components/responses/ConsoleForbidden"
+     },
+     "400": {
+      "$ref": "#/components/responses/ConsoleBadRequest"
+     },
+     "404": {
+      "$ref": "#/components/responses/ConsoleNotFound"
+     }
+    },
+    "x-permission": "server.config",
+    "x-command": "neodesk ticket-sync update"
+   },
+   "delete": {
+    "operationId": "ticketSyncDelete",
+    "summary": "Delete a ticket sync connection",
+    "tags": [
+     "ticket-sync"
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The connection ID (see ticket-sync connections)"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "success": {
+           "const": true
+          },
+          "data": {
+           "type": "object",
+           "properties": {
+            "deleted": {
+             "type": "string"
+            }
+           },
+           "required": [
+            "deleted"
+           ]
+          }
+         },
+         "required": [
+          "success",
+          "data"
+         ]
+        }
+       }
+      }
+     },
+     "401": {
+      "$ref": "#/components/responses/ConsoleUnauthorized"
+     },
+     "403": {
+      "$ref": "#/components/responses/ConsoleForbidden"
+     },
+     "404": {
+      "$ref": "#/components/responses/ConsoleNotFound"
+     }
+    },
+    "x-permission": "server.config",
+    "x-command": "neodesk ticket-sync delete"
+   }
+  },
+  "/api/integrations/ticket-sync/connections/{id}/test": {
+   "post": {
+    "operationId": "ticketSyncTest",
+    "summary": "Test a ticket sync connection",
+    "tags": [
+     "ticket-sync"
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The connection ID (see ticket-sync connections)"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "success": {
+           "const": true
+          },
+          "data": {
+           "type": "object"
+          }
+         },
+         "required": [
+          "success",
+          "data"
+         ]
+        }
+       }
+      }
+     },
+     "401": {
+      "$ref": "#/components/responses/ConsoleUnauthorized"
+     },
+     "403": {
+      "$ref": "#/components/responses/ConsoleForbidden"
+     },
+     "404": {
+      "$ref": "#/components/responses/ConsoleNotFound"
+     }
+    },
+    "x-permission": "server.config",
+    "x-command": "neodesk ticket-sync test"
+   }
+  },
+  "/api/integrations/ticket-sync/connections/{id}/discover": {
+   "post": {
+    "operationId": "ticketSyncDiscover",
+    "summary": "Load groups, states, priorities and agents from the ticket system",
+    "tags": [
+     "ticket-sync"
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The connection ID (see ticket-sync connections)"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "success": {
+           "const": true
+          },
+          "data": {
+           "type": "object"
+          }
+         },
+         "required": [
+          "success",
+          "data"
+         ]
+        }
+       }
+      }
+     },
+     "401": {
+      "$ref": "#/components/responses/ConsoleUnauthorized"
+     },
+     "403": {
+      "$ref": "#/components/responses/ConsoleForbidden"
+     },
+     "404": {
+      "$ref": "#/components/responses/ConsoleNotFound"
+     },
+     "502": {
+      "description": "Remote ticket system error"
+     }
+    },
+    "x-permission": "server.config",
+    "x-command": "neodesk ticket-sync discover"
+   }
+  },
+  "/api/integrations/ticket-sync/connections/{id}/run": {
+   "post": {
+    "operationId": "ticketSyncRun",
+    "summary": "Poll a ticket sync connection now",
+    "tags": [
+     "ticket-sync"
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The connection ID (see ticket-sync connections)"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "success": {
+           "const": true
+          },
+          "data": {
+           "type": "object"
+          }
+         },
+         "required": [
+          "success",
+          "data"
+         ]
+        }
+       }
+      }
+     },
+     "401": {
+      "$ref": "#/components/responses/ConsoleUnauthorized"
+     },
+     "403": {
+      "$ref": "#/components/responses/ConsoleForbidden"
+     },
+     "404": {
+      "$ref": "#/components/responses/ConsoleNotFound"
+     },
+     "409": {
+      "description": "Poll already running"
+     }
+    },
+    "x-permission": "server.config",
+    "x-command": "neodesk ticket-sync run"
+   }
+  },
+  "/api/integrations/ticket-sync/connections/{id}/webhook-secret": {
+   "post": {
+    "operationId": "ticketSyncRotateSecret",
+    "summary": "Rotate the incoming webhook signing secret",
+    "tags": [
+     "ticket-sync"
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The connection ID (see ticket-sync connections)"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "success": {
+           "const": true
+          },
+          "data": {
+           "type": "object",
+           "properties": {
+            "webhook_secret": {
+             "type": "string"
+            }
+           },
+           "required": [
+            "webhook_secret"
+           ]
+          }
+         },
+         "required": [
+          "success",
+          "data"
+         ]
+        }
+       }
+      }
+     },
+     "401": {
+      "$ref": "#/components/responses/ConsoleUnauthorized"
+     },
+     "403": {
+      "$ref": "#/components/responses/ConsoleForbidden"
+     },
+     "404": {
+      "$ref": "#/components/responses/ConsoleNotFound"
+     }
+    },
+    "x-permission": "server.config",
+    "x-command": "neodesk ticket-sync rotate-secret"
+   }
+  },
+  "/api/integrations/ticket-sync/connections/{id}/deliveries": {
+   "get": {
+    "operationId": "ticketSyncDeliveries",
+    "summary": "List outgoing deliveries for a ticket sync connection",
+    "tags": [
+     "ticket-sync"
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The connection ID (see ticket-sync connections)"
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 200,
+       "default": 50
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "success": {
+           "const": true
+          },
+          "data": {
+           "type": "object",
+           "properties": {
+            "deliveries": {
+             "type": "array",
+             "items": {
+              "type": "object"
+             }
+            }
+           },
+           "required": [
+            "deliveries"
+           ]
+          }
+         },
+         "required": [
+          "success",
+          "data"
+         ]
+        }
+       }
+      }
+     },
+     "401": {
+      "$ref": "#/components/responses/ConsoleUnauthorized"
+     },
+     "403": {
+      "$ref": "#/components/responses/ConsoleForbidden"
+     },
+     "404": {
+      "$ref": "#/components/responses/ConsoleNotFound"
+     }
+    },
+    "x-permission": "server.config",
+    "x-command": "neodesk ticket-sync deliveries"
+   }
+  },
+  "/api/integrations/ticket-sync/connections/{id}/log": {
+   "get": {
+    "operationId": "ticketSyncLog",
+    "summary": "List sync activity log entries for a connection",
+    "tags": [
+     "ticket-sync"
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The connection ID (see ticket-sync connections)"
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 500,
+       "default": 100
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "success": {
+           "const": true
+          },
+          "data": {
+           "type": "object",
+           "properties": {
+            "entries": {
+             "type": "array",
+             "items": {
+              "$ref": "#/components/schemas/TicketSyncLogEntry"
+             }
+            }
+           },
+           "required": [
+            "entries"
+           ]
+          }
+         },
+         "required": [
+          "success",
+          "data"
+         ]
+        }
+       }
+      }
+     },
+     "401": {
+      "$ref": "#/components/responses/ConsoleUnauthorized"
+     },
+     "403": {
+      "$ref": "#/components/responses/ConsoleForbidden"
+     },
+     "404": {
+      "$ref": "#/components/responses/ConsoleNotFound"
+     }
+    },
+    "x-permission": "server.config",
+    "x-command": "neodesk ticket-sync log"
+   }
+  },
+  "/api/integrations/ticket-sync/connections/{id}/sync-ticket/{ticketId}": {
+   "post": {
+    "operationId": "ticketSyncPush",
+    "summary": "Push one NeoDesk ticket to a ticket sync connection",
+    "tags": [
+     "ticket-sync"
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The connection ID (see ticket-sync connections)"
+     },
+     {
+      "name": "ticketId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "The NeoDesk ticket number"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "success": {
+           "const": true
+          },
+          "data": {
+           "$ref": "#/components/schemas/ExternalTicketLink"
+          }
+         },
+         "required": [
+          "success",
+          "data"
+         ]
+        }
+       }
+      }
+     },
+     "401": {
+      "$ref": "#/components/responses/ConsoleUnauthorized"
+     },
+     "403": {
+      "$ref": "#/components/responses/ConsoleForbidden"
+     },
+     "400": {
+      "$ref": "#/components/responses/ConsoleBadRequest"
+     },
+     "404": {
+      "$ref": "#/components/responses/ConsoleNotFound"
+     },
+     "502": {
+      "description": "Remote ticket system error"
+     }
+    },
+    "x-permission": "server.config",
+    "x-command": "neodesk ticket-sync push"
    }
   },
   "/api/integrations/mail-intake/mailboxes": {
@@ -23671,7 +24491,7 @@
    "patch": {
     "operationId": "wazuhUpdate",
     "summary": "Change a connection",
-    "description": "Give the fields to change; scope and organization are fixed. Refused while a setup works on the connection. Writes wazuh_connection_changed to the audit log with the names of the changed fields.",
+    "description": "Give the fields to change; scope and organization are fixed. Refused while a setup works on the connection. Writes wazuh_connection_changed to the audit log with the names of the changed fields. On an organization's connection that reads one agent group, only a server-wide account changes the indexer's address and login, and with an indexer the api_url too; it names the api_url in the change that gives such a connection an indexer.",
     "tags": [
      "wazuh"
     ],
@@ -24913,7 +25733,7 @@
    "post": {
     "operationId": "wazuhRolloutDryRun",
     "summary": "Show what the rollout's next run would do",
-    "description": "Judges every device the rollout selects as a run would, now, and answers the jobs it would queue and the devices that wait, with exact counts, without queueing, registering or writing anything. Asks Wazuh for the manager's version and the fleet for the device scope of the account the rollout runs as. With fields of the rollout's PATCH in the body, it judges the rollout as changed and as run by the caller, who becomes the account it runs as with the change: the numbers a person confirms before switching a rollout on or widening it. An empty body judges it as it is.",
+    "description": "Judges every device the rollout selects as a run would, now, and answers the jobs it would queue and the devices that wait, with exact counts, without queueing, registering or writing anything. Asks Wazuh for the manager's version and the fleet for the device scope of the account the rollout runs as. With fields of the rollout's PATCH in the body, it judges the rollout as changed and as run by the caller, who becomes the account it runs as with the change: the numbers a person confirms before switching a rollout on or widening it. An empty body judges it as it is. The numbers are those of the whole run; an account limited to some devices gets the names of those.",
     "tags": [
      "wazuh"
     ],
@@ -25025,7 +25845,7 @@
    "get": {
     "operationId": "wazuhRolloutDevices",
     "summary": "List the devices of an agent rollout",
-    "description": "The devices the rollout selects, with their state as its last run saw them, by device ID.",
+    "description": "The devices the rollout selects, with their state as its last run saw them, by device ID. An account limited to some devices gets those, in the counts too.",
     "tags": [
      "wazuh"
     ],
@@ -29978,7 +30798,7 @@
    "post": {
     "operationId": "meshShare",
     "summary": "Make a share link for a MeshCentral device",
-    "description": "Makes a link to the device's desktop over MeshCentral. The link of an account without remote control is view only, whatever view_only says. A link made with an API token ends with the token. The answer is the API server's, as it is.",
+    "description": "Makes a guest link to the device's desktop over MeshCentral, listed and taken back with the other guest links. The link of an account without remote control is view only, whatever view_only says. A link made with an API token ends with the token. The answer is the API server's, as it is.",
     "tags": [
      "mesh"
     ],
@@ -30026,7 +30846,7 @@
           },
           "path": {
            "type": "string",
-           "description": "The console page for the link: /remote/<id>?transport=mesh&mesh_share=<token>"
+           "description": "The console page for the link: /remote/<id>?transport=mesh&guest=<token>"
           },
           "view_only": {
            "type": "boolean"
@@ -30076,7 +30896,7 @@
       "csrfToken": []
      }
     ],
-    "x-permission": "device.connect",
+    "x-permission": "device.connect and guest.create",
     "x-command": "neodesk mesh share",
     "x-secrets": true
    }
@@ -32198,7 +33018,7 @@
    "post": {
     "operationId": "invitesApproveKey",
     "summary": "Accept the new key of a computer that joined with an invite and was reinstalled",
-    "description": "A reinstall or reset gives a computer a new key, and its join with the invite is refused until someone accepts the key. The computer then joins again with the same invite; its old tokens and sessions end.",
+    "description": "A reinstall or reset gives a computer a new key, and its join with the invite is refused until someone accepts the key. The request names the key by its hash, as the device (key_request.key_hash) and the invite (refused.new_key.key_hash) give it, so an approval is for the key somebody looked at. The computer then joins again with the same invite; its old tokens and sessions end.",
     "tags": [
      "invites"
     ],
@@ -32214,16 +33034,24 @@
      }
     ],
     "requestBody": {
+     "required": true,
      "content": {
       "application/json": {
        "schema": {
         "type": "object",
         "properties": {
+         "key": {
+          "type": "string",
+          "description": "The key_hash of the new key"
+         },
          "service_key": {
           "type": "string",
           "description": "The fingerprint of the key its background service waits with, to approve that as well"
          }
-        }
+        },
+        "required": [
+         "key"
+        ]
        }
       }
      }
@@ -32247,6 +33075,16 @@
        }
       }
      },
+     "400": {
+      "description": "key_required: the request names no key_hash",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ConsoleError"
+        }
+       }
+      }
+     },
      "401": {
       "$ref": "#/components/responses/ConsoleUnauthorized"
      },
@@ -32264,7 +33102,7 @@
       }
      },
      "409": {
-      "description": "service_key_changed: another key than the one with this fingerprint is there by now",
+      "description": "key_replaced: another key than the one with this key_hash waits by now. service_key_changed: the background service waits with another key than service_key",
       "content": {
        "application/json": {
         "schema": {
@@ -32647,6 +33485,14 @@
            "type": "string",
            "description": "The link that opens the client"
           },
+          "key": {
+           "type": "string",
+           "description": "The server's public key, the --key of a join command with an http link; left out with an https one"
+          },
+          "api_server": {
+           "type": "string",
+           "description": "The server's API address, the --api of a join command with an http link; left out when it is on the link's host"
+          },
           "mailed": {
            "type": "boolean"
           },
@@ -32912,6 +33758,51 @@
             "key_request": {
              "type": "boolean",
              "description": "Whether the computer's new key waits for approval (see onboard devices approve-key)"
+            },
+            "new_key": {
+             "type": [
+              "object",
+              "null"
+             ],
+             "description": "The new key that waits, null for none",
+             "properties": {
+              "hostname": {
+               "type": "string"
+              },
+              "platform": {
+               "type": "string"
+              },
+              "ip": {
+               "type": "string",
+               "description": "The address it came from"
+              },
+              "requested_at": {
+               "type": [
+                "string",
+                "null"
+               ],
+               "format": "date-time"
+              },
+              "fingerprint": {
+               "type": "string",
+               "description": "The start of the key, for people to compare"
+              },
+              "key_hash": {
+               "type": "string",
+               "description": "The SHA-256 of the whole key in hex. An approval names the key by it"
+              },
+              "earlier_ip": {
+               "type": "string",
+               "description": "The address of another key that waited before this one, empty for none"
+              },
+              "earlier_at": {
+               "type": [
+                "string",
+                "null"
+               ],
+               "format": "date-time"
+              }
+             }
             }
            }
           }
@@ -35454,7 +36345,7 @@
    "get": {
     "operationId": "billingReportsExport",
     "summary": "Export billing work reports as CSV or PDF (use --output)",
-    "description": "With format=csv the console passes the call on to the server API and answers with what it said, errors as {\"error\": \"...\"}. With format=pdf the console makes the PDF from the server API's CSV: labels in the request's language, dates, durations and amounts in the formats of the account (its time zone, the browser's region), A4, or US Letter for a reader in the US or Canada. Holds up to 5000 reports, each with its session. The CSV is UTF-8 with a byte order mark, comma separated with CRLF line ends; times are RFC 3339 UTC with milliseconds, amounts decimal strings in the currency's major unit with the currency in the next column.",
+    "description": "With format=csv the console passes the call on to the server API and answers with what it said, errors as {\"error\": \"...\"}. With format=pdf the console makes the PDF from the server API's CSV: labels in the request's language, dates, durations and amounts in the formats of the account (its time zone, the browser's region), A4, or US Letter for a reader in the US or Canada. Holds up to 5000 reports, each with its session; when there are older ones, a last line says so. The CSV is UTF-8 with a byte order mark, comma separated with CRLF line ends; times are RFC 3339 UTC with milliseconds, amounts decimal strings in the currency's major unit with the currency in the next column.",
     "tags": [
      "billing"
     ],
@@ -35772,7 +36663,7 @@
    "get": {
     "operationId": "billingSessionsExport",
     "summary": "Export billed sessions as CSV (use --output)",
-    "description": "The console passes the call on to the server API and answers with what it said, errors as {\"error\": \"...\"}. Holds up to 5000 sessions, newest first. The CSV is UTF-8 with a byte order mark, comma separated with CRLF line ends; times are RFC 3339 UTC with milliseconds, amounts decimal strings in the currency's major unit with the currency in the next column.",
+    "description": "The console passes the call on to the server API and answers with what it said, errors as {\"error\": \"...\"}. Holds up to 5000 sessions, newest first; when there are older ones, a last line says so. The CSV is UTF-8 with a byte order mark, comma separated with CRLF line ends; times are RFC 3339 UTC with milliseconds, amounts decimal strings in the currency's major unit with the currency in the next column.",
     "tags": [
      "billing"
     ],
@@ -38680,7 +39571,7 @@
    "post": {
     "operationId": "fleetTaskRetry",
     "summary": "Run a fleet task again on the devices where it failed",
-    "description": "Sends the task again to the devices whose run failed or timed out, NeoDesk Companion devices left out.",
+    "description": "Sends the task again to the devices whose run failed or timed out. NeoDesk Companion devices and devices outside the device scope of the task's account or of the caller are left out; the answer is 403 when that leaves none.",
     "tags": [
      "fleet"
     ],
@@ -38982,6 +39873,10 @@
              },
              "created_by": {
               "type": "string"
+             },
+             "updated_by": {
+              "type": "string",
+              "description": "Who changed the workflow last, empty when nobody has"
              },
              "created_at": {
               "type": "string",
@@ -49510,7 +50405,7 @@
    "get": {
     "operationId": "recordingsRules",
     "summary": "List the recording rules of the server, organizations, device groups and devices",
-    "description": "The widest scope first, then by scope_id.",
+    "description": "The widest scope first, then by scope_id. An account that doesn't see every device gets the server's rule and those it may change: of its organizations, of the device groups it may change and of the devices it sees.",
     "tags": [
      "recordings"
     ],
@@ -49560,7 +50455,7 @@
    "put": {
     "operationId": "recordingsRuleSet",
     "summary": "Set a recording rule: off, on request or always, the watermark, and for the server or an organization the retention in days",
-    "description": "Saving a rule replaces it: a value left out is taken from the wider rule. A rule without mode, watermark and retention_days is removed. A device's rule wins over its groups' (the strictest group wins), then its organization's, then the server's; the watermark is resolved the same way, and among groups on wins over off. Answers every rule, as GET does. Writes recording_rule_saved to the audit log.",
+    "description": "Saving a rule replaces it: a value left out is taken from the wider rule. A rule without mode, watermark and retention_days is removed. A device's rule wins over its groups' (the strictest group wins), then its organization's, then the server's; the watermark is resolved the same way, and among groups on wins over off. An account that doesn't see every device changes the rules of its organizations, of the device groups it may change and of the devices it sees, and gets 403 for any other and for the server's. Answers the rules as GET does. Writes recording_rule_saved to the audit log.",
     "tags": [
      "recordings"
     ],
@@ -49682,7 +50577,7 @@
    "delete": {
     "operationId": "recordingsRuleDelete",
     "summary": "Remove a recording rule: the wider rule applies again",
-    "description": "Removing a rule that doesn't exist is no error. Answers every rule, as GET /api/recordings/rules does. Writes recording_rule_deleted to the audit log.",
+    "description": "Removing a rule that doesn't exist is no error. The same rules as with PUT are the account's to remove. Answers the rules as GET /api/recordings/rules does. Writes recording_rule_deleted to the audit log.",
     "tags": [
      "recordings"
     ],
@@ -51767,7 +52662,7 @@
       "csrfToken": []
      }
     ],
-    "x-permission": "remote_target.test",
+    "x-permission": "remote_target.test and remote_target.edit",
     "x-command": "neodesk remote-targets test"
    }
   },
@@ -51911,7 +52806,7 @@
    "patch": {
     "operationId": "remoteTargetsUpdate",
     "summary": "Change a remote target",
-    "description": "Fields that are missing or empty keep their value, except platform, which a change without it clears.",
+    "description": "Fields that are missing or empty keep their value, except platform, which a change without it clears. A new host, port or protocol deletes the saved password: credential_mode becomes prompt until a password is saved again.",
     "tags": [
      "remote-targets"
     ],
@@ -52059,7 +52954,7 @@
    "post": {
     "operationId": "remoteTargetsCertificateAccept",
     "summary": "Trust a remote target's certificate",
-    "description": "Saves the fingerprint as the target's trusted certificate; sessions then check it.",
+    "description": "Saves the fingerprint as the target's trusted certificate; sessions then check it. Another fingerprint in place of a trusted one needs remote_target.edit.",
     "tags": [
      "remote-targets"
     ],
@@ -55640,7 +56535,7 @@
    "get": {
     "operationId": "settingsFile",
     "summary": "Show an advanced settings file",
-    "description": "Files that hold the server's secrets (the env files and the session secret) open for a super admin only; a refusal goes into the audit log.",
+    "description": "Files that hold the server's secrets (the env files and the session secret) and those the host runs programs by (the service units, supervisord.conf and docker-compose.yml) open for a super admin only; a refusal goes into the audit log.",
     "tags": [
      "settings"
     ],
@@ -55764,7 +56659,7 @@
    "put": {
     "operationId": "settingsFileSet",
     "summary": "Replace an advanced settings file (may need a restart)",
-    "description": "Backs up the file and replaces it, and logs it in the audit log. Files that hold the server's secrets save for a super admin only. A file the server or the console reads at its start goes into your restart transaction (restartRequired) and is written only once the transaction takes it; POST /api/settings/advanced/restart applies it.",
+    "description": "Backs up the file and replaces it, and logs it in the audit log. Files that hold the server's secrets save for a super admin only. The service units, supervisord.conf and docker-compose.yml are read only: change them on the host. A file the server or the console reads at its start goes into your restart transaction (restartRequired) and is written only once the transaction takes it; POST /api/settings/advanced/restart applies it.",
     "tags": [
      "settings"
     ],
@@ -59800,10 +60695,19 @@
               "open",
               "restricted"
              ]
+            },
+            "tickets_without_device": {
+             "type": "string",
+             "enum": [
+              "all",
+              "own"
+             ],
+             "description": "Who reads a ticket that names no device: all is every account that reads tickets; with own an account limited to some devices reads only those assigned to it or opened by it"
             }
            },
            "required": [
-            "mode"
+            "mode",
+            "tickets_without_device"
            ]
           }
          },
@@ -59828,7 +60732,7 @@
    "post": {
     "operationId": "settingsDeviceScopeSet",
     "summary": "Set whether new accounts see every device",
-    "description": "Logs the change in the audit log.",
+    "description": "Give mode, tickets_without_device or both. Logs each change in the audit log.",
     "tags": [
      "settings"
     ],
@@ -59846,11 +60750,16 @@
            "restricted"
           ],
           "description": "In any letter case; empty means open"
+         },
+         "tickets_without_device": {
+          "type": "string",
+          "enum": [
+           "all",
+           "own"
+          ],
+          "description": "Who reads a ticket that names no device: all is every account that reads tickets; with own an account limited to some devices reads only those assigned to it or opened by it. A new install starts with own"
          }
-        },
-        "required": [
-         "mode"
-        ]
+        }
        }
       }
      }
@@ -59875,10 +60784,19 @@
               "open",
               "restricted"
              ]
+            },
+            "tickets_without_device": {
+             "type": "string",
+             "enum": [
+              "all",
+              "own"
+             ],
+             "description": "Who reads a ticket that names no device: all is every account that reads tickets; with own an account limited to some devices reads only those assigned to it or opened by it"
             }
            },
            "required": [
-            "mode"
+            "mode",
+            "tickets_without_device"
            ]
           }
          },
@@ -59891,7 +60809,7 @@
       }
      },
      "400": {
-      "description": "No mode, or one that is not open or restricted",
+      "description": "Neither member, or a value that is not one of its own",
       "content": {
        "application/json": {
         "schema": {
@@ -60403,7 +61321,7 @@
    "put": {
     "operationId": "settingsSmtpSet",
     "summary": "Set the mail server the console sends mail with",
-    "description": "A member left out keeps its saved value; host and from are required when none is saved. A missing or masked (********) password keeps the saved one, but only while host, port and user stay and the certificate check stays on; else the password must be given. Logs the change in the audit log.",
+    "description": "A member left out keeps its saved value; host and from are required when none is saved. A missing or masked (********) password keeps the saved one, but only while host, port and user stay and the certificate check stays on; else the password must be given. Logs the change in the audit log. Only a super admin may change them.",
     "tags": [
      "settings"
     ],
@@ -62064,7 +62982,7 @@
    "put": {
     "operationId": "settingsLdapSet",
     "summary": "Set the LDAP sign-in settings (give them as --data JSON)",
-    "description": "Passes the settings on to the server API, which changes only the settings the body names: a setting left out keeps its stored value. A missing or masked bind password keeps the stored one; an empty one clears it. A new host, port or bind_dn, and a connection that checks the server less than before, need the password again: 400 with the field bind_password. When the new settings send no password, the stored one is cleared. Switched on, the settings must be usable for a sign-in. Logs the change in the audit log.",
+    "description": "Passes the settings on to the server API, which changes only the settings the body names: a setting left out keeps its stored value. A missing or masked bind password keeps the stored one; an empty one clears it. A new host, port or bind_dn, and a connection that checks the server less than before, need the password again: 400 with the field bind_password. When the new settings send no password, the stored one is cleared. Switched on, the settings must be usable for a sign-in. Logs the change in the audit log. Only a super admin may change them.",
     "tags": [
      "settings"
     ],
@@ -62523,7 +63441,7 @@
    "put": {
     "operationId": "settingsServerConfigSet",
     "summary": "Change server settings from the allowed list (some need a restart)",
-    "description": "Checks the keys against the allowed list and writes them to the env file with a backup. The change goes into your restart transaction (pendingRestart): confirm it with POST /api/settings/restart/confirm. With dryRun the changes are only checked and answered, secrets masked. Logs the change in the audit log.",
+    "description": "Checks the keys against the allowed list and writes them to the env file with a backup. The change goes into your restart transaction (pendingRestart): confirm it with POST /api/settings/restart/confirm. With dryRun the changes are only checked and answered, secrets masked. Logs the change in the audit log. Only a super admin may change them.",
     "tags": [
      "settings"
     ],
@@ -62972,7 +63890,7 @@
    "put": {
     "operationId": "settingsOidcSet",
     "summary": "Set the single sign-on (OIDC) settings (give them as --data JSON)",
-    "description": "Passes the settings on to the server API, which changes only the settings the body names: a setting left out keeps its stored value. A missing or masked client_secret keeps the stored one; an empty one clears it. Another issuer_url or token_url needs the secret again: 400 with the field client_secret. Switched on, it needs a redirect_url with the path of the callback, and settings a sign-in can use. Logs the change in the audit log.",
+    "description": "Passes the settings on to the server API, which changes only the settings the body names: a setting left out keeps its stored value. A missing or masked client_secret keeps the stored one; an empty one clears it. Another issuer_url or token_url needs the secret again: 400 with the field client_secret. Switched on, it needs a redirect_url with the path of the callback, and settings a sign-in can use. Logs the change in the audit log. Only a super admin may change them.",
     "tags": [
      "settings"
     ],
@@ -64307,7 +65225,7 @@
    "post": {
     "operationId": "backupsRestore",
     "summary": "Restore a backup file. Replaces the current data",
-    "description": "Only a super admin may restore. Takes a multipart form with the file in the field backup, at most 200 MB, and the parts to restore as text fields \"true\" or \"false\". A gzip file is a full backup: restore_database and restore_uploads are on unless \"false\", restore_secrets, restore_env and restore_go_db off unless \"true\". Anything else is read as a settings snapshot: restore_users is off unless \"true\", the other parts on unless \"false\". The restore runs to its end even when the caller goes away, for at most 30 minutes, and goes into the audit log.",
+    "description": "Only a super admin may restore. Takes a multipart form with the file in the field backup, at most 200 MB, and the parts to restore as text fields \"true\" or \"false\". A gzip file is a full backup: restore_database and restore_uploads are on unless \"false\", restore_secrets, restore_env and restore_go_db off unless \"true\". Anything else is read as a settings snapshot: restore_users is off unless \"true\", the other parts on unless \"false\". The restore runs to its end even when the caller goes away, for at most 30 minutes, and goes into the audit log. A restore of the database (restore_database, restore_go_db), of the secrets or of the accounts of a snapshot (restore_users) ends every sign-in and removes the links to set a password. What this server knows as revoked, disabled or used stays so: API tokens, API keys, device tokens, invites, relay nodes, blocked device IDs and, in a backup made on this server, accounts and passkeys. The account of the caller then stays as it is.",
     "tags": [
      "backups"
     ],
@@ -64462,13 +65380,43 @@
             "backup_version": {
              "type": "string",
              "description": "Settings snapshots only: the console version that made it"
+            },
+            "signed_out": {
+              "type": "boolean",
+              "description": "Every sign-in ended, the caller's too"
+            },
+            "compared": {
+              "type": "boolean",
+              "description": "With signed_out: whether the backup was made on this server, so that what was revoked, disabled or used since stays so"
+            },
+            "accounts_back": {
+              "type": "array",
+              "description": "With signed_out: accounts that had been deleted on this server. They are back, disabled",
+              "items": {
+                "type": "string"
+              }
+            },
+            "accounts_back_enabled": {
+              "type": "array",
+              "description": "With signed_out: accounts that had been deleted on this server and are back enabled, as no administrator is left who could enable them",
+              "items": {
+                "type": "string"
+              }
+            },
+            "org_accounts_back": {
+              "type": "array",
+              "description": "With signed_out: accounts of organizations that had been deleted on this server, each with its organization in brackets. They are back without a password",
+              "items": {
+                "type": "string"
+              }
             }
            },
            "required": [
             "type",
             "restored",
             "skipped",
-            "warnings"
+            "warnings",
+            "signed_out"
            ]
           }
          },
@@ -64582,7 +65530,7 @@
    "put": {
     "operationId": "settingsSamlSet",
     "summary": "Set the SAML single sign-on settings and import the identity provider's metadata",
-    "description": "Give the fields to change; the others keep their value. metadata_xml takes a metadata file's text, metadata_url fetches the metadata now (http or https, not this machine or a cloud metadata address, no redirects, in 10 seconds); with both, metadata_xml wins. Both given empty remove the metadata and turn SAML off. SAML can be on only with metadata, and assertions must be signed by the identity provider. Logs the change in the audit log.",
+    "description": "Give the fields to change; the others keep their value. metadata_xml takes a metadata file's text, metadata_url fetches the metadata now (http or https, not this machine or a cloud metadata address, no redirects, in 10 seconds); with both, metadata_xml wins. Both given empty remove the metadata and turn SAML off. SAML can be on only with metadata, and assertions must be signed by the identity provider. Logs the change in the audit log. Only a super admin may change them.",
     "tags": [
      "settings"
     ],
@@ -64665,7 +65613,7 @@
       }
      },
      "400": {
-      "description": "No field of the settings is in the body, a value has the wrong type or is too long, default_role is not a role (code invalid_value), the metadata does not pass or could not be fetched (code metadata_invalid), or enabled is true without metadata (code metadata_required)",
+      "description": "No field of the settings is in the body, a value has the wrong type or is too long, default_role is not a role (code invalid_value), the metadata does not pass or could not be fetched (code metadata_invalid), enabled is true without metadata (code metadata_required), or SAML is turned on while no console address is set (code address_required)",
       "content": {
        "application/json": {
         "schema": {
@@ -65431,7 +66379,7 @@
    "post": {
     "operationId": "updatesApplianceGoBack",
     "summary": "Roll back the VM appliance or Docker Compose install to the previous version",
-    "description": "Requests a rollback to the previous version and pre-update backup. Requires password or second-factor confirmation in a browser session.",
+    "description": "Requests a rollback to the previous version and pre-update backup. Requires password or second-factor confirmation in a browser session. Only for super admins.",
     "tags": [
      "updates"
     ],
@@ -67164,7 +68112,7 @@
    "post": {
     "operationId": "updatesRollback",
     "summary": "Go back to the version before an update, from its backup",
-    "description": "Puts the binary from the backup back in place and logs it in the audit log. Under a supervisor the console exits two seconds after the answer, so that it starts again on the new binary.",
+    "description": "Puts the binary from the backup back in place and logs it in the audit log. Under a supervisor the console exits two seconds after the answer, so that it starts again on the new binary. Only for super admins.",
     "tags": [
      "updates"
     ],
@@ -71875,6 +72823,12 @@
              "items": {
               "$ref": "#/components/schemas/TicketAttachment"
              }
+            },
+            "external_links": {
+             "type": "array",
+             "items": {
+              "$ref": "#/components/schemas/ExternalTicketLink"
+             }
             }
            },
            "required": [
@@ -73983,7 +74937,7 @@
    "get": {
     "operationId": "usersAvatars",
     "summary": "List which accounts have a profile picture",
-    "description": "Every signed-in account may read it.",
+    "description": "An account with a role for the whole server sees everybody's, any other its own, those of the members of its organizations and those of the server's own staff (accounts with a role for the whole server or in no organization).",
     "tags": [
      "users"
     ],
@@ -75923,7 +76877,7 @@
    "patch": {
     "operationId": "usersUpdate",
     "summary": "Change an account: name, role, email, groups, disabled. Give only what changes",
-    "description": "Only an account whose role you could give, or your own. A new name or role ends every session of the account and revokes its access tokens; a new password does too, but keeps your own session when you change your own. Disabling ends its sessions and access tokens; turning off two-factor sign-in deletes its secret and recovery codes. Your own groups, folders, devices and strategy you can change only when you could give your own role. A new email address waits for its confirmation; accounts from LDAP or SAML keep the address their provider gives. You can change the address of an account OpenID Connect or SCIM made, but not your own; giving the address it has confirms it. When the mail server refuses the confirmation mail, the other fields are saved all the same and the answer is the error.",
+    "description": "Only an account whose role you could give, or your own. A new name or role ends every session of the account and revokes its access tokens; a new password does too, but keeps your own session when you change your own. Disabling ends its sessions and access tokens; turning off two-factor sign-in deletes its secret and recovery codes. Your own groups, folders, devices and strategy you can change only when you could give your own role. A new email address waits for its confirmation; accounts from LDAP or SAML keep the address their provider gives. You can change the address of an account OpenID Connect or SCIM made, but not your own: whoever has the new address at the provider gets the account, also when somebody else signed in to it before. Giving the address it has confirms it. When the mail server refuses the confirmation mail, the other fields are saved all the same and the answer is the error.",
     "tags": [
      "users"
     ],
@@ -76408,7 +77362,7 @@
    "get": {
     "operationId": "usersAvatar",
     "summary": "Download an account's profile picture (use --output)",
-    "description": "Every signed-in account may read any picture. The ETag is the picture's version: with ?v= set to the current version the answer may be kept for a day, and If-None-Match with the ETag answers 304.",
+    "description": "An account with a role for the whole server sees everybody's, any other its own, those of the members of its organizations and those of the server's own staff (accounts with a role for the whole server or in no organization); any other picture answers 404. The ETag is the picture's version: with ?v= set to the current version the answer may be kept for a day, and If-None-Match with the ETag answers 304.",
     "tags": [
      "users"
     ],
@@ -76968,7 +77922,7 @@
       }
      },
      "429": {
-      "description": "Too many wrong confirmations: the account is locked for the seconds in Retry-After (code account_locked)",
+      "description": "Too many wrong confirmations: the account is locked for the seconds in Retry-After (code account_locked), or its codes are not checked for that long (code too_many_codes)",
       "content": {
        "application/json": {
         "schema": {
@@ -77808,7 +78762,7 @@
       "$ref": "#/components/responses/ConsoleNotFound"
      },
      "429": {
-      "description": "Too many wrong confirmations: the account is locked for the seconds in Retry-After (code account_locked)",
+      "description": "Too many wrong confirmations: the account is locked for the seconds in Retry-After (code account_locked), or its codes are not checked for that long (code too_many_codes)",
       "content": {
        "application/json": {
         "schema": {
@@ -78510,6 +79464,64 @@
     ],
     "x-permission": "user.security",
     "x-command": "neodesk users require-two-factor"
+   }
+  },
+  "/api/users/{id}/signon-link": {
+   "delete": {
+    "operationId": "usersClearSignonLink",
+    "summary": "Clear the link between a single sign-on account and its person at the provider",
+    "description": "A single sign-on account belongs to one person at the identity provider, by the provider's own id of them. This takes that away, for a person the provider made anew: the next one the account's name or email address fits gets the account. The account's sessions end and its access tokens are revoked. An account without a link stays as it is.",
+    "tags": [
+     "users"
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "description": "The account ID (see users list)",
+      "schema": {
+       "type": "integer",
+       "minimum": 1
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ConsoleSuccess"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/ConsoleBadRequest"
+     },
+     "401": {
+      "$ref": "#/components/responses/ConsoleUnauthorized"
+     },
+     "403": {
+      "$ref": "#/components/responses/ConsoleForbidden"
+     },
+     "404": {
+      "$ref": "#/components/responses/ConsoleNotFound"
+     }
+    },
+    "security": [
+     {
+      "apiToken": []
+     },
+     {
+      "consoleSession": [],
+      "csrfToken": []
+     }
+    ],
+    "x-permission": "user.security",
+    "x-command": "neodesk users clear-signon-link",
+    "x-destructive": true
    }
   },
   "/api/users/{id}/two-factor/reset": {
@@ -81146,7 +82158,7 @@
    "put": {
     "operationId": "serverPutAuthLdapConfig",
     "summary": "Save the LDAP settings",
-    "description": "The body replaces the settings. Without bind_password, or with the mask \u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022, the stored password stays; \"\" clears it. A new host, port or bind_dn, and a connection that checks the server less than before, need the password again: 400 with the field bind_password. When the new settings send no password, the stored one is cleared. Without allow_signup it stays as it is. Settings that are on are checked first: a broken filter or role map line is refused with its field.",
+    "description": "The body replaces the settings. Without bind_password, or with the mask \u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022, the stored password stays; \"\" clears it. A new host, port or bind_dn, and a connection that checks the server less than before, need the password again: 400 with the field bind_password. When the new settings send no password, the stored one is cleared. Without allow_signup it stays as it is. Settings that are on are checked first: a broken filter or role map line is refused with its field. Only a super admin may change them.",
     "tags": [
      "server single sign-on"
     ],
@@ -82018,7 +83030,7 @@
    "put": {
     "operationId": "serverPutAuthOidcConfig",
     "summary": "Save the single sign-on (OpenID Connect) settings",
-    "description": "The body replaces the settings: a field left out is cleared, the client secret too unless the body has the mask \u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022. An issuer that is no address or that the server may not reach, missing endpoints without auto_discovery and unknown roles are refused with their field. Another issuer_url or token_url needs the secret again: 400 with the field client_secret.",
+    "description": "The body replaces the settings: a field left out is cleared, the client secret too unless the body has the mask \u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022. An issuer that is no address or that the server may not reach, missing endpoints without auto_discovery and unknown roles are refused with their field. Another issuer_url or token_url needs the secret again: 400 with the field client_secret. Only a super admin may change them.",
     "tags": [
      "server single sign-on"
     ],
@@ -82290,7 +83302,7 @@
    "get": {
     "operationId": "serverGetBillingCheck",
     "summary": "Check whether a device may start a billed session",
-    "description": "Answers allowed: true without a contract, and when billing is not set up on the server.",
+    "description": "Answers allowed: true without a contract, and when billing is not set up on the server. A caller limited to some devices gets 403 for any other device.",
     "tags": [
      "server billing"
     ],
@@ -82367,6 +83379,7 @@
    "get": {
     "operationId": "serverGetBillingContracts",
     "summary": "List billing contracts",
+    "description": "A caller limited to some devices gets the contracts of those devices, of the device groups open to it and of the organizations that hold one of its devices.",
     "tags": [
      "server billing"
     ],
@@ -83117,6 +84130,7 @@
    "get": {
     "operationId": "serverGetBillingPackagesIdPreview",
     "summary": "Show what a package billed in one month",
+    "description": "Worked out over the contracts the caller sees.",
     "tags": [
      "server billing"
     ],
@@ -83137,6 +84151,14 @@
       "schema": {
        "type": "string",
        "pattern": "^[0-9]{4}-[0-9]{2}$"
+      }
+     },
+     {
+      "name": "contract_ids",
+      "in": "query",
+      "description": "Only these contracts, separated by commas; an empty value keeps none",
+      "schema": {
+       "type": "string"
       }
      }
     ],
@@ -83202,6 +84224,7 @@
    "get": {
     "operationId": "serverGetBillingReports",
     "summary": "List work reports",
+    "description": "A caller limited to some devices gets the rows of those devices alone.",
     "tags": [
      "server billing"
     ],
@@ -83286,7 +84309,7 @@
    "get": {
     "operationId": "serverGetBillingReportsExport",
     "summary": "Export work reports as CSV",
-    "description": "Holds up to 5000 reports, each with its session. The PDF is the console's (GET /api/panel/billing/reports/export?format=pdf). The CSV is UTF-8 with a byte order mark, comma separated with CRLF line ends; times are RFC 3339 UTC with milliseconds, amounts decimal strings in the currency's major unit with the currency in the next column.",
+    "description": "Holds up to 5000 reports, each with its session; when there are older ones, a last line says so. The PDF is the console's (GET /api/panel/billing/reports/export?format=pdf). The CSV is UTF-8 with a byte order mark, comma separated with CRLF line ends; times are RFC 3339 UTC with milliseconds, amounts decimal strings in the currency's major unit with the currency in the next column. A caller limited to some devices gets the rows of those devices alone. device_ids only narrows them.",
     "tags": [
      "server billing"
     ],
@@ -83574,6 +84597,7 @@
    "get": {
     "operationId": "serverGetBillingSessions",
     "summary": "List billed sessions",
+    "description": "A caller limited to some devices gets the rows of those devices alone.",
     "tags": [
      "server billing"
     ],
@@ -83672,7 +84696,7 @@
    "get": {
     "operationId": "serverGetBillingSessionsExport",
     "summary": "Export billed sessions as CSV",
-    "description": "Holds up to 5000 sessions, newest first. The CSV is UTF-8 with a byte order mark, comma separated with CRLF line ends; times are RFC 3339 UTC with milliseconds, amounts decimal strings in the currency's major unit with the currency in the next column.",
+    "description": "Holds up to 5000 sessions, newest first; when there are older ones, a last line says so. The CSV is UTF-8 with a byte order mark, comma separated with CRLF line ends; times are RFC 3339 UTC with milliseconds, amounts decimal strings in the currency's major unit with the currency in the next column. A caller limited to some devices gets the rows of those devices alone. device_ids only narrows them.",
     "tags": [
      "server billing"
     ],
@@ -83769,6 +84793,7 @@
    "get": {
     "operationId": "serverGetBillingSessionsPending",
     "summary": "Show the billed session of a device that waits for its report",
+    "description": "A caller limited to some devices gets 403 for any other device.",
     "tags": [
      "server billing"
     ],
@@ -83858,6 +84883,7 @@
    "get": {
     "operationId": "serverGetBillingSessionsId",
     "summary": "Show a billed session with its device",
+    "description": "A caller limited to some devices gets 403 for a session of any other device.",
     "tags": [
      "server billing"
     ],
@@ -83998,7 +85024,7 @@
    "post": {
     "operationId": "serverPostBillingSessionsIdReport",
     "summary": "Write the work report of a billed session",
-    "description": "Saves the report and closes the session. The report names the caller; when the server cannot tell who called, the X-Operator-Id header, else \"operator\".",
+    "description": "Saves the report and closes the session. The report names the caller; when the server cannot tell who called, the X-Operator-Id header, else \"operator\". Without user.edit a caller files the report of its own sessions only: the ones that name it as the operator. A caller limited to some devices gets 403 for a session of any other device.",
     "tags": [
      "server billing"
     ],
@@ -87070,7 +88096,7 @@
    "get": {
     "operationId": "serverGetConfigKey",
     "summary": "Read one stored server setting by its key",
-    "description": "Reads the key from the server_config table. A key that isn't stored answers an empty value. Keys that hold a secret (the token signing secret, the API key, private keys, and keys containing password, secret or private) answer 403.",
+    "description": "Reads the key from the server_config table. A key that isn't stored answers an empty value. Keys that hold a secret (the token signing secret, the API key, private keys, and keys containing password, secret or private) answer 403. Only for super admins and API keys with that role.",
     "tags": [
      "server settings"
     ],
@@ -87139,7 +88165,7 @@
    "put": {
     "operationId": "serverPutConfigKey",
     "summary": "Store one server setting by its key",
-    "description": "Writes the value to the server_config table as it is, with no check of the key's meaning, and logs the change in the audit log. Keys that hold a secret answer 403. The ldap. and oidc. settings answer 400: /auth/ldap/config and /auth/oidc/config store them. A setting takes effect only where the server reads it again.",
+    "description": "Writes the value to the server_config table as it is, with no check of the key's meaning, and logs the change in the audit log. Keys that hold a secret answer 403. The ldap. and oidc. settings answer 400: /auth/ldap/config and /auth/oidc/config store them. A setting takes effect only where the server reads it again. Only for super admins and API keys with that role.",
     "tags": [
      "server settings"
     ],
@@ -91329,7 +92355,7 @@
    "post": {
     "operationId": "serverPostFleetTasksTaskIdRetry",
     "summary": "Run a fleet task again on the devices where it failed",
-    "description": "Sends the task again to the devices whose run failed or timed out, NeoDesk Companion devices left out.",
+    "description": "Sends the task again to the devices whose run failed or timed out. NeoDesk Companion devices and devices outside the device scope of the task's account or of the caller are left out; the answer is 403 when that leaves none.",
     "tags": [
      "server fleet"
     ],
@@ -91682,6 +92708,10 @@
              },
              "created_by": {
               "type": "string"
+             },
+             "updated_by": {
+              "type": "string",
+              "description": "Who changed the workflow last, empty when nobody has"
              },
              "created_at": {
               "type": "string",
@@ -95025,7 +96055,7 @@
    "post": {
     "operationId": "serverPostMeshDevicesIdShare",
     "summary": "Make a share link to a MeshCentral device's desktop",
-    "description": "The mesh agent must be connected. A link made with an API key or sign-in token ends with that token.",
+    "description": "The mesh agent must be connected. The link is a guest link, listed and taken back with the others. A link made with an API key or sign-in token ends with that token.",
     "tags": [
      "server meshcentral"
     ],
@@ -95073,7 +96103,7 @@
           },
           "path": {
            "type": "string",
-           "description": "The console page for the link: /remote/<id>?transport=mesh&mesh_share=<token>"
+           "description": "The console page for the link: /remote/<id>?transport=mesh&guest=<token>"
           },
           "view_only": {
            "type": "boolean"
@@ -95114,7 +96144,7 @@
       }
      }
     },
-    "x-permission": "device.connect",
+    "x-permission": "device.connect and guest.create",
     "security": [
      {
       "serverApiKey": []
@@ -102323,7 +103353,7 @@
            "properties": {
             "key_request": {
              "type": "object",
-             "description": "Only when set: a new key the device brought to an invite, for an administrator to approve"
+             "description": "Only when set: a new key the device brought to an invite, for an administrator to approve, who names it by its key_hash"
             }
            }
           }
@@ -106476,7 +107506,7 @@
       }
      }
     },
-    "x-permission": "remote_target.test",
+    "x-permission": "remote_target.test and remote_target.edit",
     "security": [
      {
       "serverApiKey": []
@@ -106643,7 +107673,7 @@
    "patch": {
     "operationId": "serverPatchRemoteTargetsId",
     "summary": "Change a remote target",
-    "description": "Fields that are missing or empty keep their value, except platform, which a change without it clears.",
+    "description": "Fields that are missing or empty keep their value, except platform, which a change without it clears. A new host, port or protocol deletes the saved password: credential_mode becomes prompt until a password is saved again.",
     "tags": [
      "server remote targets"
     ],
@@ -106803,7 +107833,7 @@
    "post": {
     "operationId": "serverPostRemoteTargetsIdCertificateAccept",
     "summary": "Trust a remote target's certificate",
-    "description": "Saves the fingerprint; sessions then check the certificate against it.",
+    "description": "Saves the fingerprint; sessions then check the certificate against it. Another fingerprint in place of a trusted one needs remote_target.edit.",
     "tags": [
      "server remote targets"
     ],
@@ -120445,7 +121475,8 @@
           "two_factor_requirement_removed",
           "passkey_added",
           "passkey_removed",
-          "passkey_removed_by_admin"
+          "passkey_removed_by_admin",
+          "signon_link_cleared"
          ]
         },
         "at": {
@@ -120662,7 +121693,7 @@
        },
        "brake_per_hour_count": {
         "type": "integer",
-        "description": "How many alerts the rule may raise within an hour, 1 to 10000, 60 by default. Above it the rule pauses itself with no end (paused_by brake), writes alert_rule_paused to the audit log and raises one alert about that; a person resumes it"
+        "description": "How many alerts the rule may raise within an hour, 1 to 10000, 60 by default. Above it the rule pauses itself with no end (paused_by brake) for the Wazuh connection, and with a connection of the server the organization, the alerts came from, writes alert_rule_paused to the audit log and raises one alert about that; a person resumes it"
        },
        "actions": {
         "type": "array",
@@ -123498,6 +124529,10 @@
         "type": "boolean",
         "description": "It is the last Super admin that can sign in"
        },
+       "signon_linked": {
+        "type": "boolean",
+        "description": "The account belongs to one person at the single sign-on's provider; left out when it does not"
+       },
        "created_with_token": {
         "type": "object",
         "description": "The API token the account was created with (users API or SCIM), while the console keeps the note of it; left out for an account made otherwise",
@@ -124660,7 +125695,7 @@
      },
      "key_request": {
       "type": "object",
-      "description": "Only when set: a new key the device brought to an invite, for an administrator to approve"
+      "description": "Only when set: a new key the device brought to an invite, for an administrator to approve, who names it by its key_hash"
      },
      "service_key": {
       "$ref": "#/components/schemas/DeviceServiceKey"
@@ -125554,6 +126589,10 @@
      },
      "created_by": {
       "type": "string"
+     },
+     "updated_by": {
+      "type": "string",
+      "description": "Who changed the workflow last, empty when nobody has"
      },
      "created_at": {
       "type": "string",
@@ -130716,6 +131755,211 @@
      "type"
     ]
    },
+   "ExternalTicketLink": {
+    "type": "object",
+    "properties": {
+     "connection_id": {
+      "type": "string"
+     },
+     "connection_name": {
+      "type": "string"
+     },
+     "kind": {
+      "type": "string"
+     },
+     "remote_id": {
+      "type": "string"
+     },
+     "remote_number": {
+      "type": "string"
+     },
+     "remote_url": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "connection_id",
+     "connection_name",
+     "kind",
+     "remote_id",
+     "remote_url"
+    ]
+   },
+   "TicketSyncConnection": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "kind": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "url": {
+      "type": "string"
+     },
+     "scope_type": {
+      "type": "string"
+     },
+     "scope_id": {
+      "type": "string"
+     },
+     "settings": {
+      "type": "object"
+     },
+     "mapping": {
+      "type": "object"
+     },
+     "secrets": {
+      "type": "object"
+     },
+     "webhook_url": {
+      "type": "string"
+     },
+     "webhook_secret": {
+      "type": "string"
+     },
+     "enabled": {
+      "type": "boolean"
+     },
+     "disabled_reason": {
+      "type": "string"
+     },
+     "notice": {
+      "type": "string"
+     },
+     "failures": {
+      "type": "integer"
+     },
+     "last_sync_at": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "format": "date-time"
+     },
+     "last_ok_at": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "format": "date-time"
+     },
+     "last_error": {
+      "type": "string"
+     },
+     "last_poll_at": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "format": "date-time"
+     },
+     "created_by": {
+      "type": "string"
+     },
+     "created_at": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "format": "date-time"
+     },
+     "updated_at": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "format": "date-time"
+     }
+    },
+    "required": [
+     "id",
+     "kind",
+     "name",
+     "url",
+     "enabled"
+    ]
+   },
+   "TicketSyncConnectionInput": {
+    "type": "object",
+    "properties": {
+     "kind": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "url": {
+      "type": "string"
+     },
+     "scope_type": {
+      "type": "string"
+     },
+     "scope_id": {
+      "type": "string"
+     },
+     "settings": {
+      "type": "object"
+     },
+     "mapping": {
+      "type": "object"
+     },
+     "secrets": {
+      "type": "object"
+     },
+     "enabled": {
+      "type": "boolean"
+     }
+    }
+   },
+   "TicketSyncLogEntry": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "connection_id": {
+      "type": "string"
+     },
+     "direction": {
+      "type": "string"
+     },
+     "source": {
+      "type": "string"
+     },
+     "action": {
+      "type": "string"
+     },
+     "ticket_id": {
+      "type": "integer"
+     },
+     "remote_id": {
+      "type": "string"
+     },
+     "outcome": {
+      "type": "string"
+     },
+     "detail": {
+      "type": "string"
+     },
+     "at": {
+      "type": "string",
+      "format": "date-time"
+     }
+    },
+    "required": [
+     "id",
+     "connection_id",
+     "direction",
+     "source",
+     "action",
+     "outcome",
+     "at"
+    ]
+   },
    "MailIntakeMailbox": {
     "type": "object",
     "description": "A mailbox the server reads over IMAP, with the password masked.",
@@ -131379,6 +132623,35 @@
      "storage_error": {
       "type": "string",
       "description": "Only when the try failed: why"
+     },
+     "full_for": {
+      "type": "array",
+      "description": "The computers that can't begin another upload: the storage is at least 80 % full and the uploads of each take more than its share. A share is the storage divided by the number of computers with uploads, times one and a half, and at least a quarter. One computer alone has no limit. Left out when there is none. An account that sees only some devices gets only those.",
+      "items": {
+       "type": "object",
+       "properties": {
+        "device_id": {
+         "type": "string"
+        },
+        "device_name": {
+         "type": "string"
+        },
+        "count": {
+         "type": "integer",
+         "description": "How many recordings the computer uploaded"
+        },
+        "bytes": {
+         "type": "integer",
+         "description": "What they take on the storage"
+        }
+       },
+       "required": [
+        "device_id",
+        "device_name",
+        "count",
+        "bytes"
+       ]
+      }
      }
     },
     "required": [
@@ -132518,7 +133791,7 @@
      },
      "code": {
       "type": "string",
-      "description": "personal_data_token, personal_data_impersonating, personal_data_needs_two_factor, personal_data_role_above_own, personal_data_self, personal_data_last_admin, personal_data_held, personal_data_recordings_choice, personal_data_password_required, personal_data_code_required, personal_data_wrong_password, personal_data_wrong_code or account_locked"
+      "description": "personal_data_token, personal_data_impersonating, personal_data_needs_two_factor, personal_data_role_above_own, personal_data_self, personal_data_last_admin, personal_data_held, personal_data_recordings_choice, personal_data_password_required, personal_data_code_required, personal_data_wrong_password, personal_data_wrong_code, account_locked or too_many_codes"
      },
      "held": {
       "type": "array",
@@ -133064,6 +134337,10 @@
      "created_at": {
       "type": "string",
       "format": "date-time"
+     },
+     "paused_for": {
+      "type": "string",
+      "description": "Only on a pause of the brake: the Wazuh connection, and with a connection of the server the organization, the rule is paused for. Without it the whole rule is paused"
      },
      "rule_name": {
       "type": "string"

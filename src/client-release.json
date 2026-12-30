@@ -239,120 +239,120 @@
 	"preview": null,
 	"companion": {
 		"main": {
-			"tag": "companion-v1.7.2",
-			"version": "1.7.2",
+			"tag": "companion-v1.7.3",
+			"version": "1.7.3",
 			"prerelease": false,
-			"published": "2026-12-26T07:11:24Z",
-			"page": "https://github.com/neo-stk/neodesk-client/releases/tag/companion-v1.7.2",
-			"sums": "https://github.com/neo-stk/neodesk-client/releases/download/companion-v1.7.2/SHA256SUMS",
+			"published": "2026-12-28T18:57:10Z",
+			"page": "https://github.com/neo-stk/neodesk-client/releases/tag/companion-v1.7.3",
+			"sums": "https://github.com/neo-stk/neodesk-client/releases/download/companion-v1.7.3/SHA256SUMS",
 			"files": [
 				{
-					"name": "NeoDesk-Companion-1.7.2-arm64.exe",
+					"name": "NeoDesk-Companion-1.7.3-arm64.exe",
 					"os": "windows",
 					"arch": "arm64",
 					"kind": "exe",
 					"size": 25360664,
-					"url": "https://github.com/neo-stk/neodesk-client/releases/download/companion-v1.7.2/NeoDesk-Companion-1.7.2-arm64.exe",
-					"sha256": "6c89607218a60cf75e15e3ccb32b3432002f08d392707d2ad88865420616f397"
+					"url": "https://github.com/neo-stk/neodesk-client/releases/download/companion-v1.7.3/NeoDesk-Companion-1.7.3-arm64.exe",
+					"sha256": "4c8513ec130902d9870b7c69d57002b02cce0572b1196572d7d8cf38623fa97c"
 				},
 				{
-					"name": "NeoDesk-Companion-1.7.2-arm64.msi",
+					"name": "NeoDesk-Companion-1.7.3-arm64.msi",
 					"os": "windows",
 					"arch": "arm64",
 					"kind": "msi",
 					"size": 27971584,
-					"url": "https://github.com/neo-stk/neodesk-client/releases/download/companion-v1.7.2/NeoDesk-Companion-1.7.2-arm64.msi",
-					"sha256": "524cdc0267d267bfba433ad5c91acb237772e438656545fade64be234b6b9e8e"
+					"url": "https://github.com/neo-stk/neodesk-client/releases/download/companion-v1.7.3/NeoDesk-Companion-1.7.3-arm64.msi",
+					"sha256": "50569bfe46e7c858d2e97707d8b82b4aaf732b46cfab9c459eab07eeb6a6ded0"
 				},
 				{
-					"name": "NeoDesk-Companion-1.7.2-arm64.zip",
+					"name": "NeoDesk-Companion-1.7.3-arm64.zip",
 					"os": "windows",
 					"arch": "arm64",
 					"kind": "portable",
-					"size": 34994772,
-					"url": "https://github.com/neo-stk/neodesk-client/releases/download/companion-v1.7.2/NeoDesk-Companion-1.7.2-arm64.zip",
-					"sha256": "cdfcb0f8e1894b66c93657693c815f5ee81dc6cfdc339a74b51a35573a1a9eb5"
+					"size": 34995363,
+					"url": "https://github.com/neo-stk/neodesk-client/releases/download/companion-v1.7.3/NeoDesk-Companion-1.7.3-arm64.zip",
+					"sha256": "2c1f8f5ef69704777f0384762b4f54a0a71497466722af9129cb9cd1a80f906d"
 				},
 				{
-					"name": "NeoDesk-Companion-1.7.2-Linux-arm64.tar.gz",
+					"name": "NeoDesk-Companion-1.7.3-Linux-arm64.tar.gz",
 					"os": "linux",
 					"arch": "arm64",
 					"kind": "portable",
-					"size": 36389863,
-					"url": "https://github.com/neo-stk/neodesk-client/releases/download/companion-v1.7.2/NeoDesk-Companion-1.7.2-Linux-arm64.tar.gz",
-					"sha256": "97d6a225e14da91f36c3d6a66f258eaf962a385491619b416548cba2195fb31c"
+					"size": 36389405,
+					"url": "https://github.com/neo-stk/neodesk-client/releases/download/companion-v1.7.3/NeoDesk-Companion-1.7.3-Linux-arm64.tar.gz",
+					"sha256": "3b8ce6e1b269f0a4d9eb3feb1d3cc868623c596dd44f5def9b11a2a526bf4044"
 				},
 				{
-					"name": "NeoDesk-Companion-1.7.2-Linux-x64.tar.gz",
+					"name": "NeoDesk-Companion-1.7.3-Linux-x64.tar.gz",
 					"os": "linux",
 					"arch": "x64",
 					"kind": "portable",
-					"size": 37123251,
-					"url": "https://github.com/neo-stk/neodesk-client/releases/download/companion-v1.7.2/NeoDesk-Companion-1.7.2-Linux-x64.tar.gz",
-					"sha256": "41be1506a5153a18074d6a7d5602f8fadf4b44995c14871feb615b0230a2b890"
+					"size": 37122153,
+					"url": "https://github.com/neo-stk/neodesk-client/releases/download/companion-v1.7.3/NeoDesk-Companion-1.7.3-Linux-x64.tar.gz",
+					"sha256": "45b458d47ca984d84a7e3c18f2a8157fde696c57d9b62cd9f8eb2a0640ebacad"
 				},
 				{
-					"name": "NeoDesk-Companion-1.7.2-macOS-arm64.dmg",
+					"name": "NeoDesk-Companion-1.7.3-macOS-arm64.dmg",
 					"os": "macos",
 					"arch": "arm64",
 					"kind": "dmg",
-					"size": 34980027,
-					"url": "https://github.com/neo-stk/neodesk-client/releases/download/companion-v1.7.2/NeoDesk-Companion-1.7.2-macOS-arm64.dmg",
-					"sha256": "8d5f9bd5ec0ed80357cf9b348b2d65648e2d9d1dc055b783d9c64d4de4eb4574"
+					"size": 34979470,
+					"url": "https://github.com/neo-stk/neodesk-client/releases/download/companion-v1.7.3/NeoDesk-Companion-1.7.3-macOS-arm64.dmg",
+					"sha256": "e24fbb149f292348fdc870fdf27617e2d8dfd78fbe15e2ee5d2ff8e8bb19bd40"
 				},
 				{
-					"name": "NeoDesk-Companion-1.7.2-macOS-arm64.tar.gz",
+					"name": "NeoDesk-Companion-1.7.3-macOS-arm64.tar.gz",
 					"os": "macos",
 					"arch": "arm64",
 					"kind": "portable",
-					"size": 35106611,
-					"url": "https://github.com/neo-stk/neodesk-client/releases/download/companion-v1.7.2/NeoDesk-Companion-1.7.2-macOS-arm64.tar.gz",
-					"sha256": "0ec97bbd4c50e9de235c22af0792cf3fbf569dbda0ef206bc0f359a7168fd02b"
+					"size": 35107101,
+					"url": "https://github.com/neo-stk/neodesk-client/releases/download/companion-v1.7.3/NeoDesk-Companion-1.7.3-macOS-arm64.tar.gz",
+					"sha256": "0ed99f3562d0773051062bb2d022db3f92a8283c1fa4ae4f0247097cec6a20e8"
 				},
 				{
-					"name": "NeoDesk-Companion-1.7.2-macOS-x64.dmg",
+					"name": "NeoDesk-Companion-1.7.3-macOS-x64.dmg",
 					"os": "macos",
 					"arch": "x64",
 					"kind": "dmg",
-					"size": 42331337,
-					"url": "https://github.com/neo-stk/neodesk-client/releases/download/companion-v1.7.2/NeoDesk-Companion-1.7.2-macOS-x64.dmg",
-					"sha256": "4479264ad024608d061f4f76308d76f059c1e92af0f6e38843bf6eed0184c042"
+					"size": 42331083,
+					"url": "https://github.com/neo-stk/neodesk-client/releases/download/companion-v1.7.3/NeoDesk-Companion-1.7.3-macOS-x64.dmg",
+					"sha256": "5ff90eb6bf2f190ad87232aeec8b6c83e62620d450a1cc66d554c181adbc5c5e"
 				},
 				{
-					"name": "NeoDesk-Companion-1.7.2-macOS-x64.tar.gz",
+					"name": "NeoDesk-Companion-1.7.3-macOS-x64.tar.gz",
 					"os": "macos",
 					"arch": "x64",
 					"kind": "portable",
-					"size": 42527959,
-					"url": "https://github.com/neo-stk/neodesk-client/releases/download/companion-v1.7.2/NeoDesk-Companion-1.7.2-macOS-x64.tar.gz",
-					"sha256": "fcd8eb9651094ec7a021f159802e71dc168e30e8bb994953c1a4c6ae6bdd9983"
+					"size": 42527292,
+					"url": "https://github.com/neo-stk/neodesk-client/releases/download/companion-v1.7.3/NeoDesk-Companion-1.7.3-macOS-x64.tar.gz",
+					"sha256": "a94455334acd0fd76755b4e79a7d7fb2d2813748441c59209df69d499cfceafb"
 				},
 				{
-					"name": "NeoDesk-Companion-1.7.2-x64.exe",
+					"name": "NeoDesk-Companion-1.7.3-x64.exe",
 					"os": "windows",
 					"arch": "x64",
 					"kind": "exe",
-					"size": 27568536,
-					"url": "https://github.com/neo-stk/neodesk-client/releases/download/companion-v1.7.2/NeoDesk-Companion-1.7.2-x64.exe",
-					"sha256": "7e88f3766ecd1bf37c3eb71f650a1b7a329278eb978e1c9c0c8bdae95a579045"
+					"size": 27565464,
+					"url": "https://github.com/neo-stk/neodesk-client/releases/download/companion-v1.7.3/NeoDesk-Companion-1.7.3-x64.exe",
+					"sha256": "e34a6b6f0832c0d426cb85f972f8533b41e456ce3f58b5efae55f53b32776011"
 				},
 				{
-					"name": "NeoDesk-Companion-1.7.2-x64.msi",
+					"name": "NeoDesk-Companion-1.7.3-x64.msi",
 					"os": "windows",
 					"arch": "x64",
 					"kind": "msi",
-					"size": 30056448,
-					"url": "https://github.com/neo-stk/neodesk-client/releases/download/companion-v1.7.2/NeoDesk-Companion-1.7.2-x64.msi",
-					"sha256": "6d1fb098b4b728e09b0c0bbca8fa92bb717939bb8e394a3582b29faddc46c8c3"
+					"size": 30048256,
+					"url": "https://github.com/neo-stk/neodesk-client/releases/download/companion-v1.7.3/NeoDesk-Companion-1.7.3-x64.msi",
+					"sha256": "867bbf573046ac0a814eeec2aad8258c5f4976f2c86435db452778371a6c16e9"
 				},
 				{
-					"name": "NeoDesk-Companion-1.7.2-x64.zip",
+					"name": "NeoDesk-Companion-1.7.3-x64.zip",
 					"os": "windows",
 					"arch": "x64",
 					"kind": "portable",
-					"size": 37170706,
-					"url": "https://github.com/neo-stk/neodesk-client/releases/download/companion-v1.7.2/NeoDesk-Companion-1.7.2-x64.zip",
-					"sha256": "be4b73b1a56be2f56d21856e84dfcbbe6f14c923d47fa71612971f1c2e5f5f54"
+					"size": 37169518,
+					"url": "https://github.com/neo-stk/neodesk-client/releases/download/companion-v1.7.3/NeoDesk-Companion-1.7.3-x64.zip",
+					"sha256": "9c4d5914ee1a039e9b1f95c6433d9d2cd26898bcfc30851e0f01eb2ec2e350e0"
 				}
 			]
 		},

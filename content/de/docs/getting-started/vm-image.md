@@ -165,8 +165,8 @@ Prüfsummen des Pakets und legt automatisch ein Backup an. Kommt der
 aktualisierte Server nach dem Neustart nicht gesund hoch, rollt die VM
 automatisch auf die vorherige Version zurück.
 
-Willst du nach einem abgeschlossenen Update von Hand zurückkehren, klicke auf
-der Seite **Updates** auf **Zurück** ("Go back"). In Netzwerken ohne direkten
+Willst du nach einem abgeschlossenen Update von Hand zurückkehren, wählt ein
+Super-Admin auf der Seite **Updates** **Zurück zu …**. In Netzwerken ohne direkten
 Zugriff auf GitHub lädst du auf derselben Seite das signierte
 Offline-Update-Paket (`neodesk-appliance-{{VERSION}}-linux-amd64.tar`) hoch.
 Details stehen unter [Aktualisieren](/docs/operations/updating#vm-image).
@@ -193,6 +193,11 @@ SSH ist standardmäßig ausgeschaltet, und die Anmeldung per Passwort bleibt
 deaktiviert. Brauchst du für Fehlersuche oder Wartung Zugriff per Shell, öffne
 **Einstellungen**, **Sicherungen und Updates**, **Updates** in der Web-Konsole,
 hinterlege einen oder mehrere öffentliche SSH-Schlüssel und schalte SSH ein.
+Ein neuer Schlüssel funktioniert erst nach einem Ja am Bildschirm der VM: Drück
+dort Enter, wähle **SSH-Schlüssel erlauben** und vergleiche den Fingerabdruck mit
+dem, was `ssh-keygen -lf` für deine Schlüsseldatei zeigt. Der Eintrag steht im
+Menü, solange ein Schlüssel wartet. Gibt dir dein Anbieter keinen Bildschirm für
+die VM, lässt sich ein neuer Schlüssel nicht bestätigen.
 SSH erlaubt ausschließlich die Anmeldung per Schlüssel für das Konto `admin`
 mit passwortlosem `sudo`. Bist du fertig, schalte SSH auf derselben Seite
 wieder aus oder wähle **SSH ausschalten** im Menü der VM-Konsole, ohne eine

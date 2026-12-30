@@ -136,8 +136,10 @@ RDP/VNC targets only offer the Viewer.
 
 **Create link** shows the address to copy. Whoever opens it sees the devices on the link, until when it works, and whether they may control the screen or only watch. **Connect** opens a device in the Viewer. They can't see any other device.
 
-A link made here works for any number of sessions until it expires. The console doesn't list the links it made, so it can't end one early; keep **Valid for (minutes)** as short as the job allows.
+A link made here works for any number of sessions until it expires. The web console has no page that lists the links it made; to list or end one early, use the command line (`neodesk guest-links list` and `neodesk guest-links revoke`, see [guest-links](/docs/command-line/reference/guest-links)) or the API (`GET` and `DELETE /api/guest/access-links`), and keep **Valid for (minutes)** as short as the job allows.
 
 Select several devices in the list to create one link for all of them, see [Selecting several devices](/docs/console/devices#selecting-several-devices).
 
 For someone who only hands out these links, the **Guest link issuer** role can see devices and create guest links, but can't connect to devices or change anything. See [Roles](/docs/people/users-and-roles#roles). A device that connects through a MeshAgent also has its own view-only **Guest desktop link**, see [MeshAgent devices](/docs/console/meshagent#using-a-meshagent-device).
+
+A guest link ends with the access of the account that made it: when the account is disabled or deleted, may make no links any more or no longer sees the device, the link stops and a session on it ends. A link with a limit on uses counts every connect of the viewer, a reload too. The **Guest desktop link** of a MeshAgent device is in the same list on the command line and the API and can be taken back there.

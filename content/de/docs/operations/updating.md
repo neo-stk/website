@@ -4,7 +4,63 @@ description: Installation mit Docker, Linux, Windows oder VM-Image aktualisieren
 order: 5
 ---
 
-Wie du aktualisierst, hängt davon ab, wie du installiert hast. Eine Docker-Installation zieht ein neueres Image, und Installationen mit `install.sh` oder `neodesk-docker.sh` auf einem systemd-Linux-Host lassen sich im Browser aktualisieren und über **Zurück** ("Go back") wiederherstellen. Die Installer für Linux und Windows ersetzen das Binary des Servers und behalten deine Daten und Einstellungen, das VM-Image aktualisiert NeoDesk zusammen mit seinen Appliance-Skripten und der Konfiguration mit einem Klick in der Konsole (während Debian-Sicherheitsupdates des Betriebssystems getrennt nach Zeitplan laufen), und die Seite **Updates** der Konsole startet Updates für all diese Installationen. Alle beziehen ihre Releases von neo-stk/neodesk auf GitHub. Jedes Release bringt seine Installer und Compose-Dateien mit, und ein Update nimmt den neuen Installer aus dem Release, das es installiert.
+Wie du aktualisierst, hängt davon ab, wie du installiert hast. Eine Docker-Installation zieht ein neueres Image, und Installationen mit `install.sh` oder `neodesk-docker.sh` auf einem systemd-Linux-Host lassen sich im Browser aktualisieren und über **Zurück zu …** auf die vorherige Version zurücksetzen. Die Installer für Linux und Windows ersetzen das Binary des Servers und behalten deine Daten und Einstellungen, das VM-Image aktualisiert NeoDesk zusammen mit seinen Appliance-Skripten und der Konfiguration mit einem Klick in der Konsole (während Debian-Sicherheitsupdates des Betriebssystems getrennt nach Zeitplan laufen), und die Seite **Updates** der Konsole startet Updates für all diese Installationen. Alle beziehen ihre Releases von neo-stk/neodesk auf GitHub. Jedes Release bringt seine Installer und Compose-Dateien mit, und ein Update nimmt den neuen Installer aus dem Release, das es installiert.
+
+## Von 4.3.5 oder älter aktualisieren {#update-from-435-or-older}
+
+Sieh dir vor dem Update die Punkte an, die zu deinem Server passen.
+
+**Reverse Proxys**
+
+- **Ein Proxy vor den Ports der Apps (21114 oder 21121):** Trag zuerst seine Adresse in `TRUSTED_PROXIES` ein, bei einem Proxy auf demselben Rechner `127.0.0.1/32,::1/128`. Ohne sie zählen alle Apps hinter dem Proxy als ein Client, und ein paar falsche Passwörter sperren die Anmeldung für alle einige Minuten lang. Sagt das Log des Servers beim Start „without TRUSTED_PROXIES“ und steht so ein Proxy davor, betrifft dich das. Siehe [Dem Proxy vertrauen](/docs/operations/reverse-proxy-tls#trusting-the-proxy).
+- **`TRUSTED_PROXIES` ist schon gesetzt:** Es muss auch den Proxy vor der Konsole nennen. Sonst funktionieren Passkeys und die Netzwerkbeschränkung der Konsole nicht mehr, bis du ihn einträgst. Unter Docker nennst du das Netz des Proxys.
+- Ein Proxy nur vor der Konsole, ohne `TRUSTED_PROXIES`, funktioniert wie bisher.
+
+**Konten und Anmeldung**
+
+- **Serveradministratoren** lesen die Einstellungen für LDAP, Single Sign-on, den Mailserver und die Umgebung. Speichern kann sie nur ein Super-Admin, und nur er geht auf eine frühere Version zurück. Hat dein Server keinen Super-Admin, leg [auf dem Server](/docs/people/users-and-roles#password-rules) mit `reset-password` und einem neuen Namen einen an.
+- **Single Sign-on:** Such nach Konten, die zwei Personen nutzen, und leg vor dem Update für jede Person ein eigenes an. Bei der nächsten Anmeldung wird jedes Konto mit der Person verknüpft, die sich daran anmeldet, und jemand anderes wird ab dann abgelehnt. Ein geteiltes Konto bleibt also bei der Person, die sich zuerst anmeldet; ein Admin kann es mit [**Single-Sign-on-Verknüpfung lösen…**](/docs/people/oidc#clear-a-link) jemand anderem geben. Siehe [Welches Konto eine Person bekommt](/docs/people/oidc#which-account-a-person-gets). Mehrere Server an einer Datenbank brauchen dieselben Einstellungen für Single Sign-on, auch dieselbe Client-ID.
+- **SAML:** Eine persistente NameID muss eine sein, die der Anbieter vergibt, kein Feld, das Personen selbst ändern können.
+
+**Je nach Installation**
+
+- **Docker,** mit dem Skript installiert: Aktualisiere einmal auf dem Host, nicht im Browser. Danach bringen Updates aus dem Browser das neue Skript mit.
+
+  ```bash
+  sudo bash /opt/neodesk/docker/neodesk-docker.sh update
+  ```
+
+- **Windows:** Lade den Installer neu herunter und starte ihn einmal auf jedem Server, in PowerShell als Administrator. Nimm dieses Mal nicht die Kopie in `C:\NeoDesk` und nicht die Seite **Updates** der Konsole, denn die ändert die Ordner nicht.
+
+  ```powershell
+  Invoke-WebRequest https://neode.sk/neodesk.ps1 -OutFile $env:TEMP\neodesk.ps1 -UseBasicParsing
+  powershell -NoProfile -ExecutionPolicy Bypass -File $env:TEMP\neodesk.ps1 -Update
+  ```
+
+  Die Ordner des Servers und seine Backups gehören dann den Administratoren, und Rechte, die du dort anderen Konten gegeben hast, werden entzogen. Ein Backup-Programm braucht ein Konto in Administratoren oder Sicherungs-Operatoren. Hält das Update an und nennt ein Konto, siehe [Wenn der Installer ein Konto nennt](/docs/getting-started/windows#when-the-installer-names-an-account).
+- **VM-Image:** Ein neuer SSH-Schlüssel funktioniert erst nach einem Ja am Bildschirm der VM. Gibt dir dein Anbieter keinen Bildschirm, hinterlege deine Schlüssel vor dem Update. Schlüssel, die heute funktionieren, bleiben.
+- **Cluster:** Aktualisiere alle Server in einem Zug, unter Kubernetes wie sonst einen Pod nach dem anderen. Die Abrechnung und die Obergrenzen automatischer Aktionen folgen den neuen Regeln, sobald alle mit 4.3.6 laufen.
+- **Ein Server ohne seine Konsole** braucht `CONSOLE_PORT=0`. Sonst bekommen die Apps keine Antwort von der API, bis eine Konsole gestartet ist.
+
+**Aufzeichnungen und Abrechnung**
+
+- **Aufzeichnungen** halten an, wenn auf ihrem Datenträger weniger als 500 MB frei sind (5 % bei einem Datenträger unter 10 GB). Sitzungen, die aufgezeichnet werden müssen, werden dann abgelehnt. Prüfe vorher den freien Platz. Siehe [Einstellungen für Aufzeichnungen](/docs/console/settings/recordings).
+- **Abrechnung:** Laufen Sitzungen eines Vertrags gleichzeitig, zählt jede enthaltene Minute einmal. Helfen zwei Techniker gleichzeitig je 60 Minuten, sind das 120 Minuten. Bei 60 enthaltenen Minuten sind die anderen 60 also Mehrzeit. Soll so ein Kunde zahlen wie bisher, gib ihm ein Paket mit mehr Minuten. Vergleiche die ersten Abrechnungen mit dem Vormonat.
+
+**Skripte und eigene Programme**
+
+- `/api/config/<key>` und das Speichern der Einstellungen für LDAP oder OpenID Connect brauchen einen Schlüssel mit der Rolle Super-Admin oder Administrator.
+- Das Genehmigen eines neuen Geräteschlüssels braucht seinen `key_hash`: `key` in `POST /api/onboard/devices/<id>/approve-key`, `--key` bei `neodesk invites approve-key`.
+- `PUT /api/remote-targets/<id>` mit einem anderen Host, Port oder Protokoll löscht das gespeicherte Passwort. Schick es danach mit `PUT /api/remote-targets/<id>/credentials` erneut.
+- `POST /api/mesh/devices/<id>/share` braucht zusätzlich `guest.create`.
+- `POST /api/device-group`, `/api/user-groups` und das Schreiben unter `/api/strategies` brauchen einen Super-Admin oder Globalen Administrator.
+- `neodesk mcp` braucht `--allow-exec` für Flottenaufgaben, Workflows und Wazuh-Agents. `neodesk chat team-delete` und `neodesk chat canned-remove` fragen vorher nach, Skripte geben ihnen also `--yes` mit.
+- `neodesk generator install` nimmt kein Repository, keinen Ref und kein Tag. Die Quelle des Client-Builders steht in der env-Datei auf dem Host.
+- **Wazuh-Dashboards:** Importiere sie erneut mit der Option `--link-format` des Import-Skripts, um die Adresse jedes Links zur Konsole zu sehen.
+- Das SCIM-Token eines Globalen Administrators kann keine Administratoren in Gruppen aufnehmen oder daraus entfernen.
+- Eine CDAP-Bridge, die sich mit einem Passwort anmeldet, folgt den Anmelderegeln des Servers. Nutzt ihr Konto Single Sign-on oder einen Passkey, oder muss es noch ein neues Passwort setzen, gib der Bridge einen API-Schlüssel.
+- Eigene Agents bekommen ihr Gerätetoken von `register-status` nur mit einem Nachweis des Geräteschlüssels.
+- `POST /api/nd/connect`, `/api/nd/session/<id>`, `/api/nd/peers`, `/api/nd/peer/<id>` und `/ws/nd-relay` gibt es nicht mehr. Keine App von NeoDesk nutzt sie.
 
 ## Von 4.3.4 oder älter aktualisieren {#update-from-434-or-older}
 
@@ -243,6 +299,12 @@ Unter Docker ist der Image-Tag der Kanal: `latest` ist das neueste stabile Relea
 Im Ordner mit `docker-compose.yml` (`/opt/neodesk/docker` bei einer Installation mit dem Skript):
 
 ```bash
+sudo bash neodesk-docker.sh update
+```
+
+Ohne das Skript, bei einer eigenen Compose-Datei:
+
+```bash
 docker compose pull &&
 docker compose up -d
 ```
@@ -254,15 +316,9 @@ docker compose logs -f neodesk
 docker compose ps
 ```
 
-Mit dem Skript führst du es erneut aus oder gibst ihm den Befehl `update`:
+Das Skript nimmt das Image eines Releases über den Digest aus der signierten Liste des Releases. `docker compose pull` nimmt es über seinen Tag, ohne diese Prüfung. Danach stoppt das Skript den Container, sichert die Datenvolumes in einer `.tar.gz` und startet das neue Image. Die Kopien von `.env` und den Compose-Dateien liegen neben dem Archiv unter `backups` im Installationsordner. Bewahre [alle Dateien mit demselben Zeitstempel](/docs/operations/backup#a-docker-cold-backup) zusammen auf. Ist der neue Container nicht innerhalb von drei Minuten „healthy“, legt das Skript die alten Einstellungen zurück und kehrt zum vorherigen Image zurück. Startet auch das vorherige Image nicht, versucht das Skript, das Backup einzuspielen. Fehlt der vollständige PostgreSQL-Dump, überspringt es die Wiederherstellung von Dateien und Datenbank. Stelle eine externe Datenbank und die zugehörigen Dateien selbst wieder her. Haben sich Image und Einstellungen nicht geändert, ändert es nichts. Bei geänderten Einstellungen, etwa mit `--domain` oder `--no-traefik`, kann Compose Container ohne Sicherung neu erstellen.
 
-```bash
-sudo bash /opt/neodesk/docker/neodesk-docker.sh update
-```
-
-Das Skript zieht das Image, stoppt den Container, sichert die Datenvolumes in einer `.tar.gz` und startet das neue Image. Die Kopien von `.env` und den Compose-Dateien liegen neben dem Archiv unter `backups` im Installationsordner. Bewahre [alle Dateien mit demselben Zeitstempel](/docs/operations/backup#a-docker-cold-backup) zusammen auf. Ist der neue Container nicht innerhalb von drei Minuten „healthy“, legt das Skript die alten Einstellungen zurück und kehrt zum vorherigen Image zurück. Startet auch das vorherige Image nicht, versucht das Skript, das Backup einzuspielen. Fehlt der vollständige PostgreSQL-Dump, überspringt es die Wiederherstellung von Dateien und Datenbank. Stelle eine externe Datenbank und die zugehörigen Dateien selbst wieder her. Haben sich Image und Einstellungen nicht geändert, ändert es nichts. Bei geänderten Einstellungen, etwa mit `--domain` oder `--no-traefik`, kann Compose Container ohne Sicherung neu erstellen.
-
-Das Skript ersetzt außerdem `docker-compose.yml` durch die Fassung des Releases, das der Image-Tag nennt, und sich selbst durch das `neodesk-docker.sh` dieses Releases, beide gegen die `SHA256SUMS` des Releases geprüft. Eine Compose-Datei, die du von Hand geändert hast, bleibt, und die neue wird daneben als `docker-compose.yml.new` gespeichert. Halte deine eigenen Änderungen in `docker-compose.override.yml` im selben Ordner, das Docker Compose ebenfalls liest.
+Das Skript ersetzt außerdem `docker-compose.yml` durch die Fassung des Releases, das der Image-Tag nennt, und sich selbst durch das `neodesk-docker.sh` dieses Releases, beide gegen die signierten `SHA256SUMS` des Releases geprüft. Auf einem Rechner ohne OpenSSL 3 prüft das installierte Image die Signatur. Eine Compose-Datei, die du von Hand geändert hast, bleibt, und die neue wird daneben als `docker-compose.yml.new` gespeichert. Halte deine eigenen Änderungen in `docker-compose.override.yml` im selben Ordner, das Docker Compose ebenfalls liest.
 
 Seit 3.6.0-rc.5 ist das Daten-Volume im Container unter `/opt/neodesk/data` eingebunden statt unter `/opt/rustdesk`. Das Update des Skripts ändert `/opt/rustdesk` in `.env`, in einer Compose-Datei, die du geändert hast, und in `docker-compose.override.yml` zu `/opt/neodesk/data`, und die alten Dateien bleiben in seinem Backup. Eine eigene Compose-Datei, die das Volume noch unter `/opt/rustdesk` einbindet, funktioniert weiter, und das Log des Containers sagt, dass du sie auf `/opt/neodesk/data` ändern sollst.
 
@@ -270,7 +326,7 @@ Seit 3.6.0-rc.5 ist das Daten-Volume im Container unter `/opt/neodesk/data` eing
 
 ### Browser-Updates auf systemd-Hosts {#browser-updates-on-systemd-hosts}
 
-Docker-Compose-Installationen, die mit `install.sh` oder `neodesk-docker.sh` auf einem Linux-Host mit systemd eingerichtet wurden, unterstützen Ein-Klick-Updates und **Zurück** ("Go back") direkt über die Seite **Updates** der Web-Konsole. Der Container bindet einen Updater-Ordner vom Host ein (`${NEODESK_UPDATER_DIR:-./updater}:/app/data/host-updater`) und mountet kein `/var/run/docker.sock`. Wenn du ein Update oder **Zurück** im Browser startest, schreibt der Container die Anfrage in diesen Ordner, und die systemd-Path-Unit `neodesk-docker-update.path` startet `neodesk-docker-update.service` auf dem Host. Der Dienst sichert die Daten, zieht das neue Image, erstellt den Container neu und rollt automatisch zurück, falls der neue Container nicht gesund wird. Auf der Kommandozeile einer per Skript installierten Umgebung führt `sudo bash neodesk-docker.sh rollback --yes` dasselbe Rollback aus.
+Docker-Compose-Installationen, die mit `install.sh` oder `neodesk-docker.sh` auf einem Linux-Host mit systemd eingerichtet wurden, unterstützen Ein-Klick-Updates und **Zurück zu …** direkt über die Seite **Updates** der Web-Konsole. Der Container bindet einen Updater-Ordner vom Host ein (`${NEODESK_UPDATER_DIR:-./updater}:/app/data/host-updater`) und mountet kein `/var/run/docker.sock`. Wenn du ein Update oder **Zurück zu …** im Browser startest, schreibt der Container die Anfrage in diesen Ordner, und die systemd-Path-Unit `neodesk-docker-update.path` startet `neodesk-docker-update.service` auf dem Host. Der Dienst sichert die Daten, zieht das neue Image, erstellt den Container neu und rollt automatisch zurück, falls der neue Container nicht gesund wird. Das Update bringt auch das `neodesk-docker.sh` des Releases mit. Auf der Kommandozeile einer per Skript installierten Umgebung führt `sudo bash neodesk-docker.sh rollback --yes` dasselbe Rollback aus.
 
 Eigene Compose-Setups, Synology-NAS-Installationen und Kubernetes-Cluster nutzen den Host-systemd-Updater nicht und aktualisieren weiter über Host-Befehle (`docker compose pull` und `docker compose up -d` oder Helm und Manifeste unter Kubernetes).
 
@@ -327,7 +383,7 @@ In PowerShell als Administrator:
 powershell -NoProfile -ExecutionPolicy Bypass -File C:\NeoDesk\neodesk.ps1 -Update
 ```
 
-Es läuft wie das Update unter Linux ab: ein Backup nach `C:\NeoDesk-Backups`, das neue Binary, wobei das alte als `.prev` bleibt, die env-Datei zusammengeführt, der Windows-Dienst `NeoDeskServer` neu geschrieben und neu gestartet, das alte Binary zurück, wenn das neue scheitert, und die Kopie des Skripts durch das `neodesk.ps1` des Releases ersetzt, das es installiert hat. Wie unter Linux übergibt ein Update zuerst an das `neodesk.ps1` des Releases, wenn es neuer ist, sobald der installierte Server es gegen die signierte `SHA256SUMS` des Releases geprüft hat. `-Channel`, `-FromSource` und `-Binary <path>` funktionieren wie unter Linux. Kommst du von 3.6.0, 3.7.0-rc.1, 4.0.0-rc.1 oder 4.0.0-rc.2, prüfe eine `-Binary`-Datei vorher selbst, siehe [Einen Download selbst prüfen](/docs/getting-started/windows#check-a-download), oder führe statt `C:\NeoDesk\neodesk.ps1` das `neodesk.ps1` des neuen Releases mit `-Update -Binary <path>` aus, aus demselben Grund wie unter Linux.
+Es läuft wie das Update unter Linux ab: ein Backup nach `C:\NeoDesk-Backups`, das neue Binary, wobei das alte als `.prev` bleibt, die env-Datei zusammengeführt, der Windows-Dienst `NeoDeskServer` neu geschrieben und neu gestartet, das alte Binary zurück, wenn das neue scheitert, und die Kopie des Skripts durch das `neodesk.ps1` des Releases ersetzt, das es installiert hat. Bevor es dort etwas ausführt oder liest, stellt es sicher, dass die Ordner des Servers den Administratoren gehören, siehe [Dateien und der Dienst](/docs/getting-started/windows#files-and-the-service). Wie unter Linux übergibt ein Update zuerst an das `neodesk.ps1` des Releases, wenn es neuer ist, sobald der installierte Server es gegen die signierte `SHA256SUMS` des Releases geprüft hat. `-Channel`, `-FromSource` und `-Binary <path>` funktionieren wie unter Linux. Kommst du von 3.6.0, 3.7.0-rc.1, 4.0.0-rc.1 oder 4.0.0-rc.2, prüfe eine `-Binary`-Datei vorher selbst, siehe [Einen Download selbst prüfen](/docs/getting-started/windows#check-a-download), oder führe statt `C:\NeoDesk\neodesk.ps1` das `neodesk.ps1` des neuen Releases mit `-Update -Binary <path>` aus, aus demselben Grund wie unter Linux.
 
 Eine Installation von einem älteren Skript hat den Server über NSSM oder als geplante Aufgabe betrieben. Dieses Update macht daraus den Windows-Dienst `NeoDeskServer`, behält ihre Einstellungen und entfernt die Aufgabe. Die Seite **Updates** der Konsole ersetzt nur das Binary, eine solche Installation bleibt also, wie sie ist, bis das Update des Skripts einmal gelaufen ist.
 
@@ -336,7 +392,7 @@ Eine Installation von einem älteren Skript hat den Server über NSSM oder als g
 Öffne **Einstellungen**, **Sicherungen und Updates**, **Updates** in der Web-Konsole, um das VM-Image mit einem Klick zu aktualisieren. Das Update spielt NeoDesk zusammen mit den Appliance-Skripten und der Konfiguration aus dem signierten Update-Paket (`neodesk-appliance-{{VERSION}}-linux-amd64.tar`) ein, ohne Shell-Zugriff auf den Host. Debian-Sicherheitsupdates des Betriebssystems laufen getrennt davon unter **Systemupdates** (`unattended-upgrades`).
 
 - **Prüfungen und automatisches Backup.** Bevor etwas geändert wird, prüft die VM, ob genug freier Speicherplatz vorhanden ist, verifiziert Signatur und Prüfsummen des Pakets und erstellt automatisch ein Backup.
-- **Automatisches Rollback und Zurück.** Kommt der aktualisierte Server nach dem Neustart nicht gesund hoch, rollt die VM automatisch auf die vorherige Version zurück. Willst du ein abgeschlossenes Update von Hand rückgängig machen, klicke auf der Seite **Updates** auf **Zurück** ("Go back").
+- **Automatisches Rollback und Zurückholen.** Kommt der aktualisierte Server nach dem Neustart nicht gesund hoch, rollt die VM automatisch auf die vorherige Version zurück. Willst du ein abgeschlossenes Update von Hand rückgängig machen, klickt ein Super-Admin auf der Seite **Updates** auf **Zurück zu …**.
 - **Offline-Update-Pakete.** In Netzwerken ohne direkten Zugriff auf GitHub lädst du auf derselben Seite das signierte Offline-Update-Paket (`neodesk-appliance-{{VERSION}}-linux-amd64.tar`) hoch. Die VM prüft die Signatur des Pakets vor der Installation.
 - **Systemupdates.** Öffne auf der Seite **Updates** den Abschnitt **Systemupdates**. Unter **Update-Fenster** legst du die nächtliche Startstunde (`0` bis `23`) und die Dauer (`1` bis `8` Stunden) fest. Du kannst automatische Neustarts im Fenster erlauben oder **Jetzt neu starten** wählen.
 
@@ -352,9 +408,9 @@ Was die Seite tut:
 
 - **Jetzt prüfen** sucht das neueste Release des Update-Kanals in neo-stk/neodesk oder in dem Repository, das `UPDATE_GITHUB_OWNER` und `UPDATE_GITHUB_REPO` nennen. Die Seitenspalte zeigt den Kanal und das Repository, das die Seite fragt.
 - **Install Update** lädt bei einer Installation unter Linux oder Windows das Binary dieses Releases für diesen Rechner in den Datenordner und prüft seine Größe, seinen SHA-256-Hash und die Release-Signatur. Dann startet es das Binary, um seine Version und seinen Commit mit dem Release zu vergleichen. Ist **Vor dem Update eine Sicherung erstellen** angehakt, speichert es das laufende Binary und ein vollständiges Backup der Daten. Danach setzt es das neue Binary ein und behält das alte als `neodesk-server.prev`, und der Dienst startet das neue. Wird das neue Binary innerhalb von drei Starts nicht bereit, legt der vierte Start das alte zurück, und die Seite zeigt das gescheiterte Update.
-- **Ein-Klick-Updates und Zurück auf dem VM-Image und auf systemd-Docker-Hosts.** Auf dem VM-Image aktualisiert die Seite NeoDesk zusammen mit seinen Appliance-Skripten und der Konfiguration aus dem signierten Update-Paket (`neodesk-appliance-{{VERSION}}-linux-amd64.tar`), prüft den Speicherplatz, sichert automatisch, nimmt dasselbe `.tar`-Paket auch offline an und lässt dich unter **Systemupdates** das **Update-Fenster** festlegen. Bei Docker-Compose-Installationen über `install.sh` oder `neodesk-docker.sh` auf einem systemd-Linux-Host übergibt sie Update- und **Zurück**-Anfragen über `${NEODESK_UPDATER_DIR:-./updater}:/app/data/host-updater` an `neodesk-docker-update.path` und `neodesk-docker-update.service` auf dem Host, ohne `/var/run/docker.sock` im Container.
+- **Ein-Klick-Updates und Zurückholen auf dem VM-Image und auf systemd-Docker-Hosts.** Auf dem VM-Image aktualisiert die Seite NeoDesk zusammen mit seinen Appliance-Skripten und der Konfiguration aus dem signierten Update-Paket (`neodesk-appliance-{{VERSION}}-linux-amd64.tar`), prüft den Speicherplatz, sichert automatisch, nimmt dasselbe `.tar`-Paket auch offline an und lässt dich unter **Systemupdates** das **Update-Fenster** festlegen. Bei Docker-Compose-Installationen über `install.sh` oder `neodesk-docker.sh` auf einem systemd-Linux-Host übergibt sie Anfragen für Updates und **Zurück zu …** über `${NEODESK_UPDATER_DIR:-./updater}:/app/data/host-updater` an `neodesk-docker-update.path` und `neodesk-docker-update.service` auf dem Host, ohne `/var/run/docker.sock` im Container.
 - **Update-Kanal** wählt **Stabil** oder **Entwicklung**. Die Wahl wird als `UPDATE_GITHUB_BRANCH` in der env-Datei gespeichert.
-- **Vor Updates** unter **Einstellungen**, **Sicherungen und Updates**, **Sicherungen** listet die Backups auf, die jede Installation angelegt hat, mit **Diese Dateien wiederherstellen**, um das jeweilige Binary zurückzulegen (siehe [Sicherungen vor Updates](/docs/operations/backup#backups-before-updates)). **Update-Sicherungen behalten** auf derselben Seite legt fest, wie viele es behält.
+- **Vor Updates** unter **Einstellungen**, **Sicherungen und Updates**, **Sicherungen** listet die Backups auf, die jede Installation angelegt hat, mit **Diese Dateien wiederherstellen**, womit ein Super-Admin das jeweilige Binary zurücklegt (siehe [Sicherungen vor Updates](/docs/operations/backup#backups-before-updates)). **Update-Sicherungen behalten** auf derselben Seite legt fest, wie viele es behält.
 
 Der Updater liest diese Umgebungsvariablen:
 
@@ -369,7 +425,7 @@ Was die Seite nicht kann:
 - Eine eigene Docker-Compose-, Synology-NAS- oder Kubernetes-Installation aktualisieren. Ohne den Host-systemd-Updater (`neodesk-docker-update.path`) schaltet sie **Install Update** aus und zeigt `docker compose pull` und `docker compose up -d` mit dem Namen des Images, zum Beispiel `ghcr.io/neo-stk/neodesk:latest`. Führe diese Befehle auf dem Host aus, wie oben gezeigt. Ein aus dem Repository gebautes Image zeigt dieselben Befehle, aber sie aktualisieren es nicht: Baue es stattdessen neu.
 - Ein Update für ein Binary anbieten, das ohne seinen Commit gebaut wurde. Die Prüfung meldet dann, dass der Commit unbekannt ist.
 - Ein Release installieren, das älter ist als die laufende Version.
-- Den Dienst oder die Installer-Skripte neu schreiben. Nur das Binary wird ersetzt. Beim ersten Start ergänzt das neue Binary die env-Datei um die Einstellungen, die in diesem Release neu sind, wie es auch das Update des Installers tut. Sagen die Release Notes, dass sich der Dienst geändert hat, führe zusätzlich das Update des Installers aus.
+- Bei einer Installation unter Linux oder Windows den Dienst oder die Installer-Skripte neu schreiben, oder unter Windows die Rechte der Ordner ändern. Nur das Binary wird ersetzt. Beim ersten Start ergänzt das neue Binary die env-Datei um die Einstellungen, die in diesem Release neu sind, wie es auch das Update des Installers tut. Sagen die Release Notes, dass sich der Dienst geändert hat, führe zusätzlich das Update des Installers aus.
 - Die Befehlszeile einer Linux-Installation aktualisieren. `/usr/local/bin/neodesk` ist eine Kopie des Binarys, die nur root ersetzen darf, deshalb bleibt sie auf der älteren Version. Die Seite zeigt dann **Auch die Befehlszeile aktualisieren** mit `sudo neodesk-setup --update`, und `neodesk` meldet auf seiner Fehlerausgabe, dass es älter ist als der Server.
 
 ## Die Version prüfen {#check-the-version}
@@ -434,7 +490,9 @@ Get-Service NeoDeskServer
 
 Der Dienst zeigt `Running`. Schlägt `rollback` fehl, startet das Skript die bisherige Version wieder.
 
-Unter Docker bieten Skript-Installationen auf systemd-Linux-Hosts **Zurück** ("Go back") direkt auf der Seite **Updates** der Konsole an, oder du rollst auf dem Host mit dem Befehl unten zurück (lass `--yes` weg, wenn du vorher gefragt werden willst).
+Unter Docker bieten Skript-Installationen auf systemd-Linux-Hosts **Zurück zu …** direkt auf der Seite **Updates** der Konsole an, oder du rollst auf dem Host mit dem Befehl unten zurück (lass `--yes` weg, wenn du vorher gefragt werden willst).
+
+In der Konsole braucht das Zurückgehen einen Super-Admin.
 
 **Beides setzt auch die Daten auf den Stand vor dem Update zurück.** Was sich seitdem geändert hat, geht verloren, zum Beispiel neue Konten, Geräte, Einstellungen und Aufzeichnungen. Mit `--postgres` gilt das auch für die Datenbank. Hat das Update keine vollständige Sicherung davon hinterlassen, oder nutzt du einen eigenen PostgreSQL-Server, geht nur die Version zurück: Datenbank und Dateien bleiben, wie sie sind, und das Skript sagt es.
 
@@ -452,7 +510,7 @@ NEODESK_IMAGE_TAG=<previous-version>
 docker compose up -d
 ```
 
-Auf dem VM-Image rollen fehlgeschlagene Updates automatisch zurück; um ein abgeschlossenes Update von Hand rückgängig zu machen, klicke unter **Einstellungen**, **Sicherungen und Updates**, **Updates** auf **Zurück** ("Go back").
+Auf dem VM-Image rollen fehlgeschlagene Updates automatisch zurück; um ein abgeschlossenes Update von Hand rückgängig zu machen, klickt ein Super-Admin unter **Einstellungen**, **Sicherungen und Updates**, **Updates** auf **Zurück zu …**.
 
 Bei einem aus dem Repository gebauten Image checkst du den Commit aus, der vorher lief, und baust neu. Check vor dem nächsten Update wieder deinen Branch aus.
 

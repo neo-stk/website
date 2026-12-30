@@ -191,6 +191,8 @@ Needs server.config; only reads. Calls `GET /api/settings/updates/preflight`.
 
 Go back to the version before an update, from its backup.
 
+Only a super admin may do this.
+
 ```text quoted
 neodesk updates rollback --backup BACKUP [flags]
 ```

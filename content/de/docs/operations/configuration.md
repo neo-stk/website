@@ -79,7 +79,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File C:\NeoDesk\neodesk.ps1 -SetC
 | `GO_API_PORT` | `21114` | `-api-port` | Port der API des Servers. Ohne diese Variable nimmt der Server `API_PORT`, den auch die Client-API der Konsole nutzt, und bricht deshalb beim Start ab, solange diese Client-API eingeschaltet ist. Docker startet den Server mit `-api-port 21121`. |
 | `RELAY_SERVERS` | erkannt | `-relay-servers` | Relay-Adresse, die der Server den Geräten gibt, als Host oder Host:Port, wenn in der Konsole kein **Öffentlicher Relay-Server** gespeichert ist. Ohne beides nutzt der Server seine erkannte öffentliche Adresse, danach seine LAN-Adresse. Unter Docker ermittelt der Entrypoint die öffentliche Adresse bei jedem Start. |
 | `NODE_CONTROL_PORT` | `21123` | | Der Port, mit dem sich Relay-Knoten verbinden, siehe [Standorte und Relay-Knoten](/docs/operations/sites-and-relay-nodes). `0` schaltet Relay-Knoten aus. |
-| `CONSOLE_PORT` | `3375` | | Port der Web-Konsole (bis 3.6.0-rc.4 5000; ältere Installationen behalten ihn, siehe [Ports und Firewall](/docs/operations/ports#the-consoles-port-before-360-rc5)). `0` schaltet die Konsole aus. |
+| `CONSOLE_PORT` | `3375` | | Port der Web-Konsole (bis 3.6.0-rc.4 5000; ältere Installationen behalten ihn, siehe [Ports und Firewall](/docs/operations/ports#the-consoles-port-before-360-rc5)). `0` schaltet die Konsole aus. Setze das bei einem Server ohne Konsole: Sonst antwortet die API auf 21114 anderen Rechnern erst vollständig, wenn die Konsole gestartet ist. |
 | `HOST` | `127.0.0.1` | | Adresse, auf der die Konsole lauscht. Docker und die Installer setzen `0.0.0.0`. |
 | `API_ENABLED`, `API_PORT`, `API_HOST` | `true`, `21121`, `0.0.0.0` | | Unter Linux und Windows beantwortet die Konsole auch die Client-API von RustDesk auf `API_PORT`, reicht sie an die API des Servers weiter und gibt den Clients diesen Port in ihrer API-Server-Adresse. Docker setzt `API_ENABLED=false`, weil die API des Servers dort auf 21121 liegt. |
 | `GO_API_HOST` | alle Schnittstellen | | Adresse, auf der die Server-API lauscht. `API_HOST` gilt nur für die Client-API der Konsole. |
@@ -163,7 +163,7 @@ Die ersten sechs liefern die Anfangswerte für **Verbindungsstrategie** unter **
 | Variable | Standard | Flag | Was sie bewirkt |
 |---|---|---|---|
 | `ENROLLMENT_MODE` | `managed` | | `open`, `managed` oder `locked`, der Modus beim ersten Start. Ohne die Variable startet eine neue Installation in `managed`; eine Installation, die vor dem Update schon Konten, Geräte oder ein Schlüsselpaar hatte, bleibt `open`. Danach gewinnt der in der Konsole gewählte Modus, außer `ENROLLMENT_MODE_ENV_OVERRIDE` ist eingeschaltet. Siehe [Warten auf Beitritt](/docs/console/enrollment). |
-| `TRUST_PROXY`, `TRUSTED_PROXIES` | aus | `-trust-proxy`, `-trusted-proxies` | Den weitergeleiteten Headern eines Reverse Proxys vertrauen. Die Konsole braucht nur `TRUST_PROXY`. `TRUSTED_PROXIES` gilt einem Proxy vor dem API-Port und den WebSocket-Ports des Servers und einem Proxy vor einer Konsole, die NeoDesk Companion als API-Adresse nutzt; ohne die Variable ignoriert die API des Servers weitergeleitete Header, und der Server sagt das beim Start. Siehe [Reverse Proxy und TLS](/docs/operations/reverse-proxy-tls#trusting-the-proxy). |
+| `TRUST_PROXY`, `TRUSTED_PROXIES` | aus | `-trust-proxy`, `-trusted-proxies` | Den weitergeleiteten Headern eines Reverse Proxys vertrauen. `TRUSTED_PROXIES` nennt die Adressen oder Netze der Proxys. Die Ports für die Apps nehmen weitergeleitete Header nur von diesen; ohne die Variable ignorieren sie sie, und der Server sagt das beim Start. Die Konsole nimmt sie von jedem, der ihren Port erreicht, solange `TRUSTED_PROXIES` nicht gesetzt ist, und danach nur noch von diesen Adressen. Siehe [Reverse Proxy und TLS](/docs/operations/reverse-proxy-tls#trusting-the-proxy). |
 | `HTTPS_ENABLED`, `HTTPS_PORT`, `SSL_CERT_PATH`, `SSL_KEY_PATH` | aus, `5443` | | HTTPS, das die Konsole selbst ausliefert. Siehe [HTTPS ohne Proxy](/docs/operations/reverse-proxy-tls#https-without-a-proxy). |
 | `TLS_CERT`, `TLS_KEY`, `TLS_SIGNAL`, `TLS_RELAY`, `TLS_API` | aus | `-tls-cert`, `-tls-key`, `-tls-signal`, `-tls-relay`, `-tls-api` | TLS auf den eigenen Ports des Servers. Signal und Relay nehmen dann unverschlüsselte und TLS-Verbindungen auf demselben Port an, ihre WebSocket-Ports nur noch TLS; `TLS_API` lässt auf dem API-Port nur noch HTTPS zu. |
 | `JWT_SECRET` | erzeugt und in der Datenbank gespeichert | `-jwt-secret` | Signiert API-Token. |
@@ -178,7 +178,7 @@ Die ersten sechs liefern die Anfangswerte für **Verbindungsstrategie** unter **
 
 ## Anmeldung und Ratenlimits {#sign-in-and-rate-limits}
 
-Die meisten Limits zählen Anfragen pro Client-Adresse, einige pro Konto. Hinter einem Reverse Proxy setzt du `TRUST_PROXY`, sonst zählt jede Anfrage so, als käme sie vom Proxy.
+Die meisten Limits zählen Anfragen pro Client-Adresse, einige pro Konto. Hinter einem Reverse Proxy setzt du `TRUST_PROXY` und `TRUSTED_PROXIES`, sonst zählt jede Anfrage so, als käme sie vom Proxy.
 
 | Variable | Standard | Was sie bewirkt |
 |---|---|---|

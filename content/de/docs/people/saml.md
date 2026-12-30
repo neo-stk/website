@@ -13,11 +13,11 @@ Sobald Single Sign-on funktioniert, kann ein Super-Admin die [Anmeldung mit Pass
 
 Die Konsole muss unter einer HTTPS-Adresse erreichbar sein. Der Identitätsanbieter schickt den Browser mit einem Formular von seiner eigenen Seite dorthin zurück, und das Cookie, das die Antwort mit der begonnenen Anmeldung verbindet, behält der Browser nur über HTTPS. Über reines HTTP endet an jeder Adresse außer `localhost` jede Anmeldung mit „Die Anmeldung über deine Organisation wurde nicht angenommen.“ Die Einstellungsseite warnt, wenn die Adresse der Konsole kein HTTPS ist. Siehe [Reverse Proxy und TLS](/docs/operations/reverse-proxy-tls).
 
-Die SAML-Adressen der Konsole entstehen aus ihrer Adresse: **Konsolenadresse** in den OIDC-Einstellungen, sonst `PANEL_PUBLIC_URL` oder `PUBLIC_URL`, sonst die Adresse, unter der du die Einstellungen geöffnet hast. Setz eins davon, bevor du die Konsole beim Anbieter einträgst, damit sich die Adressen später nicht ändern.
+Die SAML-Adressen der Konsole entstehen aus ihrer Adresse: **Konsolenadresse** in den OIDC-Einstellungen, sonst `PANEL_PUBLIC_URL` oder `PUBLIC_URL`. SAML lässt sich nur einschalten, wenn eins davon gesetzt ist. Sonst sagt die Seite: „Trage oben bei OpenID Connect „Konsolenadresse“ ein und speichere, bevor du SAML einschaltest.“ Setz es, bevor du die Konsole beim Anbieter einträgst, damit sich die Adressen später nicht ändern.
 
 ## Wo du es einstellst {#where-it-is-set}
 
-Öffne **Einstellungen**, **Anmeldung**, **Single Sign-on**. SAML ist der Teil unter OIDC, danach folgt **Anmeldung mit Passwort**. Beides gibt es für Konten mit der Berechtigung **Servereinstellungen ändern**: standardmäßig Super-Admin, Administrator und Serveradministrator.
+Öffne **Einstellungen**, **Anmeldung**, **Single Sign-on**. SAML ist der Teil unter OIDC, danach folgt **Anmeldung mit Passwort**. Beides gibt es für Konten mit der Berechtigung **Servereinstellungen ändern**: standardmäßig Super-Admin, Administrator und Serveradministrator. Serveradministratoren können die Einstellungen lesen; speichern kann nur ein Super-Admin oder Administrator.
 
 ## Die Konsole beim Anbieter eintragen {#register-the-console-at-the-provider}
 
@@ -33,7 +33,7 @@ Beim Anbieter:
 
 1. Leg eine SAML-Anwendung für die Konsole mit der Entity ID und der ACS-Adresse an, oder importiere die Adresse der Metadaten.
 2. Lass den Anbieter die Assertion signieren. Nur die Antwort darum herum zu signieren reicht nicht: Die Konsole lehnt eine Assertion ohne eigene Signatur ab.
-3. Schick den Benutzernamen der Person mit, entweder als NameID (eine persistente oder E-Mail-NameID, keine transiente, die sich bei jeder Anmeldung ändert) oder als Attribut.
+3. Schick den Benutzernamen der Person mit, entweder als NameID (eine persistente oder E-Mail-NameID, keine transiente, die sich bei jeder Anmeldung ändert; eine persistente muss der Anbieter vergeben, sie darf kein Feld sein, das Personen selbst ändern können) oder als Attribut.
 4. Schick E-Mail-Adresse, Namen und Gruppen als Attribute, wenn du sie in der Konsole haben willst.
 5. Kopier die Adresse der Metadaten des Anbieters oder lade seine Metadaten-Datei herunter.
 
@@ -45,7 +45,7 @@ Eine Anmeldung beginnt immer in der Konsole. Eine Anmeldung, die der Anbieter vo
 
 | Einstellung | Bedeutung |
 | --- | --- |
-| **Anmeldung mit SAML** | Schaltet SAML ein. Das geht nur mit importierten Metadaten des Anbieters. |
+| **Anmeldung mit SAML** | Schaltet SAML ein. Das geht nur mit importierten Metadaten des Anbieters und gesetzter Adresse der Konsole. |
 | **Name auf dem Knopf** | Der Knopf auf der Anmeldeseite heißt **Mit** … **anmelden** mit diesem Namen, etwa deiner Firma. Ohne Namen heißt er **Mit SSO anmelden**. |
 | **Symbol auf dem Knopf** | Ein Symbol vor dem Namen auf dem Knopf: eine SVG-, PNG- oder WebP-Datei mit höchstens 64 kB. Es funktioniert wie bei OIDC, siehe [Symbol auf dem Knopf](/docs/people/oidc#button-icon). Gespeichert wird es mit **Speichern**. |
 | **Metadaten des Identitätsanbieters** | **Von einer Adresse**: Die Konsole lädt die Metadaten beim Speichern. **Aus einer Datei**: Wähl die Metadaten-XML-Datei. Die Konsole zeigt die Entity ID des Anbieters, seine Anmeldeadresse und seine Signaturzertifikate mit ihrem Ablaufdatum. Wechselt der Anbieter sein Zertifikat, speichere erneut (bei einer Adresse) oder importiere die neue Datei. |
@@ -64,6 +64,10 @@ Rollen aus Gruppen folgen denselben Regeln wie bei OIDC: Die Rolle einer passend
 ::: warning
 **Super-Admin** und **Administrator** haben jede Berechtigung. Steht eine davon in der **Standardrolle**, bekommt jeder, den dein Anbieter durchlässt, die volle Kontrolle über den Server.
 :::
+
+## Welches Konto eine Person bekommt {#which-account-a-person-gets}
+
+Bei der ersten Anmeldung findet der Benutzername das Konto. Die Konsole verknüpft es dann über die eigene ID des Anbieters, eine persistente NameID, mit der Person und findet es ab dann darüber, auch nach einem neuen Namen oder einer neuen Adresse. Jemand anderes mit demselben Benutzernamen wird abgelehnt. Wie du eine Verknüpfung löst, steht bei OpenID Connect unter [Welches Konto eine Person bekommt](/docs/people/oidc#which-account-a-person-gets).
 
 ## Testen {#test-it}
 

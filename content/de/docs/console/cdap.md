@@ -16,7 +16,7 @@ Ohne weitere Einstellungen nimmt das Gateway unverschlüsselte Verbindungen an. 
 
 Die Software oder Bridge des Geräts entscheidet, wie es sich beim Gateway anmeldet. Es gibt drei Wege:
 
-- **Ein Konto der Konsole** mit seinem Passwort.
+- **Ein Konto der Konsole** mit seinem Passwort. Es gelten die Anmelderegeln des Servers, ein Konto mit Single Sign-on oder Passkey funktioniert hier also nicht; nimm einen API-Schlüssel.
 - **Ein API-Schlüssel** des Servers.
 - **Ein Gerätetoken**, der zu diesem Gerät gehört. Das Gerät muss schon auf dem Server sein und darf nicht gesperrt, deaktiviert oder gelöscht sein.
 
@@ -52,6 +52,8 @@ Klicke auf ein Gerät, um seine Seite zu öffnen. Oben stehen sein Typ, sein Sta
 - **Aktive Warnungen**: die Warnungen, die das Gerät ausgelöst hat und die noch offen sind.
 - **Gesendete Befehle**: die letzten 50 Befehle, die von dieser Seite gesendet wurden, mit ihrem Ergebnis. **Liste leeren** leert sie.
 - **Verknüpfte Remote-Desktop-Geräte**: Geräte aus der Geräteliste, die zu diesem IoT-Gerät gehören. **Gerät verknüpfen** fragt nach der Geräte-ID.
+
+Tags, Typ, verknüpftes Gerät und Besitzer kommen vom Gerät, wenn es sich zum ersten Mal verbindet. Danach bleiben sie, wie du sie in der Konsole setzt.
 
 Was ein Konto dort tun darf, hängt von seinen Berechtigungen ab:
 

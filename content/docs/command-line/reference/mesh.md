@@ -169,7 +169,7 @@ neodesk mesh share <id> [flags]
 |---|---|
 | `<id>` | The ID |
 
-Needs device.connect; changes something: needs a token with read and write access; the answer holds secrets or private content. Calls `POST /api/mesh/devices/{id}/share`.
+Needs device.connect and guest.create; changes something: needs a token with read and write access; the answer holds secrets or private content. Calls `POST /api/mesh/devices/{id}/share`.
 
 ## neodesk mesh status
 

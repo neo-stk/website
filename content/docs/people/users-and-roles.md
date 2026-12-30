@@ -50,6 +50,7 @@ The row menu of an account groups what you can do with it. It shows only the ent
   - **Unlock**, for an account locked by failed sign-ins (see [Sessions and failed sign-ins](#sessions-and-failed-sign-ins)).
   - **Require two-factor sign-in** or **Don't require two-factor sign-in** for a password account.
   - **Turn off two-factor sign-in…** or **Reset two-factor sign-in…**, and **Make recovery codes unusable…**, for an account with two-factor sign-in on (see [Two-factor sign-in](/docs/people/two-factor#when-someone-has-lost-the-phone)).
+  - **Clear single sign-on link…**, for an account linked to an OpenID Connect or SAML identity, so another identity can link at the next sign-in; ends all sessions of the account (see [When a link has to go](/docs/people/oidc#clear-a-link)).
   - **Signed-in devices…** lists the browsers the person is signed in on, with **Sign out** for each and **Sign out everywhere** (see [Your account](/docs/people/your-account#for-administrators)).
 - **Disable or delete**: **Withdraw invite…** (deletes an invited account that never signed in), **Disable account…**, **Delete…** and **Erase account…**.
 
@@ -127,7 +128,7 @@ You can't erase your own account or the last account with the Super admin or Adm
 | --- | --- | --- |
 | Super admin | `super_admin` | Everything, including adding users and changing server settings. |
 | Administrator | `admin` | The older name of Super admin, with the same permissions. |
-| Server admin | `server_admin` | Server settings, the blocklist and enrollment tokens; lists and deletes API keys. Sees users and devices, cannot connect to devices or change users. Cannot see the whole server API key or download, restore or schedule full backups. |
+| Server admin | `server_admin` | Server settings, the blocklist and enrollment tokens; lists and deletes API keys. Sees users and devices, cannot connect to devices or change users. Reads the settings for LDAP, single sign-on, the mail server and the environment but cannot save them. Cannot see the whole server API key, go back to an earlier version, or download, restore or schedule full backups. |
 | Global admin | `global_admin` | Users, organizations and devices, including bans, billing and the terminal and files of NeoDesk agents. No server settings. |
 | Remote operator | `operator` | Connecting to devices, editing device details, creating guest links, chat and work reports. Sees the support pages only: no users, billing, logs or monitoring. No terminal or files on NeoDesk agents. |
 | Viewer | `viewer` | Seeing devices, activity logs and metrics, and chat. Cannot connect or change anything. |
@@ -154,6 +155,9 @@ These are the default permissions. Super admin and Administrator have all of the
 | Change device connection mode | No | Yes | Yes | No |
 | Edit device fields | No | Yes | Yes | No |
 | See restricted device fields | No | Yes | No | No |
+| See security data of devices | Yes | Yes | No | No |
+| End sessions, lock and message devices | No | Yes | No | No |
+| Isolate devices from the network | No | Yes | No | No |
 | Use saved sign-in | No | No | No | No |
 | Manage saved sign-in | No | No | No | No |
 | Set device passwords | No | No | No | No |
@@ -178,10 +182,12 @@ These are the default permissions. Super admin and Administrator have all of the
 | Assign conversations | No | Yes | Yes | No |
 | Manage canned replies, Manage teams | No | Yes | No | No |
 | View the audit log, View metrics | Yes | Yes | No | Yes |
+| Check the audit log's hash chain | Yes | Yes | No | No |
 | Edit blocklist | Yes | No | No | No |
 | Change server settings | Yes | No | No | No |
 | Manage server API keys | Yes | No | No | No |
 | Run capacity tests | Yes | No | No | No |
+| Manage Wazuh connections | No | No | No | No |
 | Change appearance and branding | No | Yes | No | No |
 | View billing | No | Yes | No | No |
 | Write work reports | No | Yes | Yes | No |
@@ -196,7 +202,7 @@ These are the default permissions. Super admin and Administrator have all of the
 | Terminal on NeoDesk agents, Files on NeoDesk agents | No | Yes | No | No |
 | Open a shell on devices ([servers without a desktop](/docs/console/servers-without-a-desktop)) | No | Yes | No | No |
 
-**Write work reports** lets an account file the work report of a session it opened itself. Filing one for another account's session also needs **Edit users**.
+**Write work reports** lets an account file the work report of a session it opened itself. Filing one for another account's session also needs **Edit users**. Testing an RDP or VNC target needs both **Test RDP and VNC targets** and **Add and edit RDP and VNC targets**, so a Remote operator cannot test targets unless given both.
 
 On a device with the NeoDesk agent, the tools in the device panel need these permissions:
 

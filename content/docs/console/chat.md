@@ -15,7 +15,7 @@ are on.
 
 ## Who can use it
 
-Four permissions decide what an account can do in the chat:
+Five permissions decide what an account can do in the chat:
 
 | Permission | What it allows | Roles that have it by default |
 |---|---|---|
@@ -23,6 +23,7 @@ Four permissions decide what an account can do in the chat:
 | **Use team chat** | Write to colleagues and take part in groups | Super admin, Global admin, Remote operator, Viewer |
 | **Assign conversations** | Take a conversation, hand it to a colleague, close any conversation | Super admin, Global admin, Remote operator |
 | **Manage canned replies** | Keep the canned replies everyone shares | Super admin, Global admin |
+| **Manage teams** | Make, change and delete teams in Team chat from people and user groups | Super admin, Global admin |
 
 An account sees a computer's conversation only when it can see that computer,
 by the same device access as the device list. You change the permissions of a

@@ -13,7 +13,7 @@ Only Super admin and Administrator accounts see this page. Open **Manage**, **Pe
 
 ![The Roles page with the Server admin role selected](shot:permissions)
 
-Pick a role under **Role to change**. Next to it you see what the role can do and a line such as "Allowed: 10 of 61 permissions. Changed from the default: 0." The permissions are grouped: Devices, RDP and VNC targets, Users, Organizations, Enrollment, Chat, Audit and monitoring, Server, Appearance, Billing, IoT devices (CDAP), MeshCentral agents and NeoDesk agents. Each row shows the permission's name and, under it, its code name, such as `device.view`.
+Pick a role under **Role to change**. Next to it you see what the role can do and a line such as "Allowed: 12 of 70 permissions. Changed from the default: 0." The permissions are grouped: Connect and control, See and manage devices, Support, People and organizations, Server and security, Billing and Recordings. Each row shows the permission's name and, under it, its code name, such as `device.view`.
 
 ### Change a permission
 

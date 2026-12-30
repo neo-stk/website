@@ -107,7 +107,7 @@ back." The steps it noted stay as they are.
 
 To show it again, choose **Show the setup guide** in one of two places:
 
-- **Help** in the top bar, at the top of the panel
+- **Help** at the bottom of the menu rail (in the top bar on narrow screens), at the top of the panel
 - **Settings**, **Server**, **General**, at the end of the side column
 
 Both open the home page with the guide. Hiding the guide or bringing it back

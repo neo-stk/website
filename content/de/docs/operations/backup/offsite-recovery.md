@@ -39,8 +39,8 @@ verloren ist.
   0.17 von Ubuntu und Debian, bevor sie etwas schreibt. Nimm die Binary aus
   [den Releases von restic](https://github.com/restic/restic/releases), wenn
   das Paket deines Systems älter ist.
-- Mit PostgreSQL `pg_dump` und `psql` in der PostgreSQL-Version des Servers
-  oder neuer.
+- Mit PostgreSQL `pg_dump` in der PostgreSQL-Version des Servers oder neuer, auf
+  dem Server. Die Wiederherstellung braucht keine Werkzeuge von PostgreSQL.
 - Zwei Orte für Repositorys, am besten bei zwei Speicherdiensten oder
   wenigstens in zwei Konten: restic schreibt auf S3-kompatiblen Speicher,
   SFTP, seinen REST-Server und andere. Jedes Repository bekommt ein eigenes
@@ -174,8 +174,7 @@ Daten-Snapshot nennt ihn als `key_snapshot` in
 
 ## Auf einem frischen Server wiederherstellen {#restore-on-a-fresh-server}
 
-1. Installiere dieselbe NeoDesk-Version wie auf dem verlorenen Server, restic
-   und für PostgreSQL dessen Werkzeuge. Hol die beiden env-Dateien der
+1. Installiere dieselbe NeoDesk-Version wie auf dem verlorenen Server und restic. Hol die beiden env-Dateien der
    Repositorys und ihre Passwörter von deinem sicheren Ort zurück und schreib
    `offsite.json` mit derselben `installation` wie vorher.
 2. Für PostgreSQL leg eine leere Datenbank für NeoDesk an und gib ihre Adresse

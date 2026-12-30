@@ -32,6 +32,8 @@ Der Code wechselt alle 30 Sekunden, und der Server nimmt nur den Code der aktuel
 
 Nach dem Passwort hast du fünf Minuten Zeit für den Code. Nach fünf falschen Codes oder wenn die Zeit um ist, zeigt die Seite „Sitzung abgelaufen. Melde dich erneut an.“ Klicke auf **Zurück zur Anmeldung** und fang wieder mit dem Passwort an. Falsche Codes zählen auch als fehlgeschlagene Anmeldungen, viele davon sperren das Konto also eine Zeit lang (siehe [fehlgeschlagene Anmeldungen](/docs/people/users-and-roles#sessions-and-failed-sign-ins)).
 
+Falsche Codes werden außerdem pro Konto gezählt, über alle Adressen zusammen: Nach 10 in einer Stunde oder 60 in sieben Tagen prüft der Server eine Zeit lang keinen Code des Kontos mehr. Die Anmeldeseite sagt dann „Zu viele falsche Codes.“ und ab wann Codes wieder gehen. Bis dahin funktioniert ein [Passkey](/docs/people/passkeys) und zum Anmelden ein Wiederherstellungscode. Ein neues Passwort beendet die Wartezeit; bei einem Verzeichniskonto kann ein Admin sie beenden.
+
 Auch der RustDesk-Client fragt nach dem Code, wenn du dich dort mit Passwort und einem Konto anmeldest, bei dem die Zwei-Faktor-Anmeldung eingeschaltet ist. Mit **Mit NeoDesk anmelden** fragt der Client nach nichts: Du meldest dich im Browser bei der Konsole an, dort mit dem Code, und erlaubst den Client (siehe [Über den Browser anmelden](/docs/getting-started/connect-a-client#sign-in-through-the-browser)).
 
 ## Einen Wiederherstellungscode verwenden {#use-a-recovery-code}

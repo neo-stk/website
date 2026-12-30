@@ -70,8 +70,9 @@ Eine Sitzung endet weiterhin nach 30 Minuten ohne Aktivität und 24 Stunden nach
 Diese Dinge beenden die Konsolensitzungen eines Kontos:
 
 - Änderst du dein eigenes Passwort oder schaltest du deine eigene Zwei-Faktor-Anmeldung ein oder aus, enden deine anderen Sitzungen. Der Browser, in dem du die Änderung machst, bleibt angemeldet. Die anderen Browser erfahren: „Du wurdest abgemeldet, weil sich dein Passwort, deine Zwei-Faktor-Anmeldung oder dein Zugriff geändert hat. Bitte melde dich erneut an.“ Auch die Anmeldungen des Kontos im RustDesk-Client enden.
-- Gibt ein Admin dem Konto ein neues Passwort, einen neuen Namen oder eine neue Rolle, schaltet seine Zwei-Faktor-Anmeldung aus, deaktiviert oder löscht es, enden alle seine Sitzungen. Ein neues Passwort für dein eigenes Konto lässt deine aktuelle Sitzung bestehen.
+- Gibt ein Admin dem Konto ein neues Passwort, einen neuen Namen oder eine neue Rolle, schaltet seine Zwei-Faktor-Anmeldung aus, löst seine Single-Sign-on-Verknüpfung, deaktiviert oder löscht es, enden alle seine Sitzungen. Ein neues Passwort für dein eigenes Konto lässt deine aktuelle Sitzung bestehen.
 - Der Befehl zum Zurücksetzen des Passworts auf dem Server, den [Fehlerbehebung](/docs/operations/troubleshooting#forgot-the-admin-password) beschreibt, beendet die Konsolensitzungen des Kontos.
+- Das Wiederherstellen von Konsolendaten aus einer Sicherung meldet alle Konten ab.
 
 ## Auf der Kommandozeile {#on-the-command-line}
 

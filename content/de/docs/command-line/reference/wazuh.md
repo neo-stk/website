@@ -612,7 +612,7 @@ neodesk wazuh rollout-resume <id> [flags]
 |---|---|
 | `<id>` | The connection's ID (see wazuh list) |
 
-Needs server.config or wazuh.manage, and org.manage_devices; changes something: needs a token with read and write access. Calls `POST /api/integrations/wazuh/connections/{id}/rollout/resume`.
+Needs server.config or wazuh.manage, and org.manage_devices; changes something: needs a token with read and write access; runs something on a device or the server. Calls `POST /api/integrations/wazuh/connections/{id}/rollout/resume`.
 
 ## neodesk wazuh rollout-set
 
@@ -641,7 +641,7 @@ neodesk wazuh rollout-set <id> [flags]
 | `--manager-address MANAGER_ADDRESS` | where agents connect; the host of the connection's API address when empty |
 | `--manager-port N` | the manager's agent port, 0 for 1514 |
 
-Needs server.config or wazuh.manage, and org.manage_devices; changes something: needs a token with read and write access. Calls `PATCH /api/integrations/wazuh/connections/{id}/rollout`.
+Needs server.config or wazuh.manage, and org.manage_devices; changes something: needs a token with read and write access; runs something on a device or the server. Calls `PATCH /api/integrations/wazuh/connections/{id}/rollout`.
 
 ```bash quoted
 neodesk wazuh rollout-set wzc_0f6c… --enabled --scope organization --org-id acme

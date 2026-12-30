@@ -69,7 +69,7 @@ Drei Schalter erweitern sie:
 
 Ein passender Alarm geht wie jeder Alarm an die Empfänger der Regel: E-Mail und [Benachrichtigungskanäle](/docs/console/settings/notification-channels) innerhalb der Organisation des Alarms. Nach einem Alarm löst die Regel für dasselbe Gerät (oder denselben Agenten) und dieselbe Wazuh-Regel nichts aus, bis ihre Abklingzeit endet; ein Alarm einer anderen Wazuh-Regel löst weiterhin einen aus. Eine Zeile, die die Abklingzeit zurückgehalten hat, sagt das. Bei einem Alarm, den das erneute Lesen verspätet gefunden hat, zählt die Abklingzeit ab dem Zeitpunkt des Alarms und hält so keinen auf, der gerade erst ankommt.
 
-**Höchstens Alarme pro Stunde** ist die Bremse der Regel, standardmäßig 60: Eine Regel, die innerhalb einer Stunde mehr auslöst, pausiert sich selbst und löst einen Alarm darüber aus. Sie bleibt pausiert, bis jemand sie fortsetzt.
+**Höchstens Alarme pro Stunde** ist die Bremse der Regel, standardmäßig 60: Eine Regel, die innerhalb einer Stunde mehr auslöst, pausiert und löst einen Alarm darüber aus. Sie pausiert nur für die Wazuh-Verbindung und die Organisation, aus denen die Alarme kommen; Alarme von anderen lösen weiter aus. Die Pause dauert, bis jemand die Regel fortsetzt.
 
 Wenn eine Verbindung zum ersten Mal Alarme importiert, legt NeoDesk die Regel **Wazuh-Alarm ab Stufe 12** an: kritisch, für jedes Gerät und für Agenten ohne verknüpftes Gerät, mit 15 Minuten Abklingzeit und ohne Empfänger. Ergänze Empfänger oder ändere sie, wie du willst; gelöscht kommt sie nicht wieder.
 

@@ -17,7 +17,7 @@ Without further settings the gateway takes plain connections. `CDAP_TLS=Y` adds 
 
 The device's software or bridge decides how it signs in to the gateway. There are three ways:
 
-- **A console account** with its password.
+- **A console account** with its password. The server's sign-in rules apply, so an account that uses single sign-on or a passkey doesn't work here; use an API key.
 - **An API key** of the server.
 - **A device token** that belongs to that device. The device must already be on the server and must not be banned, disabled or deleted.
 
@@ -53,6 +53,8 @@ Click a device to open its page. The top shows its type, status, how long it has
 - **Active alerts**: the alerts the device has raised that are still open.
 - **Commands sent**: the last 50 commands sent from this page, with their result. **Clear list** empties it.
 - **Linked remote desktop devices**: devices from the device list that belong to this IoT device. **Link device** asks for the device ID.
+
+Tags, type, linked device and owner come from the device when it connects for the first time. After that they stay as you set them in the console.
 
 What each account may do there depends on its permissions:
 

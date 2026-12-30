@@ -69,7 +69,7 @@ Three switches widen it:
 
 A matching alert goes through the rule's recipients like any alert: mail, and [notification channels](/docs/console/settings/notification-channels) within the alert's organization. After an alert the rule raises nothing for the same device (or agent) and the same Wazuh rule until its cooldown ends; an alert of another Wazuh rule still raises one. A row the cooldown held back says so. For an alert the reread found late, the cooldown counts from when the alert happened, so it doesn't hold back one that has just arrived.
 
-**Most alerts an hour** is the rule's brake, 60 by default: a rule that raises more within an hour pauses itself and raises one alert about it. It stays paused until someone resumes it.
+**Most alerts an hour** is the rule's brake, 60 by default: a rule that raises more within an hour pauses and raises one alert about it. It pauses only for the Wazuh connection and the organization the alerts come from; alerts from others still raise. The pause lasts until someone resumes the rule.
 
 The first time a connection imports alerts, NeoDesk makes the rule **Wazuh alert of level 12 or higher**: critical, for every device and for agents linked to no device, a cooldown of 15 minutes, and no recipients. Add recipients or change it as you like; deleted, it doesn't come back.
 

@@ -120,6 +120,8 @@ When the bar runs out of room, the controls give way one step at a time: the dev
 
 Files go both ways through **File transfer**; text and images go through the clipboard, see [Copy and paste](#copy-and-paste).
 
+The file transfers of one computer take up to 8 GB on the server at a time. That is about 8 GB an hour through the console.
+
 **Record the session**, under **Settings**, records the screen in the browser. When you stop, with the same switch or with **Recording** at the start of the controls, the recording downloads to this computer as a WebM file. In a MeshAgent session, **Record the session** instead turns recording on the server on or off, and the session reconnects.
 
 Not every control works on every connection. **Type text** works in RustDesk and CDAP sessions and says it is not available in the others. What an RDP or VNC session can do is in [RDP and VNC targets](/docs/console/remote-targets#in-the-viewer). A view-only guest link has no **Keyboard**, **Chat** or **Files**.

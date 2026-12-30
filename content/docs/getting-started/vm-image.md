@@ -159,8 +159,8 @@ disk space is free, verifies the bundle's signature and checksums and creates
 an automatic backup. If the updated server does not become healthy after
 restarting, the VM automatically rolls back to the previous version.
 
-To revert a completed update manually, choose **Go back** on the **Updates**
-page. On networks without direct access to GitHub, upload the signed offline
+To revert a completed update manually, a super admin chooses **Go back** on the
+**Updates** page. On networks without direct access to GitHub, upload the signed offline
 update bundle (`neodesk-appliance-{{VERSION}}-linux-amd64.tar`) on the same
 page. See [Updating](/docs/operations/updating#vm-image) for details.
 
@@ -184,7 +184,11 @@ space, pending updates or required reboots directly after sign-in.
 SSH is disabled by default, and password authentication stays off. When you
 need shell access for troubleshooting or maintenance, open **Settings**,
 **Backups & updates**, **Updates** in the web console, add one or more SSH
-public keys and switch SSH on. SSH grants key-only access to the `admin`
+public keys and switch SSH on. A new key works only after a yes on the VM's own
+screen: press Enter there, choose **Allow an SSH key** and compare the
+fingerprint with what `ssh-keygen -lf` shows for your key file. The entry is in
+the menu while a key waits. If your provider gives you no screen for the VM, a
+new key can't be confirmed. SSH grants key-only access to the `admin`
 account with passwordless `sudo`. Once you finish, switch SSH off again on the
 same page, or choose **Switch SSH off** in the VM console menu without opening
 a shell.

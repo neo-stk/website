@@ -21,7 +21,7 @@ The printer belongs on the computer that is controlled, not on yours.
 - **While installing:** turn on **Install the NeoDesk printer**.
 - **Later:** open **Settings**, **Advanced**, **Printing** there and choose
   **Install the NeoDesk Desktop printer**.
-- **On many computers:** give the MSI `PRINTER=1`, or the exe
+- **On many computers:** give the MSI `INSTALLPRINTER=1`, or the exe
   `--silent-install printer=1`.
 
 It uses a printer driver that comes with Windows, on x64 and arm64.

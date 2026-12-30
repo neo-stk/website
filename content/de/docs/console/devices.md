@@ -132,7 +132,7 @@ Jede Zeile hat an ihrem Ende ein Menü (die drei Punkte); ein Rechtsklick auf di
 - **Tags verwalten**, **Gruppen verwalten** und **In Ordner verschieben**.
 - **Gespeicherte Anmeldung** hält Namen und Passwort eines Windows-Kontos für das Gerät bereit, siehe [Gespeicherte Anmeldung](/docs/console/saved-sign-in).
 - **ID ändern** gibt dem Gerät auf dem Server eine neue ID aus 6 bis 16 Buchstaben, Ziffern, Bindestrichen und Unterstrichen. Der Server schickt die neue ID an das Gerät, wenn es in diesem Moment online ist, und NeoDesk Desktop übernimmt sie. NeoDesk Desktop, der dann offline ist, und ein normaler RustDesk-Client behalten ihre alte ID, bis du die neue von Hand im Client einträgst. Ändere die ID deshalb, wo es geht, im Client auf dem Gerät. Bei einem Gerät, das online ist, warnt die Konsole vorher.
-- **Issue a new token** beendet den aktuellen Gerätetoken des Geräts. Das Gerät bekommt einen neuen, wenn es sich das nächste Mal meldet: Es weist dazu seinen Schlüssel mit einer Signatur nach, die die Uhrzeit enthält. Ein Gerät, dessen Uhr mehr als 5 Minuten von der des Servers abweicht, bekommt keinen neuen Token. Normale RustDesk-Clients nutzen keine Gerätetokens.
+- **Neues Token ausstellen** beendet den aktuellen Gerätetoken des Geräts. Das Gerät bekommt einen neuen, wenn es sich das nächste Mal meldet: Es weist dazu seinen Schlüssel mit einer Signatur nach, die die Uhrzeit enthält. Ein Gerät, dessen Uhr mehr als 5 Minuten von der des Servers abweicht, bekommt keinen neuen Token. Normale RustDesk-Clients nutzen keine Gerätetokens.
 - **Sperren** oder **Entsperren** und **Löschen**, beschrieben weiter unten.
 
 Ein Gerät, das sich über einen MeshAgent verbindet, bekommt außerdem die MeshAgent-Werkzeuge, solange es online ist, etwa **Terminal**, **Dateibrowser** und die Energiebefehle. Siehe [MeshAgent-Geräte](/docs/console/meshagent).
@@ -166,8 +166,8 @@ Alle, die Geräte sehen dürfen, können die Liste durchsuchen, filtern und öff
 
 | Aktion | Rollen |
 |---|---|
-| Bearbeiten, Tags, Ordner, Gruppen, **In Ordner verschieben**, **Issue a new token** | Super-Admin, Administrator, Globaler Administrator, Remote-Operator |
-| **Gastzugriff-Link** | Super-Admin, Administrator, Globaler Administrator, Remote-Operator |
+| Bearbeiten, Tags, Ordner, Gruppen, **In Ordner verschieben**, **Neues Token ausstellen** | Super-Admin, Administrator, Globaler Administrator, Remote-Operator |
+| **Gastzugriff-Link** | Super-Admin, Administrator, Globaler Administrator, Remote-Operator, Gastlink-Aussteller |
 | **Feld setzen** und Feldwerte | Super-Admin, Administrator, Globaler Administrator, Remote-Operator |
 | **Sperren**, **Löschen**, **ID ändern** | Super-Admin, Administrator, Globaler Administrator |
 | **Computer hinzufügen** | Super-Admin, Administrator, Globaler Administrator |

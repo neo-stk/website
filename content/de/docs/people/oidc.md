@@ -8,7 +8,7 @@ Ist Single Sign-on eingeschaltet, bekommt die Anmeldeseite eine Schaltfläche, d
 
 ## Wo du es einstellst {#where-it-is-set}
 
-Öffne **Einstellungen**, **Anmeldung**, **Single Sign-on**. Sie ist für Konten mit der Berechtigung **Servereinstellungen ändern** da: standardmäßig Super-Admin, Administrator und Serveradministrator.
+Öffne **Einstellungen**, **Anmeldung**, **Single Sign-on**. Sie ist für Konten mit der Berechtigung **Servereinstellungen ändern** da: standardmäßig Super-Admin, Administrator und Serveradministrator. Serveradministratoren können die Einstellungen lesen; speichern kann nur ein Super-Admin oder Administrator.
 
 Die Seite hat vier Teile, **Single Sign-on**, **Identitätsanbieter**, **Konten** und **Rollen**, mit Links zu ihnen oben und einem Filter für die Einstellungen.
 
@@ -74,13 +74,28 @@ Ist eine Zuordnung ausgefüllt, wird die Rolle bei jeder Anmeldung neu gesetzt. 
 
 ## Welches Konto eine Person bekommt {#which-account-a-person-gets}
 
+Ein Konto gehört zu einer Person. Bei der ersten Anmeldung verknüpft der Server das Konto über die eigene ID des Anbieters mit der Person und findet es ab dann über diese Verknüpfung. Name und Adresse beim Anbieter dürfen sich ändern, die Person behält ihr Konto. Jemand anderes, dessen Name oder Adresse zu einem verknüpften Konto passt, wird abgelehnt: „Ein Administrator muss dein Konto bestätigen, bevor du dich anmelden kannst.“
+
+Bei einem Konto ohne Verknüpfung entscheiden Name oder Adresse.
+
 Schickt der Anbieter den **Benutzername-Claim**, entscheidet dieser Name.
 
 Manche Anbieter schicken keinen, zum Beispiel Google. Dann entscheidet die E-Mail-Adresse, sofern der Anbieter sie als bestätigt meldet. Die Person bekommt das Single-Sign-on-Konto mit dieser Adresse, egal wie das Konto heißt. Ein neues Konto heißt wie die ganze Adresse.
 
 Der Server speichert die Adresse bei jeder Anmeldung mit dem Konto. Solange ein Konto keine hat, wird seine Anmeldung abgelehnt: „Ein Administrator muss dein Konto bestätigen, bevor du dich anmelden kannst.“ Zum Bestätigen öffne das Konto auf der Seite Personen und trage unter **E-Mail** die Adresse der Person ein. Ist der Mailversand eingerichtet, gilt die Änderung, sobald der Link in der Mail an die neue Adresse geöffnet wurde.
 
-Ändern sich Adressen, etwa durch einen neuen Nachnamen oder eine neue Mail-Domain, trage zuerst die neuen Adressen in die Konten ein und ändere sie danach beim Anbieter. Sonst bekommen die Personen ein neues, leeres Konto oder werden abgelehnt, wenn **Benutzer automatisch erstellen** aus ist. Hat eine Anmeldung schon ein neues Konto angelegt, lösche dieses und trage die neue Adresse in das alte ein.
+### Wenn eine Verknüpfung weg muss {#clear-a-link}
+
+- **Der Anbieter hat eine Person neu angelegt,** sie hat dort also eine neue ID: Öffne die Seite des Kontos, wähle **Single-Sign-on-Verknüpfung lösen…** und bestätige. Die nächste Person, deren Name oder Adresse passt, bekommt das Konto, und alle seine Sitzungen enden.
+- **Jemand anderes bekommt das Konto:** Trage dort die E-Mail-Adresse dieser Person ein. Die Person davor wird abgemeldet, und die neue wird bei der nächsten Anmeldung verknüpft.
+- **Eine neue Person hat den Benutzernamen eines früheren Kollegen:** Lösche das alte Konto oder gib der Person beim Anbieter einen anderen Namen. Solange das alte Konto da ist, wird sie abgelehnt.
+- **Der Anbieter hat allen eine neue ID gegeben,** etwa nach dem Wechsel zu einem anderen Anbieter: Löse alle Verknüpfungen auf dem Server.
+
+Auf dem Server nehmen die Befehle unten statt `<account> <address>` auch diese Optionen: `--clear-link <account>` für ein Konto, `--clear-link --all --dry-run`, um zu sehen, wen es betrifft, und `--clear-link --all` für alle Konten.
+
+Mehrere Server an einer Datenbank brauchen dieselben Einstellungen für Single Sign-on, auch dieselbe Client-ID, denn die Verknüpfung gilt für diesen Anbieter und diesen Client.
+
+### Konten mit derselben Adresse und der Befehl auf dem Server {#sign-on-address-command}
 
 Mit [SCIM](/docs/people/scim) kann eine Person zwei Konten mit derselben Adresse haben: eins, das SCIM angelegt hat, und eins aus Single Sign-on. Sie meldet sich dann an dem aus Single Sign-on an. Ist eines der beiden deaktiviert, wird die Anmeldung abgelehnt. Behalte das Konto aus SCIM, denn darüber deaktiviert der Anbieter die Person. Zwei Konten aus Single Sign-on mit derselben Adresse werden ebenfalls abgelehnt.
 
@@ -192,6 +207,6 @@ Eine abgelehnte Anmeldung zeigt im Browser „Sign-in failed“ mit dem Grund, e
 | Bei der Anmeldung per Single Sign-on ist ein Fehler aufgetreten. | Der Server konnte die Anmeldung nicht beginnen oder nicht abschließen, zum Beispiel weil er den Anbieter nicht erreicht. |
 | Dieser Name gehört zu einem Konto, das sich mit einem Passwort oder über das Verzeichnis anmeldet, daher kann Single Sign-On Sie nicht anmelden. Wenden Sie sich an einen Administrator. | Es gibt schon ein Passwort- oder Verzeichniskonto mit demselben Namen. Single Sign-on übernimmt ein solches Konto nie. |
 | Dieses Konto ist deaktiviert. Wenden Sie sich an einen Administrator. | Das Konto ist auf der Seite Personen deaktiviert. |
-| Ein Administrator muss dein Konto bestätigen, bevor du dich anmelden kannst. | Das Konto hat keine E-Mail-Adresse oder eine andere, oder zwei Konten aus Single Sign-on haben sie. Welches es ist, steht im Log des Servers. Siehe [Welches Konto eine Person bekommt](#which-account-a-person-gets). |
+| Ein Administrator muss dein Konto bestätigen, bevor du dich anmelden kannst. | Das Konto hat keine E-Mail-Adresse oder eine andere, oder zwei Konten aus Single Sign-on haben sie, oder das Konto ist mit einer anderen Person verknüpft. Welches es ist, steht im Log des Servers. Siehe [Welches Konto eine Person bekommt](#which-account-a-person-gets). |
 
 Schickt der Anbieter den Browser zurück, wartet die Konsole bis zu 30 Sekunden, bis der Server die Anmeldung beim Anbieter abgeschlossen hat. Kommt in dieser Zeit keine Antwort, zeigt der Browser eine Seite, auf der nur „OIDC callback proxy failed“ steht. Versuch es noch einmal; passiert das immer wieder, antwortet der Anbieter zu langsam.

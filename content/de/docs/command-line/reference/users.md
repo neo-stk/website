@@ -1,6 +1,6 @@
 ---
 title: neodesk users
-description: 45 Befehle. Konten der Konsole: anlegen, ändern, deaktivieren, löschen.
+description: 46 Befehle. Konten der Konsole: anlegen, ändern, deaktivieren, löschen.
 order: 69
 quoted: true
 ---
@@ -256,6 +256,22 @@ neodesk users cancel-reset-link <id> [flags]
 | `<id>` | The account ID |
 
 Needs user.edit; changes something: needs a token with read and write access. Calls `DELETE /api/users/{id}/password-reset-link`.
+
+## neodesk users clear-signon-link
+
+Clear the link between a single sign-on account and its person at the provider.
+
+For a person the identity provider made anew and single sign-on has refused since. The next one the account's name or email address fits gets the account. The account's sessions end.
+
+```text quoted
+neodesk users clear-signon-link <id> [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<id>` | The account ID |
+
+Needs user.security; changes something: needs a token with read and write access; deletes or ends something for good, so it asks first unless --yes is given. Calls `DELETE /api/users/{id}/signon-link`.
 
 ## neodesk users create
 
@@ -823,7 +839,7 @@ Needs user.security; changes something: needs a token with read and write access
 
 Change an account: name, role, email, groups, disabled. Give only what changes.
 
-A new email address waits for its confirmation: see users resend-email-change and users cancel-email-change. Accounts from LDAP or SAML keep the address their provider gives. For an account OpenID Connect or SCIM made, give the address the person signs in with; giving the one it has confirms it.
+A new email address waits for its confirmation: see users resend-email-change and users cancel-email-change. Accounts from LDAP or SAML keep the address their provider gives. For an account OpenID Connect or SCIM made, give the address the person signs in with: whoever has it at the provider gets the account, also when somebody else signed in to it before. Giving the one it has confirms it.
 
 ```text quoted
 neodesk users update <id> [flags]

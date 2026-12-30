@@ -98,8 +98,8 @@ These routes change who may do what. They take only a sign-in token and answer a
 | Method and path | Permission |
 |---|---|
 | `POST /api/users`, `PUT /api/users/<id>`, `DELETE /api/users/<id>` | Create users, Edit users, Delete users |
-| `POST /api/role-permissions`, `DELETE /api/role-permissions/<role>/<permission>` | Server configuration, and Super admin or Administrator. Custom roles are refused here: change them in the console or with `neodesk roles update`. |
-| `POST /api/keys`, `DELETE /api/keys/<id>` | Manage API keys |
+| `POST /api/role-permissions`, `DELETE /api/role-permissions/<role>/<permission>` | Change server settings, and Super admin or Administrator. Custom roles are refused here: change them in the console or with `neodesk roles update`. |
+| `POST /api/keys`, `DELETE /api/keys/<id>` | Manage server API keys |
 | `POST /api/users/<id>/totp/setup`, `POST /api/users/<id>/totp/confirm`, `DELETE /api/users/<id>/totp` | Super admin or Administrator |
 
 On top of the permission, no account creates or changes an account, or creates a key, with a role whose permissions go beyond its own, the changes on the Permissions page included.
@@ -156,8 +156,8 @@ curl -H "X-API-Key: $NEODESK_API_KEY" "http://127.0.0.1:21114/api/peers?limit=10
 
 | Method and path | Permission | What it does |
 |---|---|---|
-| `GET /api/audit/events` | View audit logs | The server's audit entries, newest first: `limit` (default 50, at most 1000), `offset` and `action` |
-| `GET /api/ws/events` | View audit logs | A WebSocket that sends each event as it happens |
+| `GET /api/audit/events` | View the audit log | The server's audit entries, newest first: `limit` (default 50, at most 1000), `offset` and `action` |
+| `GET /api/ws/events` | View the audit log | A WebSocket that sends each event as it happens |
 
 `/api/ws/events` sends every event as `{"type": "...", "timestamp": "...", "data": {...}}`. `?filter=<type>` limits it to one type, for example `peer_online`, `peer_offline`, `peer_banned`, `peer_deleted`, `peer_revoked`, `peer_id_changed`, `enrollment_pending` or `help_request`. CDAP devices add `cdap_connect`, `cdap_disconnect`, `cdap_state_update`, `cdap_widget_update`, `cdap_command_response`, `cdap_event`, `cdap_log`, `cdap_alert_fired` and `cdap_alert_cleared`. A slow reader misses events: the server drops them instead of waiting. Browsers on another host need their origin in `API_WS_ALLOWED_ORIGINS`.
 
@@ -192,7 +192,7 @@ The action is `set`, `trigger`, `execute`, `reset` or `query`. On top of the per
 
 Super admins can give another account a higher role on one device for a while: `POST /api/cdap/delegate` with `grantee`, `device_id`, `role` (`operator` or `admin`), `duration_seconds` (at most 86,400), and optionally `widget_ids` and `reason`. `GET /api/cdap/delegations` lists them and `DELETE /api/cdap/delegate/<id>` ends one. The server keeps them in memory only, so a restart ends them all.
 
-The WebSockets under `/api/cdap/devices/<id>/` (`terminal`, `desktop`, `files`, `video`, `audio`) carry the console's sessions with a device. Terminal, desktop and files need a super admin; video and audio need **Connect to devices**.
+The WebSockets under `/api/cdap/devices/<id>/` (`terminal`, `desktop`, `files`, `video`, `audio`) carry the console's sessions with a device. Terminal, desktop and files need a super admin; video and audio need **Connect to devices** and **Send commands to CDAP devices**.
 
 ## MeshCentral agents
 
@@ -201,13 +201,13 @@ These routes act on devices that run the MeshCentral agent; see [MeshAgent devic
 | Method and path | Permission | What it does |
 |---|---|---|
 | `GET /api/mesh/status` | View devices | Whether the layer is on, the agents online and the agent certificate |
-| `GET /api/mesh/server-id` | Server configuration | The ID agents know the server by |
-| `GET /api/mesh/groups`, `POST /api/mesh/groups` | Server configuration | Read or save the mesh groups |
-| `GET /api/mesh/download.msh` | Server configuration | The agent's `.msh` file; `name` and `mesh_id` are optional |
-| `POST /api/mesh/devices/<id>/group` | Server configuration | `{"group_id": "..."}` moves the device to a group |
+| `GET /api/mesh/server-id` | Change server settings | The ID agents know the server by |
+| `GET /api/mesh/groups`, `POST /api/mesh/groups` | Change server settings | Read or save the mesh groups |
+| `GET /api/mesh/download.msh` | Change server settings | The agent's `.msh` file; `name` and `mesh_id` are optional |
+| `POST /api/mesh/devices/<id>/group` | Change server settings | `{"group_id": "..."}` moves the device to a group |
 | `POST /api/mesh/devices/<id>/power` | Power actions on MeshCentral agents | `{"action": "wake"}`, or `sleep`, `off`, `reset` |
 | `POST /api/mesh/devices/<id>/exec` | Terminal on MeshCentral agents | `{"command": "whoami", "shell": true}` |
-| `POST /api/mesh/devices/<id>/share` | Connect to devices | A link for a remote session, see below |
+| `POST /api/mesh/devices/<id>/share` | Connect to devices and Create guest access links | A link for a remote session, see below |
 | `POST /api/mesh/devices/<id>/tcp`, `.../udp` | Connect to devices | `{"host": "127.0.0.1", "port": 3389}` opens a port relay and answers `relay_id` and `browser_url` |
 | `GET /api/mesh/recordings` | View devices | The desktop sessions the server recorded |
 | `GET /api/mesh/recordings/<id>` | Connect to devices | Downloads one recording |

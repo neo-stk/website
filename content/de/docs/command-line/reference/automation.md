@@ -344,6 +344,8 @@ Needs server.config; only reads. Calls `GET /api/automation/smtp`.
 
 Set the mail settings for alerts.
 
+Only a super admin may save these settings.
+
 ```text quoted
 neodesk automation smtp-set --host HOST [flags]
 ```

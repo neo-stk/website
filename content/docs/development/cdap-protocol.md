@@ -69,7 +69,7 @@ When step 1 fails, the server sends an `error` with code 1001 and the reason, an
 | `client_version` | all | Optional |
 
 - `api_key`: the device acts with the key's role. An expired key is refused. Keys are made through the API; see [API keys](/docs/development/api#api-keys).
-- `user_password`: the device acts with the account's role. For an account with two-factor sign-in the code goes in `totp_code` of the same message; without it the server answers `2fa_required` and closes. After 5 failed password sign-ins within 5 minutes for one account, or from one address, the gateway refuses that account or address until the 5 minutes have passed.
+- `user_password`: the device acts with the account's role. For an account with two-factor sign-in the code goes in `totp_code` of the same message; without it the server answers `2fa_required` and closes. After 5 failed password sign-ins within 5 minutes for one account, or from one address, the gateway refuses that account or address until the 5 minutes have passed. The sign-in follows the server's sign-in rules: an account of LDAP or single sign-on, one that has to use a passkey or still has a new password to set, and any account while password sign-in is off, is refused. Give the device an API key or a device token then.
 - `device_token`: the token has to be active and bound to exactly this `device_id`, and the device has to be on the server already and not banned, disabled or deleted. Tokens are bound to IDs of 6 to 16 characters; see [Device tokens](/docs/development/api#device-tokens).
 
 With `api_key` or `user_password` the device enrolls itself, so the role needs the **Approve join requests** permission, as [How a device signs in](/docs/console/cdap#how-a-device-signs-in) explains.
@@ -80,7 +80,7 @@ The answer:
 {"type": "auth_result", "payload": {"success": true, "token": "eyJhbGciOi...", "role": "admin", "device_id": "greenhouse-1", "session_token": "..."}}
 ```
 
-`token` is valid as long as an API sign-in token (24 hours by default) and can be renewed with `token_refresh`. A device needs it for nothing else in this protocol.
+`token` is valid as long as an API sign-in token (24 hours by default) and can be renewed with `token_refresh`. It is for the CDAP port only; the API doesn't take it.
 
 ## Registering
 
@@ -107,7 +107,7 @@ The answer:
 
 The server refuses the registration when the ID is banned, or when another account or API key registered the ID before (a device token is bound to its device and is exempt). A second connection with the same ID replaces the first one, which the server closes with code 4001.
 
-The answer is `{"type": "registered", "payload": {"device_id": "greenhouse-1", "server_time": "..."}}`. The device now shows in the device list: the manifest's name as its host name, its type, tags and linked device, and as its user the account, `apikey:<key-name>` or `device:<id>`. When the device disconnects, the server marks it offline and drops the stored manifest.
+The answer is `{"type": "registered", "payload": {"device_id": "greenhouse-1", "server_time": "..."}}`. The device now shows in the device list: the manifest's name as its host name, its type, tags and linked device, and as its user the account, `apikey:<key-name>` or `device:<id>`. The manifest sets type, tags, linked device and owner of a new device only; for a device the server knows they stay as people set them in the console. When the device disconnects, the server marks it offline and drops the stored manifest.
 
 ### The manifest
 
@@ -165,8 +165,8 @@ Firing alerts show under **Active alerts** on the device's page and in `GET /api
 | `command_response` | `command_id`, `status`, `result`, `error_message`, `execution_time_ms` | Records the answer to a command |
 | `event` | `event_type`, `data` | Passes it on as a `cdap_event` event |
 | `log` | `level`, `message`, `context` | Passes it on as a `cdap_log` event; `error` and `critical` also go to the server log |
-| `help_request` | `message`, `hostname` | Adds a request under **Help requests**, with the first 2048 characters of the message, and answers `help_request_ack` with its `id` |
-| `chat_message` | `text`, `to_id` | Stores the first 4,096 characters as a chat message from the device and answers `chat_message_ack` with its `id` |
+| `help_request` | `message`, `hostname` | Adds a request under **Help requests**, with the first 2048 characters of the message, and answers `help_request_ack` with its `id`. At most 5 a minute for a device, together with the ones it sends over the API |
+| `chat_message` | `text`, `to_id` | Stores the first 4,096 characters as a chat message from the device and answers `chat_message_ack` with its `id`. At most 30 a minute for a device |
 | `token_refresh` | `{}` | Answers `token_refreshed` with a new `token` and `expires_at` |
 | `unregister` | `reason` | Closes the connection |
 

@@ -120,7 +120,7 @@ To limit the damage: make the token from the account with the lowest role that c
 
 ### Client addresses behind a proxy
 
-Rate limits, lockouts and the logs use the client's address. The API and the console read it from `X-Forwarded-For` only when the connection comes from a proxy they trust (`TRUST_PROXY`, and `TRUSTED_PROXIES` for the API), and then take the rightmost entry that is not a trusted proxy. Entries further left are what the client wrote itself and never count.
+Rate limits, lockouts and the logs use the client's address. The API and the console read it from `X-Forwarded-For` only when the connection comes from a proxy they trust (`TRUST_PROXY`, restricted to `TRUSTED_PROXIES` when set; `TRUSTED_PROXIES` for the API), and then take the rightmost entry that is not a trusted proxy. Entries further left are what the client wrote itself and never count.
 
 ### The console session
 
@@ -172,7 +172,7 @@ Each release has a manifest of its binaries and their SHA-256 sums, signed with 
 
 ## Gaps that remain
 
-- The audit trail can be changed by whoever can write to the database; nothing chains or signs the entries.
+- The console's audit log is hash-chained, not signed, and the server's events are not chained, so whoever can write to the database can rewrite entries unless they are forwarded to a SIEM.
 - Two-factor secrets, the LDAP bind password and the OIDC client secret are stored unencrypted.
 - Messages to the ID server over UDP are never encrypted, and neither are TCP messages from clients that skip the key exchange while TLS is off.
 - The console speaks plain HTTP on its port, 3375 by default, unless it serves HTTPS itself or sits behind a reverse proxy with TLS.

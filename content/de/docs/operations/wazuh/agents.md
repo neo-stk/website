@@ -12,7 +12,7 @@ NeoDesk liest die Agenten einer [Wazuh-Verbindung](/docs/operations/wazuh) und v
 
 Öffne die Verbindung unter **Einstellungen**, **Integrationen und E-Mail**, **Benachrichtigungskanäle**, Abschnitt **Wazuh** und schalte im Block **Wazuh-Agenten** den Schalter **Agenten aus Wazuh synchronisieren** ein. Bei einer neuen Verbindung ist er aus. Die Synchronisierung liest alle 5 Minuten die Agenten des Managers, oder nur die einer Agentengruppe, wenn du sie unter **Wazuh-Agentengruppe** einträgst. Ein Agent, den zwei vollständige Synchronisierungen nicht mehr gefunden haben, gilt als entfernt und bleibt mit seiner Verknüpfung noch 7 Tage gespeichert. Der eigene Agent des Managers (000) wird nie mit einem Gerät verknüpft.
 
-Um den Agenten eines Geräts im Tab **Sicherheit** zu sehen, brauchst du die Berechtigung **Sicherheitsdaten von Geräten sehen**. Super-Admin, Administrator und Serveradministrator haben sie von Anfang an, Operatoren nicht.
+Um den Agenten eines Geräts im Tab **Sicherheit** zu sehen, brauchst du die Berechtigung **Sicherheitsdaten von Geräten sehen**. Super-Admin, Administrator, Serveradministrator und Globaler Administrator haben sie von Anfang an, Operatoren nicht.
 
 ## Verknüpfungen zwischen Agenten und Geräten {#links-between-agents-and-devices}
 

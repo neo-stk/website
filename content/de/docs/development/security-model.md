@@ -119,7 +119,7 @@ Um den Schaden zu begrenzen: Erstelle das Token mit dem Konto mit der niedrigste
 
 ### Client-Adressen hinter einem Proxy {#client-addresses-behind-a-proxy}
 
-Rate Limits, Kontosperren und die Logs nutzen die Adresse des Clients. API und Konsole lesen sie nur dann aus `X-Forwarded-For`, wenn die Verbindung von einem Proxy kommt, dem sie vertrauen (`TRUST_PROXY`, und für die API `TRUSTED_PROXIES`). Dann nehmen sie den Eintrag ganz rechts, der kein vertrauenswürdiger Proxy ist. Einträge weiter links hat der Client selbst geschrieben, und sie zählen nie.
+Rate Limits, Kontosperren und die Logs nutzen die Adresse des Clients. API und Konsole lesen sie nur dann aus `X-Forwarded-For`, wenn die Verbindung von einem Proxy kommt, dem sie vertrauen (`TRUST_PROXY`, eingeschränkt auf `TRUSTED_PROXIES`, wenn gesetzt; und für die API `TRUSTED_PROXIES`). Dann nehmen sie den Eintrag ganz rechts, der kein vertrauenswürdiger Proxy ist. Einträge weiter links hat der Client selbst geschrieben, und sie zählen nie.
 
 ### Die Sitzung in der Konsole {#the-console-session}
 
@@ -171,7 +171,7 @@ Jedes Release hat ein Manifest seiner Binaries und ihrer SHA-256-Summen, signier
 
 ## Verbleibende Lücken {#gaps-that-remain}
 
-- Wer in die Datenbank schreiben kann, kann den Audit-Trail ändern; nichts verkettet oder signiert die Einträge.
+- Das Audit-Protokoll der Konsole ist über eine Hash-Kette gesichert, aber nicht signiert, und die Ereignisse des Servers sind nicht verkettet; wer in die Datenbank schreiben kann, kann Einträge also umschreiben, solange sie nicht an ein SIEM weitergeleitet werden.
 - Zwei-Faktor-Geheimnisse, das LDAP-Bind-Passwort und das OIDC-Client-Secret werden unverschlüsselt gespeichert.
 - Nachrichten an den ID-Server über UDP werden nie verschlüsselt. Solange TLS ausgeschaltet ist, gilt das auch für TCP-Nachrichten von Clients, die den Schlüsselaustausch auslassen.
 - Die Konsole spricht auf ihrem Port, von Haus aus 3375, einfaches HTTP, außer sie liefert selbst HTTPS aus oder sitzt hinter einem Reverse Proxy mit TLS.

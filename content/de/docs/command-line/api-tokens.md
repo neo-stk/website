@@ -75,6 +75,11 @@ device.ban“.
 | Geräte sperren und entsperren | `device.ban` |
 | Geräte-ID ändern | `device.change_id` |
 | Verbindungsmodus des Geräts ändern | `device.connection_mode` |
+| Gerätefelder bearbeiten | `device.fields_edit` |
+| Eingeschränkte Gerätefelder sehen | `device.fields_restricted` |
+| Sicherheitsdaten von Geräten sehen | `device.security_view` |
+| Sitzungen beenden, Geräte sperren und Nachrichten senden | `device.respond` |
+| Geräte vom Netzwerk isolieren | `device.isolate` |
 | Gespeicherte Anmeldung verwenden | `device.signin_use` |
 | Gespeicherte Anmeldung verwalten | `device.signin_manage` |
 | Gerätepasswörter festlegen | `device.password_set` |
@@ -89,6 +94,9 @@ device.ban“.
 | Benutzer erstellen | `user.create` |
 | Benutzer bearbeiten | `user.edit` |
 | Benutzer löschen | `user.delete` |
+| Anmeldesicherheit von Benutzern verwalten | `user.security` |
+| Die Konsole als anderer Benutzer ansehen | `user.impersonate` |
+| Personenbezogene Daten exportieren und löschen | `user.personal_data` |
 | Organisationen erstellen | `org.create` |
 | Organisationen bearbeiten | `org.edit` |
 | Organisationen löschen | `org.delete` |
@@ -100,17 +108,25 @@ device.ban“.
 | Team-Chat nutzen | `chat.team` |
 | Unterhaltungen zuweisen | `chat.assign` |
 | Textbausteine verwalten | `chat.canned_manage` |
+| Teams verwalten | `chat.teams_manage` |
 | Audit-Protokoll ansehen | `audit.view` |
+| Hash-Kette des Audit-Protokolls prüfen | `audit.verify` |
 | Metriken anzeigen | `metrics.view` |
 | Sperrliste bearbeiten | `blocklist.edit` |
 | Servereinstellungen ändern | `server.config` |
 | API-Schlüssel des Servers verwalten | `server.keys` |
 | Kapazitätstests ausführen | `server.attestation` |
+| Wazuh-Verbindungen verwalten | `wazuh.manage` |
 | Darstellung und Branding ändern | `branding.edit` |
 | Abrechnung ansehen | `billing.view` |
 | Abrechnungspakete und Verträge verwalten | `billing.manage` |
 | Arbeitsberichte schreiben | `billing.reports` |
 | Abrechnungsdaten exportieren | `billing.export` |
+| Aufzeichnungen ansehen | `recording.view` |
+| Aufzeichnungen herunterladen | `recording.download` |
+| Aufzeichnungen löschen | `recording.delete` |
+| Aufzeichnungsregeln festlegen | `recording.manage` |
+| Aufzeichnungen sperren (Legal Hold) | `recording.hold` |
 | CDAP-Geräte ansehen | `cdap.view` |
 | Befehle an CDAP-Geräte senden | `cdap.command` |
 | Terminal auf CDAP-Geräten | `cdap.terminal` |

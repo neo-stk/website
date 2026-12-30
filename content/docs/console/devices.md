@@ -168,7 +168,7 @@ Everyone who may see devices can search, filter and open the list. The rest depe
 | Action | Roles |
 |---|---|
 | Edit, tags, folders, groups, **Move to folder**, **Issue a new token** | Super admin, Administrator, Global admin, Remote operator |
-| **Guest access link** | Super admin, Administrator, Global admin, Remote operator |
+| **Guest access link** | Super admin, Administrator, Global admin, Remote operator, Guest link issuer |
 | **Set field** and field values | Super admin, Administrator, Global admin, Remote operator |
 | **Ban**, **Delete**, **Change ID** | Super admin, Administrator, Global admin |
 | **Add a computer** | Super admin, Administrator, Global admin |

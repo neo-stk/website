@@ -90,10 +90,10 @@ Jeder Client-Port antwortet auf jedem Replikat, der Load Balancer kann einen Cli
 
 Bei SQLite, ohne Valkey oder Redis oder mit einem Volume, das nur ein Pod einbinden kann, [stoppe zuerst den alten Pod](#updating-from-400-rc1-or-older). Das gilt bei **jedem Update** und Neustart. Sonst wartet der neue Pod auf das Volume oder verweigert den Start, solange der alte Pod läuft.
 
-Setze `image.tag` bei jedem Update auf die konkrete neue Release-Version. Derselbe Tag ändert das Deployment nicht und `IfNotPresent` kann ein lokal gespeichertes Image wiederverwenden. Ersetze bei einem Cluster mit einer neueren Version als 4.0.0-rc.1 `4.3.5` durch die gewünschte Version:
+Setze `image.tag` bei jedem Update auf die konkrete neue Release-Version. Derselbe Tag ändert das Deployment nicht und `IfNotPresent` kann ein lokal gespeichertes Image wiederverwenden. Ersetze bei einem Cluster mit einer neueren Version als 4.0.0-rc.1 `{{VERSION}}` durch die gewünschte Version:
 
 ```bash
-tag=4.3.5
+tag={{VERSION}}
 helm upgrade neodesk neodesk/deploy/helm/neodesk -n neodesk --reuse-values --set-string image.tag="${tag:?}" &&
 kubectl -n neodesk rollout status deployment/neodesk
 ```
@@ -104,10 +104,10 @@ Du solltest `deployment "neodesk" successfully rolled out` sehen. Kubernetes ers
 
 Plane bei den oben genannten Installationen mit einem Pod und bei jedem Update von 4.0.0-rc.1 oder älter eine Unterbrechung ein. Die älteren Pods können die aktualisierte Datenbank nicht nutzen. Verwende das Konto und den Kubernetes-Kontext dieser Installation.
 
-1. Sichere zuerst Datenbank und Volume zusammen. Prüfe dann Namespace, Chart-Pfad und Image-Tag und notiere die aktuelle Anzahl der Replikate sowie die Revision. Das Beispiel aktualisiert auf `4.3.5`; setze die gewünschte Version ein:
+1. Sichere zuerst Datenbank und Volume zusammen. Prüfe dann Namespace, Chart-Pfad und Image-Tag und notiere die aktuelle Anzahl der Replikate sowie die Revision. Das Beispiel aktualisiert auf `{{VERSION}}`; setze die gewünschte Version ein:
 
    ```bash
-   tag=4.3.5
+   tag={{VERSION}}
    helm -n neodesk status neodesk &&
    replicas=$(kubectl -n neodesk get deployment neodesk -o jsonpath='{.spec.replicas}') &&
    test "$replicas" -gt 0 &&
@@ -115,7 +115,7 @@ Plane bei den oben genannten Installationen mit einem Pod und bei jedem Update v
    echo "replicas=$replicas tag=$tag"
    ```
 
-   Du solltest den Status des Releases mit der Revision sehen, gefolgt von `replicas=1 tag=4.3.5` (oder deiner Replikat-Zahl). Schlägt eine Prüfung fehl, korrigiere Kontext, Pfad oder Tag, bevor du weitermachst.
+   Du solltest den Status des Releases mit der Revision sehen, gefolgt von `replicas=1 tag={{VERSION}}` (oder deiner Replikat-Zahl). Schlägt eine Prüfung fehl, korrigiere Kontext, Pfad oder Tag, bevor du weitermachst.
 
 2. Skaliere das Deployment auf null und prüfe die Pods dieses Releases:
 

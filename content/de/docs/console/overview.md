@@ -131,6 +131,6 @@ Der letzte Abschnitt zeigt, ob die Teile des Servers laufen:
 | **Web-Konsole** | Immer **Läuft**, denn du siehst sie gerade an |
 | **Web-Konsole läuft seit** | Wie lange die Web-Konsole seit ihrem Start läuft |
 
-**Ports** ist eingeklappt. Klappe es auf, um die Ports zu sehen, auf denen der Server lauscht: **Signal (TCP/UDP)**, **NAT test (TCP)**, **WebSocket signal**, **REST API (HTTP)**, **Relay (TCP)**, **WebSocket relay**, **Console (HTTP)** und **Client API (HTTP)**. Wofür jeder Port da ist, erklärt [Ports](/docs/operations/ports).
+**Ports** ist eingeklappt. Klappe es auf, um die Ports zu sehen, auf denen der Server lauscht: **Signal (TCP/UDP)**, **NAT-Test (TCP)**, **WebSocket-Signal**, **REST API (HTTP)**, **Relay (TCP)**, **WebSocket-Relay**, **Konsole (HTTP)** und **Client-API (HTTP)**. Wofür jeder Port da ist, erklärt [Ports](/docs/operations/ports).
 
 Konten, die Servereinstellungen ändern dürfen, bekommen außerdem **Einstellungen, Server, Status öffnen**, das [Serverstatus](/docs/operations/server-status) unter **Einstellungen**, **Server** öffnet.

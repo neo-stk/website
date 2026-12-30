@@ -140,7 +140,7 @@ The menu has two columns. The slim rail on the left holds the three areas,
 **Support**, **Manage** and **Settings**, with the NeoDesk logo above them and
 **Help** and the account menu at the bottom. Beside the rail, the area's
 entries are one list. Pick an entry and its name becomes the page title, with
-one row of tabs under it for its pages. **Settings** shows its nine sections in
+one row of tabs under it for its pages. **Settings** shows its seven sections in
 place of the entry list. This is what a super admin sees; other accounts see the
 pages their role allows, see [Users and roles](/docs/people/users-and-roles).
 An account with pages in one area only, like a technician, gets no area buttons.

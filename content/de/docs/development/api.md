@@ -97,8 +97,8 @@ Diese Routen ändern, wer was darf. Sie nehmen nur einen Anmelde-Token an und be
 | Methode und Pfad | Berechtigung |
 |---|---|
 | `POST /api/users`, `PUT /api/users/<id>`, `DELETE /api/users/<id>` | Benutzer erstellen, Benutzer bearbeiten, Benutzer löschen |
-| `POST /api/role-permissions`, `DELETE /api/role-permissions/<role>/<permission>` | Server konfigurieren, und Super-Admin oder Administrator. Eigene Rollen werden hier abgelehnt: Ändere sie in der Konsole oder mit `neodesk roles update`. |
-| `POST /api/keys`, `DELETE /api/keys/<id>` | API-Schlüssel verwalten |
+| `POST /api/role-permissions`, `DELETE /api/role-permissions/<role>/<permission>` | Servereinstellungen ändern, und Super-Admin oder Administrator. Eigene Rollen werden hier abgelehnt: Ändere sie in der Konsole oder mit `neodesk roles update`. |
+| `POST /api/keys`, `DELETE /api/keys/<id>` | API-Schlüssel des Servers verwalten |
 | `POST /api/users/<id>/totp/setup`, `POST /api/users/<id>/totp/confirm`, `DELETE /api/users/<id>/totp` | Super-Admin oder Administrator |
 
 Zusätzlich zur Berechtigung legt kein Konto ein Konto an oder ändert es, und kein Konto legt einen Schlüssel an, mit einer Rolle, deren Berechtigungen über die eigenen hinausgehen, die Änderungen auf der Seite Berechtigungen eingeschlossen.
@@ -155,8 +155,8 @@ curl -H "X-API-Key: $NEODESK_API_KEY" "http://127.0.0.1:21114/api/peers?limit=10
 
 | Methode und Pfad | Berechtigung | Was sie macht |
 |---|---|---|
-| `GET /api/audit/events` | Audit anzeigen | Die Audit-Einträge des Servers, die neuesten zuerst: `limit` (Standard 50, höchstens 1000), `offset` und `action` |
-| `GET /api/ws/events` | Audit anzeigen | Ein WebSocket, der jedes Ereignis schickt, sobald es passiert |
+| `GET /api/audit/events` | Audit-Protokoll ansehen | Die Audit-Einträge des Servers, die neuesten zuerst: `limit` (Standard 50, höchstens 1000), `offset` und `action` |
+| `GET /api/ws/events` | Audit-Protokoll ansehen | Ein WebSocket, der jedes Ereignis schickt, sobald es passiert |
 
 `/api/ws/events` schickt jedes Ereignis als `{"type": "...", "timestamp": "...", "data": {...}}`. `?filter=<type>` beschränkt den Strom auf einen Typ, zum Beispiel `peer_online`, `peer_offline`, `peer_banned`, `peer_deleted`, `peer_revoked`, `peer_id_changed`, `enrollment_pending` oder `help_request`. CDAP-Geräte bringen `cdap_connect`, `cdap_disconnect`, `cdap_state_update`, `cdap_widget_update`, `cdap_command_response`, `cdap_event`, `cdap_log`, `cdap_alert_fired` und `cdap_alert_cleared` dazu. Ein langsamer Leser verpasst Ereignisse: Der Server verwirft sie, statt zu warten. Browser auf einem anderen Host brauchen ihren Origin in `API_WS_ALLOWED_ORIGINS`.
 
@@ -191,7 +191,7 @@ Die Aktion ist `set`, `trigger`, `execute`, `reset` oder `query`. Zusätzlich zu
 
 Super-Admins können einem anderen Konto befristet eine höhere Rolle auf einem Gerät geben: `POST /api/cdap/delegate` mit `grantee`, `device_id`, `role` (`operator` oder `admin`), `duration_seconds` (höchstens 86.400) und optional `widget_ids` und `reason`. `GET /api/cdap/delegations` listet diese Delegierungen auf, und `DELETE /api/cdap/delegate/<id>` beendet eine. Der Server hält sie nur im Arbeitsspeicher, ein Neustart beendet also alle.
 
-Die WebSockets unter `/api/cdap/devices/<id>/` (`terminal`, `desktop`, `files`, `video`, `audio`) tragen die Sitzungen der Konsole mit einem Gerät. Terminal, Desktop und Dateien brauchen einen Super-Admin; Video und Audio brauchen **Mit Geräten verbinden**.
+Die WebSockets unter `/api/cdap/devices/<id>/` (`terminal`, `desktop`, `files`, `video`, `audio`) tragen die Sitzungen der Konsole mit einem Gerät. Terminal, Desktop und Dateien brauchen einen Super-Admin; Video und Audio brauchen **Mit Geräten verbinden** und **Befehle an CDAP-Geräte senden**.
 
 ## MeshCentral-Agenten {#meshcentral-agents}
 
@@ -200,13 +200,13 @@ Diese Routen wirken auf Geräte, auf denen der MeshCentral-Agent läuft; siehe [
 | Methode und Pfad | Berechtigung | Was sie macht |
 |---|---|---|
 | `GET /api/mesh/status` | Geräte anzeigen | Ob die Schicht eingeschaltet ist, welche Agenten online sind und das Zertifikat der Agenten |
-| `GET /api/mesh/server-id` | Server konfigurieren | Die ID, unter der die Agenten den Server kennen |
-| `GET /api/mesh/groups`, `POST /api/mesh/groups` | Server konfigurieren | Liest oder speichert die Mesh-Gruppen |
-| `GET /api/mesh/download.msh` | Server konfigurieren | Die `.msh`-Datei des Agenten; `name` und `mesh_id` sind optional |
-| `POST /api/mesh/devices/<id>/group` | Server konfigurieren | `{"group_id": "..."}` verschiebt das Gerät in eine Gruppe |
+| `GET /api/mesh/server-id` | Servereinstellungen ändern | Die ID, unter der die Agenten den Server kennen |
+| `GET /api/mesh/groups`, `POST /api/mesh/groups` | Servereinstellungen ändern | Liest oder speichert die Mesh-Gruppen |
+| `GET /api/mesh/download.msh` | Servereinstellungen ändern | Die `.msh`-Datei des Agenten; `name` und `mesh_id` sind optional |
+| `POST /api/mesh/devices/<id>/group` | Servereinstellungen ändern | `{"group_id": "..."}` verschiebt das Gerät in eine Gruppe |
 | `POST /api/mesh/devices/<id>/power` | Ein-/Ausschalten von MeshCentral-Agenten | `{"action": "wake"}`, oder `sleep`, `off`, `reset` |
 | `POST /api/mesh/devices/<id>/exec` | Terminal auf MeshCentral-Agenten | `{"command": "whoami", "shell": true}` |
-| `POST /api/mesh/devices/<id>/share` | Mit Geräten verbinden | Ein Link für eine Remote-Sitzung, siehe unten |
+| `POST /api/mesh/devices/<id>/share` | Mit Geräten verbinden und Gastzugangslinks erstellen | Ein Link für eine Remote-Sitzung, siehe unten |
 | `POST /api/mesh/devices/<id>/tcp`, `.../udp` | Mit Geräten verbinden | `{"host": "127.0.0.1", "port": 3389}` öffnet ein Port-Relay und antwortet mit `relay_id` und `browser_url` |
 | `GET /api/mesh/recordings` | Geräte anzeigen | Die Desktop-Sitzungen, die der Server aufgezeichnet hat |
 | `GET /api/mesh/recordings/<id>` | Mit Geräten verbinden | Lädt eine Aufzeichnung herunter |

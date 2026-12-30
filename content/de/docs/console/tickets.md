@@ -29,8 +29,13 @@ Drei Regeln schränken ein, was ein Konto sieht:
 - Ein **Betrachter** sieht nur die Tickets, die ihm zugewiesen sind.
 - Ein Konto mit eingeschränktem
   [Gerätezugriff](/docs/people/users-and-roles) sieht die Tickets der Geräte,
-  die es sehen kann, und die Tickets ohne Gerät. Es kann kein Ticket auf ein
-  anderes Gerät setzen.
+  die es sehen kann. Über Tickets ohne Gerät, etwa die aus Mails oder aus dem
+  [Ticket-Sync](/docs/console/ticket-sync), entscheidet **Tickets ohne Gerät sind
+  für alle** unter **Einstellungen**, **Gerätestandards**, **Beitrittsregeln**: An sieht so ein Konto
+  sie alle, aus nur die, die ihm zugewiesen sind oder die es selbst eröffnet hat.
+  Neue Installationen beginnen mit aus; ein Server, der mit 4.3.5 oder älter
+  installiert wurde, behält an, bis du es änderst. Das Konto kann kein Ticket auf
+  ein anderes Gerät setzen.
 - Interne Notizen sind für Konten mit **Geräte bearbeiten**; die anderen
   sehen sie nicht.
 

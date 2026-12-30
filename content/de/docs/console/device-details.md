@@ -35,7 +35,7 @@ Ist das Gerät gesperrt, steht oben ein Hinweis, wann und von wem, und der Grund
 - **Verbindung**: nur bei einem RDP/VNC-Ziel, mit Technik, Adresse, dem Umgang mit dem Passwort, TLS und ob das Ziel aktiviert ist.
 - **Verbindungsmodus**: nur bei Clients, die zwischen **Normal** und **Nur eingehend** wechseln können. Wähle den Modus, gib einen Grund an (er kommt ins Audit-Protokoll) und klicke auf **Modus anwenden**. Das Gerät wechselt, wenn es sich das nächste Mal meldet. Bei NeoDesk Companion sagt dieser Abschnitt nur, dass er bei „nur eingehend“ bleibt.
 - **Netzwerk**: **IP-Adresse**, **Ordner** und **Gruppen**.
-- **Zeitstempel**: **Erstmals gesehen** und **Zuletzt gesehen**, dazu **Statusstufe**, wenn die Stufe eines Online-Geräts **Degraded** oder **Critical** ist.
+- **Zeitstempel**: **Erstmals gesehen** und **Zuletzt gesehen**, dazu **Statusstufe**, wenn die Stufe eines Online-Geräts **Eingeschränkt** oder **Kritisch** ist.
 
 ### Hardware {#hardware}
 
@@ -64,7 +64,7 @@ NeoDesk Desktop 1.5.0-rc.7 und ältere messen die CPU-Last nicht: Sie senden unt
 
 ### Live-Daten {#live-data}
 
-Ansichten, die beim Öffnen vom Agenten auf dem Gerät gelesen werden: **Services**, **Processes**, **Events**, **Activity** und **Dateien**. Hat das Gerät die Ansicht schon einmal gesendet, erscheint sie sofort mit der Uhrzeit, zu der es sie gesendet hat: unter „Das hat das Gerät zuletzt gesendet:“, solange das Gerät online ist, sonst unter „Das Gerät ist offline. Das hat es zuletzt gesendet:“. Ist diese Kopie älter als eine Minute, bittet die Konsole das Gerät um eine neue und schreibt dazu „Die Daten erscheinen hier von selbst, sobald sich das Gerät wieder meldet.“ Hat das Gerät die Ansicht nie gesendet, wartet die Anfrage, bis sich das Gerät wieder meldet: Die Ansicht sagt „Beim Gerät angefragt“ und zeigt die Antwort von selbst, sobald sie ankommt.
+Ansichten, die beim Öffnen vom Agenten auf dem Gerät gelesen werden: **Dienste**, **Prozesse**, **Ereignisse**, **Aktivität** und **Dateien**. Hat das Gerät die Ansicht schon einmal gesendet, erscheint sie sofort mit der Uhrzeit, zu der es sie gesendet hat: unter „Das hat das Gerät zuletzt gesendet:“, solange das Gerät online ist, sonst unter „Das Gerät ist offline. Das hat es zuletzt gesendet:“. Ist diese Kopie älter als eine Minute, bittet die Konsole das Gerät um eine neue und schreibt dazu „Die Daten erscheinen hier von selbst, sobald sich das Gerät wieder meldet.“ Hat das Gerät die Ansicht nie gesendet, wartet die Anfrage, bis sich das Gerät wieder meldet: Die Ansicht sagt „Beim Gerät angefragt“ und zeigt die Antwort von selbst, sobald sie ankommt.
 
 Dienste starten und beenden und Prozesse beenden brauchen die Berechtigung, sich mit Geräten zu verbinden, und die Ansicht **Dateien** braucht **Dateien auf NeoDesk-Agenten**. Die Client-Funktionen **Fernsteuerung** und **Dateiübertragung** einer Person schalten sie ebenfalls ab. Siehe [Benutzer und Rollen](/docs/people/users-and-roles#what-each-role-can-do).
 
@@ -85,9 +85,9 @@ Die Werte der [Gerätefelder](/docs/console/device-fields), die das Gerät hat, 
 Alles, was dein Konto mit dem Gerät tun darf, als Liste mit einer Zeile dazu, was jeder Eintrag tut. Die Einträge sind gruppiert:
 
 - **Verbindung**: die Wege, dich zu verbinden, siehe [Verbinden](#connecting).
-- **Mesh Agent**: für Geräte, die sich über einen MeshAgent verbinden, Werkzeuge wie **Terminal**, **Dateibrowser**, **Befehl ausführen**, **TCP-Port-Relay**, **UDP port relay** und die Energiebefehle. Siehe [MeshAgent-Geräte](/docs/console/meshagent#using-a-meshagent-device).
+- **Mesh Agent**: für Geräte, die sich über einen MeshAgent verbinden, Werkzeuge wie **Terminal**, **Dateibrowser**, **Befehl ausführen**, **TCP-Port-Relay**, **UDP-Port-Relay** und die Energiebefehle. Siehe [MeshAgent-Geräte](/docs/console/meshagent#using-a-meshagent-device).
 - **Reaktion**: **Sitzungen beenden**, **Bildschirm sperren**, **Nachricht senden**, **Neue Sitzungen sperren** und **Vom Netzwerk isolieren**, für Konten, die sie ausführen dürfen. Siehe [Reaktionen](/docs/operations/wazuh/response#act-on-a-device-by-hand).
-- **Verwaltung**: **Bearbeiten**, **Gruppen verwalten**, **ID ändern**, **Issue a new token** und **Sperren** oder **Entsperren**. Siehe [Das Zeilenmenü](/docs/console/devices#the-row-menu).
+- **Verwaltung**: **Bearbeiten**, **Gruppen verwalten**, **ID ändern**, **Neues Token ausstellen** und **Sperren** oder **Entsperren**. Siehe [Das Zeilenmenü](/docs/console/devices#the-row-menu).
 - **Gefahrenbereich**: **Löschen**, das das Gerät ausblendet und seine ID behält oder es endgültig löscht. Siehe [Gelöschte Geräte](/docs/console/devices#deleted-devices).
 
 Beim Companion, der nur eingehende Verbindungen annimmt, zeigt der Tab statt der Verwaltungsaktionen, was verfügbar ist (grundlegende Statistiken und Remote Desktop). Bei einem gelöschten Gerät bietet er nur **Wiederherstellen** und **Gerät dauerhaft löschen**.
@@ -135,8 +135,10 @@ RDP/VNC-Ziele bieten nur den Viewer.
 
 **Link erstellen** zeigt die Adresse zum Kopieren. Wer sie öffnet, sieht die Geräte des Links, bis wann er gilt und ob man den Bildschirm steuern oder nur zusehen darf. **Verbinden** öffnet ein Gerät im Viewer. Andere Geräte sind über den Link nicht zu sehen.
 
-Ein hier erstellter Link funktioniert für beliebig viele Sitzungen, bis er abläuft. Die Konsole listet die erstellten Links nicht auf und kann deshalb keinen vorzeitig beenden; halte **Gültig für (Minuten)** so kurz, wie die Aufgabe es zulässt.
+Ein hier erstellter Link funktioniert für beliebig viele Sitzungen, bis er abläuft. Die Web-Konsole hat keine Seite, die die erstellten Links auflistet; über die Kommandozeile (`neodesk guest-links list` und `neodesk guest-links revoke`, siehe [guest-links](/docs/command-line/reference/guest-links)) oder die API (`GET` und `DELETE /api/guest/access-links`) kannst du sie auflisten und vorzeitig beenden. Halte **Gültig für (Minuten)** trotzdem so kurz, wie die Aufgabe es zulässt.
 
 Wähle in der Liste mehrere Geräte aus, um einen Link für alle zu erstellen, siehe [Mehrere Geräte auswählen](/docs/console/devices#selecting-several-devices).
 
 Für jemanden, der nur diese Links verteilt, gibt es die Rolle **Gastlink-Aussteller**: Sie darf Geräte sehen und Gastlinks erstellen, sich aber nicht mit Geräten verbinden und nichts ändern. Siehe [Rollen](/docs/people/users-and-roles#roles). Ein Gerät, das sich über einen MeshAgent verbindet, hat außerdem einen eigenen **Gast-Desktop-Link** nur zum Ansehen, siehe [MeshAgent-Geräte](/docs/console/meshagent#using-a-meshagent-device).
+
+Ein Gastlink endet mit dem Zugriff des Kontos, das ihn erstellt hat: Ist das Konto deaktiviert oder gelöscht, darf es keine Links mehr erstellen oder sieht es das Gerät nicht mehr, hört der Link auf, und eine Sitzung darüber endet. Ein Link mit begrenzten Nutzungen zählt jede Verbindung des Viewers, auch ein Neuladen. Der **Gast-Desktop-Link** eines MeshAgent-Geräts steht in derselben Liste auf der Kommandozeile und in der API und lässt sich dort zurücknehmen.

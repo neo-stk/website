@@ -966,6 +966,54 @@
 			]
 		},
 		{
+			"name": "restore-dialog",
+			"path": "/server/backups",
+			"viewport": {
+				"width": 1280,
+				"height": 1000
+			},
+			"scale": 2,
+			"clip": "role=dialog",
+			"steps": [
+				{
+					"upload": [
+						"input[type=file]",
+						"shot-files/neodesk-backup.tar.gz"
+					]
+				},
+				{
+					"wait": 800
+				},
+				{
+					"click": "role=button[name=/Review and restore/]"
+				},
+				{
+					"waitFor": "text=This cannot be undone"
+				},
+				{
+					"wait": 700
+				}
+			]
+		},
+		{
+			"name": "responses-tab",
+			"path": "/automation?tab=responses",
+			"viewport": {
+				"width": 1280,
+				"height": 1500
+			},
+			"scale": 2,
+			"clip": "role=tabpanel",
+			"steps": [
+				{
+					"waitFor": "text=No automatic response yet"
+				},
+				{
+					"wait": 700
+				}
+			]
+		},
+		{
 			"name": "updates",
 			"path": "/server/updates",
 			"steps": [

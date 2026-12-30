@@ -14,10 +14,10 @@ Invites that add a computer to this server.
 
 Accept the new key of a computer that joined with an invite and was reinstalled.
 
-The computer then rejoins with the same invite. Its old tokens and sessions end.
+Name the key by its key_hash: devices show has it under key_request, invites show under refused.new_key. Compare its address and time with the computer first. The computer then rejoins with the same invite. Its old tokens and sessions end.
 
 ```text quoted
-neodesk invites approve-key <id> [flags]
+neodesk invites approve-key <id> --key KEY [flags]
 ```
 
 | Argument | What it is |
@@ -26,12 +26,13 @@ neodesk invites approve-key <id> [flags]
 
 | Flag | What it is |
 |---|---|
+| `--key KEY` | the key_hash of the new key (required) |
 | `--service-key SERVICE_KEY` | the fingerprint of the key its background service waits with, to approve that as well |
 
 Needs enrollment.approve; changes something: needs a token with read and write access. Calls `POST /api/onboard/devices/{id}/approve-key`.
 
 ```bash quoted
-neodesk invites approve-key 123456789
+neodesk invites approve-key 123456789 --key 9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08
 ```
 
 ## neodesk invites create

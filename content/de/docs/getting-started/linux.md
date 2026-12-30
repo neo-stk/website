@@ -55,10 +55,17 @@ neo-stk/neodesk für diesen Prozessor.
 
 Bevor es einen Download installiert, prüft das Skript dessen SHA-256 gegen die
 `SHA256SUMS` des Releases und das signierte Manifest des Releases gegen den
-Release-Schlüssel. Ein Release ohne gültige Signatur lehnt es ab. Kann openssl
-auf diesem Rechner die Signatur nicht prüfen (dafür braucht es OpenSSL 3),
-meldet das Skript das und installiert nach der SHA-256-Prüfung; ab dem
-nächsten Update prüft der installierte Server die Signatur selbst.
+Release-Schlüssel. Ein Release ohne gültige Signatur lehnt es ab. Kann dieser
+Rechner die Signatur nicht prüfen (das braucht OpenSSL 3, das Debian 11, Ubuntu
+20.04 und Version 8 von RHEL, AlmaLinux und Rocky Linux nicht haben), hält eine
+erste Installation an, bevor sie NeoDesk installiert. Führe sie mit `--skip-verify`
+erneut aus, um das Release allein nach seinem SHA-256 zu nehmen:
+
+```bash
+curl -fsSL https://neode.sk/neodesk.sh | sudo bash -s -- --skip-verify
+```
+
+Updates brauchen die Option nicht: Der installierte Server prüft ihre Signatur.
 
 | Option | Woher der Server kommt |
 |--------|------------------------|
@@ -182,7 +189,10 @@ endet mit dem Admin-Passwort und der Zusammenfassung.
   es ist, und der Installer legt dann gar keine Regeln an. Wählst du danach
   bei der TLS-Frage einen Reverse Proxy auf demselben Server, schließt es die
   Ports der Konsole wieder. Ein Proxy auf einem anderen Rechner braucht sie:
-  Beschränke ihre Regeln selbst auf die Adresse des Proxys. Firewalls
+  Beschränke ihre Regeln selbst auf die Adresse des Proxys und gib dem Installer
+  diese Adresse an, wenn er danach fragt, damit sie in
+  [`TRUSTED_PROXIES`](/docs/operations/reverse-proxy-tls#trusting-the-proxy)
+  landet. Firewalls
   außerhalb des Servers, etwa die eines Cloud-Anbieters, sind deine Sache; das
   Skript gibt die Liste aus.
 - Speichert sich selbst als `/usr/local/sbin/neodesk-setup` und eine Kopie des

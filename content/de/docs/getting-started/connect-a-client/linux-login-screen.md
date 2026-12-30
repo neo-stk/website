@@ -43,7 +43,7 @@ das Anmelden getestet.
 | Passwort eingeben und anmelden | Die Verbindung bleibt offen. Danach fragt der Computer nach der Bildschirmfreigabe: unter GNOME **Remote Desktop** mit **Share**, unter KDE **Remote Control Requested** mit **Allow**. Jemand am Computer muss zustimmen; bis dahin siehst du „Please select the screen to be shared“. Unter GNOME schalte auch **Allow Remote Interaction** ein, sonst bewirken deine Maus und Tastatur nichts | Der Desktop erscheint sofort |
 | Bildschirm sperren | Das Bild bleibt auf dem letzten Stand stehen und kommt nach dem Entsperren nicht wieder. Schließ den Tab und verbinde dich neu; der Computer fragt dann wieder nach der Bildschirmfreigabe | Der Sperrbildschirm erscheint |
 | Abmelden | Du bist ohne weiteres Zutun wieder am Anmeldebildschirm | Du bist nach einem Moment wieder am Anmeldebildschirm |
-| Computer neu starten | **Restart remote device** in der Symbolleiste funktioniert an einem Wayland-Anmeldebildschirm nicht; starte aus einer Sitzung heraus neu. Nach dem Neustart verbindet sich NeoDesk von selbst wieder mit dem Anmeldebildschirm | Nicht getestet |
+| Computer neu starten | **Entferntes Gerät neu starten** in der Symbolleiste funktioniert an einem Wayland-Anmeldebildschirm nicht; starte aus einer Sitzung heraus neu. Nach dem Neustart verbindet sich NeoDesk von selbst wieder mit dem Anmeldebildschirm | Nicht getestet |
 | Jemand meldet sich am Computer an, während du mit dem Anmeldebildschirm verbunden bist | Die Übertragung des Anmeldebildschirms endet; die neue Sitzung fragt wie jede andere nach der Bildschirmfreigabe | Nicht getestet |
 
 Wenn nach der Anmeldung niemand am Computer sein kann, nutze für den ganzen
@@ -73,7 +73,7 @@ getestet.
   3D-Beschleunigung, wird das Bild des Anmeldebildschirms in Software
   umgewandelt: Solange du mit dem Anmeldebildschirm verbunden bist, sind ein
   bis zwei CPU-Kerne ausgelastet. In einer Sitzung passiert das nicht.
-- **Restart remote device** funktioniert an einem Wayland-Anmeldebildschirm
+- **Entferntes Gerät neu starten** funktioniert an einem Wayland-Anmeldebildschirm
   nicht.
 - Nach dem Sperren einer Wayland-Sitzung bleibt das Bild stehen, siehe oben.
 
