@@ -45,8 +45,8 @@ Solange die Verbindung ein Feld pflegt, kann niemand es bearbeiten oder löschen
 
 Ein Gerät bekommt einen Agenten von NeoDesk, wenn:
 
-- es unter Linux oder Windows läuft oder ein [verwalteter Mac](/docs/console/companion#manage-a-mac) ist,
-- seine installierte NeoDesk-App mit vollen Rechten läuft (der Windows-Dienst als SYSTEM, root unter Linux, der Hintergrunddienst des Companions auf einem Mac) und neu genug ist, um zu melden, dass sie den Agenten-Auftrag annimmt, und
+- es unter Windows läuft, mit [NeoDesk Headless](/docs/console/servers-without-a-desktop) unter Linux, als [verwalteter Linux-Desktop](/docs/console/fleet-tasks#manage-a-linux-desktop) oder als [verwalteter Mac](/docs/console/companion#manage-a-mac),
+- seine installierte NeoDesk-App mit vollen Rechten läuft (der Windows-Dienst als SYSTEM, root unter Linux über Headless oder den Hintergrunddienst von Desktop, der Hintergrunddienst des Companions auf einem Mac) und neu genug ist, um zu melden, dass sie den Agenten-Auftrag annimmt, und
 - die Agenten-Synchronisierung der Verbindung eingeschaltet ist.
 
 Öffne im Gerät den Tab **Sicherheit** und wähle **Agent installieren**. Du brauchst **Sicherheitsdaten von Geräten sehen** und **Organisationsgeräte verwalten**. Bei der Verbindung einer Organisation zu einem Wazuh, den sich mehrere Organisationen teilen, kommt der Agent nach seiner ersten Verbindung in die Gruppe der Organisation, und bis dahin zeigt der Tab, dass er wartet ([Verbindungen einer Organisation](/docs/operations/wazuh#connections-of-an-organization)). NeoDesk registriert den Agenten über die Verbindung in Wazuh und schickt dem Gerät dann einen Auftrag. Das Gerät lädt das Paket von Wazuh von packages.wazuh.com, prüft es gegen den SHA-512, den der Server bei Wazuh gelesen hat, installiert es, schreibt den Schlüssel des Agenten, der nur dieses Gerät in seiner versiegelten Heartbeat-Antwort erreicht, und meldet sich, sobald der Agent läuft. Das Gerät nimmt den Auftrag innerhalb eines Tages an. Der Tab zeigt dann den Zustand des Agenten, warum eine Installation fehlschlug oder worauf das Gerät wartet.
