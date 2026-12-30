@@ -91,7 +91,7 @@ A refused `PunchHoleRequest` gets a `PunchHoleResponse` with the failure `ID_NOT
 
 `rustdesk://` belongs to stock RustDesk, with its connect links and the `rustdesk://config/...` of the QR code. NeoDesk Desktop has its own scheme, `neodesk://`, on Windows, macOS and Linux. It takes `rustdesk://` only on Windows, and only on a computer where stock RustDesk is not installed and no other program has the scheme. It never overwrites or removes a handler that points at another program, and when it is removed it deletes its `rustdesk://` entry while that still starts NeoDesk. On Linux and macOS it never registers `rustdesk://`. So a computer with both keeps opening RustDesk's links in RustDesk.
 
-The console's own links that open a device in an app use `rustdesk://`; see [Links that open the app](/docs/getting-started/connect-a-client#links-that-open-the-app).
+The console's own links that open a device in an app use `neodesk://` for NeoDesk Desktop and `rustdesk://` for RustDesk; see [Links that open the app](/docs/getting-started/connect-a-client#links-that-open-the-app).
 
 ## What needs NeoDesk's apps {alias=what-needs-neodesks-client}
 
