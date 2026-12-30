@@ -135,10 +135,10 @@ RDP/VNC-Ziele bieten nur den Viewer.
 
 **Link erstellen** zeigt die Adresse zum Kopieren. Wer sie öffnet, sieht die Geräte des Links, bis wann er gilt und ob man den Bildschirm steuern oder nur zusehen darf. **Verbinden** öffnet ein Gerät im Viewer. Andere Geräte sind über den Link nicht zu sehen.
 
-Ein hier erstellter Link funktioniert für beliebig viele Sitzungen, bis er abläuft. Die Konsole listet die erstellten Links nicht auf und kann deshalb keinen vorzeitig beenden; halte **Gültig für (Minuten)** so kurz, wie die Aufgabe es zulässt.
+Ein hier erstellter Link funktioniert für beliebig viele Sitzungen, bis er abläuft. Die Web-Konsole hat keine Seite, die die erstellten Links auflistet; über die Kommandozeile (`neodesk guest-links list` und `neodesk guest-links revoke`, siehe [guest-links](/docs/command-line/reference/guest-links)) oder die API (`GET` und `DELETE /api/guest/access-links`) kannst du sie auflisten und vorzeitig beenden. Halte **Gültig für (Minuten)** trotzdem so kurz, wie die Aufgabe es zulässt.
 
 Wähle in der Liste mehrere Geräte aus, um einen Link für alle zu erstellen, siehe [Mehrere Geräte auswählen](/docs/console/devices#selecting-several-devices).
 
 Für jemanden, der nur diese Links verteilt, gibt es die Rolle **Gastlink-Aussteller**: Sie darf Geräte sehen und Gastlinks erstellen, sich aber nicht mit Geräten verbinden und nichts ändern. Siehe [Rollen](/docs/people/users-and-roles#roles). Ein Gerät, das sich über einen MeshAgent verbindet, hat außerdem einen eigenen **Gast-Desktop-Link** nur zum Ansehen, siehe [MeshAgent-Geräte](/docs/console/meshagent#using-a-meshagent-device).
 
-Ein Gastlink endet mit dem Zugriff des Kontos, das ihn erstellt hat: Ist das Konto deaktiviert oder gelöscht, darf es keine Links mehr erstellen oder sieht es das Gerät nicht mehr, hört der Link auf, und eine Sitzung darüber endet. Ein Link mit begrenzten Nutzungen zählt jede Verbindung des Viewers, auch ein Neuladen. Der **Gast-Desktop-Link** eines MeshAgent-Geräts steht in derselben Liste und lässt sich dort zurücknehmen.
+Ein Gastlink endet mit dem Zugriff des Kontos, das ihn erstellt hat: Ist das Konto deaktiviert oder gelöscht, darf es keine Links mehr erstellen oder sieht es das Gerät nicht mehr, hört der Link auf, und eine Sitzung darüber endet. Ein Link mit begrenzten Nutzungen zählt jede Verbindung des Viewers, auch ein Neuladen. Der **Gast-Desktop-Link** eines MeshAgent-Geräts steht in derselben Liste auf der Kommandozeile und in der API und lässt sich dort zurücknehmen.

@@ -58,7 +58,7 @@ Solange der Agent online ist, bieten das Zeilenmenü und der Tab **Aktionen** im
 | **Dateibrowser** | Öffnet die Dateien des Geräts in der Dateiübertragung des Viewers, in einem neuen Tab |
 | **Befehl ausführen** | Schickt einen Befehl an den Agenten, mit **In Shell ausführen**, um ihn in einer Shell laufen zu lassen. Die Konsole meldet, wann der Agent ihn angenommen hat; die Ausgabe zeigt sie nicht |
 | **Link to RustDesk/CDAP peer on same host** | Verknüpft den Agenten mit dem RustDesk- oder CDAP-Gerät auf demselben Computer, über dessen ID. Lass die ID leer, um die Verknüpfung zu lösen |
-| **Gast-Desktop-Link** | Ein Link nur zum Ansehen des Bildschirms, für jemanden ohne Konto in der Konsole, gültig für 15 bis 1440 Minuten, standardmäßig 120 |
+| **Gast-Desktop-Link** | Ein Link nur zum Ansehen des Bildschirms, für jemanden ohne Konto in der Konsole, gültig für 15 bis 1440 Minuten, standardmäßig 120. Braucht **Mit Geräten verbinden** und **Gastzugangslinks erstellen**; steht in derselben Liste wie andere [Gastzugriff-Links](/docs/console/device-details#guest-access-links) und lässt sich dort zurücknehmen |
 | **TCP-Port-Relay**, **UDP port relay** | Öffnet vom Agenten aus eine Verbindung zu einem Host und Port aus Sicht des Geräts (`127.0.0.1` ist das Gerät selbst), zeigt, was zurückkommt, und sendet Text, den du eintippst. Das Schließen des Bereichs beendet die Verbindung |
 | **Wake**, **Schlafen**, **Neustart**, **Power off** | Energiebefehle, jeweils nach einer Bestätigung |
 
