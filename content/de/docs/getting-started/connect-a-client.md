@@ -162,8 +162,9 @@ einen Administrator, bevor der Server den Computer verwalten darf. Vergleiche de
 Schlüssel mit dem unter **Verwalten**, **Geräte hinzufügen**, **Manuelle
 Einrichtung**.
 
-In einem Skript kann niemand antworten. Nenne den Schlüssel dann im Befehl, an
-der Stelle von `<key>`:
+In einem Skript kann niemand antworten. Nenne den Schlüssel dann im Befehl. Setze
+ihn für `<key>` ein, und wie oben die Adresse und den Code für `<server-address>`
+und `<invite-code>`:
 
 ```bash
 sudo neodesk --join "http://<server-address>/join/<invite-code>" --key <key>

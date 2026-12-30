@@ -151,8 +151,9 @@ Without HTTPS nothing proves which server answers. When the link starts with
 administrator before the server may manage the computer. Compare the key with
 the one under **Manage**, **Add devices**, **Manual setup**.
 
-In a script nobody can answer, so name the key in the command, in place of
-`<key>`:
+In a script nobody can answer, so name the key in the command. Put it in for
+`<key>`, and the address and the code for `<server-address>` and `<invite-code>`
+as above:
 
 ```bash
 sudo neodesk --join "http://<server-address>/join/<invite-code>" --key <key>

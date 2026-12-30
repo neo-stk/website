@@ -90,7 +90,8 @@ sudo neodesk --allow-server
 
 Ab NeoDesk Desktop 1.8.0 kann dein Server einen Linux-Desktop verwalten, so wie
 einen [Mac](/docs/console/companion#manage-a-mac). Lass den Computer mit einem
-Einladungslink beitreten, der mit `https://` beginnt:
+Einladungslink beitreten, der mit `https://` beginnt, mit der Adresse deiner
+Konsole für `<server-address>` und dem Code des Links für `<invite-code>`:
 
 ```bash
 sudo neodesk --join "https://<server-address>/join/<invite-code>"
