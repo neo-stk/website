@@ -60,8 +60,8 @@ Before it installs a download, the script checks its SHA-256 against the
 release's `SHA256SUMS` and the release's signed manifest against the release key.
 It refuses a release without a valid signature. If this machine can't check the
 signature (that takes OpenSSL 3, which Debian 11, Ubuntu 20.04 and version 8 of
-RHEL, AlmaLinux and Rocky Linux don't have), a first install stops before it
-changes anything. Run it again with `--skip-verify` to take the release by its
+RHEL, AlmaLinux and Rocky Linux don't have), a first install stops before
+installing NeoDesk. Run it again with `--skip-verify` to take the release by its
 SHA-256 alone:
 
 ```bash

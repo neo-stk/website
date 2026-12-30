@@ -58,7 +58,7 @@ Bevor es einen Download installiert, prüft das Skript dessen SHA-256 gegen die
 Release-Schlüssel. Ein Release ohne gültige Signatur lehnt es ab. Kann dieser
 Rechner die Signatur nicht prüfen (das braucht OpenSSL 3, das Debian 11, Ubuntu
 20.04 und Version 8 von RHEL, AlmaLinux und Rocky Linux nicht haben), hält eine
-erste Installation an, bevor sie etwas ändert. Führe sie mit `--skip-verify`
+erste Installation an, bevor sie NeoDesk installiert. Führe sie mit `--skip-verify`
 erneut aus, um das Release allein nach seinem SHA-256 zu nehmen:
 
 ```bash
