@@ -18,7 +18,8 @@ Super-Admin, Administrator und Serveradministrator haben. Regeln erstellen und
 ändern, Warnungen bestätigen und Befehle senden braucht außerdem Schreibzugriff
 auf die Seite im [Konsolenzugriff](/docs/people/permissions#console-access)
 einer Person. Der Tab **Remote-Befehle** braucht zusätzlich **Mit Geräten
-verbinden**, deshalb sieht ein Serveradministrator nur die ersten beiden Tabs.
+verbinden**, deshalb sieht ein Serveradministrator die anderen vier Tabs ohne
+ihn.
 
 ## Alarmregeln {#alert-rules}
 

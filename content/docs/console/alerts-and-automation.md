@@ -18,9 +18,8 @@ set.
 The page needs **Change server settings**, which only Super admin,
 Administrator and Server admin have by default. Creating and changing rules,
 acknowledging alerts and sending commands also need write access to the page
-in a person's [console access](/docs/people/permissions#console-access). The
-**Remote commands** tab also needs **Connect to devices**, so a Server admin
-sees only the first two tabs.
+in a person's [console access](/docs/people/permissions#console-access). The **Remote commands** tab also needs **Connect to devices**, so a Server admin
+sees the other four tabs without it.
 
 ## Alert rules
 
