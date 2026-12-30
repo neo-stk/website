@@ -142,14 +142,25 @@ the link from **Add a computer**, with your console's address for
 sudo neodesk --join "https://<server-address>/join/<invite-code>"
 ```
 
-On Linux an https link also lets your server
+On Windows, in an elevated PowerShell with the same `<server-address>` and
+`<invite-code>`:
+
+```powershell
+& "$env:ProgramFiles\NeoDesk Desktop\neodesk.exe" --join "https://<server-address>/join/<invite-code>"
+```
+
+On an installed computer that already has a server, joining another server from
+the command line needs administrator rights. On Linux an https link also lets
+your server
 [manage the desktop](/docs/console/fleet-tasks#manage-a-linux-desktop), once
 somebody approved it in the console.
 
 Without HTTPS nothing proves which server answers. When the link starts with
 `http://`, the command therefore shows the server and its key and asks an
-administrator before the server may manage the computer. Compare the key with
-the one under **Manage**, **Add devices**, **Manual setup**.
+administrator before the server may manage the computer: in a terminal it waits
+up to two minutes for `y`, and without a terminal it prints the `--allow-server`
+command instead. Compare the key with the one under **Manage**, **Add devices**,
+**Manual setup**.
 
 In a script nobody can answer, so name the key in the command. Put it in for
 `<key>`, and the address and the code for `<server-address>` and `<invite-code>`
@@ -159,11 +170,13 @@ as above:
 sudo neodesk --join "http://<server-address>/join/<invite-code>" --key <key>
 ```
 
-With the right key nothing is asked. With another one the computer doesn't
-join. When the API is on another host than the link, add `--api` and its
-address. From NeoDesk Server 4.3.6 on, the commands in the console carry the key
-already. Computers that already allow their server keep it that way, and nothing
-changes for servers with HTTPS.
+`--key` works only with a join link, not a bare code. With the right key nothing
+is asked. With another key or API address, nothing changes on the computer and a
+one-time invite is used up. When the API is on another host than the link, add
+`--api` with the plain API address (no path), together with `--key`. From
+NeoDesk Server 4.3.6 on, the commands in the console carry the key already.
+Computers that already allow their server keep it that way, and nothing changes
+for servers with HTTPS.
 
 ## Install from the package repository
 

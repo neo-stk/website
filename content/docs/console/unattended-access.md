@@ -17,7 +17,7 @@ The console sets the permanent password of a current NeoDesk Desktop or NeoDesk 
 
 Desktop has to be installed: a Desktop that isn't installed takes connections only while its window is open. An invite installs it when the page is switched to NeoDesk Desktop.
 
-When you install Desktop on Linux or a Mac for the first time, it takes over what the person who installs it had set. The permanent password, two-factor authentication and other locked settings come only from an administrator. The home page says when some were left out, and an administrator sets them again in the settings. A proxy that was left out goes in under **Settings**, **Server**. Settings that only restrict access, such as allowed addresses or **Accept sessions via click**, come from everybody, so change them on the computer itself if you can't get in from afar. An update keeps everything.
+When you install Desktop on Linux or a Mac for the first time, it takes over what the person who installs it had set. The permanent password, two-factor authentication and other locked settings come only from an administrator. A proxy comes over from anybody when the server's API address starts with `https://` or no server is set yet; otherwise it is left out and an administrator enters it under **Settings**, **Server**. The home page says when some were left out, and an administrator sets them again in the settings. Settings that only restrict access, such as allowed addresses or **Accept sessions via click**, come from everybody, so change them on the computer itself if you can't get in from afar. An update keeps everything.
 
 On Linux, administrators are root and the members of `sudo` or `wheel`. An account that is only named in sudoers doesn't count.
 
