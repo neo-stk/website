@@ -171,7 +171,7 @@ Jedes Release hat ein Manifest seiner Binaries und ihrer SHA-256-Summen, signier
 
 ## Verbleibende Lücken {#gaps-that-remain}
 
-- Wer in die Datenbank schreiben kann, kann den Audit-Trail ändern; nichts verkettet oder signiert die Einträge.
+- Das Audit-Protokoll der Konsole ist über eine Hash-Kette gesichert, aber nicht signiert, und die Ereignisse des Servers sind nicht verkettet; wer in die Datenbank schreiben kann, kann Einträge also umschreiben, solange sie nicht an ein SIEM weitergeleitet werden.
 - Zwei-Faktor-Geheimnisse, das LDAP-Bind-Passwort und das OIDC-Client-Secret werden unverschlüsselt gespeichert.
 - Nachrichten an den ID-Server über UDP werden nie verschlüsselt. Solange TLS ausgeschaltet ist, gilt das auch für TCP-Nachrichten von Clients, die den Schlüsselaustausch auslassen.
 - Die Konsole spricht auf ihrem Port, von Haus aus 3375, einfaches HTTP, außer sie liefert selbst HTTPS aus oder sitzt hinter einem Reverse Proxy mit TLS.

@@ -172,7 +172,7 @@ Each release has a manifest of its binaries and their SHA-256 sums, signed with 
 
 ## Gaps that remain
 
-- The audit trail can be changed by whoever can write to the database; nothing chains or signs the entries.
+- The console's audit log is hash-chained, not signed, and the server's events are not chained, so whoever can write to the database can rewrite entries unless they are forwarded to a SIEM.
 - Two-factor secrets, the LDAP bind password and the OIDC client secret are stored unencrypted.
 - Messages to the ID server over UDP are never encrypted, and neither are TCP messages from clients that skip the key exchange while TLS is off.
 - The console speaks plain HTTP on its port, 3375 by default, unless it serves HTTPS itself or sits behind a reverse proxy with TLS.
