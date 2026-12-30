@@ -49,6 +49,7 @@ Das Menü der Zeile eines Kontos gruppiert, was du damit tun kannst. Es zeigt nu
   - **Entsperren** für ein Konto, das fehlgeschlagene Anmeldungen gesperrt haben (siehe [Sitzungen und fehlgeschlagene Anmeldungen](#sessions-and-failed-sign-ins)).
   - **Zwei-Faktor-Anmeldung verlangen** oder **Zwei-Faktor-Anmeldung nicht mehr verlangen** für ein Passwortkonto.
   - **Zwei-Faktor-Anmeldung ausschalten…** oder **Zwei-Faktor-Anmeldung zurücksetzen…** und **Wiederherstellungscodes ungültig machen…** für ein Konto mit eingeschalteter Zwei-Faktor-Anmeldung (siehe [Zwei-Faktor-Anmeldung](/docs/people/two-factor#when-someone-has-lost-the-phone)).
+  - **Single-Sign-on-Verknüpfung lösen…** für ein Konto, das an eine OpenID-Connect- oder SAML-Identität gebunden ist, damit sich bei der nächsten Anmeldung eine andere Identität verknüpfen kann; beendet alle Sitzungen des Kontos (siehe [Wann eine Verknüpfung weg muss](/docs/people/oidc#clear-a-link)).
   - **Angemeldete Geräte…** listet die Browser, auf denen die Person angemeldet ist, mit **Abmelden** für jeden und **Überall abmelden** (siehe [Dein Konto](/docs/people/your-account#for-administrators)).
 - **Deaktivieren oder löschen**: **Einladung zurückziehen…** (löscht ein eingeladenes Konto, das sich nie angemeldet hat), **Konto deaktivieren…**, **Löschen…** und **Konto restlos löschen…**.
 
@@ -195,7 +196,7 @@ Das sind die Standardberechtigungen. Super-Admin und Administrator haben alle. D
 | Terminal auf NeoDesk-Agenten, Dateien auf NeoDesk-Agenten | Nein | Ja | Nein | Nein |
 | Shell auf Geräten öffnen ([Server ohne Desktop](/docs/console/servers-without-a-desktop)) | Nein | Ja | Nein | Nein |
 
-Mit **Arbeitsberichte schreiben** kann ein Konto den Arbeitsbericht einer Sitzung abgeben, die es selbst geöffnet hat. Für die Sitzung eines anderen Kontos braucht es zusätzlich **Benutzer bearbeiten**.
+Mit **Arbeitsberichte schreiben** kann ein Konto den Arbeitsbericht einer Sitzung abgeben, die es selbst geöffnet hat. Für die Sitzung eines anderen Kontos braucht es zusätzlich **Benutzer bearbeiten**. Das Testen eines RDP- oder VNC-Ziels braucht sowohl **RDP- und VNC-Ziele testen** als auch **RDP- und VNC-Ziele hinzufügen und bearbeiten**, sodass ein Remote-Operator Ziele standardmäßig nicht testen kann.
 
 Auf einem Gerät mit dem NeoDesk-Agenten brauchen die Werkzeuge im Seitenbereich des Geräts diese Berechtigungen:
 

@@ -50,6 +50,7 @@ The row menu of an account groups what you can do with it. It shows only the ent
   - **Unlock**, for an account locked by failed sign-ins (see [Sessions and failed sign-ins](#sessions-and-failed-sign-ins)).
   - **Require two-factor sign-in** or **Don't require two-factor sign-in** for a password account.
   - **Turn off two-factor sign-in…** or **Reset two-factor sign-in…**, and **Make recovery codes unusable…**, for an account with two-factor sign-in on (see [Two-factor sign-in](/docs/people/two-factor#when-someone-has-lost-the-phone)).
+  - **Clear single sign-on link…**, for an account linked to an OpenID Connect or SAML identity, so another identity can link at the next sign-in; ends all sessions of the account (see [When a link has to go](/docs/people/oidc#clear-a-link)).
   - **Signed-in devices…** lists the browsers the person is signed in on, with **Sign out** for each and **Sign out everywhere** (see [Your account](/docs/people/your-account#for-administrators)).
 - **Disable or delete**: **Withdraw invite…** (deletes an invited account that never signed in), **Disable account…**, **Delete…** and **Erase account…**.
 
@@ -196,7 +197,7 @@ These are the default permissions. Super admin and Administrator have all of the
 | Terminal on NeoDesk agents, Files on NeoDesk agents | No | Yes | No | No |
 | Open a shell on devices ([servers without a desktop](/docs/console/servers-without-a-desktop)) | No | Yes | No | No |
 
-**Write work reports** lets an account file the work report of a session it opened itself. Filing one for another account's session also needs **Edit users**.
+**Write work reports** lets an account file the work report of a session it opened itself. Filing one for another account's session also needs **Edit users**. Testing an RDP or VNC target needs both **Test RDP and VNC targets** and **Add and edit RDP and VNC targets**, so a Remote operator cannot test targets unless given both.
 
 On a device with the NeoDesk agent, the tools in the device panel need these permissions:
 
