@@ -50,6 +50,9 @@ accounts have by default. These differ:
   **Change appearance and branding**. Changing them needs **Change appearance
   and branding**, which Super admin and Global admin accounts have by default.
   Without it, both tabs show their settings without letting you change them.
+- **Directory**, **Single sign-on** and **Email** open for Server admins to
+  read; saving their settings (LDAP, OIDC, SAML and SMTP) takes a Super admin
+  or Administrator.
 - **Device fields** needs **Edit device fields** together with an admin role
   or **Change server settings**.
 

@@ -52,6 +52,9 @@ Rollen Super-Admin und Serveradministrator standardmäßig haben. Anders sind:
   **Darstellung und Branding ändern**, das Konten mit den Rollen Super-Admin
   und Globaler Administrator standardmäßig haben. Ohne diese Berechtigung
   zeigen beide Tabs ihre Einstellungen, ohne dass du sie ändern kannst.
+- **Verzeichnis**, **Single Sign-on** und **E-Mail** können
+  Serveradministratoren lesen; das Speichern ihrer Einstellungen (LDAP, OIDC,
+  SAML und SMTP) braucht einen Super-Admin oder Administrator.
 - **Gerätefelder** braucht **Gerätefelder bearbeiten** zusammen mit einer
   Admin-Rolle oder **Servereinstellungen ändern**.
 
