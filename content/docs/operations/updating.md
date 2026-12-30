@@ -21,7 +21,7 @@ Look at the points that fit your server before you update.
 
 - **Alert rules on CPU, memory and disk go off now.** They never did for computers with NeoDesk Desktop, Companion or Headless. Look at your [rules](/docs/console/alerts-and-automation#alert-rules) before the update, above all at those that start a workflow or isolate a computer. When a rule goes off for many computers at once, the first ten alerts come one by one and the others in one mail and one message per channel.
 - **Notification channels limited to an organization or a device group** get only what concerns their devices, also from rules and workflows that name them. They get no summary with Wazuh alerts, and no message of a workflow step without devices unless the workflow belongs to that organization. Take a channel without a limit for those.
-- **Linux with SQLite, room for the backup:** the update makes its backup in `/opt/neodesk` first and needs as much free space there as the database has. Without it the update stops, says how much is missing and changes nothing.
+- **Free space on Linux and Windows:** the update now checks first whether the new program and the backup fit, and stops before it changes anything when they don't. See how much it wants on [Linux](#linux) and [Windows](#windows).
 - **Linux, a server program of your own:** when the installed program isn't the file of its release, the newest release takes its place, and yours stays beside it as `neodesk-server.replaced`. Programs you build with the installer from now on stay.
 - **Linux with Let's Encrypt:** the first update says which folder it renews the certificate from. Check that it is this server's.
 - **Linux, moving a database in the installer's menu:** put the SQLite file into the server's folder first. The account `neodesk` has to be able to read it.
@@ -377,6 +377,19 @@ When the release it installs has a newer installer than the installed `neodesk-s
 5. puts the old binary back if the new one does not come up,
 6. replaces `neodesk-setup` with the installer of the release it installed, checked against the release's signed `SHA256SUMS`, and the command line `neodesk` with a copy of the new binary.
 
+Before the backup, the update checks the free space. With everything on one disk it wants about 600 MB. Once the database and the uploaded files take more than about 35 MB, it wants about 520 MB plus three times their size: 820 MB for 100 MB, 3.5 GB for 1 GB. If there is less, it says how much is missing and changes nothing. Most databases need much less, because the backup is packed. This leaves the backup out of the count; the 600 MB have to be free all the same, and a backup that doesn't fit still stops the update:
+
+```bash
+sudo SKIP_ROOM_CHECK=1 neodesk-setup --update
+```
+
+If an older installer filled the disk and left the server down, delete its half-written copy and start the server again:
+
+```bash
+sudo rm /opt/neodesk/neodesk-server.prev
+sudo systemctl restart neodesk-server
+```
+
 Without options, the new binary is the newest release of the install's channel, checked by its SHA-256 and the release signature before it replaces the old one. These options change where it comes from:
 
 - `--channel dev` or `--channel stable` switches the channel first.
@@ -404,6 +417,12 @@ powershell -NoProfile -ExecutionPolicy Bypass -File C:\NeoDesk\neodesk.ps1 -Upda
 ```
 
 It works like the Linux update: a backup to `C:\NeoDesk-Backups`, the new binary with the old one kept as `.prev`, the env file merged, the Windows service `NeoDeskServer` written again and restarted, the old binary back if the new one fails, and the copy of the script replaced with the `neodesk.ps1` of the release it installed. Before it runs or reads anything there, it makes sure that the server's folders belong to Administrators, see [Files and the service](/docs/getting-started/windows#files-and-the-service). As on Linux, an update hands over to the release's `neodesk.ps1` first when it is newer, once the installed server has checked it against the release's signed `SHA256SUMS`. `-Channel`, `-FromSource` and `-Binary <path>` work as on Linux. Coming from 3.6.0, 3.7.0-rc.1, 4.0.0-rc.1 or 4.0.0-rc.2, check a `-Binary` file yourself first, see [Check a download yourself](/docs/getting-started/windows#check-a-download), or run the new release's `neodesk.ps1` with `-Update -Binary <path>` in place of `C:\NeoDesk\neodesk.ps1`, for the same reason as on Linux.
+
+The update checks the free space first here too. With everything on one drive it wants about 800 MB plus twice the size of the database and the uploaded files; when these take more than about 140 MB, about 530 MB plus four times their size. It doesn't count a PostgreSQL database. If there is less, it changes nothing. To leave the backup out of the count:
+
+```powershell
+$env:SKIP_ROOM_CHECK = '1'; powershell -NoProfile -ExecutionPolicy Bypass -File "C:\NeoDesk\neodesk.ps1" -Update
+```
 
 An install made by an older script ran the server through NSSM or as a scheduled task. This update makes it the Windows service `NeoDeskServer`, keeping its settings, and removes the task. The console's **Updates** page replaces only the binary, so such an install stays as it was until the script's update has run once.
 
