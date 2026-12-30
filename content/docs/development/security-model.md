@@ -120,7 +120,7 @@ To limit the damage: make the token from the account with the lowest role that c
 
 ### Client addresses behind a proxy
 
-Rate limits, lockouts and the logs use the client's address. The API and the console read it from `X-Forwarded-For` only when the connection comes from a proxy they trust (`TRUST_PROXY`, and `TRUSTED_PROXIES` for the API), and then take the rightmost entry that is not a trusted proxy. Entries further left are what the client wrote itself and never count.
+Rate limits, lockouts and the logs use the client's address. The API and the console read it from `X-Forwarded-For` only when the connection comes from a proxy they trust (`TRUST_PROXY`, restricted to `TRUSTED_PROXIES` when set; `TRUSTED_PROXIES` for the API), and then take the rightmost entry that is not a trusted proxy. Entries further left are what the client wrote itself and never count.
 
 ### The console session
 

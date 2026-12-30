@@ -119,7 +119,7 @@ Um den Schaden zu begrenzen: Erstelle das Token mit dem Konto mit der niedrigste
 
 ### Client-Adressen hinter einem Proxy {#client-addresses-behind-a-proxy}
 
-Rate Limits, Kontosperren und die Logs nutzen die Adresse des Clients. API und Konsole lesen sie nur dann aus `X-Forwarded-For`, wenn die Verbindung von einem Proxy kommt, dem sie vertrauen (`TRUST_PROXY`, und für die API `TRUSTED_PROXIES`). Dann nehmen sie den Eintrag ganz rechts, der kein vertrauenswürdiger Proxy ist. Einträge weiter links hat der Client selbst geschrieben, und sie zählen nie.
+Rate Limits, Kontosperren und die Logs nutzen die Adresse des Clients. API und Konsole lesen sie nur dann aus `X-Forwarded-For`, wenn die Verbindung von einem Proxy kommt, dem sie vertrauen (`TRUST_PROXY`, eingeschränkt auf `TRUSTED_PROXIES`, wenn gesetzt; und für die API `TRUSTED_PROXIES`). Dann nehmen sie den Eintrag ganz rechts, der kein vertrauenswürdiger Proxy ist. Einträge weiter links hat der Client selbst geschrieben, und sie zählen nie.
 
 ### Die Sitzung in der Konsole {#the-console-session}
 
