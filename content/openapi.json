@@ -3156,6 +3156,16 @@
      },
      "403": {
       "$ref": "#/components/responses/ConsoleForbidden"
+     },
+     "500": {
+      "description": "The settings could not be read",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ConsoleError"
+        }
+       }
+      }
      }
     },
     "x-permission": "server.config",
@@ -20350,7 +20360,7 @@
    "get": {
     "operationId": "helpRequestsList",
     "summary": "List help requests",
-    "description": "Gives the 200 newest requests of the server API, newest first. An account whose device scope is limited gets only the requests of its devices. When the server API refuses the list, the answer is an empty list.",
+    "description": "Gives the 200 newest requests of the server API, newest first. An account whose device scope is limited gets only the requests of its devices among the 500 newest. When the server API refuses the list, the answer is an empty list.",
     "tags": [
      "help-requests"
     ],
@@ -37481,6 +37491,16 @@
      },
      "403": {
       "$ref": "#/components/responses/ConsoleForbidden"
+     },
+     "500": {
+      "description": "The settings could not be read",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ConsoleError"
+        }
+       }
+      }
      }
     },
     "x-permission": "billing.view",
@@ -61491,6 +61511,16 @@
      },
      "403": {
       "$ref": "#/components/responses/ConsoleForbidden"
+     },
+     "500": {
+      "description": "The settings could not be read",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ConsoleError"
+        }
+       }
+      }
      }
     },
     "x-permission": "server.config",
@@ -68181,7 +68211,7 @@
               "object",
               "null"
              ],
-             "description": "The stored result of the last install"
+             "description": "The stored result of the last install, or why the last one failed"
             },
             "pending": {
              "type": "object",
@@ -73488,7 +73518,7 @@
       }
      },
      "400": {
-      "description": "No filename or data, data that is no base64, or a mimetype that is not text",
+      "description": "No filename or data, a filename or mimetype that is not text, or data that is no base64",
       "content": {
        "application/json": {
         "schema": {
@@ -104940,7 +104970,7 @@
              },
              "code": {
               "type": "string",
-              "description": "Why it was refused, failed or withdrawn; empty otherwise"
+              "description": "Why it was refused, failed or withdrawn; empty otherwise. failed with lock_unconfirmed means the result is not known: the device was told to lock its screen and can't say whether it did"
              },
              "message": {
               "type": "string",
@@ -105129,7 +105159,7 @@
             },
             "code": {
              "type": "string",
-             "description": "Why it was refused, failed or withdrawn; empty otherwise"
+             "description": "Why it was refused, failed or withdrawn; empty otherwise. failed with lock_unconfirmed means the result is not known: the device was told to lock its screen and can't say whether it did"
             },
             "message": {
              "type": "string",
