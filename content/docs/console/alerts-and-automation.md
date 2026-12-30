@@ -47,16 +47,15 @@ Click **Create rule** and fill in:
 | **Custom** | Never. A custom rule has no value the server can measure, so it raises no alerts by itself. |
 | **Wazuh alert** | Each time NeoDesk reads alerts from Wazuh. See [NeoDesk alerts from Wazuh alerts](/docs/operations/wazuh/device-data#neodesk-alerts-from-wazuh-alerts). |
 
-NeoDesk Desktop, Companion and Headless don't send the value of their fullest
-disk yet ([client issue 567](https://github.com/neo-stk/neodesk-client/issues/567)).
-Until then, disk rules with **Greater than** and **Greater or equal** use the
-value of all disks together, and the alert says **all disks together**. It comes
-later than one for the fullest disk would, and USB disks count too, on Linux also
-SMB and sshfs mounts. Disk rules with another comparison don't fire for these
-apps.
+NeoDesk Desktop, Companion and Headless send the value of their fullest disk from
+version 1.8.0 on. For older versions, disk rules with **Greater than** and
+**Greater or equal** use the value of all disks together, and the alert says **all
+disks together**. It comes later than one for the fullest disk would, and USB
+disks count too, on Linux also SMB and sshfs mounts. Disk rules with another
+comparison don't fire for these versions.
 
 Rules for **Time idle** need the switch **Share idle time with the server**,
-which is off at first and comes with the first apps after version 1.7.2. Turn
+which is off at first and comes with version 1.8.0 of the apps. Turn
 it on for an organization with the
 [policy](/docs/console/policies#idle-time) of the same name, or on one computer
 in the app's settings. These rules take **Greater than** and at least

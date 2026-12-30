@@ -172,8 +172,12 @@ Some things wait until an administrator of the computer allows them:
 - the block on removing the app
 
 The end of the join and **Get help** say so. **Allow** there asks Windows for
-administrator rights, shows your server and its key, and asks once. If you set a
-device password before that, set it again in the console afterwards.
+administrator rights, shows your server and its key, and asks once. A device
+password you set before that reaches the computer by itself after the yes, from
+NeoDesk Server 4.3.7 on. With an older server, set it again in the console.
+
+While a computer waits, the console says so on the device's page, in its access
+policy and when you give it a task.
 
 Computers that joined with an older version stay as they are, also after an
 update. One exception on Windows: when only a person without administrator
@@ -311,6 +315,11 @@ knows groups, from 0.0.15 on. To test a release:
    the pinned version, still pending or failed.
 3. Once a Pilot computer runs the release, **Promote Pilot to Production**
    pins the same build for Production.
+
+With **Require approval before rollout** on, unassigned Companions get a new
+release only after you approved it: they take the one pinned for Production.
+Turning it on keeps that pin. When Production has none yet, it gets the newest
+imported release.
 
 To go back, choose an older release in a group's row and click **Roll back**.
 After you confirm, the group's Companions on the current release may install

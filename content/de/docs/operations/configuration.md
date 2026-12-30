@@ -70,6 +70,14 @@ In PowerShell als Administrator ändert dieser Befehl Einstellungen der Vorlage,
 powershell -NoProfile -ExecutionPolicy Bypass -File C:\NeoDesk\neodesk.ps1 -SetConfig KEY=VALUE
 ```
 
+Baut der Server selbst Clients, nimmt er Werkzeuge aus `C:\tools` und `C:\vcpkg` nur, wenn kein anderes Konto diese Ordner ändern darf. Sonst nenne sie:
+
+| Variable | Was sie nennt |
+| --- | --- |
+| `NEODESK_CLIENT_TOOLCHAIN_ROOT` | Den Ordner mit den Werkzeugen zum Bauen, etwa Flutter |
+| `NEODESK_CLIENT_LLVM_ROOT` | Den Ordner von LLVM |
+| `VCPKG_ROOT` | Den Ordner von vcpkg |
+
 ## Adressen und Ports {#addresses-and-ports}
 
 | Variable | Standard | Flag | Was sie bewirkt |

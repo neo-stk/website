@@ -52,6 +52,8 @@ SCIM sees single sign-on accounts only: accounts made by SAML, by OIDC or by SCI
 | changes a group's members | adds and removes members; only single sign-on accounts can be members through SCIM. Members an administrator added who aren't single sign-on accounts stay. |
 | renames or deletes a group | renames it, or deletes it with its memberships and its panel access rules. |
 
+The account's email address is the one your provider marks as primary, otherwise the work address, otherwise the first one. It stays when your provider adds, changes or removes another address. Without a display name, the account gets the person's full name.
+
 The last Super admin that can sign in is never deactivated or deleted. User groups an administrator made are not SCIM's: SCIM doesn't see or change them. Group names are unique among all user groups.
 
 User groups SCIM made work like the others: you can give them [panel access rules](/docs/people/permissions) and device group access. SCIM then decides who gets that access by who is in the group.

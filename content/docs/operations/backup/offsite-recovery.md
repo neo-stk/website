@@ -175,16 +175,17 @@ data snapshot you keep still names. Each data snapshot names it as
 2. For PostgreSQL, make an empty database for NeoDesk and give its address in
    `NEODESK_RESTORE_DATABASE_URL` or with `--db`. The restore loads the dump
    in one transaction. SQLite comes back as a file in the target folder.
-3. Restore into a new, empty folder with room for everything:
+3. Restore into a new folder with room for everything. Make the folder above it
+   for the account `neodesk` first:
 
    ```bash
-   sudo /opt/neodesk/neodesk-server restore --offsite /etc/neodesk/offsite.json \
-     --target /srv/neodesk-recovered
+   sudo install -d -o neodesk -g neodesk -m 700 /srv/neodesk-restore
+   sudo -u neodesk /opt/neodesk/neodesk-server restore --offsite /etc/neodesk/offsite.json \
+     --target /srv/neodesk-restore/recovered
    ```
 
    Without `--snapshot` it takes the newest complete backup; `--snapshot`
-   with the full ID a backup printed takes that one. Give the folder to the
-   account the server runs as.
+   with the full ID a backup printed takes that one.
 
    The folder gets `server/` with the database, the key pair and the other
    key files, `console/.env`, the console's `data/` and `config/`, and

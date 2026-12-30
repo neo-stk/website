@@ -9,6 +9,13 @@ Wie du aktualisierst, hängt davon ab, wie du installiert hast. Eine Docker-Inst
 ## Von 4.3.6 oder älter aktualisieren {#update-from-436-or-older}
 
 - **Benachrichtigungskanäle, die auf eine Organisation oder eine Gerätegruppe beschränkt sind,** bekommen nur, was ihre Geräte betrifft, auch aus Regeln und Workflows, die sie nennen. Sie bekommen keine Zusammenfassung mit Wazuh-Alarmen und keine Nachricht eines Workflow-Schritts ohne Geräte, außer der Workflow gehört zu dieser Organisation. Nimm dafür einen Kanal ohne Beschränkung.
+- **Linux mit SQLite, Platz für das Backup:** Das Update legt sein Backup zuerst in `/opt/neodesk` an und braucht dort so viel freien Platz, wie die Datenbank groß ist. Reicht er nicht, hält es an, sagt, wie viel fehlt, und ändert nichts.
+- **Linux, ein eigenes Serverprogramm:** Ist das installierte Programm nicht die Datei seines Releases, tritt das neueste Release an seine Stelle, und deins bleibt daneben als `neodesk-server.replaced`. Programme, die du ab jetzt mit dem Installer baust, bleiben.
+- **Reverse Proxy vor Port 21114 oder 21121:** Seine Adresse muss in `TRUSTED_PROXIES` stehen, und er muss `X-Forwarded-For` und `X-Forwarded-Proto` senden. Das zählt jetzt auch für Chat, Tickets und Aufzeichnungen, siehe [Dem Proxy vertrauen](/docs/operations/reverse-proxy-tls#trusting-the-proxy).
+- **Windows, ein Server, der ohne den Installer gestartet wird:** Such im Log nach „is used, but“ und „is not used“, siehe [Ordner ohne Einstellung](/docs/getting-started/windows#folders-without-a-setting).
+- **Enddatum:** Offene Sitzungen im Browser enden jetzt mit dem Enddatum des Kontos.
+- **Skripte:** Schalter in der API nehmen nur `true` oder `false`. Alles andere, etwa `"true"` oder `0`, bekommt 400 mit `invalid_value`. `PUT /api/config/<key>` schreibt nur die Einstellungen, die die Konsole darüber speichert, und antwortet bei jedem anderen Schlüssel mit 400.
+- **Cluster:** Aktualisiere alle Knoten zusammen.
 
 ## Von 4.3.5 oder älter aktualisieren {#update-from-435-or-older}
 
@@ -355,7 +362,7 @@ sudo neodesk-setup --update
 Hat das Release, das es installiert, einen neueren Installer als das installierte `neodesk-setup`, läuft das Update zuerst in diesem Installer weiter, damit die Prüfungen des neuen Releases gelten: `neodesk-setup` holt das `neodesk.sh` des Releases, prüft es gegen die signierte `SHA256SUMS` des Releases und startet es mit denselben Optionen, bevor es etwas anhält oder ändert. Das Release ist das einer `--binary`-Datei, sonst das neueste aus dem Kanal der Installation. Passen die Datei oder ihre Signatur nicht, bricht das Update ab, und nichts ändert sich. Das Update:
 
 1. erstellt das Backup des Installers in `/opt/neodesk-backups/neodesk_backup_<time>.tar.gz` und behält die neuesten fünf, siehe [Backup und Wiederherstellung](/docs/operations/backup#cold-backup-of-a-linux-install). Ist das Release schon installiert, macht es kein Backup, ändert nichts und lässt den Dienst laufen,
-2. holt das neue Binary und behält das alte als `neodesk-server.prev`,
+2. holt das neue Binary und behält das alte als `neodesk-server.prev`, oder als `neodesk-server.replaced`, wenn es nicht die Datei seines Releases war,
 3. ergänzt die env-Datei um Einstellungen, die in dieser Version neu sind, und behält deine Werte,
 4. schreibt die systemd-Unit neu, startet den Dienst neu und prüft, ob API, Konsole, ID-Server und Relay antworten,
 5. legt das alte Binary zurück, wenn das neue nicht hochkommt,
@@ -444,7 +451,7 @@ Was die Seite nicht kann:
   Unter Linux:
 
   ```bash
-  sudo /opt/neodesk/neodesk-server -version
+  sudo -u neodesk /opt/neodesk/neodesk-server -version
   ```
 
   Unter Windows:
@@ -474,7 +481,7 @@ Was die Seite nicht kann:
 Unter Linux und Windows behält das Update das vorherige Binary als `neodesk-server.prev` (unter Windows `neodesk-server.exe.prev`). Der Befehl `rollback` legt es zurück und behält das ersetzte als `.prev`, sodass ein zweiter Rollback den ersten rückgängig macht. Prüfe, dass die `.prev`-Datei vorhanden ist, und starte den Dienst danach neu:
 
 ```bash
-sudo /opt/neodesk/neodesk-server rollback &&
+sudo -u neodesk /opt/neodesk/neodesk-server rollback &&
 sudo systemctl restart neodesk-server &&
 sudo systemctl status neodesk-server --no-pager
 ```

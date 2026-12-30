@@ -65,7 +65,9 @@ erneut aus, um das Release allein nach seinem SHA-256 zu nehmen:
 curl -fsSL https://neode.sk/neodesk.sh | sudo bash -s -- --skip-verify
 ```
 
-Updates brauchen die Option nicht: Der installierte Server prüft ihre Signatur.
+Updates brauchen die Option nicht: Wo OpenSSL die Signatur nicht prüfen kann, macht
+das der installierte Befehl `neodesk`. Der Installer führt das Programm des Servers
+unter dem Konto `neodesk` aus, nicht als root.
 
 | Option | Woher der Server kommt |
 |--------|------------------------|

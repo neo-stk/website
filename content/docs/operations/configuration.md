@@ -71,6 +71,14 @@ In PowerShell as Administrator, this changes template settings, like `--set-conf
 powershell -NoProfile -ExecutionPolicy Bypass -File C:\NeoDesk\neodesk.ps1 -SetConfig KEY=VALUE
 ```
 
+If the server builds clients itself, it takes tools from `C:\tools` and `C:\vcpkg` only when no other account may change these folders. Otherwise name them:
+
+| Variable | What it names |
+| --- | --- |
+| `NEODESK_CLIENT_TOOLCHAIN_ROOT` | The folder with the build tools, such as Flutter |
+| `NEODESK_CLIENT_LLVM_ROOT` | The folder of LLVM |
+| `VCPKG_ROOT` | The folder of vcpkg |
+
 ## Addresses and ports
 
 | Variable | Default | Flag | What it does |

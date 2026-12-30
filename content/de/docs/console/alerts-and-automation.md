@@ -51,16 +51,16 @@ Klicke auf **Regel erstellen** und fülle aus:
 | **Wazuh-Alarm** | Jedes Mal, wenn NeoDesk Alarme aus Wazuh liest. Siehe [NeoDesk-Alarme aus Wazuh-Alarmen](/docs/operations/wazuh/device-data#neodesk-alerts-from-wazuh-alerts). |
 
 NeoDesk Desktop, Companion und Headless senden den Wert ihres vollsten Laufwerks
-noch nicht ([Client-Issue 567](https://github.com/neo-stk/neodesk-client/issues/567)).
-Bis dahin nehmen Festplattenregeln mit **Größer als** und **Größer oder gleich**
-den Wert aller Laufwerke zusammen, und in der Warnung steht **alle Laufwerke
-zusammen**. Sie kommt später als eine für das vollste Laufwerk, und USB-Laufwerke
-zählen mit, unter Linux auch SMB- und sshfs-Freigaben. Festplattenregeln mit
-einem anderen Vergleich lösen bei diesen Apps nicht aus.
+ab Version 1.8.0. Bei älteren Versionen nehmen Festplattenregeln mit **Größer als**
+und **Größer oder gleich** den Wert aller Laufwerke zusammen, und in der Warnung
+steht **alle Laufwerke zusammen**. Sie kommt später als eine für das vollste
+Laufwerk, und USB-Laufwerke zählen mit, unter Linux auch SMB- und
+sshfs-Freigaben. Festplattenregeln mit einem anderen Vergleich lösen bei diesen
+Versionen nicht aus.
 
 Regeln für die **Leerlaufdauer** brauchen den Schalter **Leerlaufzeit mit dem
-Server teilen**. Er ist anfangs aus und kommt mit den ersten Apps nach
-Version 1.7.2. Schalte ihn für eine Organisation mit der gleichnamigen
+Server teilen**. Er ist anfangs aus und kommt mit Version 1.8.0 der
+Apps. Schalte ihn für eine Organisation mit der gleichnamigen
 [Richtlinie](/docs/console/policies#idle-time) ein oder an einem Computer in
 den Einstellungen der App. Diese Regeln nehmen nur **Größer als** und
 mindestens 600 Sekunden (10 Minuten), damit niemand aus den Warnungen ablesen

@@ -342,6 +342,15 @@ It keeps the settings, the keys and the database. The programs in the folders ar
 
 A folder that is a link of such an account can't be taken over. The installer says where it leads: copy what the server needs out of there, delete the link and start again.
 
+### Folders without a setting
+
+This is only about a server you start without the installer. When no setting names a folder, the server looks in its usual places, such as `C:\NeoDeskConsole`. It checks whether other accounts may change what is there, and says so in its log:
+
+- **"is used, but"**: the server uses the folder all the same. Let only administrators and the server change it, or move it and name the new place in the setting from the message.
+- **"is not used"**: the server leaves the file out. If it is yours, name it in the setting from the message, or let only administrators and the server change it.
+
+`reset-password` and the other account commands may ask for `DATA_DIR` for the same reason. Set it to the folder of the server's database and start the command again.
+
 ## Later: update, diagnostics and uninstall {#later-update-and-uninstall}
 
 Run these in a PowerShell or cmd window started as administrator:

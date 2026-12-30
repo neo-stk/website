@@ -32,7 +32,7 @@ Ein Klick auf die Zeile öffnet die Seite der Person, mit Profil, Anmeldung, Ger
 
 ![Der Dialog zum Bearbeiten des Profils von mara.jensen mit Vor- und Nachname, Zeitzone, Formaten und Uhr](shot:users-edit-profile)
 
-- **Enddatum**: An diesem Tag wird das Konto deaktiviert, etwa wenn ein Vertrag endet. Admins, die das Konto ändern dürfen, bekommen eine Woche vorher einen Hinweis. Leer heißt: kein Enddatum.
+- **Enddatum**: An diesem Tag wird das Konto deaktiviert, etwa wenn ein Vertrag endet. Sitzungen, die im Browser noch offen sind, enden mit der nächsten Anfrage. Admins, die das Konto ändern dürfen, bekommen eine Woche vorher einen Hinweis. Leer heißt: kein Enddatum.
 - **Dieses Konto behalten, auch wenn es nicht benutzt wird**: für Dienstkonten, damit die Regel, die Konten ohne Anmeldung deaktiviert, dieses Konto in Ruhe lässt.
 
 Verzeichniskonten bekommen ihre Rolle aus dem Verzeichnis, deshalb ist die Rollenauswahl gesperrt. Verzeichnis- und Single-Sign-on-Konten haben kein Passwortfeld. Eine neue Rolle oder ein neues Passwort meldet die Person von der Konsole ab. Änderst du dein eigenes Passwort, bleibt deine aktuelle Sitzung bestehen.

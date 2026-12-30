@@ -112,8 +112,8 @@ Version, und dass RustDesk-Apps von rustdesk.com die Richtlinie nicht lesen.
   es beigetreten ist und die Konsole über HTTPS läuft; siehe
   [Freigabe von Sitzungen aus der Richtlinie](/docs/console/unattended-access#session-approval-from-the-policy).
 - NeoDesk Desktop und installierte NeoDesk Companions wenden **Updates
-  automatisch installieren** an, Desktop außerdem **Update-Kanal**. Ab den
-  ersten Versionen nach 1.7.2 wenden beide auch **Leerlaufzeit mit dem Server
+  automatisch installieren** an, Desktop außerdem **Update-Kanal**. Ab
+  Version 1.8.0 wenden beide auch **Leerlaufzeit mit dem Server
   teilen** an. Die Apps bekommen diese Einstellungen mit ihrem nächsten
   Heartbeat.
 - [NeoDesk auf einem Server ohne Desktop](/docs/console/servers-without-a-desktop#policy)

@@ -103,8 +103,8 @@ rustdesk.com don't read the policy.
   HTTPS; see
   [Session approval from the policy](/docs/console/unattended-access#session-approval-from-the-policy).
 - NeoDesk Desktop and installed NeoDesk Companions apply **Install updates
-  automatically**, and Desktop also applies **Update channel**. From the first
-  versions after 1.7.2 both apply **Share idle time with the server**. The apps
+  automatically**, and Desktop also applies **Update channel**. From
+  version 1.8.0 on both apply **Share idle time with the server**. The apps
   get these settings with their next heartbeat.
 - [NeoDesk on a server without a desktop](/docs/console/servers-without-a-desktop#policy)
   applies **Shell on devices without a desktop**, **Sign-in for shell and

@@ -34,7 +34,8 @@ person's **Allow**. Without one, the Companion still lets nobody in
 with a password outside a Get help session. A Companion installed
 [from an invite](/docs/console/companion#install-it-from-an-invite) takes a password
 only once an administrator of the computer allowed your server. If you set one
-before that, set it again afterwards.
+before that, it reaches the computer by itself after the yes, from NeoDesk Server
+4.3.7 on. With an older server, set it again.
 
 ## Permissions
 

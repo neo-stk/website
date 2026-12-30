@@ -12,6 +12,13 @@ How you update depends on how you installed. A Docker install pulls a newer imag
 ## Update from 4.3.6 or older
 
 - **Notification channels limited to an organization or a device group** get only what concerns their devices, also from rules and workflows that name them. They get no summary with Wazuh alerts, and no message of a workflow step without devices unless the workflow belongs to that organization. Take a channel without a limit for those.
+- **Linux with SQLite, room for the backup:** the update makes its backup in `/opt/neodesk` first and needs as much free space there as the database has. Without it the update stops, says how much is missing and changes nothing.
+- **Linux, a server program of your own:** when the installed program isn't the file of its release, the newest release takes its place, and yours stays beside it as `neodesk-server.replaced`. Programs you build with the installer from now on stay.
+- **Reverse proxy in front of port 21114 or 21121:** its address has to be in `TRUSTED_PROXIES`, and it has to send `X-Forwarded-For` and `X-Forwarded-Proto`. That now counts for chat, tickets and recordings too, see [Trusting the proxy](/docs/operations/reverse-proxy-tls#trusting-the-proxy).
+- **Windows, a server started without the installer:** look for "is used, but" and "is not used" in the log, see [Folders without a setting](/docs/getting-started/windows#folders-without-a-setting).
+- **End date:** open browser sessions of an account now end with its end date.
+- **Scripts:** switches in the API take only `true` or `false`. Anything else, such as `"true"` or `0`, answers 400 with `invalid_value`. `PUT /api/config/<key>` writes only the settings the console saves over it and answers 400 for every other key.
+- **Clusters:** update all nodes together.
 
 ## Update from 4.3.5 or older
 
@@ -350,7 +357,7 @@ sudo neodesk-setup --update
 When the release it installs has a newer installer than the installed `neodesk-setup`, the update goes on in that installer first, so the new release's checks apply: `neodesk-setup` fetches the release's `neodesk.sh`, checks it against the release's signed `SHA256SUMS` and runs it with the same options, before it stops or changes anything. The release is the one of a `--binary` file, else the newest of the install's channel. If the file or its signature doesn't match, the update stops and nothing changes. The update:
 
 1. makes the installer's backup in `/opt/neodesk-backups/neodesk_backup_<time>.tar.gz` and keeps the newest five, see [Backup and restore](/docs/operations/backup#cold-backup-of-a-linux-install). When the release is installed already, it makes no backup, changes nothing and leaves the service running,
-2. gets the new binary and keeps the old one as `neodesk-server.prev`,
+2. gets the new binary and keeps the old one as `neodesk-server.prev`, or as `neodesk-server.replaced` when it wasn't the file of its release,
 3. adds settings that are new in this version to the env file, keeping the values you have,
 4. writes the systemd unit again, restarts the service and checks that the API, the console, the ID server and the relay answer,
 5. puts the old binary back if the new one does not come up,
@@ -439,7 +446,7 @@ What it cannot do:
   On Linux:
 
   ```bash
-  sudo /opt/neodesk/neodesk-server -version
+  sudo -u neodesk /opt/neodesk/neodesk-server -version
   ```
 
   On Windows:
@@ -469,7 +476,7 @@ What it cannot do:
 On Linux and Windows the update keeps the previous binary as `neodesk-server.prev` (`neodesk-server.exe.prev` on Windows). The `rollback` command puts it back and keeps the replaced one as `.prev`, so a second rollback undoes the first. Check that the `.prev` file exists and restart the service afterwards:
 
 ```bash
-sudo /opt/neodesk/neodesk-server rollback &&
+sudo -u neodesk /opt/neodesk/neodesk-server rollback &&
 sudo systemctl restart neodesk-server &&
 sudo systemctl status neodesk-server --no-pager
 ```

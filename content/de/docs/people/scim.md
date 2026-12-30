@@ -52,6 +52,8 @@ SCIM sieht nur Single-Sign-on-Konten: Konten, die SAML, OIDC oder SCIM selbst an
 | ändert die Mitglieder einer Gruppe | fügt Mitglieder hinzu und entfernt sie; über SCIM können nur Single-Sign-on-Konten Mitglied sein. Mitglieder, die ein Admin hinzugefügt hat und die keine Single-Sign-on-Konten sind, bleiben. |
 | benennt eine Gruppe um oder löscht sie | benennt sie um oder löscht sie mit ihren Mitgliedschaften und ihren Regeln für den Konsolenzugriff. |
 
+Die E-Mail-Adresse des Kontos ist die, die dein Anbieter als primär markiert, sonst die Arbeitsadresse, sonst die erste. Sie bleibt, wenn dein Anbieter eine andere Adresse hinzufügt, ändert oder entfernt. Ohne Anzeigenamen bekommt das Konto den vollen Namen der Person.
+
 Der letzte Super-Admin, der sich anmelden kann, wird nie deaktiviert oder gelöscht. Benutzergruppen, die ein Admin angelegt hat, gehören nicht SCIM: SCIM sieht und ändert sie nicht. Gruppennamen sind unter allen Benutzergruppen eindeutig.
 
 Benutzergruppen, die SCIM angelegt hat, funktionieren wie die anderen: Du kannst ihnen [Regeln für den Konsolenzugriff](/docs/people/permissions) und Zugriff auf Gerätegruppen geben. SCIM entscheidet dann, wer diesen Zugriff bekommt, über die Mitgliedschaft in der Gruppe.

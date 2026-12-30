@@ -33,7 +33,7 @@ A click on the row opens the person's page, with their profile, sign-in, devices
 
 ![The dialog Edit the profile of mara.jensen with first and last name, Time zone, Formats and Clock](shot:users-edit-profile)
 
-- **End date**: on this date the account is disabled, for example when a contract ends. Admins who may change the account get a notice a week before. Leave it empty for no end date.
+- **End date**: on this date the account is disabled, for example when a contract ends. Sessions that are still open in the browser end with the next request. Admins who may change the account get a notice a week before. Leave it empty for no end date.
 - **Keep this account even when it isn't used**: for service accounts, so the rule that disables accounts that don't sign in leaves it alone.
 
 Directory accounts get their role from the directory, so the role choices are locked. Directory and single sign-on accounts have no password field. A new role or a new password signs the person out of the console. When you change your own password, your current session stays.

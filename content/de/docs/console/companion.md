@@ -187,8 +187,12 @@ Manches wartet, bis ein Administrator des Computers es erlaubt:
 
 Das sagen das Ende des Beitritts und **Hilfe holen**. **Erlauben** fragt dort
 Windows nach Administratorrechten, zeigt deinen Server und seinen Schlüssel und
-fragt einmal nach. Hast du vorher schon ein Gerätepasswort gesetzt, setze es
-danach in der Konsole noch einmal.
+fragt einmal nach. Hast du vorher schon ein Gerätepasswort gesetzt,
+kommt es ab NeoDesk Server 4.3.7 nach dem Ja von selbst auf dem Computer an. Bei
+einem älteren Server setzt du es in der Konsole noch einmal.
+
+Solange ein Computer wartet, sagt das die Konsole auf der Seite des Geräts, in
+seiner Zugriffsrichtlinie und wenn du ihm eine Aufgabe gibst.
 
 Computer, die mit einer älteren Version beigetreten sind, bleiben, wie sie sind,
 auch nach einem Update. Eine Ausnahme gibt es unter Windows: Hat nur eine Person
@@ -335,6 +339,11 @@ Release:
    warten oder gescheitert sind.
 3. Sobald ein Computer der Pilotgruppe das Release hat, legt **Pilotversion
    für Produktion übernehmen** denselben Build für die Produktion fest.
+
+Ist **Vor dem Rollout Genehmigung verlangen** an, bekommen Companions ohne Gruppe
+ein neues Release erst, wenn du es genehmigt hast: Sie nehmen das, das für die
+Produktion festgelegt ist. Beim Einschalten bleibt es dabei. Hat die Produktion
+noch keins, bekommt sie das neueste importierte Release.
 
 Um zurückzugehen, wähle in der Zeile einer Gruppe ein älteres Release und
 klicke auf **Rollback freigeben**. Nachdem du bestätigt hast, dürfen die
