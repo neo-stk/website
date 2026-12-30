@@ -72,6 +72,11 @@ device.ban".
 | Ban and unban devices | `device.ban` |
 | Change device ID | `device.change_id` |
 | Change device connection mode | `device.connection_mode` |
+| Edit device fields | `device.fields_edit` |
+| See restricted device fields | `device.fields_restricted` |
+| See security data of devices | `device.security_view` |
+| End sessions, lock and message devices | `device.respond` |
+| Isolate devices from the network | `device.isolate` |
 | Use saved sign-in | `device.signin_use` |
 | Manage saved sign-in | `device.signin_manage` |
 | Set device passwords | `device.password_set` |
@@ -86,6 +91,9 @@ device.ban".
 | Create users | `user.create` |
 | Edit users | `user.edit` |
 | Delete users | `user.delete` |
+| Manage sign-in security of users | `user.security` |
+| View the console as another user | `user.impersonate` |
+| Export and erase personal data | `user.personal_data` |
 | Create organizations | `org.create` |
 | Edit organizations | `org.edit` |
 | Delete organizations | `org.delete` |
@@ -97,17 +105,25 @@ device.ban".
 | Use team chat | `chat.team` |
 | Assign conversations | `chat.assign` |
 | Manage canned replies | `chat.canned_manage` |
+| Manage teams | `chat.teams_manage` |
 | View the audit log | `audit.view` |
+| Check the audit log's hash chain | `audit.verify` |
 | View metrics | `metrics.view` |
 | Edit blocklist | `blocklist.edit` |
 | Change server settings | `server.config` |
 | Manage server API keys | `server.keys` |
 | Run capacity tests | `server.attestation` |
+| Manage Wazuh connections | `wazuh.manage` |
 | Change appearance and branding | `branding.edit` |
 | View billing | `billing.view` |
 | Manage billing packages and contracts | `billing.manage` |
 | Write work reports | `billing.reports` |
 | Export billing data | `billing.export` |
+| Watch recordings | `recording.view` |
+| Download recordings | `recording.download` |
+| Delete recordings | `recording.delete` |
+| Set recording rules | `recording.manage` |
+| Put recordings on legal hold | `recording.hold` |
 | View CDAP devices | `cdap.view` |
 | Send commands to CDAP devices | `cdap.command` |
 | Terminal on CDAP devices | `cdap.terminal` |
