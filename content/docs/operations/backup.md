@@ -78,6 +78,8 @@ It does not hold the compose files, the systemd unit, `.device_vault_key` or `.i
 
 **Make a backup now** writes the same archive on the server instead, in the folder of the scheduled backups, and deletes the oldest beyond **Keep scheduled backups**.
 
+If a table or file can't be read while a backup runs, **Download backup** and a backup before an update stop and name what could not be read (**Download backup** points to **Make a backup now** to save the rest on the server; on **Updates**, you can turn off **Create backup before updating** to update without one). **Make a backup now** and scheduled backups still save the rest on the server with `-incomplete.tar.gz` at the end of the file name and list what is missing. Retention keeps the newest **Keep scheduled backups** complete backups plus the newest incomplete one: an incomplete or damaged archive never causes a complete backup to be deleted.
+
 **What a backup holds now**, at the end of the page, lists what a backup of this server would hold and what it leaves out, with the reason for each part left out (for example "Docker installs take their settings from the container, there is no environment file to save"), and counts of users, settings, folders, groups, access policies and uploaded images.
 
 ### Scheduled backups
@@ -88,7 +90,7 @@ Tick **Make backups on a schedule** under **Scheduled backups** and click **Save
 - **Keep scheduled backups**: from 1 to 365, 7 unless you change it. After each backup the oldest beyond this number are deleted.
 - **Where to save**: **The NeoDesk data folder** (`scheduled-backups` in the console's data folder) or **A folder on the server**, with its full path in **Folder on the server**. **Test the folder** checks that the server can write there.
 
-Each archive is checked after it is written and gets its SHA-256 in a file next to it. The group shows when the last scheduled backup ran, and why it failed if it did. In Docker the NeoDesk data folder is inside the `neodesk-console-data` volume, so it does not protect you against losing the volume. Choose **A folder on the server** on another disk or on a network share instead. The path has to be absolute, and it can't be the root of a disk or the console's own folder.
+Each archive is checked after it is written and gets its SHA-256 in a file next to it. The group shows when the last scheduled backup ran, and whether it failed or was incomplete with what could not be read. In Docker the NeoDesk data folder is inside the `neodesk-console-data` volume, so it does not protect you against losing the volume. Choose **A folder on the server** on another disk or on a network share instead. The path has to be absolute, and it can't be the root of a disk or the console's own folder.
 
 ### Backups before updates
 
@@ -140,7 +142,7 @@ On Windows, a UNC path such as `\\<nas-address>\backups` works as well, when the
 
 ## Check a backup from 4.3.4 or older
 
-Full backups of the versions 3.6.0 to 4.3.4 can lack tables, accounts and devices among them, and still say that they are complete. It happened when PostgreSQL restarted or couldn't be reached while the backup ran, and in every backup when one table couldn't be read. From 4.3.5 on, such a backup fails and says why. Make a new one after the update, and check the older ones you want to keep. In place of `FILE`, give the path of the backup:
+Full backups of the versions 3.6.0 to 4.3.4 can lack tables, accounts and devices among them, and still say that they are complete. It happened when PostgreSQL restarted or couldn't be reached while the backup ran, and in every backup when one table couldn't be read. From 4.3.5 on, such a backup never reports success: download and update backups stop and name what failed, and from 4.3.7 scheduled backups save the rest as `-incomplete.tar.gz` while keeping complete backups. Make a new one after the update, and check the older ones you want to keep. In place of `FILE`, give the path of the backup:
 
 ```sh
 # Linux
@@ -294,7 +296,13 @@ The installer's **Backup** menu item, which every update runs first, works while
 
 ### From the Backups page {#from-the-backup-page}
 
-**Restore from a backup** takes three steps. Choose a `.tar.gz` made on this page (or an older `.json` settings file) as the **Backup file**, tick what to restore and click **Review and restore…**. The dialog names what will be replaced and says that what is on the server now and not in the backup is lost. **Restore** starts it. The parts:
+**Restore from a backup** takes three steps. Choose a `.tar.gz` made on this page (or an older `.json` settings file) as the **Backup file**, tick what to restore and click **Review and restore…**. The server checks the archive first: if the backup is incomplete or lacks tables (for example tables added by a newer version), the dialog names those tables and keeps what this server has in them instead of clearing them. If the backup holds no accounts, restoring is refused unless you tick **Restore without accounts**, because nobody could sign in on a new server afterwards. The dialog also names what will be replaced and says that what is on the server now and not in the backup is lost. **Restore** starts it. On the command line, check an archive before restoring it, with the archive's path in place of `<backup-file>` (pass `--allow-missing-accounts` to `backups restore` if the archive has no accounts):
+
+```bash
+neodesk backups check --file <backup-file>
+```
+
+The parts:
 
 - **Console data**: users, roles, settings, folders, groups and the rest of the database tables, replaced table by table, and the public client endpoints. It applies at once.
 - **Uploaded images**: the uploaded pictures and the installed fonts. Files with the same name are replaced.
