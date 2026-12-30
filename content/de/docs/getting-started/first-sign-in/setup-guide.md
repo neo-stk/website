@@ -119,7 +119,7 @@ die Anleitung schon erledigt gesehen hat, bleibt erhalten.
 Um sie wieder anzuzeigen, wähl an einer von zwei Stellen
 **Einrichtungsanleitung anzeigen**:
 
-- **Hilfe** in der oberen Leiste, ganz oben im Bereich
+- **Hilfe** unten in der Menüleiste (auf schmalen Bildschirmen in der oberen Leiste), ganz oben im Bereich
 - **Einstellungen**, **Server**, **Allgemein**, am Ende der Seitenspalte
 
 Beides öffnet die Startseite mit der Anleitung. Ausblenden und Zurückholen
