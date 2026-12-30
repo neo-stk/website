@@ -63,7 +63,7 @@ Darunter sind diese Abschnitte eingeklappt:
 | Abschnitt | Was darin steht |
 |---|---|
 | Andere Systeme | Die Downloads für die anderen Systeme. |
-| Installationsbefehl (eine Zeile) | Ein Befehl zum Einfügen, für **Windows (PowerShell)** oder für **macOS und Linux**. |
+| Installationsbefehl (eine Zeile) | Ein Befehl zum Einfügen, für **Windows-PowerShell** oder für **macOS und Linux**. |
 | Optionen | Wie lange und wie oft die Einladung gilt, und **Per E-Mail senden**. |
 | Offene Einladungen | Die Einladungen, die noch gültig sind, mit **Widerrufen**; siehe [Offene Einladungen](#open-invites). |
 

@@ -306,7 +306,7 @@ Der zentrale Server begrenzt, wie viele Verbindungen und UDP-Pakete jeder Knoten
 
 Ein Wake-on-LAN-Paket ist ein Broadcast, und Router leiten Broadcasts nicht weiter. Ein Paket vom zentralen Server weckt deshalb nur Computer im eigenen Netzwerk des zentralen Servers. Für einen Computer an einem Standort bittet der zentrale Server den Relay-Knoten des Standorts, das Paket zu senden, über die Steuerverbindung, die der Knoten ohnehin hält. Der Knoten sendet es als Broadcast in jedes Netzwerk, in dem er ist, an UDP-Port 9.
 
-Das gilt überall, wo ein Computer geweckt wird: **Wake** im Tab **Aktionen** eines Geräts, **Wake-on-LAN** in den [Netzwerk-Tools](/docs/console/unattended-access#wake-on-lan), die [API](/docs/development/api) und die Kommandozeile. Die Konsole und die Antwort der API zeigen, von wo das Paket ausging:
+Das gilt überall, wo ein Computer geweckt wird: **Aufwecken** im Tab **Aktionen** eines Geräts, **Wake-on-LAN** in den [Netzwerk-Tools](/docs/console/unattended-access#wake-on-lan), die [API](/docs/development/api) und die Kommandozeile. Die Konsole und die Antwort der API zeigen, von wo das Paket ausging:
 
 | Lage | Wer das Paket sendet |
 |---|---|
@@ -324,7 +324,7 @@ Der Knoten sendet ein Paket nur, wenn all das zutrifft:
 - Die Bitte gilt einem Gerät am eigenen Standort des Knotens. Jede Bitte nennt den Standort des Geräts, und der Knoten lehnt eine ab, die einen anderen Standort nennt. Der zentrale Server fragt ohnehin nur einen Knoten am Standort des Geräts.
 - In den Netzwerk-Tools, wo du die MAC-Adresse selbst eingibst: Ein Gerät, das du sehen darfst, hat diese Adresse in seinem Inventar oder über seinen MeshAgent gemeldet, und es steht am Standort des Knotens. Jede andere Adresse geht vom zentralen Server aus.
 
-Jedes Wecken wird mit dem Gerät, dem Konto und dem Knoten festgehalten, der das Paket gesendet hat: unter **Server-Ereignisse** für **Wake** an einem Gerät und für die API, im **Audit-Protokoll** für die Netzwerk-Tools.
+Jedes Wecken wird mit dem Gerät, dem Konto und dem Knoten festgehalten, der das Paket gesendet hat: unter **Server-Ereignisse** für **Aufwecken** an einem Gerät und für die API, im **Audit-Protokoll** für die Netzwerk-Tools.
 
 Mit Docker braucht der Knoten dafür `network_mode: host`, siehe [Mit Docker](#with-docker). `NODE_WAKE=N` schaltet es an einem Knoten ab.
 

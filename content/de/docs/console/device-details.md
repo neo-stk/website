@@ -35,7 +35,7 @@ Ist das Gerät gesperrt, steht oben ein Hinweis, wann und von wem, und der Grund
 - **Verbindung**: nur bei einem RDP/VNC-Ziel, mit Technik, Adresse, dem Umgang mit dem Passwort, TLS und ob das Ziel aktiviert ist.
 - **Verbindungsmodus**: nur bei Clients, die zwischen **Normal** und **Nur eingehend** wechseln können. Wähle den Modus, gib einen Grund an (er kommt ins Audit-Protokoll) und klicke auf **Modus anwenden**. Das Gerät wechselt, wenn es sich das nächste Mal meldet. Bei NeoDesk Companion sagt dieser Abschnitt nur, dass er bei „nur eingehend“ bleibt.
 - **Netzwerk**: **IP-Adresse**, **Ordner** und **Gruppen**.
-- **Zeitstempel**: **Erstmals gesehen** und **Zuletzt gesehen**, dazu **Statusstufe**, wenn die Stufe eines Online-Geräts **Degraded** oder **Critical** ist.
+- **Zeitstempel**: **Erstmals gesehen** und **Zuletzt gesehen**, dazu **Statusstufe**, wenn die Stufe eines Online-Geräts **Eingeschränkt** oder **Kritisch** ist.
 
 ### Hardware {#hardware}
 
@@ -64,7 +64,7 @@ NeoDesk Desktop 1.5.0-rc.7 und ältere messen die CPU-Last nicht: Sie senden unt
 
 ### Live-Daten {#live-data}
 
-Ansichten, die beim Öffnen vom Agenten auf dem Gerät gelesen werden: **Services**, **Processes**, **Events**, **Activity** und **Dateien**. Hat das Gerät die Ansicht schon einmal gesendet, erscheint sie sofort mit der Uhrzeit, zu der es sie gesendet hat: unter „Das hat das Gerät zuletzt gesendet:“, solange das Gerät online ist, sonst unter „Das Gerät ist offline. Das hat es zuletzt gesendet:“. Ist diese Kopie älter als eine Minute, bittet die Konsole das Gerät um eine neue und schreibt dazu „Die Daten erscheinen hier von selbst, sobald sich das Gerät wieder meldet.“ Hat das Gerät die Ansicht nie gesendet, wartet die Anfrage, bis sich das Gerät wieder meldet: Die Ansicht sagt „Beim Gerät angefragt“ und zeigt die Antwort von selbst, sobald sie ankommt.
+Ansichten, die beim Öffnen vom Agenten auf dem Gerät gelesen werden: **Dienste**, **Prozesse**, **Ereignisse**, **Aktivität** und **Dateien**. Hat das Gerät die Ansicht schon einmal gesendet, erscheint sie sofort mit der Uhrzeit, zu der es sie gesendet hat: unter „Das hat das Gerät zuletzt gesendet:“, solange das Gerät online ist, sonst unter „Das Gerät ist offline. Das hat es zuletzt gesendet:“. Ist diese Kopie älter als eine Minute, bittet die Konsole das Gerät um eine neue und schreibt dazu „Die Daten erscheinen hier von selbst, sobald sich das Gerät wieder meldet.“ Hat das Gerät die Ansicht nie gesendet, wartet die Anfrage, bis sich das Gerät wieder meldet: Die Ansicht sagt „Beim Gerät angefragt“ und zeigt die Antwort von selbst, sobald sie ankommt.
 
 Dienste starten und beenden und Prozesse beenden brauchen die Berechtigung, sich mit Geräten zu verbinden, und die Ansicht **Dateien** braucht **Dateien auf NeoDesk-Agenten**. Die Client-Funktionen **Fernsteuerung** und **Dateiübertragung** einer Person schalten sie ebenfalls ab. Siehe [Benutzer und Rollen](/docs/people/users-and-roles#what-each-role-can-do).
 
@@ -85,9 +85,9 @@ Die Werte der [Gerätefelder](/docs/console/device-fields), die das Gerät hat, 
 Alles, was dein Konto mit dem Gerät tun darf, als Liste mit einer Zeile dazu, was jeder Eintrag tut. Die Einträge sind gruppiert:
 
 - **Verbindung**: die Wege, dich zu verbinden, siehe [Verbinden](#connecting).
-- **Mesh Agent**: für Geräte, die sich über einen MeshAgent verbinden, Werkzeuge wie **Terminal**, **Dateibrowser**, **Befehl ausführen**, **TCP-Port-Relay**, **UDP port relay** und die Energiebefehle. Siehe [MeshAgent-Geräte](/docs/console/meshagent#using-a-meshagent-device).
+- **Mesh Agent**: für Geräte, die sich über einen MeshAgent verbinden, Werkzeuge wie **Terminal**, **Dateibrowser**, **Befehl ausführen**, **TCP-Port-Relay**, **UDP-Port-Relay** und die Energiebefehle. Siehe [MeshAgent-Geräte](/docs/console/meshagent#using-a-meshagent-device).
 - **Reaktion**: **Sitzungen beenden**, **Bildschirm sperren**, **Nachricht senden**, **Neue Sitzungen sperren** und **Vom Netzwerk isolieren**, für Konten, die sie ausführen dürfen. Siehe [Reaktionen](/docs/operations/wazuh/response#act-on-a-device-by-hand).
-- **Verwaltung**: **Bearbeiten**, **Gruppen verwalten**, **ID ändern**, **Issue a new token** und **Sperren** oder **Entsperren**. Siehe [Das Zeilenmenü](/docs/console/devices#the-row-menu).
+- **Verwaltung**: **Bearbeiten**, **Gruppen verwalten**, **ID ändern**, **Neues Token ausstellen** und **Sperren** oder **Entsperren**. Siehe [Das Zeilenmenü](/docs/console/devices#the-row-menu).
 - **Gefahrenbereich**: **Löschen**, das das Gerät ausblendet und seine ID behält oder es endgültig löscht. Siehe [Gelöschte Geräte](/docs/console/devices#deleted-devices).
 
 Beim Companion, der nur eingehende Verbindungen annimmt, zeigt der Tab statt der Verwaltungsaktionen, was verfügbar ist (grundlegende Statistiken und Remote Desktop). Bei einem gelöschten Gerät bietet er nur **Wiederherstellen** und **Gerät dauerhaft löschen**.
