@@ -29,7 +29,7 @@ Three rules narrow what an account sees:
 - A **Viewer** sees only the tickets assigned to them.
 - An account whose [device access](/docs/people/users-and-roles) is limited
   sees the tickets of the devices it can see. **Tickets without a device are
-  for everyone**, under **Settings**, **Device defaults**, decides about the
+  for everyone**, under **Settings**, **Device defaults**, **Joining rules**, decides about the
   ones that are about no device, such as those from mails or from
   [Ticket sync](/docs/console/ticket-sync): with it on, such an account sees
   all of them, with it off only the ones assigned to it or opened by it. New

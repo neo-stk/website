@@ -31,7 +31,7 @@ Drei Regeln schränken ein, was ein Konto sieht:
   [Gerätezugriff](/docs/people/users-and-roles) sieht die Tickets der Geräte,
   die es sehen kann. Über Tickets ohne Gerät, etwa die aus Mails oder aus dem
   [Ticket-Sync](/docs/console/ticket-sync), entscheidet **Tickets ohne Gerät sind
-  für alle** unter **Einstellungen**, **Gerätestandards**: An sieht so ein Konto
+  für alle** unter **Einstellungen**, **Gerätestandards**, **Beitrittsregeln**: An sieht so ein Konto
   sie alle, aus nur die, die ihm zugewiesen sind oder die es selbst eröffnet hat.
   Neue Installationen beginnen mit aus; ein Server, der mit 4.3.5 oder älter
   installiert wurde, behält an, bis du es änderst. Das Konto kann kein Ticket auf
