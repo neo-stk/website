@@ -19,7 +19,7 @@ Der Drucker gehört auf den Computer, der gesteuert wird, nicht auf deinen.
 - **Beim Installieren:** Schalte **NeoDesk-Drucker installieren** ein.
 - **Später:** Öffne dort **Einstellungen**, **Erweitert**, **Drucken** und wähle
   **Drucker NeoDesk Desktop installieren**.
-- **Auf vielen Computern:** Gib der MSI `PRINTER=1` mit, oder der exe
+- **Auf vielen Computern:** Gib der MSI `INSTALLPRINTER=1` mit, oder der exe
   `--silent-install printer=1`.
 
 Er nutzt einen Druckertreiber, den Windows mitbringt, auf x64 und arm64.
