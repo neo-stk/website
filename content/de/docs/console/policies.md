@@ -69,6 +69,7 @@ Das Filterfeld über den Gruppen findet eine Einstellung über ihren Namen.
 | Sicherheit | **Mitarbeiter, die sich ohne Nachfrage verbinden dürfen** | Eine Liste von Benutzernamen von Konten, einer pro Zeile |
 | Sicherheit | **Personen können die App entfernen** | An oder aus |
 | Sicherheit | **Shell auf Geräten ohne Desktop** | An oder aus, siehe [Server ohne Desktop](/docs/console/servers-without-a-desktop#policy) |
+| Sicherheit | **NeoDesk Headless automatisch aktualisieren** | An oder aus, siehe [Aktualisieren](/docs/console/servers-without-a-desktop#update-it) |
 | Sicherheit | **Anmeldung für Shell und Dateien** | **Konsolenkonto** oder **Gerätepasswort** |
 | Netzwerk | **Immer über einen Relay-Server verbinden** | An oder aus |
 | Netzwerk | **Erlaubte Relay-Server** | Eine Liste von Hostnamen oder Adressen, bei Bedarf mit Port |
@@ -114,7 +115,7 @@ Version, und dass RustDesk-Apps von rustdesk.com die Richtlinie nicht lesen.
   bekommen beides mit ihrem nächsten Heartbeat.
 - [NeoDesk auf einem Server ohne Desktop](/docs/console/servers-without-a-desktop#policy)
   wendet **Shell auf Geräten ohne Desktop**, **Anmeldung für Shell und
-  Dateien**, für seine Dateisitzungen **Dateiübertragung erlauben** und
+  Dateien**, **NeoDesk Headless automatisch aktualisieren**, für seine Dateisitzungen **Dateiübertragung erlauben** und
   **Erlaubte IP-Bereiche** an.
 - Die übrigen Einstellungen wendet noch keine App an. Der Rest von
   Sicherheit und Verbindung wird gespeichert und wartet auf ein

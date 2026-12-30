@@ -157,6 +157,21 @@ bis kein Terminal, keine Dateisitzung und keine Aufgabe mehr offen ist. Nach dem
 Update prüft es, ob die neue Version läuft und sich bei deinem Server
 registriert. Wenn nicht, kommt die alte Version zurück.
 
+Ab NeoDesk Server 4.3.7 geht das auch aus der Konsole, sobald ein Administrator des
+Computers deinen Server erlaubt hat:
+
+- **Für eine Organisation:** Schalte **NeoDesk Headless automatisch aktualisieren**
+  in ihren [Richtlinien](/docs/console/policies) ein, Gruppe **Sicherheit**. Es ist
+  anfangs aus. Ein Computer in mehreren Organisationen aktualisiert sich nur dann
+  selbst, wenn es in allen an ist.
+- **Für einen Computer:** Klicke im Tab **Hardware** oder **Aktionen** des Geräts
+  auf **Jetzt aktualisieren**. Du brauchst **Geräte bearbeiten**. Das Update wartet
+  auf offene Sitzungen und Aufgaben und beendet keine davon.
+
+Der Tab **Hardware** zeigt, wie das Update steht und warum eines fehlgeschlagen
+ist. Erreicht der Computer GitHub nicht, bekommt er das Release von deinem Server.
+Er installiert nur Pakete mit der Signatur von NeoDesk.
+
 Eine Installation bis 1.7.2 musst du vorher einmal von Hand aktualisieren:
 
 - **Windows:** Führe das `install.ps1` aus dem Zip von 1.8.0 aus. Ersetze nicht

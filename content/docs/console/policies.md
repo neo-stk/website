@@ -64,6 +64,7 @@ The filter field above the groups finds a setting by its name.
 | Security | **Staff who may connect without asking** | A list of account usernames, one per row |
 | Security | **People can remove the app** | On or off |
 | Security | **Shell on devices without a desktop** | On or off, see [Servers without a desktop](/docs/console/servers-without-a-desktop#policy) |
+| Security | **Update NeoDesk Headless automatically** | On or off, see [Update it](/docs/console/servers-without-a-desktop#update-it) |
 | Security | **Sign-in for shell and files** | **Console account** or **Device password** |
 | Network | **Always connect through a relay server** | On or off |
 | Network | **Allowed relay servers** | A list of host names or addresses, with a port if needed |
@@ -105,8 +106,8 @@ rustdesk.com don't read the policy.
   both with their next heartbeat.
 - [NeoDesk on a server without a desktop](/docs/console/servers-without-a-desktop#policy)
   applies **Shell on devices without a desktop**, **Sign-in for shell and
-  files**, **Allow file transfer** for its file sessions and **Allowed IP
-  ranges**.
+  files**, **Update NeoDesk Headless automatically**, **Allow file transfer** for
+  its file sessions and **Allowed IP ranges**.
 - No app applies the other settings yet. The rest of Security and the rest of
   Connection are saved and wait for a client release that reads
   them.
