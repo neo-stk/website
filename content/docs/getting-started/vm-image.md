@@ -159,8 +159,8 @@ disk space is free, verifies the bundle's signature and checksums and creates
 an automatic backup. If the updated server does not become healthy after
 restarting, the VM automatically rolls back to the previous version.
 
-To revert a completed update manually, choose **Go back** on the **Updates**
-page. On networks without direct access to GitHub, upload the signed offline
+To revert a completed update manually, a super admin chooses **Go back** on the
+**Updates** page. On networks without direct access to GitHub, upload the signed offline
 update bundle (`neodesk-appliance-{{VERSION}}-linux-amd64.tar`) on the same
 page. See [Updating](/docs/operations/updating#vm-image) for details.
 
