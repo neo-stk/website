@@ -11,13 +11,15 @@ How you update depends on how you installed. A Docker install pulls a newer imag
 
 ## Update from 4.3.6 or older
 
+Look at the points that fit your server before you update.
+
 - **Linux:** start this update with:
 
   ```bash
   curl -fsSL https://neode.sk/neodesk.sh | sudo bash -s -- --update
   ```
 
-- **Alert rules on CPU, memory and disk go off now.** They never did for computers with NeoDesk Desktop, Companion or Headless. Look at your [rules](/docs/console/alerts-and-automation#alert-rules) before the update, above all at those that start a workflow or isolate a computer. When a rule goes off for many computers at once, the first ten alerts come one by one and the others in one mail.
+- **Alert rules on CPU, memory and disk go off now.** They never did for computers with NeoDesk Desktop, Companion or Headless. Look at your [rules](/docs/console/alerts-and-automation#alert-rules) before the update, above all at those that start a workflow or isolate a computer. When a rule goes off for many computers at once, the first ten alerts come one by one and the others in one mail and one message per channel.
 - **Notification channels limited to an organization or a device group** get only what concerns their devices, also from rules and workflows that name them. They get no summary with Wazuh alerts, and no message of a workflow step without devices unless the workflow belongs to that organization. Take a channel without a limit for those.
 - **Linux with SQLite, room for the backup:** the update makes its backup in `/opt/neodesk` first and needs as much free space there as the database has. Without it the update stops, says how much is missing and changes nothing.
 - **Linux, a server program of your own:** when the installed program isn't the file of its release, the newest release takes its place, and yours stays beside it as `neodesk-server.replaced`. Programs you build with the installer from now on stay.
@@ -27,8 +29,9 @@ How you update depends on how you installed. A Docker install pulls a newer imag
 - **Windows, a server started without the installer:** look for "is used, but" and "is not used" in the log, see [Folders without a setting](/docs/getting-started/windows#folders-without-a-setting).
 - **Windows with the client builder:** tools in `C:\tools` or `C:\vcpkg` need `NEODESK_CLIENT_TOOLCHAIN_ROOT`, `NEODESK_CLIENT_LLVM_ROOT` or `VCPKG_ROOT` when other accounts may change these folders, see [Configuration](/docs/operations/configuration#windows).
 - **Reverse proxy in front of the apps' ports (21114 or 21121):** its address has to be in `TRUSTED_PROXIES`, and it has to send `X-Forwarded-For` and `X-Forwarded-Proto`. That counts for chat, tickets, recordings and the question about a caller now too, see [Trusting the proxy](/docs/operations/reverse-proxy-tls#trusting-the-proxy).
+- **Backups:** a backup that can't read a table or file keeps the rest and ends in `-incomplete.tar.gz`. It doesn't count for the number of backups to keep, and it stops an update. Before a restore, the console names what the backup lacks and keeps what the server has there. See [Backup and restore](/docs/operations/backup#the-backup-page-in-the-console).
 - **End date:** open browser sessions of an account now end with its end date.
-- **Scripts:** switches in the API take only `true` or `false`. Anything else, such as `"true"` or `0`, answers 400 with `invalid_value`. `PUT /api/config/<key>` writes only the settings the console saves over it and answers 400 for every other key. A field you leave out when saving the connection mode or the client sessions stays as it is. `neodesk-server backup` ends with 1 when the backup lacks something.
+- **Scripts:** switches in the API (connection mode, client sessions, console sessions, enrollment) take only `true` or `false`. Anything else, such as `"true"` or `0`, answers 400 with `invalid_value`. `PUT /api/config/<key>` writes only the settings the console saves over it and answers 400 for every other key. A field you leave out when saving the connection mode, the client sessions or the enrollment stays as it is. `neodesk-server backup` ends with 1 when the backup lacks something. `neodesk backups check` checks a backup before a restore, and `neodesk backups restore` needs `--allow-missing-accounts` for one without accounts.
 - **Clusters:** update all nodes together.
 
 ## Update from 4.3.5 or older

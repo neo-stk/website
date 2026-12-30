@@ -186,8 +186,6 @@ Das Log der Konsole sagt das einmal, bei der ersten Anfrage mit weitergeleiteten
 
 Ein Proxy vor 21114 oder 21121 muss `X-Forwarded-For` senden. `X-Real-IP` allein zählt dort für Chat, Tickets und Aufzeichnungen nicht.
 
-Gib den Header `Sec-WebSocket-Protocol` weiter. nginx, Caddy und Traefik machen das von selbst.
-
 Steht ein Proxy vor der Konsole und ein anderer vor den Ports der Apps, nenne beide. Fehlt in `TRUSTED_PROXIES` der Proxy vor der Konsole, funktionieren Passkeys und die Netzwerkbeschränkung der Konsole nicht.
 
 Auch [NeoDesk Companion](/docs/console/companion#install-it-silently) braucht `TRUSTED_PROXIES`, wenn seine API-Adresse die Konsole ist: Die Konsole gibt einige seiner Aufrufe, etwa den Beitritt und den Heartbeat, an die API des Servers weiter. Die Traefik-Einrichtung des Docker-Installationsskripts trägt nur die Konsole und braucht `TRUSTED_PROXIES` daher nur, wenn Companions den Server über sie erreichen.

@@ -183,11 +183,12 @@ Alarmregel oder ein Workflow-Schritt ihm ausdrücklich schickt; siehe
 **Welche Geräte** beschränkt den Kanal auf die Ereignisse von **Eine
 Organisation** oder **Eine Gerätegruppe**. Ereignisse, die zu keinem Gerät und
 keiner Organisation gehören, etwa ein Ticket ohne Gerät, erreichen ihn dann
-nicht. Ein beschränkter Kanal bekommt nur, was seine Geräte betrifft, auch aus
-Alarmregeln und Workflow-Schritten, die ihn nennen. Er bekommt keine
-Zusammenfassung mit Wazuh-Alarmen und keine Nachricht eines Workflow-Schritts
-ohne Geräte, außer der Workflow gehört zu dieser Organisation. Nimm dafür einen
-Kanal ohne Beschränkung.
+nicht. Die Grenze gilt überall, wo der Kanal genutzt wird: für seine eigenen
+Ereignisse, wenn ihn eine Alarmregel oder ein Workflow-Schritt nennt, und in
+gesammelten Warnungen und den Zusammenfassungen nach Ruhezeiten, von denen er den
+Teil über seine Geräte bekommt. Er bekommt keine Zusammenfassung mit Wazuh-Alarmen
+und keine Nachricht eines Workflow-Schritts ohne Geräte, außer der Workflow gehört
+zu dieser Organisation. Nimm dafür einen Kanal ohne Grenze.
 
 ## Sprache und Zeitzone {#language-and-time-zone}
 
@@ -229,6 +230,13 @@ dasselbe wie seine Ereignisse hier.
 
 Ein ausgeschalteter Kanal bekommt nichts, auch wenn eine Regel oder ein
 Schritt ihn nennt. Die Auswahllisten markieren ihn als „ausgeschaltet“.
+
+Die Auswahllisten zeigen auch, worauf ein Kanal begrenzt ist („nur Geräte von
+…“). Ein Konto, das nicht serverweit ist, sieht und wählt nur die Kanäle ohne
+Grenze und die seiner eigenen Organisationen und Gerätegruppen. Gespeicherte
+Regeln und Workflows mit einem anderen Kanal bleiben, wie sie sind. Die Auswahl
+zeigt ihn als **Ein Kanal, den du nicht auswählen kannst**, und er bleibt dabei,
+bis du den Haken herausnimmst.
 
 ## Einen Test senden {#send-a-test}
 

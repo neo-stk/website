@@ -194,12 +194,13 @@ mit Administratorrechten erlauben:
 & "$env:ProgramFiles\NeoDesk Companion\neodesk.exe" --allow-server
 ```
 
-Hast du vorher schon ein Gerätepasswort gesetzt, kommt es ab NeoDesk Server
-4.3.7 nach dem Ja von selbst auf dem Computer an. Bei einem älteren Server setzt
-du es in der Konsole noch einmal.
+Hast du vorher schon ein Gerätepasswort gesetzt, hebt der Server es auf und
+schickt es ab NeoDesk Server 4.3.7 nach dem Ja von selbst. Bei einem älteren
+Server setzt du es in der Konsole noch einmal.
 
-Solange ein Computer wartet, sagt das die Konsole auf der Seite des Geräts, in
-seiner Zugriffsrichtlinie und wenn du ihm eine Aufgabe gibst.
+Solange ein Computer wartet, sagt das die Konsole in der **Übersicht** seiner
+Seite, in seiner **Zugriffsrichtlinie** und im Blatt **Gerätepasswort**, und sie
+lehnt Aufgaben für ihn ab. Nach **Erlauben** dauert es ein paar Sekunden.
 
 Computer, die mit einer älteren Version beigetreten sind, bleiben, wie sie sind,
 auch nach einem Update. Eine Ausnahme gibt es unter Windows: Hat nur eine Person
@@ -319,8 +320,9 @@ Beim Update von diesen Versionen unter Windows:
    & "$env:ProgramFiles\NeoDesk Companion\neodesk.exe" --allow-server
    ```
 
-3. Hast du ein Gerätepasswort aus der Konsole gesetzt, bevor der Server erlaubt
-   war, setze es danach noch einmal.
+3. Auf Server 4.3.6 oder älter: Hast du ein Gerätepasswort aus der Konsole
+   gesetzt, bevor der Server erlaubt war, setze es danach noch einmal (ab 4.3.7
+   hält der Server es zurück und schickt es, sobald er erlaubt ist).
 
 ![Der Tab NeoDesk Companion: die importierte Version, automatische Updates und die installierten Companions](shot:companion-updates)
 
@@ -368,15 +370,17 @@ Release:
 3. Sobald ein Computer der Pilotgruppe das Release hat, legt **Pilotversion
    für Produktion übernehmen** denselben Build für die Produktion fest.
 
-Ist **Vor dem Rollout Genehmigung verlangen** an, bekommen Companions ohne Gruppe
-ein neues Release erst, wenn du es genehmigt hast: Sie nehmen das, das für die
-Produktion festgelegt ist. Beim Einschalten bleibt es dabei. Hat die Produktion
-noch keins, bekommt sie das neueste importierte Release.
-
 Um zurückzugehen, wähle in der Zeile einer Gruppe ein älteres Release und
 klicke auf **Rollback freigeben**. Nachdem du bestätigt hast, dürfen die
 Companions der Gruppe mit dem aktuellen Release das ältere installieren; die
 Zeile sagt, ab welcher Version der Rollback freigegeben ist.
+
+Schalte **Vor dem Rollout Genehmigung verlangen** ein, wenn Companions **Ohne
+Gruppe** nicht jedes neu importierte Release übernehmen, sondern auf deine
+Freigabe warten sollen. Sie folgen dann der festgelegten Version von
+**Produktion**. Beim Einschalten legt der Server **Produktion** nur dann auf
+das neueste importierte Release fest, wenn **Produktion** noch keine Version
+hat; eine bereits festgelegte Version bleibt.
 
 Unter macOS aktualisiert sich der Companion über seinen Hintergrunddienst,
 der eigene launchd-Jobs neben denen von NeoDesk Desktop hat. Sein Fenster bietet mit

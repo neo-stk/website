@@ -23,7 +23,10 @@ an wie NeoDesk Desktop. Allgemeine Builds für eingehende Verbindungen und
 Schnellhilfe-Sitzungen nehmen keine Flottenaufgaben an. Der Server überspringt
 diese Geräte, wenn sie zu einer Gruppe, Organisation oder einer anderen Auswahl
 gehören. Wenn der Server einen verwalteten Companion wegen einer älteren App
-ablehnt, aktualisiere ihn und warte auf seinen nächsten Heartbeat.
+ablehnt, aktualisiere ihn und warte auf seinen nächsten Heartbeat. Wartet ein
+Windows-Companion noch darauf, dass ein Administrator auf dem Computer
+**Erlauben** wählt, lehnt die Konsole Aufgaben dafür mit einem Hinweis ab; nach
+**Erlauben** dauert es noch ein paar Sekunden, bis Aufgaben laufen.
 
 Hat der Server keine Flottenfunktionen, sagt das ein Hinweis oben. Die
 Formulare öffnen sich trotzdem, damit du siehst, was sich einstellen lässt, und
@@ -278,10 +281,14 @@ ein Lauf startet, einmal pro Schritt und Lauf, nicht einmal pro Computer.
 - **Kanäle**: die Kanäle, an die der Schritt schreibt. Ohne Auswahl geht eine
   Warnung an jeden Kanal, der **Workflow-Alarm** abonniert, und eine Nachricht
   an jeden Kanal, der **Workflow-Nachricht** abonniert. Ein Kanal, der
-  ausgewählt ist und abonniert, bekommt sie einmal. Auswählen kannst du die
-  Kanäle ohne Beschränkung und die, die auf deine Organisationen und
-  Gerätegruppen beschränkt sind. Erreicht das Konto, als das ein Workflow läuft,
-  einen gespeicherten Kanal nicht, lässt der Lauf ihn aus und sagt das.
+  ausgewählt ist und abonniert, bekommt sie einmal. Ein Kanal, der auf eine
+  Organisation oder eine Gerätegruppe begrenzt ist, bekommt nur die Computer
+  innerhalb seiner Grenze, und nichts, wenn keiner dazugehört. Welche Kanäle du
+  auswählen kannst, steht unter
+  [Kanäle als Empfänger](/docs/console/settings/notification-channels#channels-as-recipients).
+  Erreicht das Konto, als das ein Workflow läuft, einen gespeicherten Kanal
+  nicht oder passt dessen Grenze nicht zum Schritt, lässt der Lauf ihn aus und
+  sagt das.
 
 Die Nachricht nennt den Workflow und die Computer, die den Schritt erreicht
 haben, und verlinkt auf den Workflow-Editor. Ein Schritt, den kein Computer

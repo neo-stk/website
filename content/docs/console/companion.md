@@ -179,12 +179,13 @@ administrator can also allow the server from an elevated PowerShell:
 & "$env:ProgramFiles\NeoDesk Companion\neodesk.exe" --allow-server
 ```
 
-A device password you set before that reaches the computer by itself after the
-yes, from NeoDesk Server 4.3.7 on. With an older server, set it again in the
-console.
+If you set a device password before that, the server holds it and sends it by
+itself after the yes, from NeoDesk Server 4.3.7 on. With an older server, set it
+again in the console.
 
-While a computer waits, the console says so on the device's page, in its access
-policy and when you give it a task.
+While a computer waits, the console says so on the **Overview** of its page, in
+its **Access policy** and in the **Device password** sheet, and refuses tasks for
+it. After **Allow**, it takes a few seconds.
 
 Computers that joined with an older version stay as they are, also after an
 update. One exception on Windows: when only a person without administrator
@@ -296,8 +297,9 @@ When updating from those versions on Windows:
    & "$env:ProgramFiles\NeoDesk Companion\neodesk.exe" --allow-server
    ```
 
-3. If you set a device password from the console before allowing the server,
-   set it again afterwards.
+3. On Server 4.3.6 or older, if you set a device password from the console
+   before allowing the server, set it again afterwards (from 4.3.7 on, the
+   server holds and sends it once allowed).
 
 ![The NeoDesk Companion tab: the imported release, automatic updates and the installed Companions](shot:companion-updates)
 
@@ -342,14 +344,15 @@ knows groups, from 0.0.15 on. To test a release:
 3. Once a Pilot computer runs the release, **Promote Pilot to Production**
    pins the same build for Production.
 
-With **Require approval before rollout** on, unassigned Companions get a new
-release only after you approved it: they take the one pinned for Production.
-Turning it on keeps that pin. When Production has none yet, it gets the newest
-imported release.
-
 To go back, choose an older release in a group's row and click **Roll back**.
 After you confirm, the group's Companions on the current release may install
 the older one; the row says from which version the roll back is allowed.
+
+Turn on **Require approval before rollout** if you want **Unassigned**
+Companions to wait for your approval instead of taking every new import. They
+then follow the **Production** pin. Turning it on pins **Production** to the
+newest imported release only when **Production** has no release pinned yet; an
+existing Production pin stays.
 
 On macOS the Companion updates through its background service, which has
 launchd jobs of its own next to NeoDesk Desktop's. Its window offers to install the service with

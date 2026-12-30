@@ -53,7 +53,7 @@ Klicke auf **Regel erstellen** und fülle aus:
 NeoDesk Desktop, Companion und Headless senden den Wert ihres vollsten Laufwerks
 ab Version 1.8.0. Bei älteren Versionen nehmen Festplattenregeln mit **Größer als**
 und **Größer oder gleich** den Wert aller Laufwerke zusammen, und in der Warnung
-steht **alle Laufwerke zusammen**. Sie kommt später als eine für das vollste
+steht **Festplattenauslastung, alle Laufwerke zusammen (%)**. Sie kommt später als eine für das vollste
 Laufwerk, und USB-Laufwerke zählen mit, unter Linux auch SMB- und
 sshfs-Freigaben. Festplattenregeln mit einem anderen Vergleich lösen bei diesen
 Versionen nicht aus.
@@ -62,11 +62,11 @@ Regeln für die **Leerlaufdauer** brauchen den Schalter **Leerlaufzeit mit dem
 Server teilen**. Er ist anfangs aus und kommt mit Version 1.8.0 der
 Apps. Schalte ihn für eine Organisation mit der gleichnamigen
 [Richtlinie](/docs/console/policies#idle-time) ein oder an einem Computer in
-den Einstellungen der App. Diese Regeln nehmen nur **Größer als** und
+NeoDesk Desktop unter **Einstellungen**, **Sicherheit**, **Berechtigungen**. Diese Regeln nehmen nur **Größer als** und
 mindestens 600 Sekunden (10 Minuten), damit niemand aus den Warnungen ablesen
 kann, wann jemand mit der Arbeit anfängt und aufhört. Eine ältere Regel mit
-einem anderen Vergleich oder einer kürzeren Zeit bleibt in der Liste und sagt,
-dass sie nicht läuft. NeoDesk Headless sendet keine Leerlaufzeit. Unter
+einem anderen Vergleich oder einer kürzeren Zeit bleibt in der Liste, mit dem
+Hinweis **Läuft nicht für die Apps von NeoDesk**. NeoDesk Headless sendet keine Leerlaufzeit. Unter
 Linux mit Wayland sagt nur GNOME der App, wie lange niemand am Computer war.
 
 Ein Auslastungsbericht, dessen Zeit mehr als
@@ -176,14 +176,17 @@ Formular der Regel.
   die zu jeder Warnung der Regel eine Nachricht bekommen. Ein Kanal, der
   **Alarm ausgelöst** abonniert, bekommt ohnehin jede Warnung und braucht hier
   keinen Haken; ein Kanal, der angehakt ist und abonniert, bekommt die Warnung
-  einmal.
+  einmal. Ein Kanal, der auf eine Organisation oder eine Gerätegruppe begrenzt
+  ist, bekommt auch hier nur die Warnungen seiner eigenen Geräte; siehe
+  [Ereignisse und Schnellauswahl](/docs/console/settings/notification-channels#events-and-quick-picks).
 
 Löst eine Regel für viele Geräte auf einmal aus, gehen die ersten zehn Warnungen
 innerhalb von fünf Minuten einzeln hinaus. Die weiteren kommen etwa fünf Minuten
 später in einer E-Mail und in einer Nachricht pro Kanal. Eine E-Mail listet 50
-davon auf und eine Nachricht 20, danach steht, wie viele es noch sind. Webhooks
-und Workflows bekommen weiterhin jede Warnung einzeln, und Regeln vom Typ
-**Wazuh-Alarm** werden nicht zusammengefasst.
+davon auf und eine Nachricht 20, danach steht, wie viele es noch sind. Warten
+schon 500 Mails, kommen weitere Warnungen auch in die gesammelte Mail. Webhooks,
+Weiterleitungen und Workflows bekommen weiterhin jede Warnung einzeln, und Regeln
+vom Typ **Wazuh-Alarm** werden nicht zusammengefasst.
 
 Eine Regel ohne Empfänger löst trotzdem Warnungen im **Alarmverlauf** aus und
 schickt sie an die Kanäle und [Webhooks](/docs/console/settings/webhooks), die

@@ -35,9 +35,10 @@ lässt der Companion außerhalb einer Hilfe-Sitzung weiterhin niemanden mit Pass
 herein.
 Ein Companion, der [aus einer Einladung](/docs/console/companion#install-it-from-an-invite)
 installiert wurde, nimmt ein Passwort erst an, wenn ein Administrator des Computers
-deinen Server erlaubt hat. Hast du vorher schon eines gesetzt, kommt es ab
-NeoDesk Server 4.3.7 nach dem Ja von selbst an. Bei einem älteren Server setzt du es
-noch einmal.
+deinen Server erlaubt hat. Bis dahin sagt das Blatt, dass der Computer auf einen
+Administrator wartet. Ein Passwort, das du in der Zeit setzt, kommt ab NeoDesk
+Server 4.3.7 nach dem Ja von selbst an. Bei einem älteren Server setzt du es noch
+einmal.
 
 ## Berechtigungen {#permissions}
 

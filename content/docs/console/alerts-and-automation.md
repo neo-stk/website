@@ -49,8 +49,8 @@ Click **Create rule** and fill in:
 
 NeoDesk Desktop, Companion and Headless send the value of their fullest disk from
 version 1.8.0 on. For older versions, disk rules with **Greater than** and
-**Greater or equal** use the value of all disks together, and the alert says **all
-disks together**. It comes later than one for the fullest disk would, and USB
+**Greater or equal** use the value of all disks together, and the alert says **Disk
+use, all disks together (%)**. It comes later than one for the fullest disk would, and USB
 disks count too, on Linux also SMB and sshfs mounts. Disk rules with another
 comparison don't fire for these versions.
 
@@ -58,10 +58,11 @@ Rules for **Time idle** need the switch **Share idle time with the server**,
 which is off at first and comes with version 1.8.0 of the apps. Turn
 it on for an organization with the
 [policy](/docs/console/policies#idle-time) of the same name, or on one computer
-in the app's settings. These rules take **Greater than** and at least
+in NeoDesk Desktop under **Settings**, **Security**, **Permissions**. These rules take **Greater than** and at least
 600 seconds (10 minutes) only, so that nobody can tell from the alerts when
 someone starts and stops work. An older rule with another comparison or a
-shorter time stays in the list and says that it doesn't run. NeoDesk Headless doesn't send idle time. On Linux with
+shorter time stays in the list and says **Doesn't run for NeoDesk's apps**.
+NeoDesk Headless doesn't send idle time. On Linux with
 Wayland, only GNOME tells the app how long nobody used the computer.
 
 A usage report whose time is more than ten minutes off the
@@ -164,13 +165,17 @@ A rule's alerts go to the recipients under **Recipients** in the rule form.
 - **Channels**: the [notification channels](/docs/console/settings/notification-channels)
   that get a message for each alert of the rule. A channel that subscribes to
   **Alert raised** gets every alert anyway, so it needs no tick here; a
-  channel that is ticked and subscribes gets the alert once.
+  channel that is ticked and subscribes gets the alert once. A channel limited
+  to an organization or a device group still gets only the alerts of its own
+  devices here; see
+  [Events and quick picks](/docs/console/settings/notification-channels#events-and-quick-picks).
 
 When a rule goes off for many devices at once, the first ten alerts within five
 minutes go out one by one. The ones after them come in one mail, and in one
 message per channel, about five minutes later. A mail lists 50 of them and a
-message 20, then how many more there are. Webhooks and workflows still get every
-alert by itself, and **Wazuh alert** rules aren't collected.
+message 20, then how many more there are. When 500 mails are waiting already,
+further alerts go into the collected mail too. Webhooks, forwarding and workflows
+still get every alert by itself, and **Wazuh alert** rules aren't collected.
 
 A rule without recipients still raises alerts in **Alert history** and sends
 them to the channels and [webhooks](/docs/console/settings/webhooks) that take

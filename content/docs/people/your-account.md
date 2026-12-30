@@ -71,7 +71,7 @@ A session still ends after 30 minutes without activity and 24 hours after sign-i
 These end an account's console sessions:
 
 - Changing your own password, or turning your own two-factor sign-in on or off, ends your other sessions. The browser you made the change in stays signed in. The other browsers are told "You were signed out because your password, two-factor sign-in or access changed. Please sign in again." It also ends the account's sign-ins in the RustDesk client.
-- An administrator who gives the account a new password, name or role, turns off its two-factor sign-in, clears its single sign-on link, disables it or deletes it ends all its sessions. A new password set on your own account keeps your current session.
+- An administrator who gives the account a new password, name or role, turns off its two-factor sign-in, clears its single sign-on link, disables it or deletes it ends all its sessions. Reaching the account's **End date** ends all its sessions too. A new password set on your own account keeps your current session.
 - The server's password reset command, which [Troubleshooting](/docs/operations/troubleshooting#forgot-the-admin-password) describes, ends the account's console sessions.
 - Restoring console data from a backup signs out every account.
 
