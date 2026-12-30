@@ -124,7 +124,7 @@ Needs enrollment.manage; only reads. Calls `GET /api/companion-releases/rollout`
 
 Assign a Companion, pin a signed release, promote Pilot, authorize a rollback, or require approval before updates.
 
-Requires an administrator. Supply the action and its parameters as a JSON body. The approval action takes on (true or false): turning it on makes ungrouped Companions follow the Production pin and pins Production to the newest imported release.
+Requires an administrator. Supply the action and its parameters as a JSON body. The approval action takes on (true or false): turning it on makes ungrouped Companions follow the Production pin and pins Production to the newest imported release when it has none yet.
 
 ```text quoted
 neodesk companion rollout-set [flags]
