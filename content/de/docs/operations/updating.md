@@ -8,6 +8,12 @@ Wie du aktualisierst, hängt davon ab, wie du installiert hast. Eine Docker-Inst
 
 ## Von 4.3.6 oder älter aktualisieren {#update-from-436-or-older}
 
+- **Linux:** Starte dieses Update mit:
+
+  ```bash
+  curl -fsSL https://neode.sk/neodesk.sh | sudo bash -s -- --update
+  ```
+
 - **Alarmregeln für CPU, Arbeitsspeicher und Festplatte lösen jetzt aus.** Bei Computern mit NeoDesk Desktop, Companion oder Headless haben sie das nie getan. Sieh dir deine [Regeln](/docs/console/alerts-and-automation#alert-rules) vor dem Update an, vor allem die, die einen Workflow starten oder einen Computer isolieren. Löst eine Regel bei vielen Computern auf einmal aus, kommen die ersten zehn Warnungen einzeln und die übrigen in einer Mail.
 - **Benachrichtigungskanäle, die auf eine Organisation oder eine Gerätegruppe beschränkt sind,** bekommen nur, was ihre Geräte betrifft, auch aus Regeln und Workflows, die sie nennen. Sie bekommen keine Zusammenfassung mit Wazuh-Alarmen und keine Nachricht eines Workflow-Schritts ohne Geräte, außer der Workflow gehört zu dieser Organisation. Nimm dafür einen Kanal ohne Beschränkung.
 - **Linux mit SQLite, Platz für das Backup:** Das Update legt sein Backup zuerst in `/opt/neodesk` an und braucht dort so viel freien Platz, wie die Datenbank groß ist. Reicht er nicht, hält es an, sagt, wie viel fehlt, und ändert nichts.

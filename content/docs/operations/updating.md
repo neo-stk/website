@@ -11,6 +11,12 @@ How you update depends on how you installed. A Docker install pulls a newer imag
 
 ## Update from 4.3.6 or older
 
+- **Linux:** start this update with:
+
+  ```bash
+  curl -fsSL https://neode.sk/neodesk.sh | sudo bash -s -- --update
+  ```
+
 - **Alert rules on CPU, memory and disk go off now.** They never did for computers with NeoDesk Desktop, Companion or Headless. Look at your [rules](/docs/console/alerts-and-automation#alert-rules) before the update, above all at those that start a workflow or isolate a computer. When a rule goes off for many computers at once, the first ten alerts come one by one and the others in one mail.
 - **Notification channels limited to an organization or a device group** get only what concerns their devices, also from rules and workflows that name them. They get no summary with Wazuh alerts, and no message of a workflow step without devices unless the workflow belongs to that organization. Take a channel without a limit for those.
 - **Linux with SQLite, room for the backup:** the update makes its backup in `/opt/neodesk` first and needs as much free space there as the database has. Without it the update stops, says how much is missing and changes nothing.
