@@ -187,8 +187,15 @@ Manches wartet, bis ein Administrator des Computers es erlaubt:
 
 Das sagen das Ende des Beitritts und **Hilfe holen**. **Erlauben** fragt dort
 Windows nach Administratorrechten, zeigt deinen Server und seinen Schlüssel und
-fragt einmal nach. Hast du vorher schon ein Gerätepasswort gesetzt, setze es
-danach in der Konsole noch einmal.
+fragt einmal nach. Ein Administrator kann den Server auch in einer PowerShell
+mit Administratorrechten erlauben:
+
+```powershell
+& "$env:ProgramFiles\NeoDesk Companion\neodesk.exe" --allow-server
+```
+
+Hast du vorher schon ein Gerätepasswort gesetzt, setze es danach in der Konsole
+noch einmal.
 
 Computer, die mit einer älteren Version beigetreten sind, bleiben, wie sie sind,
 auch nach einem Update. Eine Ausnahme gibt es unter Windows: Hat nur eine Person
@@ -275,9 +282,11 @@ Fenster offen ist, und zum Aktualisieren lädst du das neuere tar.gz herunter.
 
 Der Linux-Download, der bis 1.7.3 Companion hieß, war NeoDesk Desktop. Computer,
 die ihn haben, bleiben bei NeoDesk Desktop, behalten ihre Einstellungen und werden
-so aktualisiert. Willst du dort den Companion, installiere ihn neu und tritt noch
-einmal bei. Aktualisiere vorher deinen Server auf 4.3.6: Sein einzeiliger
-Installationsbefehl für Linux installiert NeoDesk Desktop, wie bisher.
+so aktualisiert. Willst du dort den Companion, entpacke ihn in einen eigenen
+Ordner und tritt noch einmal bei; entpacke ihn nicht über NeoDesk Desktop, sonst
+bekommt er eine neue ID und verliert seinen Server. Aktualisiere vorher deinen
+Server auf 4.3.6: Sein einzeiliger Installationsbefehl für Linux installiert
+NeoDesk Desktop, wie bisher.
 
 ## Updates {#updates}
 
@@ -288,7 +297,26 @@ NeoDesk Desktop installiert der Companion eine neue Version nur direkt nach
 dem Start des Computers oder einer Anmeldung und wartet, solange eine Sitzung
 läuft.
 
-Version 1.8.0 behebt ein Sicherheitsproblem in den Updates des Companions 1.7.1 bis 1.7.3 unter Windows, siehe [die Sicherheitsmeldung](https://github.com/neo-stk/neodesk-client/security/advisories/GHSA-wgjq-gp87-qwhc).
+Version 1.8.0 behebt ein Sicherheitsproblem in den Updates des Companions 1.7.1
+bis 1.7.3 unter Windows, siehe
+[die Sicherheitsmeldung](https://github.com/neo-stk/neodesk-client/security/advisories/GHSA-wgjq-gp87-qwhc).
+Beim Update von diesen Versionen unter Windows:
+
+1. Importiere Companion 1.8.0 im Tab **Companion**, damit installierte
+   Companions darauf aktualisieren.
+2. Auf Windows-Computern, auf denen nur eine Person ohne Administratorrechte
+   den Server eingetragen hat, kann der Server nach dem Update auf einen
+   Administrator warten, bevor er Aufgaben ausführt, ein Gerätepasswort setzt
+   oder sich ohne Nachfrage verbindet. Klicke unter **Hilfe holen** einmal auf
+   **Erlauben** (nur für deinen eigenen Server), oder führe den Befehl in einer
+   PowerShell mit Administratorrechten aus:
+
+   ```powershell
+   & "$env:ProgramFiles\NeoDesk Companion\neodesk.exe" --allow-server
+   ```
+
+3. Hast du ein Gerätepasswort aus der Konsole gesetzt, bevor der Server erlaubt
+   war, setze es danach noch einmal.
 
 ![Der Tab NeoDesk Companion: die importierte Version, automatische Updates und die installierten Companions](shot:companion-updates)
 
@@ -575,6 +603,14 @@ Verteilungswerkzeug führst du als Administrator dort, wo das MSI liegt, aus:
 
 ```powershell
 msiexec /x neodesk-companion.msi /qn
+```
+
+Unter macOS entfernst du zuerst den Hintergrunddienst (das fragt nach dem
+Passwort eines Administrators) und legst dann `NeoDesk Companion.app` aus
+Programme in den Papierkorb:
+
+```sh
+"/Applications/NeoDesk Companion.app/Contents/MacOS/NeoDesk Companion" --uninstall-service
 ```
 
 Damit Leute die App nicht entfernen, schalte **Personen können die App

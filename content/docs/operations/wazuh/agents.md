@@ -45,8 +45,8 @@ Nobody can edit or delete a kept field while the connection keeps it. Device gro
 
 A device gets an agent from NeoDesk when:
 
-- it runs Linux or Windows, or is a [managed Mac](/docs/console/companion#manage-a-mac),
-- its installed NeoDesk app runs with full rights (the Windows service as SYSTEM, root on Linux, the Companion's background service on a Mac) and is recent enough to say it takes the agent job, and
+- it runs Windows, [NeoDesk Headless](/docs/console/servers-without-a-desktop) on Linux, a [managed Linux desktop](/docs/console/fleet-tasks#manage-a-linux-desktop) or a [managed Mac](/docs/console/companion#manage-a-mac),
+- its installed NeoDesk app runs with full rights (the Windows service as SYSTEM, root on Linux via Headless or Desktop's background service, the Companion's background service on a Mac) and is recent enough to say it takes the agent job, and
 - the connection's agent sync is on.
 
 Open the device's **Security** tab and choose **Install agent**. You need **See security data of devices** and **Manage organization devices**. On an organization's connection to a Wazuh several organizations share, the agent joins the organization's group after its first connection, and the tab says it waits until then ([Connections of an organization](/docs/operations/wazuh#connections-of-an-organization)). NeoDesk registers the agent in Wazuh through the connection, then sends the device a task. The device downloads Wazuh's package from packages.wazuh.com, checks it against the SHA-512 the server read from Wazuh, installs it, writes the agent's key, which reaches only that device in its sealed heartbeat answer, and reports back once the agent runs. The device takes the task within a day. The tab then shows the agent's state, why an install failed or why the device waits.

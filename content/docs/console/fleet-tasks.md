@@ -40,11 +40,14 @@ When a person without those rights sets the server in the app, sessions work, an
 tasks fail with "This device can't run tasks that need administrator rights."
 
 To allow the server afterwards, open **Settings**, **Server** in the app and
-click **Allow**. An administrator confirms, sees the server's address and key,
-and clicks **Yes**. In an elevated prompt this does the same:
+click **Allow** (in a Companion installed from an invite, **Allow** is under
+**Get help**). An administrator confirms, sees the server's address and key,
+and clicks **Yes**. In an elevated PowerShell this does the same, for Desktop
+or for Companion:
 
 ```powershell
 & "$env:ProgramFiles\NeoDesk Desktop\neodesk.exe" --allow-server
+& "$env:ProgramFiles\NeoDesk Companion\neodesk.exe" --allow-server
 ```
 
 On Linux the Server page shows the command to run instead of the button:
@@ -60,8 +63,9 @@ sudo neodesk --allow-server
   can prove it only over https with a certificate the computer trusts. On a
   network without https, compare the key with the one your console gives you.
 - Until it is allowed, the server changes none of the settings that a person
-  has to unlock on that computer. And NeoDesk Desktop still asks before staff
-  connect, whatever the organization's policy says about
+  has to unlock on that computer, and it leaves the update channel to the
+  computer. NeoDesk Desktop also still asks before staff connect, whatever the
+  organization's policy says about
   [staff who may connect without asking](/docs/console/unattended-access#session-approval-from-the-policy).
 - On an installed Linux computer or Mac, a server set before version 1.7.1
   counts as allowed. The [USB and drive rules](/docs/console/usb-and-drive-access)
@@ -92,24 +96,36 @@ sudo neodesk --join "https://<server-address>/join/<invite-code>"
 The one-line install command from
 [Add a computer](/docs/console/add-a-computer#on-linux) does this too when your
 console has HTTPS. A link that starts with `http://`, or the code alone, joins
-the computer without letting the server manage it.
+the computer without letting the server manage it. If the computer is already
+managed by a server, an `http://` link or a bare code is refused until you
+leave that server first.
 
 Then approve the computer's background service in the console: open the device
 and click **Approve** under **Background service**. The command prints the
 fingerprint of the service's key. Approve only when the console shows the same
-one. Until then, tasks with administrator rights wait.
+one. Until then, tasks with administrator rights wait. When you move a managed
+Linux desktop to another server, the service creates a new key after it
+restarts; read its fingerprint before approving:
+
+```bash
+sudo neodesk --service-key
+```
 
 From then on:
 
 - Tasks that need administrator rights run, also while nobody is signed in.
   Scripts run as the person who is signed in.
+- It takes a [Wazuh agent](/docs/operations/wazuh/agents).
 - You can [isolate the computer and lock its screen](/docs/operations/wazuh/response).
 
-To end it, run this on the computer:
+To end it while the `neodesk` service is running, run this on the computer:
 
 ```bash
 sudo neodesk --leave-server
 ```
+
+The computer stays with its server, but the service takes no more work and the
+server needs an administrator's approval again for full rights.
 
 After you remove NeoDesk and install it again, join the computer with its https
 link again. An update doesn't need that.

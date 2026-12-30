@@ -30,7 +30,7 @@ speichert es der NeoDesk-Dienst wie ein in den Einstellungen des Clients
 eingetipptes Passwort.
 
 In NeoDesk Companion gilt ein in der Konsole festgelegtes
-Passwort genauso wie das **Zulassen** der Person. Ohne ein solches Passwort
+Passwort genauso wie das **Erlauben** der Person. Ohne ein solches Passwort
 lässt der Companion außerhalb einer Hilfe-Sitzung weiterhin niemanden mit Passwort
 herein.
 Ein Companion, der [aus einer Einladung](/docs/console/companion#install-it-from-an-invite)

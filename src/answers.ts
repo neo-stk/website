@@ -32,11 +32,11 @@ export const ANSWERS: Record<string, Answer[]> = {
 		},
 		{
 			q: 'How do I add a computer?',
-			a: 'In the console, open Devices and choose Add a computer. Its invite link installs NeoDesk Desktop and joins the computer to your server. With the stock RustDesk client, enter the ID server, relay server, API server and key from the console\'s Overview page instead. See [Add a computer](/docs/console/add-a-computer) and [Connect a RustDesk client](/docs/getting-started/connect-a-client).'
+			a: 'In the console, open Devices and choose Add a computer. Its invite link installs NeoDesk Companion (on Linux, NeoDesk Desktop) and joins the computer to your server. With the stock RustDesk client, enter the ID server, relay server, API server and key from the console\'s Home page instead. See [Add a computer](/docs/console/add-a-computer) and [Connect a RustDesk client](/docs/getting-started/connect-a-client).'
 		},
 		{
 			q: 'Can I connect when nobody is at the computer?',
-			a: 'Yes, with a permanent password that is set on the device itself, in NeoDesk Desktop or in stock RustDesk. The console can\'t set that password. See [Unattended access](/docs/console/unattended-access).'
+			a: 'Yes. Computers with NeoDesk Companion need no password when the organization\'s policies allow unattended access, because the server confirms who connects. For NeoDesk Desktop you can set a permanent password in the app or from the console; for stock RustDesk, set it on the device. See [Unattended access](/docs/console/unattended-access) and [Device passwords](/docs/console/device-passwords).'
 		},
 		{
 			q: 'Is NeoDesk free?',
@@ -86,11 +86,11 @@ export const ANSWERS: Record<string, Answer[]> = {
 		},
 		{
 			q: 'Wie füge ich einen Computer hinzu?',
-			a: 'Öffne in der Konsole „Geräte“ und dann „Computer hinzufügen“. Der Einladungslink installiert NeoDesk Desktop und verbindet den Computer mit deinem Server. Mit dem normalen RustDesk-Client trägst du stattdessen ID-Server, Relay-Server, API-Server und Schlüssel von der Übersicht der Konsole ein. Mehr unter [Computer hinzufügen](/docs/console/add-a-computer) und [Einen RustDesk-Client verbinden](/docs/getting-started/connect-a-client).'
+			a: 'Öffne in der Konsole „Geräte“ und dann „Computer hinzufügen“. Der Einladungslink installiert NeoDesk Companion (unter Linux NeoDesk Desktop) und verbindet den Computer mit deinem Server. Mit dem normalen RustDesk-Client trägst du stattdessen ID-Server, Relay-Server, API-Server und Schlüssel von der Startseite der Konsole ein. Mehr unter [Computer hinzufügen](/docs/console/add-a-computer) und [Einen RustDesk-Client verbinden](/docs/getting-started/connect-a-client).'
 		},
 		{
 			q: 'Kann ich mich verbinden, wenn niemand am Computer sitzt?',
-			a: 'Ja, mit einem dauerhaften Passwort, das auf dem Gerät selbst gesetzt wird, in NeoDesk Desktop oder im normalen RustDesk. Die Konsole kann dieses Passwort nicht setzen. Mehr unter [Unbeaufsichtigter Zugriff](/docs/console/unattended-access).'
+			a: 'Ja. Computer mit NeoDesk Companion brauchen kein Passwort, wenn die Richtlinien der Organisation den unbeaufsichtigten Zugriff erlauben, weil der Server bestätigt, wer sich verbindet. Für NeoDesk Desktop legst du ein dauerhaftes Passwort in der App oder in der Konsole fest, beim normalen RustDesk auf dem Gerät. Mehr unter [Unbeaufsichtigter Zugriff](/docs/console/unattended-access) und [Gerätepasswörter](/docs/console/device-passwords).'
 		},
 		{
 			q: 'Ist NeoDesk kostenlos?',
