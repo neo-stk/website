@@ -152,15 +152,25 @@ Linux:
 sudo neodesk --join "https://<server-address>/join/<invite-code>"
 ```
 
+Unter Windows, in einer PowerShell mit Administratorrechten, wieder mit
+`<server-address>` und `<invite-code>`:
+
+```powershell
+& "$env:ProgramFiles\NeoDesk Desktop\neodesk.exe" --join "https://<server-address>/join/<invite-code>"
+```
+
+Auf einem installierten Computer, der schon einen Server hat, braucht der
+Beitritt zu einem anderen Server auf der Kommandozeile Administratorrechte.
 Unter Linux kann dein Server mit einem https-Link außerdem
 [den Desktop verwalten](/docs/console/fleet-tasks#manage-a-linux-desktop), sobald
 das jemand in der Konsole genehmigt hat.
 
 Ohne HTTPS beweist nichts, welcher Server antwortet. Beginnt der Link mit
 `http://`, zeigt der Befehl deshalb den Server und seinen Schlüssel und fragt
-einen Administrator, bevor der Server den Computer verwalten darf. Vergleiche den
-Schlüssel mit dem unter **Verwalten**, **Geräte hinzufügen**, **Manuelle
-Einrichtung**.
+einen Administrator, bevor der Server den Computer verwalten darf: In einem
+Terminal wartet er bis zu zwei Minuten auf `y`, ohne Terminal gibt er stattdessen
+den `--allow-server`-Befehl aus. Vergleiche den Schlüssel mit dem unter
+**Verwalten**, **Geräte hinzufügen**, **Manuelle Einrichtung**.
 
 In einem Skript kann niemand antworten. Nenne den Schlüssel dann im Befehl. Setze
 ihn für `<key>` ein, und wie oben die Adresse und den Code für `<server-address>`
@@ -170,11 +180,14 @@ und `<invite-code>`:
 sudo neodesk --join "http://<server-address>/join/<invite-code>" --key <key>
 ```
 
-Stimmt der Schlüssel, kommt keine Frage. Stimmt er nicht, tritt der Computer
-nicht bei. Liegt die API auf einem anderen Host als der Link, ergänze `--api` und
-ihre Adresse. Ab NeoDesk Server 4.3.6 steht der Schlüssel schon in den Befehlen
-der Konsole. Computer, die ihren Server schon erlauben, behalten das bei, und für
-Server mit HTTPS ändert sich nichts.
+`--key` gilt nur mit einem Einladungslink, nicht mit einem bloßen Code. Stimmt
+der Schlüssel, kommt keine Frage. Stimmt der Schlüssel oder die API-Adresse
+nicht, ändert sich auf dem Computer nichts, und eine einmalige Einladung ist
+danach verbraucht. Liegt die API auf einem anderen Host als der Link, ergänze
+zusammen mit `--key` noch `--api` mit der reinen API-Adresse ohne Pfad. Ab
+NeoDesk Server 4.3.6 steht der Schlüssel schon in den Befehlen der Konsole.
+Computer, die ihren Server schon erlauben, behalten das bei, und für Server mit
+HTTPS ändert sich nichts.
 
 ## Aus dem Paket-Repository installieren {#install-from-the-package-repository}
 

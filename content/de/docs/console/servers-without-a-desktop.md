@@ -10,7 +10,7 @@ ein Terminal und die Dateien. Es gibt keinen Bildschirm zum Teilen, deshalb
 zeigt die Konsole **Terminal** und **Dateien**, wo andere Geräte
 **Verbinden** zeigen.
 
-An einem Server sitzt niemand, der **Zulassen** klickt. Eine Sitzung kommt
+An einem Server sitzt niemand, der **Erlauben** klickt. Eine Sitzung kommt
 herein, weil der Server das Konto bestätigt, das sie geöffnet hat: Das Konto
 braucht **Shell auf Geräten öffnen**, muss das Gerät sehen, und die
 Richtlinie der Organisation muss es erlauben. Ein Gerätepasswort wird nicht
@@ -46,7 +46,9 @@ sudo ./neodesk-headless-1.8.0/install.sh
 
 Die Pakete für ARM-Server enden auf `arm64.deb`, `aarch64.rpm` und
 `linux-aarch64.tar.gz`. NeoDesk Headless und das Paket von NeoDesk Desktop
-lassen sich nicht auf demselben Computer installieren.
+lassen sich nicht auf demselben Computer installieren. Das portable `install.sh`
+installiert sich nicht über ein `.deb`- oder `.rpm`-Paket und startet den Dienst
+`neodesk` selbst neu.
 
 NeoDesk Headless gibt es auch im signierten Paket-Repository unter
 pkg.neode.sk. Füge das Repository wie für NeoDesk Desktop hinzu, siehe
@@ -71,7 +73,8 @@ Um schon bei der Installation beizutreten, ergänze den
 unter [Mit deinem Server verbinden](#join-it-to-your-server).
 
 - `-Join "<invite>"` übernimmt einen Einladungslink oder Code. Beginnt der Link
-  mit `http://`, ergänze `-Key <key>` mit dem Schlüssel des Servers.
+  mit `http://`, ergänze `-Key <key>` mit dem Schlüssel des Servers, und
+  `-Api <url>`, wenn die API auf einem anderen Host liegt als der Link.
 - `-Enroll -Server <host> -Key <key> -Token <token>` nutzt ein Rollout-Token.
   Du kannst `-Api <url>` und `-Group <folder>` ergänzen.
 
@@ -190,6 +193,35 @@ anlegt.
 Lade das neue Paket in einen leeren Ordner und folge den Schritten unter
 [Installieren](#install-it), mit der neuen Version in jedem Dateinamen.
 
+### Entfernen {#remove-it}
+
+Unter Windows Server führst du `install.ps1 -Uninstall` aus (oder mit
+`-KeepData`, um ID und Beitritt zu behalten), wie unter
+[Windows Server](#windows-server) beschrieben.
+
+Unter Linux entfernst du das Paket über deine Paketverwaltung:
+
+```sh
+# Debian, Ubuntu
+sudo apt remove neodesk-headless
+
+# RHEL, Fedora, Rocky Linux, AlmaLinux
+sudo dnf remove neodesk-headless
+```
+
+Unter Debian und Ubuntu entfernt `apt purge` außerdem
+`/etc/neodesk/neodesk-install.txt` und `/etc/neodesk/install-kind`. Beim
+portablen Linux-Paket stoppst du den Dienst, hebst aktive Ressourcen- oder
+Isolierungsregeln auf, deaktivierst die Units und entfernst die Dateien:
+
+```sh
+sudo systemctl stop neodesk
+sudo /usr/bin/neodesk --lift-resource-rules
+sudo systemctl disable neodesk neodesk-isolation
+sudo rm -f /usr/bin/neodesk /etc/systemd/system/neodesk.service /etc/systemd/system/neodesk-isolation.service /etc/neodesk/install-kind /etc/neodesk/neodesk-install.txt
+sudo systemctl daemon-reload
+```
+
 ## Mit deinem Server verbinden {#join-it-to-your-server}
 
 **Verwalten**, **Geräte hinzufügen**, **Server** zeigt die Befehle für diesen
@@ -224,6 +256,7 @@ des Links für `<invite-code>`:
 |---|---|
 | `--shell-user <account>` | Das Konto, unter dem Terminal- und Dateisitzungen laufen. Ohne Angabe: das Konto, das `sudo` ausgeführt hat, unter Windows das Konto der PowerShell mit Administratorrechten. Ohne beides bleibt die Shell zu, bis du in der Konsole eines setzt. Unter Windows ein lokales Konto (`admin`) oder ein Konto der Domäne (`CORP\admin`). |
 | `--key <key>` | Der Schlüssel des Servers, für einen Link, der mit `http://` beginnt. Siehe [Auf der Kommandozeile beitreten](/docs/getting-started/connect-a-client#join-from-the-command-line). |
+| `--api <url>` | Die reine API-Adresse (ohne Pfad), zusammen mit `--key`, wenn die API auf einem anderen Host liegt als ein `http://`-Link. |
 | `--allow-root-shell` | Erlaubt der Konsole, den Shell-Benutzer später auf root zu stellen, unter Windows auf SYSTEM. `--shell-user root` erlaubt das ebenfalls, unter Windows `--shell-user system`. |
 
 Der Link funktioniert einmal, 24 Stunden lang.
@@ -241,7 +274,8 @@ sudo neodesk --enroll --server <server-address>:21116 --key <key> \
 ```
 
 `--group <folder>` legt den Server in einen Ordner; der Ordner des Tokens hat
-Vorrang. Der Befehl schreibt die Servereinstellungen und das Token nach
+Vorrang. `--enroll` nimmt wie `--join` auch `--shell-user <account>` und
+`--allow-root-shell` an. Der Befehl schreibt die Servereinstellungen und das Token nach
 `/etc/neodesk/neodesk-install.txt`, das nur root lesen kann, und startet den
 Dienst neu, der sich mit dem Token registriert. Das Token verlässt die Datei,
 sobald der Server geantwortet hat.

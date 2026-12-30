@@ -172,9 +172,16 @@ Some things wait until an administrator of the computer allows them:
 - the block on removing the app
 
 The end of the join and **Get help** say so. **Allow** there asks Windows for
-administrator rights, shows your server and its key, and asks once. A device
-password you set before that reaches the computer by itself after the yes, from
-NeoDesk Server 4.3.7 on. With an older server, set it again in the console.
+administrator rights, shows your server and its key, and asks once. An
+administrator can also allow the server from an elevated PowerShell:
+
+```powershell
+& "$env:ProgramFiles\NeoDesk Companion\neodesk.exe" --allow-server
+```
+
+A device password you set before that reaches the computer by itself after the
+yes, from NeoDesk Server 4.3.7 on. With an older server, set it again in the
+console.
 
 While a computer waits, the console says so on the device's page, in its access
 policy and when you give it a task.
@@ -259,9 +266,10 @@ update by downloading the newer tar.gz.
 
 The Linux download called Companion up to 1.7.3 was NeoDesk Desktop. Computers
 that have it stay NeoDesk Desktop, keep their settings and are updated as such.
-If you want the Companion there, install it new and join again. Update your
-server to 4.3.6 first: its one-line install command for Linux installs NeoDesk
-Desktop, as before.
+If you want the Companion there, unpack it into a folder of its own and join
+again; don't unpack it over NeoDesk Desktop, or it gets a new ID and loses its
+server. Update your server to 4.3.6 first: its one-line install command for
+Linux installs NeoDesk Desktop, as before.
 
 ## Updates
 
@@ -271,7 +279,25 @@ decide which version goes out. Like NeoDesk Desktop, the Companion installs
 a new version only right after the computer starts or someone signs in, and
 waits while a session is open.
 
-Version 1.8.0 fixes a security problem in the updates of the Companion 1.7.1 to 1.7.3 on Windows, see [the advisory](https://github.com/neo-stk/neodesk-client/security/advisories/GHSA-wgjq-gp87-qwhc).
+Version 1.8.0 fixes a security problem in the updates of the Companion 1.7.1 to
+1.7.3 on Windows, see
+[the advisory](https://github.com/neo-stk/neodesk-client/security/advisories/GHSA-wgjq-gp87-qwhc).
+When updating from those versions on Windows:
+
+1. Import Companion 1.8.0 on the **Companion** tab so installed Companions
+   update to it.
+2. On Windows computers where a person without administrator rights joined the
+   server, the server may wait for an administrator after the update before it
+   runs tasks, sets a device password or connects without asking. Click
+   **Allow** under **Get help** once (only for your own server), or run the
+   command in an elevated PowerShell:
+
+   ```powershell
+   & "$env:ProgramFiles\NeoDesk Companion\neodesk.exe" --allow-server
+   ```
+
+3. If you set a device password from the console before allowing the server,
+   set it again afterwards.
 
 ![The NeoDesk Companion tab: the imported release, automatic updates and the installed Companions](shot:companion-updates)
 
@@ -537,6 +563,13 @@ deployment tool, run as administrator where the MSI is:
 
 ```powershell
 msiexec /x neodesk-companion.msi /qn
+```
+
+On macOS, remove the background service first (it asks for an administrator's
+password), then move `NeoDesk Companion.app` from Applications to the Trash:
+
+```sh
+"/Applications/NeoDesk Companion.app/Contents/MacOS/NeoDesk Companion" --uninstall-service
 ```
 
 To keep people from removing it, turn off **People can remove the app** in

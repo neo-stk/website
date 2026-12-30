@@ -43,12 +43,14 @@ Sitzungen, und Aufgaben schlagen fehl. In der Ausgabe steht dann, dass das
 Gerät keine Aufgaben ausführen kann, die Administratorrechte brauchen.
 
 Um den Server nachträglich zu erlauben, öffne in der App **Einstellungen**,
-**Server** und klicke auf **Erlauben**. Ein Administrator bestätigt, sieht
-Adresse und Schlüssel des Servers und klickt auf **Ja**. In einer
-Eingabeaufforderung mit Administratorrechten geht dasselbe so:
+**Server** und klicke auf **Erlauben** (bei einem Companion aus einer Einladung
+steht **Erlauben** unter **Hilfe holen**). Ein Administrator bestätigt, sieht
+Adresse und Schlüssel des Servers und klickt auf **Ja**. In einer PowerShell
+mit Administratorrechten geht dasselbe, für Desktop oder Companion:
 
 ```powershell
 & "$env:ProgramFiles\NeoDesk Desktop\neodesk.exe" --allow-server
+& "$env:ProgramFiles\NeoDesk Companion\neodesk.exe" --allow-server
 ```
 
 Unter Linux zeigt die Serverseite statt des Knopfs den Befehl dafür:
@@ -66,9 +68,10 @@ sudo neodesk --allow-server
   Computer vertraut. Vergleiche in einem Netz ohne https den Schlüssel mit dem,
   den dir deine Konsole nennt.
 - Bis er erlaubt ist, ändert der Server keine der Einstellungen, die man an dem
-  Computer erst entsperren muss. NeoDesk Desktop fragt dann auch immer nach,
-  bevor sich Mitarbeiter verbinden, egal was die Richtlinie der Organisation
-  zu [Mitarbeitern ohne Nachfrage](/docs/console/unattended-access#session-approval-from-the-policy)
+  Computer erst entsperren muss, und überlässt den Update-Kanal dem Computer.
+  NeoDesk Desktop fragt dann auch immer nach, bevor sich Mitarbeiter verbinden,
+  egal was die Richtlinie der Organisation zu
+  [Mitarbeitern ohne Nachfrage](/docs/console/unattended-access#session-approval-from-the-policy)
   sagt.
 - Auf einem installierten Linux-Computer oder Mac gilt ein Server, der vor
   Version 1.7.1 eingestellt wurde, als erlaubt. Die
@@ -100,24 +103,39 @@ sudo neodesk --join "https://<server-address>/join/<invite-code>"
 Der einzeilige Installationsbefehl aus
 [Computer hinzufügen](/docs/console/add-a-computer#on-linux) macht das auch, wenn
 deine Konsole HTTPS hat. Mit einem Link, der mit `http://` beginnt, oder nur mit
-dem Code tritt der Computer bei, ohne dass der Server ihn verwaltet.
+dem Code tritt der Computer bei, ohne dass der Server ihn verwaltet. Wird der
+Computer schon von einem Server verwaltet, lehnt NeoDesk einen `http://`-Link
+oder einen bloßen Code ab, bis du diesen Server zuerst verlässt.
 
 Genehmige danach den Hintergrunddienst des Computers in der Konsole: Öffne das
 Gerät und klicke unter **Hintergrunddienst** auf **Genehmigen**. Der Befehl gibt
 den Fingerabdruck des Schlüssels aus, den der Dienst hat. Genehmige nur, wenn die
 Konsole denselben zeigt. Bis dahin warten Aufgaben mit Administratorrechten.
+Ziehst du einen verwalteten Linux-Desktop auf einen anderen Server um, legt der
+Dienst nach seinem Neustart einen neuen Schlüssel an; lies dessen Fingerabdruck
+vor dem Genehmigen aus:
+
+```bash
+sudo neodesk --service-key
+```
 
 Ab dann gilt:
 
 - Aufgaben mit Administratorrechten laufen, auch wenn niemand angemeldet ist.
   Skripte laufen mit den Rechten der angemeldeten Person.
+- Er nimmt einen [Wazuh-Agenten](/docs/operations/wazuh/agents) an.
 - Du kannst den Computer [isolieren und seinen Bildschirm sperren](/docs/operations/wazuh/response).
 
-Willst du das beenden, führe auf dem Computer aus:
+Willst du das beenden, während der Dienst `neodesk` läuft, führe auf dem
+Computer aus:
 
 ```bash
 sudo neodesk --leave-server
 ```
+
+Der Computer bleibt bei seinem Server, aber der Dienst nimmt keine Arbeit mehr
+an, und der Server braucht für volle Rechte wieder die Erlaubnis eines
+Administrators.
 
 Entfernst du NeoDesk und installierst es neu, lass den Computer noch einmal mit
 seinem https-Link beitreten. Bei einem Update ist das nicht nötig.

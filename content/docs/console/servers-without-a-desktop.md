@@ -45,7 +45,9 @@ sudo ./neodesk-headless-1.8.0/install.sh
 
 The packages for ARM servers end in `arm64.deb`, `aarch64.rpm` and
 `linux-aarch64.tar.gz`. NeoDesk Headless and the NeoDesk Desktop package
-can't be installed on the same computer.
+can't be installed on the same computer. The portable `install.sh` refuses to
+install over a `.deb` or `.rpm` package and restarts the `neodesk` service
+itself.
 
 NeoDesk Headless is also in the signed package repository at pkg.neode.sk.
 Add the repository as for NeoDesk Desktop, under
@@ -69,7 +71,8 @@ To join during installation, append one of these options to the
 `powershell` command above. Use the values from [Join it to your server](#join-it-to-your-server).
 
 - `-Join "<invite>"` takes an invite link or code. With a link that starts with
-  `http://`, add `-Key <key>` with the server's key.
+  `http://`, add `-Key <key>` with the server's key, and `-Api <url>` when the
+  API is on another host than the link.
 - `-Enroll -Server <host> -Key <key> -Token <token>` takes a rollout token.
   You can add `-Api <url>` and `-Group <folder>`.
 
@@ -184,6 +187,34 @@ run `install.ps1 -FirewallRules 1`, which adds that rule.
 Download the new package into an empty folder and follow [Install it](#install-it)
 with the new version in every filename.
 
+### Remove it
+
+On Windows Server, run `install.ps1 -Uninstall` (or with `-KeepData` to keep the
+ID and join), as described under [Windows Server](#windows-server).
+
+On Linux, remove the package with your package manager:
+
+```sh
+# Debian, Ubuntu
+sudo apt remove neodesk-headless
+
+# RHEL, Fedora, Rocky Linux, AlmaLinux
+sudo dnf remove neodesk-headless
+```
+
+On Debian and Ubuntu, `apt purge` also removes `/etc/neodesk/neodesk-install.txt`
+and `/etc/neodesk/install-kind`. For the portable Linux package, stop the
+service, lift any active resource or isolation rules, disable the units and
+remove the files:
+
+```sh
+sudo systemctl stop neodesk
+sudo /usr/bin/neodesk --lift-resource-rules
+sudo systemctl disable neodesk neodesk-isolation
+sudo rm -f /usr/bin/neodesk /etc/systemd/system/neodesk.service /etc/systemd/system/neodesk-isolation.service /etc/neodesk/install-kind /etc/neodesk/neodesk-install.txt
+sudo systemctl daemon-reload
+```
+
 ## Join it to your server
 
 **Manage**, **Add devices**, **Servers** shows the commands for this
@@ -217,6 +248,7 @@ address for `<server-address>` and the link's code for `<invite-code>`:
 |---|---|
 | `--shell-user <account>` | The account terminal and file sessions run as. Left out: the account that ran `sudo`, on Windows the account of the elevated PowerShell. Without either, the shell stays closed until you set one in the console. On Windows a local account (`admin`) or a domain account (`CORP\admin`). |
 | `--key <key>` | The server's key, for a link that starts with `http://`. See [Join from the command line](/docs/getting-started/connect-a-client#join-from-the-command-line). |
+| `--api <url>` | The plain API address (no path), together with `--key`, when the API is on another host than an `http://` link. |
 | `--allow-root-shell` | Lets the console set the shell user to root later, on Windows to SYSTEM. `--shell-user root` allows it too, on Windows `--shell-user system`. |
 
 The link works once, for 24 hours.
@@ -234,7 +266,8 @@ sudo neodesk --enroll --server <server-address>:21116 --key <key> \
 ```
 
 `--group <folder>` puts the server into a folder; the token's own folder
-wins. The command writes the server's settings and the token into
+wins. `--enroll` also accepts `--shell-user <account>` and `--allow-root-shell`,
+as `--join` does. The command writes the server's settings and the token into
 `/etc/neodesk/neodesk-install.txt`, which only root can read, and restarts
 the service, which registers with the token. The token leaves the file once
 the server answered.
