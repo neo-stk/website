@@ -136,7 +136,7 @@ Plan for downtime on the single-pod installs above and on any upgrade from 4.0.0
 
    You should see `deployment "neodesk" successfully rolled out`, and clients reconnect once the new pods are ready.
 
-   If Helm fails before applying any changes, scale the unchanged deployment back to the saved count (`kubectl -n neodesk scale deployment/neodesk --replicas="${replicas:?}"`). If the new pod already started, check the database migration before reverting with `helm rollback`; restore the matching database and volume backup if the old version cannot read it.
+   If Helm fails before applying any changes, scale the unchanged deployment back to the saved count (`kubectl -n neodesk scale deployment/neodesk --replicas="${replicas:?}"`). If the new pod already started, check the database migration before reverting with `helm rollback`; restore the matching database and volume backup if the old version cannot read it. With one replica, `helm rollback` to a release made with the chart of 4.3.6 or older doesn't work: that chart starts the old version beside the running one, which the server refuses. Run `helm upgrade` with the new chart and the older `image.tag` instead.
 
 A stopping pod first reports not ready, takes no new sessions and gives running relay sessions `shutdownGraceSeconds` (30 by default) to end. Sessions whose connections meet on that pod end after that grace; the clients reconnect through the other pods within seconds. Sessions on other pods keep running.
 

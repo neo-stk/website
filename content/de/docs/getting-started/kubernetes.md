@@ -136,7 +136,7 @@ Plane bei den oben genannten Installationen mit einem Pod und bei jedem Update v
 
    Du solltest `deployment "neodesk" successfully rolled out` sehen, und die Clients verbinden sich neu, sobald die neuen Pods bereit sind.
 
-   Scheitert Helm vor der ersten Änderung, skaliere das unveränderte Deployment wieder auf die bisherige Anzahl (`kubectl -n neodesk scale deployment/neodesk --replicas="${replicas:?}"`). Ist der neue Pod schon gestartet, prüfe vor der Rückkehr zur alten Version per `helm rollback` die Datenbankmigration; spiele das passende Backup von Datenbank und Volume ein, falls die alte Version die Datenbank nicht mehr lesen kann.
+   Scheitert Helm vor der ersten Änderung, skaliere das unveränderte Deployment wieder auf die bisherige Anzahl (`kubectl -n neodesk scale deployment/neodesk --replicas="${replicas:?}"`). Ist der neue Pod schon gestartet, prüfe vor der Rückkehr zur alten Version per `helm rollback` die Datenbankmigration; spiele das passende Backup von Datenbank und Volume ein, falls die alte Version die Datenbank nicht mehr lesen kann. Mit einem Replikat funktioniert `helm rollback` auf ein Release mit dem Chart von 4.3.6 oder älter nicht: Dieses Chart startet die alte Version neben der laufenden, und das lässt der Server nicht zu. Nimm stattdessen `helm upgrade` mit dem neuen Chart und dem älteren `image.tag`.
 
 Ein Pod, der anhält, meldet sich zuerst als nicht bereit, nimmt keine neuen Sitzungen an und gibt laufenden Relay-Sitzungen `shutdownGraceSeconds` Zeit (standardmäßig 30). Sitzungen, deren Verbindungen sich auf diesem Pod treffen, enden danach; die Clients verbinden sich innerhalb von Sekunden über die anderen Pods neu. Sitzungen auf anderen Pods laufen weiter.
 
