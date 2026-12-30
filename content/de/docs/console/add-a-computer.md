@@ -163,13 +163,9 @@ Seite, dass es gerade keinen Download gibt.
 Der Befehl installiert NeoDesk Desktop aus seinem Paket, mit der
 Paketverwaltung des Systems, und lässt den Computer dann deinem Server
 beitreten. Er braucht apt-get, dnf, yum oder zypper; openSUSE bekommt ein
-eigenes Paket. Auf jedem anderen System sagt der Befehl das und installiert
-nichts.
-
-Beginnt die Adresse der Konsole mit `http://`, nennt der Befehl mit `--key` den
-Schlüssel des Servers und mit `--api` die API-Adresse, wenn sie auf einem anderen
-Host liegt. Die Befehle für Windows-Server und Macs machen es genauso. Bei einer
-Adresse mit `https://` nennen sie beides nicht.
+eigenes Paket. Auf jedem anderen System bleibt ein bereits vorhandenes NeoDesk
+unter `/usr/share/neodesk/neodesk`, wie es ist, und tritt dem Server bei; sonst
+sagt der Befehl das und installiert nichts.
 
 - Die Paketverwaltung installiert den Build, den dein Server anbietet, auch
   dann, wenn sie das als Downgrade sieht, etwa nach einem Release Candidate, und
@@ -182,6 +178,11 @@ Adresse mit `https://` nennen sie beides nicht.
 - Bis Server 4.3.5 hat der Befehl stattdessen NeoDesk Companion entpackt. Führe
   ihn auf so einem Computer noch einmal aus, um das Paket zu bekommen: Der
   Computer behält seine ID und seine Einstellungen.
+
+Beginnt die Adresse der Konsole mit `http://`, nennt der Befehl mit `--key` den
+Schlüssel des Servers und mit `--api` die API-Adresse, wenn sie auf einem anderen
+Host liegt. Die Befehle für Windows-Server und Macs machen es genauso. Bei einer
+Adresse mit `https://` nennen sie beides nicht.
 
 Ist der Computer nach der Installation nicht aufgetaucht, lass die Person
 NeoDesk Companion öffnen und den Code und die Serveradresse von der Seite

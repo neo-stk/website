@@ -153,8 +153,9 @@ there is no download right now.
 
 The command installs NeoDesk Desktop from its package, with the system's package
 manager, and then joins the computer to your server. It needs apt-get, dnf, yum
-or zypper; openSUSE gets a package of its own. On any other system the command
-says so and installs nothing.
+or zypper; openSUSE gets a package of its own. On any other system, an existing
+NeoDesk at `/usr/share/neodesk/neodesk` stays as it is and joins the server;
+otherwise the command says so and installs nothing.
 
 - The package manager installs the build your server offers even when it counts
   as a downgrade, for example after a release candidate, and installs it again

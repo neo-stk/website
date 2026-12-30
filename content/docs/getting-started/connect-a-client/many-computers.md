@@ -100,8 +100,8 @@ root. Put the config string in place of `<config-string>`:
 sudo rustdesk --config '<config-string>'
 ```
 
-For scripts that read the server's key from a file, **Devices**,
-**Manage**, **Add devices**, **Manual setup** has **Download key file** under
+For scripts that read the server's key from a file, **Manage**, **Add devices**,
+**Manual setup** has **Download key file** under
 **Downloads**. It saves the key as `id_ed25519.pub`.
 
 ## When the new devices join
