@@ -290,7 +290,13 @@ Work in the Compose folder as the account that manages this Docker install.
 
    You should see `active (running)` and no error from `gzip -t`.
 
-The installer's **Backup** menu item, which every update runs first, works while the server runs. It writes `/opt/neodesk-backups/neodesk_backup_<time>.tar.gz` with the same archive as **Download backup** on the console's Backups page (on SQLite and on PostgreSQL), and a copy of the key pair, the API key and `.admin_credentials`. It leaves out the systemd unit, `.device_vault_key` and `.integrations_key`. Only root can read the backups: the folder is 0700 and each archive 0600. The newest five stay and older ones are removed; `BACKUP_KEEP=<number>` in the installer's environment keeps another number, and `BACKUP_KEEP=0` keeps them all. An update that finds the release installed already makes no backup. Up to 3.6.0-rc.4 the backups went to `/opt/rustdesk-backups`; the first run of the new installer as root moves them to `/opt/neodesk-backups`. On Windows the same item writes a zip file to `C:\NeoDesk-Backups`, which only Administrators and SYSTEM can open.
+The installer's **Backup** menu item, which every update runs first, works while the server runs. It writes `/opt/neodesk-backups/neodesk_backup_<time>.tar.gz` with the same archive as **Download backup** on the console's Backups page (on SQLite and on PostgreSQL), and a copy of the key pair, the API key and `.admin_credentials`. It leaves out the systemd unit, `.device_vault_key` and `.integrations_key`. Only root can read the backups: the folder is 0700 and each archive 0600. The newest five stay and older ones are removed; `BACKUP_KEEP=<number>` in the installer's environment keeps another number, and `BACKUP_KEEP=0` keeps them all. A backup without the whole database has `-incomplete` in its name, stops the update and doesn't count for that number. An update that finds the release installed already makes no backup. Up to 3.6.0-rc.4 the backups went to `/opt/rustdesk-backups`; the first run of the new installer as root moves them to `/opt/neodesk-backups`. On Windows the same item writes a zip file to `C:\NeoDesk-Backups`, which only Administrators and SYSTEM can open.
+
+To update on Linux when the backup fails, open the installer and choose **Repair installation**, **Repair binaries**. It puts the newest release in, and when the backup fails again, it asks whether to go on without one:
+
+```bash
+sudo neodesk-setup
+```
 
 ## Restore
 
