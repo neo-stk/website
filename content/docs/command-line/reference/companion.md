@@ -22,7 +22,7 @@ Needs enrollment.manage; only reads. Calls `GET /api/companion-releases/auto-imp
 
 ## neodesk companion auto-import-set
 
-Pause or resume the automatic import of NeoDesk Companion releases.
+Pause or resume the automatic import of NeoDesk Companion releases, or choose how many stay (keep_releases, 0 for all).
 
 Give the request body with -f key=value (text), -F key=json (numbers, true or false, lists) or --data JSON (or --data @file.json). The answer to a wrong body names what is missing.
 

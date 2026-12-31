@@ -15,7 +15,7 @@ legt es nach `/usr/local/bin`. Diese Seite beschreibt die erste Installation.
 
 ## Voraussetzungen {#requirements}
 
-- Root-Zugriff über `sudo`.
+- Root-Zugriff, über `sudo` oder direkt als root. Als root lässt du `sudo` in den Befehlen auf dieser Seite weg.
 - systemd.
 - Einer der Paketmanager, die das Skript kennt: apt-get, dnf, yum oder pacman.
   Damit installiert es `sqlite3`, `curl`, `wget`, `openssl`,

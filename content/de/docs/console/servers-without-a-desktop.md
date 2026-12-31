@@ -345,8 +345,9 @@ neodesk devices shell-user <id> --shell-user deploy
 Admins und globale Admins haben sie; Operatoren und Betrachter nicht, bis ein
 Admin sie unter **Verwalten**, **Personen**, **Rollen** ankreuzt. Sie ist von
 **Mit Geräten verbinden** getrennt: Ein Konto kann das eine ohne das andere
-haben. Ein Konto mit nur **Shell auf Geräten öffnen** öffnet im Viewer
-Terminals und keine Bildschirmsitzungen.
+haben. Ein Konto mit nur **Shell auf Geräten öffnen** öffnet in der
+Konsole Terminals und keine Bildschirmsitzungen, auch über einen Link, der nicht
+sagt, was von beidem gemeint ist.
 
 Die [Client-Funktionen](/docs/people/permissions#client-features) des
 Kontos gelten: **Terminal** aus schließt das Terminal, **Dateiübertragung**

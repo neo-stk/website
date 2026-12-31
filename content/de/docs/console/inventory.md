@@ -18,7 +18,8 @@ Jede Zeile ist ein Gerät, das einen Inventarbericht gesendet hat: Name und ID,
 dem Namen des Geräts stehen die ersten drei
 [Gerätefelder](/docs/console/device-fields), die du sehen kannst, und wie viele
 weitere die Geräteseite hat. Die Suche findet Geräte nach Name, ID, System oder
-Prozessor. **Aktualisieren**
+Prozessor. Gibt es mehr Geräte, als die Seite zeigt, holt **Mehr laden** die
+nächsten. **Aktualisieren**
 lädt die Liste neu.
 
 Ein Klick auf eine Zeile öffnet den Seitenbereich des Geräts auf dem Tab

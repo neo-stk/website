@@ -17,6 +17,7 @@ aufzeichnet, und Terminalsitzungen als Text. **Aufzeichnungen** unter
 |---|---|---|
 | Browser-Viewer auf einem NeoDesk-Computer | WebM-Video | Der Viewer zeichnet sein Bild auf und lädt alle 3 Sekunden ein Stück hoch |
 | Browser-Viewer auf einem RDP- oder VNC-Ziel, einem MeshAgent | WebM-Video | Genauso |
+| Bildschirm oder Video eines CDAP-Geräts, auf seiner Seite in der Konsole geöffnet | WebM-Video | Die Seite zeichnet das Bild auf |
 | NeoDesk-App auf dem Computer | WebM- oder MP4-Video | Die App zeichnet die Sitzung auf und lädt sie hoch, während sie läuft |
 | Terminal von NeoDesk Headless, eines CDAP-Geräts oder eines MeshAgents, im Browser geöffnet | Text mit Zeitangaben (asciicast) | Das Terminal der Konsole |
 
@@ -30,7 +31,7 @@ letzten Sekunden: Der Server beendet eine Aufzeichnung, die 2 Minuten lang
 kein Stück bekommt (30 Minuten bei der NeoDesk-App), und markiert sie als
 **Abgebrochen**.
 
-## Wer aufgezeichnet wird
+## Wer aufgezeichnet wird {#who-is-recorded}
 
 Jedes Gerät hat eine Regel: **Aus**, **Auf Wunsch** oder **Immer**.
 
@@ -44,6 +45,12 @@ Jedes Gerät hat eine Regel: **Aus**, **Auf Wunsch** oder **Immer**.
   „<Computer> wird aufgezeichnet, und die Aufzeichnung konnte nicht
   starten.“ Nimmt der Server die Aufzeichnung während einer Sitzung nicht
   mehr an, endet die Sitzung.
+
+Bevor eine Sitzung im Browser öffnet, fragt die Konsole nach der Regel. Kann
+der Server sie nicht lesen, etwa weil die Datenbank einen Moment nicht
+antwortet, fragt der Viewer etwa 10 Sekunden lang nach. Danach sagt er „Die
+Sitzung zu <Computer> wurde nicht gestartet.“ und bietet **Erneut versuchen**
+an. Das gilt auch für Terminals und für Gastlinks.
 
 Ein Gerät folgt seiner eigenen Regel, sonst der strengsten Regel seiner
 Gerätegruppen, sonst der seiner Organisation, sonst der des ganzen Servers.

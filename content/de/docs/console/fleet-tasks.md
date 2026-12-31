@@ -159,8 +159,12 @@ Proxy, den die Computer einer Organisation bekommen. Wähle die
 Die Liste ist der ganze Stand, den die Computer haben sollen. Jeder Computer
 prüft sie alle fünf Minuten mit seinem Heartbeat und richtet ein, was neu ist.
 Was eine spätere Liste nicht mehr enthält, nimmt die App wieder weg. **Status**
-in der Tabelle sagt, auf wie vielen Geräten eine Ressource übernommen ist. Eine
-gelöschte Ressource verschwindet von den Computern.
+in der Tabelle sagt, auf wie vielen Geräten eine Ressource übernommen ist, und
+mit **Nicht unterstützt**, auf wie vielen sie nicht möglich ist. Wartet eine
+Ressource darauf, dass sich jemand am Computer anmeldet, schickt der Server sie
+alle 15 Minuten wieder. Nach einer Neuinstallation bekommt der Computer seine
+Ressourcen noch einmal. Eine gelöschte Ressource verschwindet von den
+Computern.
 
 ## Aufgaben {#tasks}
 
@@ -208,7 +212,7 @@ Klicke auf **Aufgabe erstellen**:
 | **Installation** | Das Paket aus winget unter Windows, Homebrew unter macOS oder apt-get, dnf, zypper oder yum unter Linux; oder ein Installer, der über https geladen wird | Ein Paketname, oder eine https-Adresse mit den Argumenten des Installers dahinter |
 | **Aktualisierung** | Die Updates des Systems | Nichts |
 | **Neustart** | Ein Neustart des Computers eine Minute später, mit einem Hinweis | Nichts |
-| **Datei kopieren** | Ein Download an einen Pfad auf dem Computer | `{"url": "https://...", "path": "C:\\Tools\\file.exe"}`, mit `"sha256"`, um die Datei zu prüfen |
+| **Datei kopieren** | Ein Download an einen Pfad auf dem Computer | **Quellpfad oder Adresse** (eine https-Adresse), **Zielpfad** (etwa `C:\Tools\file.exe`) und, um die Datei zu prüfen, **SHA-256 (optional)** |
 | **Registry ändern** | Ein Import des Texts als .reg-Datei, nur unter Windows | Die Registry-Einträge |
 
 Installationen, Aktualisierungen, Neustarts, das Kopieren von Dateien und

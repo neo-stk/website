@@ -336,8 +336,8 @@ neodesk devices shell-user <id> --shell-user deploy
 Admins and global admins have it; operators and viewers don't, until an
 admin ticks it under **Manage**, **People**, **Roles**. It is separate from
 **Connect to devices**: an account can have one without the other. An
-account with only **Open a shell on devices** opens terminals in the viewer
-and no screen sessions.
+account with only **Open a shell on devices** opens terminals in the console
+and no screen sessions, also from a link that doesn't say which of the two.
 
 The account's [client features](/docs/people/permissions#client-features)
 apply: **Terminal** off closes the terminal, **File transfer** off the files.

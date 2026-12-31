@@ -55,6 +55,8 @@ Klicke auf ein Gerät, um seine Seite zu öffnen. Oben stehen sein Typ, sein Sta
 
 Tags, Typ, verknüpftes Gerät und Besitzer kommen vom Gerät, wenn es sich zum ersten Mal verbindet. Danach bleiben sie, wie du sie in der Konsole setzt.
 
+Das Terminal, der Bildschirm und der Videostream folgen der [Aufzeichnungsregel](/docs/console/recordings#who-is-recorded) des Geräts.
+
 Was ein Konto dort tun darf, hängt von seinen Berechtigungen ab:
 
 | Berechtigung | Erlaubt |

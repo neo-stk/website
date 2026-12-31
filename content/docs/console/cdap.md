@@ -56,6 +56,8 @@ Click a device to open its page. The top shows its type, status, how long it has
 
 Tags, type, linked device and owner come from the device when it connects for the first time. After that they stay as you set them in the console.
 
+The terminal, the screen and the video stream follow the device's [recording rule](/docs/console/recordings#who-is-recorded).
+
 What each account may do there depends on its permissions:
 
 | Permission | Allows |

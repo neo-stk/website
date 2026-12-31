@@ -99,7 +99,7 @@ A group with **Devices whose fields match** takes in the devices whose [device f
 
 Making or changing a field group needs a device access without limits, as for a tag group. Only an account that sees every field a group names can change its conditions. Someone else may rename the group and change who can see it, and is told how many conditions they can't see. Everyone on the group's lists sees the devices it takes in. A condition on a field that was deleted takes in no device. Fleet tasks can name a field group like any other group.
 
-To put a device into a group by hand, drag its row onto the group, or use **Manage groups** in the row menu. A device can be in only one group you fill by hand. Dropping it on another group moves it there, and ticking two groups in **Manage groups** fails with "A device can belong to only one group". Tag and field groups don't take dropped devices: change the device's tags or field values instead.
+To put a device into a group by hand, drag its row onto the group, or use **Manage groups** in the row menu. A device can be in only one group you fill by hand. Dropping it on another group moves it there, and **Manage groups** lets you choose one group or none. Tag and field groups don't take dropped devices: change the device's tags or field values instead.
 
 The group menu has **Edit** and **Delete**, and **Billing** for accounts that manage billing, to give the group a support package (see [Billing](/docs/console/billing#assign-a-package)).
 

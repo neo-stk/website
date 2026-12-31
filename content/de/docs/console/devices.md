@@ -98,7 +98,7 @@ Eine Gruppe mit **Geräte, deren Felder passen** nimmt die Geräte auf, deren [G
 
 Eine Feldgruppe anlegen oder ändern braucht einen Gerätezugriff ohne Einschränkung, wie bei einer Tag-Gruppe. Nur ein Konto, das jedes Feld sieht, das eine Gruppe nennt, kann ihre Bedingungen ändern. Andere dürfen die Gruppe umbenennen und ändern, wer sie sieht, und erfahren, wie viele Bedingungen sie nicht sehen. Alle auf den Listen der Gruppe sehen die Geräte, die sie aufnimmt. Eine Bedingung auf einem gelöschten Feld nimmt kein Gerät auf. Flottenaufgaben können eine Feldgruppe nennen wie jede andere Gruppe.
 
-Um ein Gerät von Hand in eine Gruppe zu legen, ziehe seine Zeile auf die Gruppe oder nutze **Gruppen verwalten** im Zeilenmenü. Ein Gerät kann nur in einer Gruppe sein, die du von Hand füllst. Legst du es auf einer anderen Gruppe ab, wechselt es dorthin, und hakst du in **Gruppen verwalten** zwei Gruppen an, schlägt das mit „A device can belong to only one group“ fehl. Tag- und Feldgruppen nehmen keine abgelegten Geräte an: Ändere stattdessen die Tags oder Feldwerte des Geräts.
+Um ein Gerät von Hand in eine Gruppe zu legen, ziehe seine Zeile auf die Gruppe oder nutze **Gruppen verwalten** im Zeilenmenü. Ein Gerät kann nur in einer Gruppe sein, die du von Hand füllst. Legst du es auf einer anderen Gruppe ab, wechselt es dorthin, und in **Gruppen verwalten** wählst du eine Gruppe oder keine. Tag- und Feldgruppen nehmen keine abgelegten Geräte an: Ändere stattdessen die Tags oder Feldwerte des Geräts.
 
 Das Gruppenmenü hat **Bearbeiten** und **Löschen**, und für Konten, die die Abrechnung verwalten, **Abrechnung**, um der Gruppe ein Supportpaket zuzuweisen (siehe [Abrechnung](/docs/console/billing#assign-a-package)).
 

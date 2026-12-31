@@ -18,7 +18,7 @@ first install.
 
 ## Requirements
 
-- Root access through `sudo`.
+- Root access, through `sudo` or as root itself. As root, leave `sudo` out of the commands on this page.
 - systemd.
 - One of the package managers the script knows: apt-get, dnf, yum or pacman. It
   installs `sqlite3`, `curl`, `wget`, `openssl`, `ca-certificates`, `iproute2` and

@@ -18,6 +18,7 @@ accounts with **Watch recordings**. The rules and the storage are in
 |---|---|---|
 | Browser viewer on a NeoDesk computer | WebM video | The viewer records its picture and uploads a piece every 3 seconds |
 | Browser viewer on an RDP or VNC target, a MeshAgent | WebM video | The same |
+| Screen or video of a CDAP device, opened on its page in the console | WebM video | The page records the picture |
 | NeoDesk app on the computer | WebM or MP4 video | The app records the session and uploads it while it runs |
 | Terminal of NeoDesk Headless, a CDAP device or a MeshAgent, opened in the browser | Text with timing (asciicast) | The console's terminal |
 
@@ -42,6 +43,12 @@ Each device has a rule: **Off**, **On request** or **Always**.
   written: the viewer says "<computer> is recorded, and the recording could
   not start." When the server stops taking the recording during a session,
   the session ends.
+
+Before a session in the browser opens, the console asks for the rule. While the
+server can't read it, for example because the database doesn't answer for a
+moment, the viewer asks again for about 10 seconds. After that it says "The
+session to <computer> did not start." with a **Try again** button. The same
+goes for terminals and for guest links.
 
 A device follows its own rule, else the strictest rule of its device
 groups, else its organization's, else the whole server's. Two switches win
