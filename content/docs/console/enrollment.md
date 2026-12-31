@@ -148,7 +148,7 @@ Click **Approve** on a waiting request. A side sheet opens with the request's de
 - **Device name**: filled in with the name the device sent. It is shown in the device list.
 - **Folder**: where the device goes, or **No folder**.
 - **Tags**: tick tags that other devices use, or type a new one and click **Add**. When **Pick tags from existing device tags** is off in **Settings**, **Device defaults**, **Joining rules**, this is one text field with the tags separated by commas.
-- **Device groups**: tick the groups the device should be in. A group decides who can see the device and which access rules apply to it. Only groups you fill by hand are listed; dynamic groups follow the device's tags.
+- **Device groups**: tick the group the device should be in, or none. A device can be in only one group you fill by hand. The group decides who can see the device and which access rules apply to it. Only groups you fill by hand are listed; dynamic groups follow the device's tags and fields.
 - **Status reports**: how often the device reports usage, disks and installed software: **Standard**, **Light** or **Frequent**. This field is missing for **Local network** requests, and it only matters for clients that send these reports.
 
 Click **Approve** at the bottom of the sheet. The device gets the server settings the next time it contacts the server. Name, folder, tags and groups can be changed later in the [device panel](/docs/console/device-details#editing-a-device).

@@ -164,7 +164,9 @@ mit **Nicht unterstützt**, auf wie vielen sie nicht möglich ist. Wartet eine
 Ressource darauf, dass sich jemand am Computer anmeldet, schickt der Server sie
 alle 15 Minuten wieder. Nach einer Neuinstallation bekommt der Computer seine
 Ressourcen noch einmal. Eine gelöschte Ressource verschwindet von den
-Computern.
+Computern. Was ein Computer nicht entfernen kann, steht auf seiner
+[Geräteseite](/docs/console/device-details#overview) unter **Noch auf dem
+Computer**.
 
 ## Aufgaben {#tasks}
 

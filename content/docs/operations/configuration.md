@@ -164,7 +164,7 @@ The first six are the first defaults of **Connection strategy** under **Settings
 | `STATUS_SYNC_INTERVAL` | `15` | Seconds between checks for stale devices. Values outside 1 to 86400 use the default. |
 | `HEARTBEAT_STALE_THRESHOLD` | `90` | A check marks a device offline if it was last seen more than this many seconds ago. Values outside 1 to 2592000 use the default. |
 | `NEODESK_COMPANION_AUTO_IMPORT` | on | `off` keeps the console from importing new NeoDesk Companion releases every 6 hours; see [Companion updates](/docs/console/companion#updates). |
-| `NEODESK_CLIENT_RELEASE_DIR` | | Local folder a server without access to GitHub reads client and Companion release files from (the newest version in the folder is offered). Only the server's own user or an administrator may be able to write to it, and files must lie directly in the folder: symbolic links are not followed. |
+| `NEODESK_CLIENT_RELEASE_DIR` | | Local folder a server without access to GitHub reads client and Companion release files from (the newest version in the folder is offered). For NeoDesk Headless the folder needs the signed list of the release and only the packages your devices use. Only the server's own user or an administrator may be able to write to it, and files must lie directly in the folder: symbolic links are not followed. |
 | `LOG_LEVEL` | `info` | `error`, `warn`, `info` or `debug`, for the whole process. The installers' env file sets `info`. |
 | `LOG_FORMAT` | `text` | `text` or `json`. |
 

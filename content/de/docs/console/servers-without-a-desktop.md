@@ -169,7 +169,8 @@ Computers deinen Server erlaubt hat:
   selbst, wenn es in allen an ist.
 - **Für einen Computer:** Klicke im Tab **Hardware** oder **Aktionen** des Geräts
   auf **Jetzt aktualisieren**. Du brauchst **Geräte bearbeiten**. Das Update wartet
-  auf offene Sitzungen und Aufgaben und beendet keine davon.
+  auf offene Sitzungen und Aufgaben und beendet keine davon. Läuft auf dem
+  Computer schon die neueste Version, sagt der Tab das.
 
 Der Tab **Hardware** zeigt, wie das Update steht und warum eines fehlgeschlagen
 ist. Erreicht der Computer GitHub nicht, bekommt er das Release von deinem Server.

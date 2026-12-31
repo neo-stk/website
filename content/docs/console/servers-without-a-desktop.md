@@ -165,7 +165,8 @@ administrator of the computer allowed your server:
   on.
 - **For one computer:** click **Update now** on the device's **Hardware** or
   **Actions** tab. You need **Edit devices**. The update waits for open sessions
-  and tasks and ends none of them.
+  and tasks and ends none of them. When the computer already runs the newest
+  version, the tab says so.
 
 The **Hardware** tab shows how the update stands and why one failed. When the
 computer can't reach GitHub, it gets the release from your server. It installs

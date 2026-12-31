@@ -152,6 +152,9 @@ says on how many devices a resource is applied, and with **Not supported** on
 how many it can't be. A resource that waits for somebody to sign in on the
 computer is sent again every 15 minutes. After a reinstall the computer gets its
 resources again. Deleting a resource removes it from the computers.
+What a computer can't remove is listed on its
+[device page](/docs/console/device-details#overview), under **Still on the
+computer**.
 
 ## Tasks
 
