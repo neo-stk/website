@@ -107,6 +107,8 @@ Die Reparatur braucht freien Platz für zwei Kopien der Datenbank. Reicht er nic
 
 **Tabellen wieder füllen:** Wähle auf derselben Seite unter **Aus einer Sicherung wiederherstellen** deine letzte vollständige Sicherung und lass **Nur die Tabellen, die die Reparatur geleert hat** angehakt. Zeilen, die seit der Reparatur dazugekommen sind, bleiben. Hat die Sicherung unter derselben Nummer eine andere Zeile, bleibt die neuere, und die Seite sagt, wie viele Zeilen sie ausgelassen hat. Sitzungen kommen nicht zurück: Waren sie beschädigt, melden sich danach alle neu an.
 
+Die neueste Sicherung, die die verlorenen Zeilen noch hat, bleibt, bis sie zurück sind, egal wie viele Sicherungen behalten werden. Die Seite nennt sie. Das gilt für geplante Sicherungen, für die vor einem Update und für die der Installer. Nimm diese oder eine ältere: In einer Sicherung von nach der Reparatur sind die Tabellen ebenfalls leer, und die Wiederherstellung lehnt sie ab.
+
 **Lösche die beschädigte Datei** auf derselben Seite, wenn nichts mehr fehlt. Bis dahin bleibt sie neben der Datenbank liegen und ist in keiner Sicherung.
 
 ### Wenn sich niemand anmelden kann {#repair-the-database-on-the-server}

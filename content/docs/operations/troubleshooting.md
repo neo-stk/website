@@ -108,6 +108,8 @@ The repair needs free space for two copies of the database. If there isn't enoug
 
 **Fill the tables again:** under **Restore from a backup** on the same page choose your last complete backup and leave **Only the tables the repair emptied** ticked. Rows written since the repair stay. If the backup has another row under the same number, the newer one stays, and the page says how many rows it left out. Sessions don't come back: after a repair of theirs everyone signs in again.
 
+The newest backup that still has the lost rows is kept until they are back, whatever the number to keep says. The page names it. This goes for scheduled backups, for those before an update and for the installers' own. Choose this one or an older one: in a backup made after the repair the tables are empty too, and the restore refuses it.
+
 **Delete the damaged file** on the same page once nothing is missing any more. It stays next to the database until then and is in no backup.
 
 ### When nobody can sign in {#repair-the-database-on-the-server}
