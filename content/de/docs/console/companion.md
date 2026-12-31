@@ -336,7 +336,9 @@ Beim Update von diesen Versionen unter Windows:
 - **Dein Server importiert neue Releases selbst.** Er sucht alle sechs
   Stunden auf GitHub nach einem neuen Companion-Release, prüft seine Signatur
   und legt es ab, so wie **Neueste Version importieren** auf dem Tab
-  **Companion**. Willst du Updates zurückhalten, schaltest du
+  **Companion**. Klappt das nicht, etwa weil der Download abbricht, versucht er
+  es nach 5, 15 und 60 Minuten noch einmal. Willst du Updates zurückhalten,
+  schaltest du
   **Neue Versionen automatisch importieren** auf diesem Tab aus; von Hand
   importieren geht dann weiterhin. `NEODESK_COMPANION_AUTO_IMPORT=off` in der
   Konfiguration des Servers hält den Import aus, und der Tab sagt das. Der Tab zeigt die letzte Prüfung und ihr Ergebnis, das

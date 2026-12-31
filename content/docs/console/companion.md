@@ -311,7 +311,9 @@ When updating from those versions on Windows:
 
 - **Your server imports new releases by itself.** It looks for a new
   Companion release on GitHub every six hours, checks its signature and keeps
-  it, as **Import latest release** on the **Companion** tab does. To
+  it, as **Import latest release** on the **Companion** tab does. When a look
+  fails, for example because the download was cut off, it tries again after 5,
+  15 and 60 minutes. To
   hold updates back, turn off **Import new releases automatically** on that
   tab; importing by hand still works then. `NEODESK_COMPANION_AUTO_IMPORT=off`
   in the server's configuration keeps the import off, and the tab says so. The tab shows the last check and its
