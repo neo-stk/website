@@ -40,20 +40,38 @@ Click **Create rule** and fill in:
 | Condition | Checked |
 |---|---|
 | **Time offline (seconds)** | Once a minute, for every device. Online, banned and deleted devices and RDP and VNC targets are left out. |
-| **CPU use (%)**, **Memory use (%)** | With each usage report a device's agent sends to the console |
-| **Disk use (%)** | When a device's agent sends its inventory; the fullest disk counts |
-| **Time idle (seconds)** | With each activity report a device's agent sends |
+| **CPU use (%)**, **Memory use (%)** | With each usage report a device sends, every few minutes while it is on |
+| **Disk use (%)** | With each usage report; the fullest disk counts, without removable disks and network drives |
+| **Time idle (seconds)** | With each usage report from a device that [shares its idle time](/docs/project/privacy#idle-time) |
 | **Date field** | Once a day, and right after the rule is saved. See [Date fields](#date-fields). |
 | **Custom** | Never. A custom rule has no value the server can measure, so it raises no alerts by itself. |
 | **Wazuh alert** | Each time NeoDesk reads alerts from Wazuh. See [NeoDesk alerts from Wazuh alerts](/docs/operations/wazuh/device-data#neodesk-alerts-from-wazuh-alerts). |
 
-Rules for CPU, memory, disk and idle time don't fire yet for computers with
-NeoDesk Desktop, Companion or Headless
-([issue 1491](https://github.com/neo-stk/neodesk/issues/1491)). The apps' readings
-fill the device's [Metrics](/docs/console/device-details#metrics) charts but
-aren't checked against these rules. **Time offline** works for every device.
+NeoDesk Desktop, Companion and Headless send the value of their fullest disk from
+version 1.8.0 on. For older versions, disk rules with **Greater than** and
+**Greater or equal** use the value of all disks together, and the alert says **Disk
+use, all disks together (%)**. It comes later than one for the fullest disk would, and USB
+disks count too, on Linux also SMB and sshfs mounts. Disk rules with another
+comparison don't fire for these versions.
 
-A rule raises an alert at most once every five minutes per device. While a
+Rules for **Time idle** need the switch **Share idle time with the server**,
+which is off at first and comes with version 1.8.0 of the apps. Turn
+it on for an organization with the
+[policy](/docs/console/policies#idle-time) of the same name, or on one computer
+in NeoDesk Desktop under **Settings**, **Security**, **Permissions**. These rules take **Greater than** and at least
+600 seconds (10 minutes) only, so that nobody can tell from the alerts when
+someone starts and stops work. An older rule with another comparison or a
+shorter time stays in the list and says **Doesn't run for NeoDesk's apps**.
+NeoDesk Headless doesn't send idle time. On Linux with
+Wayland, only GNOME tells the app how long nobody used the computer.
+
+A usage report whose time is more than ten minutes off the
+server's clock isn't checked, so a device with a wrong clock raises no usage
+alerts.
+
+A device that stays over a limit raises one alert per rule, however long it
+stays there. When it has been back within the limit and goes over it again, the
+next alert comes, at most one every five minutes per rule and device. While a
 [maintenance window](/docs/console/maintenance-windows) holds a device, its
 alerts are written but not sent. An offline
 device raises one alert per rule for each time it goes offline, however long
@@ -147,7 +165,17 @@ A rule's alerts go to the recipients under **Recipients** in the rule form.
 - **Channels**: the [notification channels](/docs/console/settings/notification-channels)
   that get a message for each alert of the rule. A channel that subscribes to
   **Alert raised** gets every alert anyway, so it needs no tick here; a
-  channel that is ticked and subscribes gets the alert once.
+  channel that is ticked and subscribes gets the alert once. A channel limited
+  to an organization or a device group still gets only the alerts of its own
+  devices here; see
+  [Events and quick picks](/docs/console/settings/notification-channels#events-and-quick-picks).
+
+When a rule goes off for many devices at once, the first ten alerts within five
+minutes go out one by one. The ones after them come in one mail, and in one
+message per channel, about five minutes later. A mail lists 50 of them and a
+message 20, then how many more there are. When 500 mails are waiting already,
+further alerts go into the collected mail too. Webhooks, forwarding and workflows
+still get every alert by itself, and **Wazuh alert** rules aren't collected.
 
 A rule without recipients still raises alerts in **Alert history** and sends
 them to the channels and [webhooks](/docs/console/settings/webhooks) that take

@@ -68,7 +68,9 @@ Das Filterfeld über den Gruppen findet eine Einstellung über ihren Namen.
 | Sicherheit | **Passwörter laufen ab nach (Tage)** | 0 bis 365, 0 heißt nie |
 | Sicherheit | **Mitarbeiter, die sich ohne Nachfrage verbinden dürfen** | Eine Liste von Benutzernamen von Konten, einer pro Zeile |
 | Sicherheit | **Personen können die App entfernen** | An oder aus |
+| Sicherheit | **Leerlaufzeit mit dem Server teilen** | An oder aus, siehe [Leerlaufzeit](#idle-time) |
 | Sicherheit | **Shell auf Geräten ohne Desktop** | An oder aus, siehe [Server ohne Desktop](/docs/console/servers-without-a-desktop#policy) |
+| Sicherheit | **NeoDesk Headless automatisch aktualisieren** | An oder aus, siehe [Aktualisieren](/docs/console/servers-without-a-desktop#update-it) |
 | Sicherheit | **Anmeldung für Shell und Dateien** | **Konsolenkonto** oder **Gerätepasswort** |
 | Netzwerk | **Immer über einen Relay-Server verbinden** | An oder aus |
 | Netzwerk | **Erlaubte Relay-Server** | Eine Liste von Hostnamen oder Adressen, bei Bedarf mit Port |
@@ -110,11 +112,13 @@ Version, und dass RustDesk-Apps von rustdesk.com die Richtlinie nicht lesen.
   es beigetreten ist und die Konsole über HTTPS läuft; siehe
   [Freigabe von Sitzungen aus der Richtlinie](/docs/console/unattended-access#session-approval-from-the-policy).
 - NeoDesk Desktop und installierte NeoDesk Companions wenden **Updates
-  automatisch installieren** an, Desktop außerdem **Update-Kanal**. Die Apps
-  bekommen beides mit ihrem nächsten Heartbeat.
+  automatisch installieren** an, Desktop außerdem **Update-Kanal**. Ab
+  Version 1.8.0 wenden beide auch **Leerlaufzeit mit dem Server
+  teilen** an. Die Apps bekommen diese Einstellungen mit ihrem nächsten
+  Heartbeat.
 - [NeoDesk auf einem Server ohne Desktop](/docs/console/servers-without-a-desktop#policy)
   wendet **Shell auf Geräten ohne Desktop**, **Anmeldung für Shell und
-  Dateien**, für seine Dateisitzungen **Dateiübertragung erlauben** und
+  Dateien**, **NeoDesk Headless automatisch aktualisieren**, für seine Dateisitzungen **Dateiübertragung erlauben** und
   **Erlaubte IP-Bereiche** an.
 - Die übrigen Einstellungen wendet noch keine App an. Der Rest von
   Sicherheit und Verbindung wird gespeichert und wartet auf ein
@@ -157,6 +161,29 @@ keine Regel.
 Die Computer wenden beides auf Sitzungen an, die beginnen, nachdem sie die
 Richtlinie gelesen haben, spätestens fünf Minuten nach dem Speichern. Eine
 Sitzung, die schon offen ist, behält, was sie hat.
+
+### Leerlaufzeit {#idle-time}
+
+[Warnregeln](/docs/console/alerts-and-automation#alert-rules) zur
+**Leerlaufdauer** müssen wissen, wie lange niemand am Computer war. Die Apps
+senden das nur, solange **Leerlaufzeit mit dem Server teilen** an ist:
+
+| Wert | Was passiert |
+|---|---|
+| **Nicht festgelegt** | Jeder Computer behält seinen eigenen Schalter. Er ist aus, bis ihn jemand einschaltet. |
+| **An** | Die Computer senden, wie lange Tastatur und Maus nicht benutzt wurden. |
+| **Aus** | Die Computer senden es nicht. |
+
+Bei **An** und **Aus** steht am Schalter in den Einstellungen der App **Von
+deinem Admin verwaltet**, und er lässt sich dort nicht ändern. Nimmst du die
+Regel weg, gilt an jedem Computer wieder die eigene Wahl. Ein Computer in
+mehreren Organisationen sendet nichts, sobald eine davon **Aus** sagt.
+
+In NeoDesk Companion, der keine Einstellungsseite hat, steht unter **Hilfe
+holen** eine Zeile, dass der Computer das teilt. Sag es den Leuten, bevor du es
+einschaltest; der Betriebsrat kann mitzureden haben.
+Unter [Datenschutz](/docs/project/privacy#idle-time) steht, was gesendet wird,
+wer es sieht und wie lange der Server es aufbewahrt.
 
 ## Gerätepasswörter {#device-passwords}
 

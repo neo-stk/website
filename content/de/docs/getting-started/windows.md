@@ -356,6 +356,15 @@ Einstellungen, Schlüssel und Datenbank bleiben. Die Programme in den Ordnern bl
 
 Einen Ordner, der ein Link so eines Kontos ist, übernimmt er nicht. Er sagt, wohin der Link führt: Kopiere von dort, was der Server braucht, lösche den Link und starte erneut.
 
+### Ordner ohne Einstellung {#folders-without-a-setting}
+
+Das betrifft nur einen Server, den du ohne den Installer startest. Nennt keine Einstellung einen Ordner, sieht der Server an seinen üblichen Stellen nach, etwa in `C:\NeoDeskConsole`. Er prüft, ob andere Konten dort etwas ändern dürfen, und sagt das im Log:
+
+- **„is used, but“**: Der Server nutzt den Ordner trotzdem. Lass nur Administratoren und den Server etwas daran ändern, oder verschiebe ihn und nenne den neuen Ort in der Einstellung aus der Meldung.
+- **„is not used“**: Der Server lässt die Datei aus. Ist es deine, nenne sie in der Einstellung aus der Meldung, oder lass nur Administratoren und den Server etwas daran ändern.
+
+`reset-password` und die anderen Kontobefehle fragen aus demselben Grund vielleicht nach `DATA_DIR`. Setze es auf den Ordner mit der Datenbank des Servers und starte den Befehl erneut.
+
 ## Später: aktualisieren, Diagnose und deinstallieren {#later-update-and-uninstall}
 
 Führe sie in einem PowerShell- oder cmd-Fenster aus, das als Administrator

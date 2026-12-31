@@ -76,6 +76,8 @@ Die Compose-Dateien, die systemd-Unit, `.device_vault_key` und `.integrations_ke
 
 **Jetzt sichern** schreibt dasselbe Archiv stattdessen auf dem Server, in den Ordner der geplanten Sicherungen, und löscht die ältesten über **Geplante Sicherungen behalten** hinaus.
 
+Lässt sich während einer Sicherung eine Tabelle oder Datei nicht lesen, brechen **Sicherung herunterladen** und eine Sicherung vor einem Update ab und nennen, was nicht lesbar war (**Sicherung herunterladen** verweist auf **Jetzt sichern**, um den Rest auf dem Server zu speichern; auf **Updates** kannst du **Vor dem Update eine Sicherung erstellen** ausschalten, um ohne Sicherung zu aktualisieren). **Jetzt sichern** und geplante Sicherungen speichern den Rest trotzdem auf dem Server mit `-incomplete.tar.gz` am Ende des Dateinamens und nennen, was fehlt. Die Aufbewahrung behält die neuesten **Geplante Sicherungen behalten** vollständigen Sicherungen plus die neueste unvollständige: Eine unvollständige oder beschädigte Sicherung führt nie dazu, dass eine vollständige gelöscht wird.
+
 **Was eine Sicherung jetzt enthält** am Ende der Seite listet, was eine Sicherung dieses Servers enthielte und was sie weglässt, mit dem Grund für jeden weggelassenen Teil, und zählt Benutzer, Einstellungen, Ordner, Gruppen, Zugriffsrichtlinien und hochgeladene Bilder.
 
 ### Geplante Sicherungen {#scheduled-backups}
@@ -86,7 +88,7 @@ Hake unter **Geplante Sicherungen** **Sicherungen nach Zeitplan erstellen** an u
 - **Geplante Sicherungen behalten**: von 1 bis 365, 7, solange du nichts änderst. Nach jeder Sicherung werden die ältesten über dieser Zahl gelöscht.
 - **Wo speichern**: **Der NeoDesk-Datenordner** (`scheduled-backups` im Datenordner der Konsole) oder **Ein Ordner auf dem Server**, mit seinem vollständigen Pfad unter **Ordner auf dem Server**. **Ordner testen** prüft, ob der Server dort schreiben kann.
 
-Jedes Archiv wird nach dem Schreiben geprüft und bekommt seinen SHA-256-Hash in einer Datei daneben. Die Gruppe zeigt, wann die letzte geplante Sicherung lief und warum sie fehlschlug, falls sie fehlschlug. Unter Docker liegt der NeoDesk-Datenordner im Volume `neodesk-console-data` und schützt dich deshalb nicht davor, das Volume zu verlieren. Wähle dann **Ein Ordner auf dem Server** auf einer anderen Platte oder einer Netzwerkfreigabe. Der Pfad muss absolut sein und darf weder das Wurzelverzeichnis einer Platte noch der Ordner der Konsole selbst sein.
+Jedes Archiv wird nach dem Schreiben geprüft und bekommt seinen SHA-256-Hash in einer Datei daneben. Die Gruppe zeigt, wann die letzte geplante Sicherung lief und ob sie fehlgeschlagen oder unvollständig war, zusammen mit dem, was nicht lesbar war. Unter Docker liegt der NeoDesk-Datenordner im Volume `neodesk-console-data` und schützt dich deshalb nicht davor, das Volume zu verlieren. Wähle dann **Ein Ordner auf dem Server** auf einer anderen Platte oder einer Netzwerkfreigabe. Der Pfad muss absolut sein und darf weder das Wurzelverzeichnis einer Platte noch der Ordner der Konsole selbst sein.
 
 ### Sicherungen vor Updates {#backups-before-updates}
 
@@ -138,7 +140,7 @@ Unter Windows funktioniert auch ein UNC-Pfad wie `\\<nas-address>\backups`, wenn
 
 ## Eine Sicherung aus 4.3.4 oder älter prüfen {#check-a-backup-from-434-or-older}
 
-Vollständigen Sicherungen der Versionen 3.6.0 bis 4.3.4 können Tabellen fehlen, auch Konten und Geräte, obwohl sie sich als vollständig melden. Das passierte, wenn PostgreSQL während der Sicherung neu startete oder nicht erreichbar war, und in jeder Sicherung, wenn sich eine Tabelle nicht lesen ließ. Ab 4.3.5 schlägt so eine Sicherung fehl und nennt den Grund. Erstelle nach dem Update eine neue und prüfe die älteren, die du behalten willst. Für `FILE` setzt du den Pfad der Sicherung ein:
+Vollständigen Sicherungen der Versionen 3.6.0 bis 4.3.4 können Tabellen fehlen, auch Konten und Geräte, obwohl sie sich als vollständig melden. Das passierte, wenn PostgreSQL während der Sicherung neu startete oder nicht erreichbar war, und in jeder Sicherung, wenn sich eine Tabelle nicht lesen ließ. Ab 4.3.5 meldet eine solche Sicherung nie Erfolg: Downloads und Sicherungen vor Updates brechen ab und nennen, was fehlschlug, und ab 4.3.7 speichern geplante Sicherungen den Rest als `-incomplete.tar.gz`, während vollständige Sicherungen erhalten bleiben. Erstelle nach dem Update eine neue und prüfe die älteren, die du behalten willst. Für `FILE` setzt du den Pfad der Sicherung ein:
 
 ```sh
 # Linux
@@ -292,7 +294,13 @@ Der Menüpunkt **Backup** des Installers, den jedes Update als Erstes ausführt,
 
 ### Über die Seite „Sicherungen“ {#from-the-backup-page}
 
-**Aus einer Sicherung wiederherstellen** hat drei Schritte. Wähle als **Sicherungsdatei** eine `.tar.gz`, die auf dieser Seite erstellt wurde (oder eine ältere `.json`-Einstellungsdatei), hake an, was du wiederherstellen willst, und klicke auf **Prüfen und wiederherstellen…**. Der Dialog nennt, was ersetzt wird, und sagt, dass verloren geht, was jetzt auf dem Server und nicht in der Sicherung ist. **Wiederherstellen** startet es. Die Teile:
+**Aus einer Sicherung wiederherstellen** hat drei Schritte. Wähle als **Sicherungsdatei** eine `.tar.gz`, die auf dieser Seite erstellt wurde (oder eine ältere `.json`-Einstellungsdatei), hake an, was du wiederherstellen willst, und klicke auf **Prüfen und wiederherstellen…**. Der Server prüft das Archiv zuerst: Ist die Sicherung unvollständig oder fehlen Tabellen (etwa Tabellen, die erst eine neuere Version gebracht hat), nennt der Dialog diese Tabellen und behält, was dieser Server dort hat, statt sie zu leeren. Enthält die Sicherung keine Konten, lehnt der Server die Wiederherstellung ab, bis du **Ohne Konten wiederherstellen** anhakst, denn auf einem neuen Server könnte sich danach niemand anmelden. Der Dialog nennt außerdem, was ersetzt wird, und sagt, dass verloren geht, was jetzt auf dem Server und nicht in der Sicherung ist. **Wiederherstellen** startet es. Auf der Kommandozeile prüfst du ein Archiv vor dem Wiederherstellen, mit dem Pfad des Archivs für `<backup-file>` (gib `backups restore` die Option `--allow-missing-accounts` mit, wenn das Archiv keine Konten enthält):
+
+```bash
+neodesk backups check --file <backup-file>
+```
+
+Die Teile:
 
 - **Konsolendaten**: Benutzer, Rollen, Einstellungen, Ordner, Gruppen und die übrigen Tabellen der Datenbank, Tabelle für Tabelle ersetzt, dazu die öffentlichen Client-Endpunkte. Das gilt sofort.
 - **Hochgeladene Bilder**: die hochgeladenen Bilder und die installierten Schriften. Dateien mit demselben Namen werden ersetzt.

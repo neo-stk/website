@@ -23,6 +23,9 @@ NeoDesk Desktop. Generic incoming-only builds and Quick Support sessions
 cannot take fleet tasks. The server skips those devices when a group,
 organization or other selection includes them. If a managed Companion is
 refused because its app is older, update it and wait for its next heartbeat.
+If a Windows Companion still waits for an administrator on the computer to
+choose **Allow**, the console refuses tasks for it with a notice saying so;
+after **Allow**, it takes a few seconds before tasks run.
 
 When the server has no fleet functions, a notice at the top says so. The
 forms still open, so you can see what can be set, and a workflow can still be
@@ -257,7 +260,12 @@ run starts, once per step and run, not once per computer.
 - **Channels**: the channels the step posts to. Without a pick, an alert goes
   to every channel that subscribes to **Workflow alert**, and a message to
   every channel that subscribes to **Workflow message**. A channel that is
-  picked and subscribes gets it once.
+  picked and subscribes gets it once. A channel limited to an organization or a
+  device group gets only the computers inside its limit, and nothing when none
+  of them is. Which channels you can pick is under
+  [Channels as recipients](/docs/console/settings/notification-channels#channels-as-recipients).
+  When the account a workflow runs as can't reach a saved channel, or the
+  channel's limit doesn't fit the step, the run leaves it out and says so.
 
 The post names the workflow and the computers that reached the step, and
 links to the workflow builder. A step that no computer reaches, for example behind a **Threshold** that

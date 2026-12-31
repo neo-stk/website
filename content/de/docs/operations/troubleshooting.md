@@ -75,7 +75,7 @@ docker compose exec neodesk neodesk-server check --port 21116 --port 21117
 Bei einer Linux-Installation gibst du den Port der API und die HTTPS-Adresse der Konsole an. `--insecure` nimmt das selbst signierte Zertifikat an:
 
 ```bash
-sudo /opt/neodesk/neodesk-server check --api http://127.0.0.1:21114/api/health --panel https://127.0.0.1:5443/health --insecure --port 21116 --port 21117
+sudo -u neodesk /opt/neodesk/neodesk-server check --api http://127.0.0.1:21114/api/health --panel https://127.0.0.1:5443/health --insecure --port 21116 --port 21117
 ```
 
 Unter Windows, in PowerShell als Administrator, ist das die Prüfung, die der Installer ausführt:

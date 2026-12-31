@@ -181,16 +181,18 @@ Daten-Snapshot nennt ihn als `key_snapshot` in
    in `NEODESK_RESTORE_DATABASE_URL` oder mit `--db` an. Die
    Wiederherstellung lädt den Dump in einer Transaktion. SQLite kommt als
    Datei im Zielordner zurück.
-3. Stelle in einen neuen, leeren Ordner mit genug Platz wieder her:
+3. Stelle in einen neuen Ordner mit genug Platz wieder her. Leg vorher den Ordner
+   darüber für das Konto `neodesk` an:
 
    ```bash
-   sudo /opt/neodesk/neodesk-server restore --offsite /etc/neodesk/offsite.json \
-     --target /srv/neodesk-recovered
+   sudo install -d -o neodesk -g neodesk -m 700 /srv/neodesk-restore
+   sudo -u neodesk /opt/neodesk/neodesk-server restore --offsite /etc/neodesk/offsite.json \
+     --target /srv/neodesk-restore/recovered
    ```
 
    Ohne `--snapshot` nimmt der Befehl die neueste vollständige Sicherung;
    `--snapshot` mit der vollen ID, die eine Sicherung ausgegeben hat, nimmt
-   diese. Gib den Ordner dem Konto, unter dem der Server läuft.
+   diese.
 
    Der Ordner bekommt `server/` mit der Datenbank, dem Schlüsselpaar und den
    anderen Schlüsseldateien, `console/.env`, die Ordner `data/` und `config/`

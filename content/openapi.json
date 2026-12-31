@@ -2565,7 +2565,7 @@
          },
          "condition_op": {
           "type": "string",
-          "description": "gt when not given",
+          "description": "gt when not given. idle_duration takes gt only, with a condition_value of 600 or more",
           "enum": [
            "gt",
            "gte",
@@ -3156,6 +3156,16 @@
      },
      "403": {
       "$ref": "#/components/responses/ConsoleForbidden"
+     },
+     "500": {
+      "description": "The settings could not be read",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ConsoleError"
+        }
+       }
+      }
      }
     },
     "x-permission": "server.config",
@@ -8169,7 +8179,7 @@
    "put": {
     "operationId": "companionRolloutSet",
     "summary": "Assign, pin, promote, roll back or require approval for Companion updates",
-    "description": "Requires an administrator. Assign uses device_id and group (an empty string restores automatic updating). Pin and rollback use group, tag and expected_tag. Promote uses the pilot tag and the expected production tag. For an unpinned group use an empty expected_tag. Approval uses on: turning it on makes ungrouped devices follow the Production pin and pins Production to the newest imported release.",
+    "description": "Requires an administrator. Assign uses device_id and group (an empty string restores automatic updating). Pin and rollback use group, tag and expected_tag. Promote uses the pilot tag and the expected production tag. For an unpinned group use an empty expected_tag. Approval uses on: turning it on makes ungrouped devices follow the Production pin and pins Production to the newest imported release when it has none yet.",
     "tags": [
      "companion"
     ],
@@ -10724,6 +10734,109 @@
                    "type": "string",
                    "description": "Why this incoming-only client cannot take fleet tasks, when restricted."
                   },
+                  "headless_update": {
+                   "type": "object",
+                   "description": "Only from NeoDesk Headless that reports it: how its own update stands, as the device said in its last signed report.",
+                   "properties": {
+                    "state": {
+                     "type": "string",
+                     "enum": [
+                      "idle",
+                      "waiting",
+                      "updating",
+                      "rolled_back",
+                      "failed",
+                      "cannot_update"
+                     ],
+                     "description": "idle: nothing to do; waiting: a session or a task is open; updating: being put in place; rolled_back: the version before is back and the update is tried again; failed: the version before is back and this version is skipped; cannot_update: the device can't install it"
+                    },
+                    "version": {
+                     "type": "string",
+                     "description": "The version it is about, empty when the device names none"
+                    },
+                    "reason": {
+                     "type": "string",
+                     "description": "The device's own explanation in English, empty when it gives none"
+                    },
+                    "since": {
+                     "type": "string",
+                     "format": "date-time",
+                     "description": "When the device first reported this"
+                    }
+                   },
+                   "required": [
+                    "state",
+                    "version",
+                    "reason",
+                    "since"
+                   ]
+                  },
+                  "headless_update_now": {
+                   "type": "object",
+                   "description": "Only for NeoDesk Headless that takes \"Update now\", or was asked in the last day: whether it can be asked, and how the last request stands.",
+                   "properties": {
+                    "available": {
+                     "type": "boolean",
+                     "description": "The device takes update_now (POST telemetry/command)"
+                    },
+                    "request": {
+                     "type": "object",
+                     "description": "The last request, left out once headless_update says how it ended or a day after it ended",
+                     "properties": {
+                      "state": {
+                       "type": "string",
+                       "enum": [
+                        "queued",
+                        "no_answer",
+                        "refused",
+                        "started",
+                        "waiting",
+                        "updating",
+                        "done",
+                        "unchanged"
+                       ],
+                       "description": "queued: on its way to the device; no_answer: the device didn't fetch it in time; refused: see code; started: looking for a newer version; waiting: for what is open to be closed; updating: being put in place; done: the device runs another version than when it was asked; unchanged: it took the request and still runs the same version"
+                      },
+                      "waits_for": {
+                       "type": "array",
+                       "items": {
+                        "type": "string",
+                        "enum": [
+                         "session",
+                         "terminal",
+                         "task",
+                         "audit_record"
+                        ]
+                       },
+                       "description": "What was open when the device answered, with waiting only"
+                      },
+                      "code": {
+                       "type": "string",
+                       "enum": [
+                        "",
+                        "not_elevated",
+                        "no_self_update",
+                        "command_not_supported"
+                       ],
+                       "description": "With refused, why: the device doesn't let this server manage it, the install doesn't update itself, or its version doesn't know the request. Empty for any other reason"
+                      },
+                      "requested_at": {
+                       "type": "string",
+                       "format": "date-time"
+                      }
+                     },
+                     "required": [
+                      "state",
+                      "waits_for",
+                      "code",
+                      "requested_at"
+                     ]
+                    }
+                   },
+                   "required": [
+                    "available"
+                   ]
+                  },
                   "reports_stalled": {
                    "type": "object",
                    "description": "Only there while the computer is online and has sent no report the server could open for 15 minutes.",
@@ -11333,6 +11446,24 @@
       "description": "Minutes from local time to UTC, as JavaScript's getTimezoneOffset gives them (default the server's own)",
       "schema": {
        "type": "integer"
+      }
+     },
+     {
+      "name": "from",
+      "in": "query",
+      "description": "The start of the day, instead of the one tz_offset_minutes gives; goes with to",
+      "schema": {
+       "type": "string",
+       "format": "date-time"
+      }
+     },
+     {
+      "name": "to",
+      "in": "query",
+      "description": "The end of the day, at most 48 hours after from",
+      "schema": {
+       "type": "string",
+       "format": "date-time"
       }
      }
     ],
@@ -14794,7 +14925,7 @@
           },
           "may_shell": {
            "type": "boolean",
-           "description": "The account may open a shell: it has device.shell and agent.terminal, and the terminal client feature is not turned off for it"
+           "description": "The account may open a shell: it has device.shell, and the terminal client feature is not turned off for it"
           }
          },
          "required": [
@@ -15588,7 +15719,7 @@
    "post": {
     "operationId": "devicesTelemetryCommand",
     "summary": "Queue an allowed command for a device's next heartbeat",
-    "description": "Each command needs its own permission too: the collections device.edit, files.browse and files.read agent.files, service.control and process.terminate device.connect with the remote control client feature.",
+    "description": "Each command needs its own permission too: the collections device.edit, files.browse and files.read agent.files, service.control and process.terminate device.connect with the remote control client feature. update_now needs device.edit: it asks NeoDesk Headless to update itself, takes no arguments and is refused with capability_missing for a device without headless_update_now_v1. The device updates once no session or task is open; telemetry.headless_update_now in GET /api/devices/{id} says how the request stands.",
     "tags": [
      "devices"
     ],
@@ -15622,7 +15753,8 @@
            "files.browse",
            "files.read",
            "service.control",
-           "process.terminate"
+           "process.terminate",
+           "update_now"
           ]
          },
          "args": {
@@ -20228,7 +20360,7 @@
    "get": {
     "operationId": "helpRequestsList",
     "summary": "List help requests",
-    "description": "Gives the 200 newest requests of the server API, newest first. An account whose device scope is limited gets only the requests of its devices. When the server API refuses the list, the answer is an empty list.",
+    "description": "Gives the 200 newest requests of the server API, newest first. An account whose device scope is limited gets only the requests of its devices among the 500 newest. When the server API refuses the list, the answer is an empty list.",
     "tags": [
      "help-requests"
     ],
@@ -20763,7 +20895,7 @@
       }
      },
      "400": {
-      "description": "No file, a file that is not JSON, an unknown language code, or languages that ship with the server",
+      "description": "No file, a file that is not a JSON object, an unknown language code, or languages that ship with the server",
       "content": {
        "application/json": {
         "schema": {
@@ -20965,9 +21097,19 @@
    "get": {
     "operationId": "integrationsChannels",
     "summary": "List the notification channels by name",
-    "description": "For picking channels in an alert rule or a workflow step: no settings, no secrets. Sorted by name. Needs server.config or org.manage_devices.",
+    "description": "For picking channels in an alert rule or a workflow step: no settings, no secrets. Sorted by name. An account that isn't server-wide gets the channels without a limit and those of its organizations and device groups. Needs server.config or org.manage_devices.",
     "tags": [
      "integrations"
+    ],
+    "parameters": [
+     {
+      "name": "picked",
+      "in": "query",
+      "description": "Channel ids separated by commas, up to 200. The answer then has outside: which of them exist and can't be picked by the account.",
+      "schema": {
+       "type": "string"
+      }
+     }
     ],
     "responses": {
      "200": {
@@ -20983,6 +21125,13 @@
           "data": {
            "type": "object",
            "properties": {
+            "outside": {
+             "type": "array",
+             "items": {
+              "type": "string"
+             },
+             "description": "Only with picked"
+            },
             "channels": {
              "type": "array",
              "items": {
@@ -21007,13 +21156,32 @@
                },
                "enabled": {
                 "type": "boolean"
+               },
+               "scope_type": {
+                "type": "string",
+                "enum": [
+                 "",
+                 "organization",
+                 "device_group"
+                ],
+                "description": "What the channel is limited to, empty for no limit"
+               },
+               "scope_id": {
+                "type": "string"
+               },
+               "scope_name": {
+                "type": "string",
+                "description": "The name of the organization or device group"
                }
               },
               "required": [
                "id",
                "name",
                "kind",
-               "enabled"
+               "enabled",
+               "scope_type",
+               "scope_id",
+               "scope_name"
               ]
              }
             }
@@ -30277,7 +30445,7 @@
    "get": {
     "operationId": "serverLogs",
     "summary": "Show the console's or the server's recent log lines",
-    "description": "Reads the systemd journal on Linux, else the first log file that exists. Not wrapped in success and data.",
+    "description": "Reads the systemd journal on Linux and the service's log file on Windows, else what the process logged since its start, as in a container. Not wrapped in success and data.",
     "tags": [
      "server"
     ],
@@ -37323,6 +37491,16 @@
      },
      "403": {
       "$ref": "#/components/responses/ConsoleForbidden"
+     },
+     "500": {
+      "description": "The settings could not be read",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ConsoleError"
+        }
+       }
+      }
      }
     },
     "x-permission": "billing.view",
@@ -50397,7 +50575,7 @@
       }
      }
     },
-    "x-permission": "device.connect or remote_target.connect or agent.terminal or cdap.terminal or mesh.terminal",
+    "x-permission": "device.connect or remote_target.connect or agent.terminal or cdap.terminal or mesh.terminal or device.shell",
     "x-command": "neodesk recordings rule"
    }
   },
@@ -57914,7 +58092,7 @@
    "get": {
     "operationId": "backupsDownload",
     "summary": "Download a full backup of the server (use --output). It holds the password hashes and the API key: keep it safe",
-    "description": "Only a super admin may download it. Answers a .tar.gz archive with the database, the keys and the uploaded files; with format=json a settings snapshot instead (settings, branding, folders, groups, users and address books). The download goes into the audit log.",
+    "description": "Only a super admin may download it. Answers a .tar.gz archive with the database, the keys and the uploaded files; with format=json a settings snapshot instead (settings, branding, folders, groups, users and address books). The download goes into the audit log. When a table or a file can't be read there is no download, and the error names it.",
     "tags": [
      "backups"
     ],
@@ -57954,6 +58132,16 @@
      },
      "403": {
       "description": "The account may not do this, or is not a super admin: a full backup holds every secret of the server",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ConsoleError"
+        }
+       }
+      }
+     },
+     "500": {
+      "description": "The backup failed or would be incomplete",
       "content": {
        "application/json": {
         "schema": {
@@ -58411,7 +58599,7 @@
    "post": {
     "operationId": "backupsRun",
     "summary": "Make a backup now, to the scheduled destination",
-    "description": "Only a super admin may run it. Writes a full backup now, whatever the schedule says, checks it, writes its SHA-256 next to it, deletes the oldest backups beyond the retention count and logs it in the audit log. Takes no body.",
+    "description": "Only a super admin may run it. Writes a full backup now, whatever the schedule says, checks it, writes its SHA-256 next to it, deletes the oldest complete backups beyond the retention count and logs it in the audit log. When a table or a file can't be read, the backup is kept with -incomplete in its name and the answer is an error that names what it lacks; of these only the newest stays. Takes no body.",
     "tags": [
      "backups"
     ],
@@ -58479,7 +58667,7 @@
       }
      },
      "400": {
-      "description": "A scheduled backup is running already, or the backup failed",
+      "description": "A scheduled backup is running already, or the backup failed or is incomplete",
       "content": {
        "application/json": {
         "schema": {
@@ -59593,7 +59781,7 @@
       }
      },
      "400": {
-      "description": "The id is no whole number",
+      "description": "The id is no whole number, or the name is blank",
       "content": {
        "application/json": {
         "schema": {
@@ -59866,7 +60054,7 @@
    "put": {
     "operationId": "settingsClientSessionsSet",
     "summary": "Set how long desktop client sign-ins last",
-    "description": "Needs at least one of the fields, and sets all three: a field left out takes its default (7 days, renewed, 30 days at most). With renewal on, max_days can't be below expiry_days. The expiry also goes into the console's .env when it exists and applies to the next client sign-in. When the server API refuses a value, the ones it took are put back. Logs the change in the audit log.",
+    "description": "Needs at least one of the fields; one left out stays as it is. With renewal on, max_days can't be below expiry_days. The expiry also goes into the console's .env when it exists and applies to the next client sign-in. When the server API refuses a value, the ones it took are put back. Logs the change in the audit log.",
     "tags": [
      "settings"
     ],
@@ -59910,7 +60098,7 @@
       }
      },
      "400": {
-      "description": "No field, days out of range, or max_days below expiry_days",
+      "description": "No field, days out of range, max_days below expiry_days, or sliding is not true or false (invalid_value)",
       "content": {
        "application/json": {
         "schema": {
@@ -59959,6 +60147,16 @@
           "success",
           "error"
          ]
+        }
+       }
+      }
+     },
+     "502": {
+      "description": "A field was left out and its saved value could not be read; nothing was saved",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ConsoleError"
         }
        }
       }
@@ -60080,7 +60278,7 @@
    "put": {
     "operationId": "settingsConnectionModeSet",
     "summary": "Set how clients connect (may need a restart)",
-    "description": "In a container, or without a systemd unit or compose file, the server API takes the settings at once. Otherwise the change goes into your restart transaction (restartRequired in the answer) and the unit or compose file is written; POST /api/settings/connection-mode/restart applies it. Logs the change in the audit log.",
+    "description": "In a container, or without a systemd unit or compose file, the server API takes the settings at once. Otherwise the change goes into your restart transaction (restartRequired in the answer) and the unit or compose file is written; POST /api/settings/connection-mode/restart applies it. A field left out stays as it is. Logs the change in the audit log.",
     "tags": [
      "settings"
     ],
@@ -60101,7 +60299,7 @@
          },
          "p2p_fallback_ms": {
           "type": "integer",
-          "description": "Default 2000",
+          "description": "Milliseconds until a client takes the relay, 2000 unless set",
           "minimum": 0,
           "maximum": 30000
          },
@@ -60221,7 +60419,7 @@
       }
      },
      "400": {
-      "description": "p2p_fallback_ms is not a whole number from 0 to 30000, the settings can't be changed here, or the compose file has no server service",
+      "description": "p2p_fallback_ms is not a whole number from 0 to 30000, mode is none of the two, a switch is not true or false (invalid_value), the settings can't be changed here, or the compose file has no server service",
       "content": {
        "application/json": {
         "schema": {
@@ -60616,7 +60814,7 @@
         "properties": {
          "single_session": {
           "type": "boolean",
-          "description": "Anything but true turns it off"
+          "description": "true for one session per account, false for several"
          }
         },
         "required": [
@@ -60638,7 +60836,7 @@
       }
      },
      "400": {
-      "description": "No single_session in the body",
+      "description": "No single_session in the body, or a value that is not true or false",
       "content": {
        "application/json": {
         "schema": {
@@ -61313,6 +61511,16 @@
      },
      "403": {
       "$ref": "#/components/responses/ConsoleForbidden"
+     },
+     "500": {
+      "description": "The settings could not be read",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ConsoleError"
+        }
+       }
+      }
      }
     },
     "x-permission": "server.config",
@@ -61880,7 +62088,7 @@
       }
      },
      "400": {
-      "description": "The mode is not open, managed or locked",
+      "description": "The mode is not open, managed or locked, or a switch is not true or false (invalid_value)",
       "content": {
        "application/json": {
         "schema": {
@@ -62131,7 +62339,7 @@
       }
      },
      "400": {
-      "description": "No family (\"Font family is required\")",
+      "description": "No family (\"Font family is required\"), a family without a letter or digit, or weights that are no list",
       "content": {
        "application/json": {
         "schema": {
@@ -65225,7 +65433,7 @@
    "post": {
     "operationId": "backupsRestore",
     "summary": "Restore a backup file. Replaces the current data",
-    "description": "Only a super admin may restore. Takes a multipart form with the file in the field backup, at most 200 MB, and the parts to restore as text fields \"true\" or \"false\". A gzip file is a full backup: restore_database and restore_uploads are on unless \"false\", restore_secrets, restore_env and restore_go_db off unless \"true\". Anything else is read as a settings snapshot: restore_users is off unless \"true\", the other parts on unless \"false\". The restore runs to its end even when the caller goes away, for at most 30 minutes, and goes into the audit log. A restore of the database (restore_database, restore_go_db), of the secrets or of the accounts of a snapshot (restore_users) ends every sign-in and removes the links to set a password. What this server knows as revoked, disabled or used stays so: API tokens, API keys, device tokens, invites, relay nodes, blocked device IDs and, in a backup made on this server, accounts and passkeys. The account of the caller then stays as it is.",
+    "description": "Only a super admin may restore. Takes a multipart form with the file in the field backup, at most 200 MB, and the parts to restore as text fields \"true\" or \"false\". A gzip file is a full backup: restore_database and restore_uploads are on unless \"false\", restore_secrets, restore_env and restore_go_db off unless \"true\". Anything else is read as a settings snapshot: restore_users is off unless \"true\", the other parts on unless \"false\". The restore runs to its end even when the caller goes away, for at most 30 minutes, and goes into the audit log. A restore of the database (restore_database, restore_go_db), of the secrets or of the accounts of a snapshot (restore_users) ends every sign-in and removes the links to set a password. What this server knows as revoked, disabled or used stays so: API tokens, API keys, device tokens, invites, relay nodes, blocked device IDs and, in a backup made on this server, accounts and passkeys. The account of the caller then stays as it is. A full backup without the accounts restores the database only with allow_missing_accounts=true.",
     "tags": [
      "backups"
     ],
@@ -65317,6 +65525,14 @@
            "true",
            "false"
           ]
+         },
+         "allow_missing_accounts": {
+          "type": "string",
+          "enum": [
+           "true",
+           "false"
+          ],
+          "description": "Restore the database also when the backup holds no accounts. On a new server nobody could sign in afterwards"
          }
         },
         "required": [
@@ -65409,6 +65625,17 @@
               "items": {
                 "type": "string"
               }
+            },
+            "missing": {
+             "type": "array",
+             "items": {
+              "type": "string"
+             },
+             "description": "Full backups only: the tables and parts the backup lacks, the accounts (users), the devices (peers) and the audit log first. Absent after a restore when it lacks none"
+            },
+            "incomplete": {
+             "type": "boolean",
+             "description": "Whether the backup could not read what is missing. false: an older version made it, and what is missing are tables this server has, which may have come with a newer version"
             }
            },
            "required": [
@@ -65451,6 +65678,16 @@
        }
       }
      },
+     "409": {
+      "description": "The backup holds no accounts and allow_missing_accounts is not true. Nothing was restored",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ConsoleError"
+        }
+       }
+      }
+     },
      "413": {
       "description": "The file is over 200 MB",
       "content": {
@@ -65474,6 +65711,121 @@
     "x-permission": "server.config",
     "x-command": "neodesk backups restore",
     "x-destructive": true
+   }
+  },
+  "/api/settings/restore/check": {
+   "post": {
+    "operationId": "backupsCheck",
+    "summary": "Show which tables a backup file lacks, before a restore. Changes nothing",
+    "description": "Only a super admin may check one. Takes a multipart form with the full backup in the field backup, at most 200 MB.",
+    "tags": [
+     "backups"
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "multipart/form-data": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "backup": {
+          "type": "string",
+          "format": "binary",
+          "description": "The backup file, a .tar.gz full backup"
+         }
+        },
+        "required": [
+         "backup"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "success": {
+           "const": true
+          },
+          "data": {
+           "type": "object",
+           "properties": {
+            "missing": {
+             "type": "array",
+             "items": {
+              "type": "string"
+             },
+             "description": "The tables and parts the backup lacks, the accounts (users), the devices (peers) and the audit log first"
+            },
+            "incomplete": {
+             "type": "boolean",
+             "description": "Whether the backup could not read what is missing. false: an older version made it, and what is missing are tables this server has, which may have come with a newer version"
+            }
+           },
+           "required": [
+            "missing",
+            "incomplete"
+           ]
+          }
+         },
+         "required": [
+          "success",
+          "data"
+         ]
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "No file, or a file that is no valid full backup",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ConsoleError"
+        }
+       }
+      }
+     },
+     "401": {
+      "$ref": "#/components/responses/ConsoleUnauthorized"
+     },
+     "403": {
+      "description": "The account may not do this, or is not a super admin: a full backup holds every secret of the server",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ConsoleError"
+        }
+       }
+      }
+     },
+     "413": {
+      "description": "The file is over 200 MB",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ConsoleError"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "apiToken": []
+     },
+     {
+      "consoleSession": [],
+      "csrfToken": []
+     }
+    ],
+    "x-permission": "server.config",
+    "x-command": "neodesk backups check"
    }
   },
   "/api/settings/saml": {
@@ -67859,7 +68211,7 @@
               "object",
               "null"
              ],
-             "description": "The stored result of the last install"
+             "description": "The stored result of the last install, or why the last one failed"
             },
             "pending": {
              "type": "object",
@@ -70921,6 +71273,14 @@
             ]
            }
           },
+          "processes_error": {
+           "type": "string",
+           "description": "Why the processes could not be read, only then"
+          },
+          "disks_error": {
+           "type": "string",
+           "description": "Why the disks could not be read, only then"
+          },
           "disks": {
            "type": "array",
            "items": {
@@ -73158,7 +73518,7 @@
       }
      },
      "400": {
-      "description": "No filename or data, data that is no base64, or a mimetype that is not text",
+      "description": "No filename or data, a filename or mimetype that is not text, or data that is no base64",
       "content": {
        "application/json": {
         "schema": {
@@ -103323,7 +103683,7 @@
    "get": {
     "operationId": "serverGetPeersId",
     "summary": "Show one device with its live status",
-    "description": "An account limited to an organization or to device groups gets 403 for a device outside them.",
+    "description": "An account limited to an organization or to device groups gets 403 for a device outside them. The client API port (21121), which callers outside the server get on port 21114 too, answers the apps with the device as GET /peers/list shows it to the account, and with 404 for every other device. The temporary computer of a quick support session is there while the session is open.",
     "tags": [
      "server devices"
     ],
@@ -103768,6 +104128,24 @@
       "schema": {
        "type": "integer",
        "default": 0
+      }
+     },
+     {
+      "name": "from",
+      "in": "query",
+      "description": "The start of the day, instead of the one tz_offset_minutes gives; goes with to",
+      "schema": {
+       "type": "string",
+       "format": "date-time"
+      }
+     },
+     {
+      "name": "to",
+      "in": "query",
+      "description": "The end of the day, at most 48 hours after from",
+      "schema": {
+       "type": "string",
+       "format": "date-time"
       }
      }
     ],
@@ -104592,7 +104970,7 @@
              },
              "code": {
               "type": "string",
-              "description": "Why it was refused, failed or withdrawn; empty otherwise"
+              "description": "Why it was refused, failed or withdrawn; empty otherwise. failed with lock_unconfirmed means the result is not known: the device was told to lock its screen and can't say whether it did"
              },
              "message": {
               "type": "string",
@@ -104781,7 +105159,7 @@
             },
             "code": {
              "type": "string",
-             "description": "Why it was refused, failed or withdrawn; empty otherwise"
+             "description": "Why it was refused, failed or withdrawn; empty otherwise. failed with lock_unconfirmed means the result is not known: the device was told to lock its screen and can't say whether it did"
             },
             "message": {
              "type": "string",
@@ -106510,6 +106888,109 @@
            "type": "string",
            "description": "Why this incoming-only client cannot take fleet tasks, when restricted."
           },
+          "headless_update": {
+           "type": "object",
+           "description": "Only from NeoDesk Headless that reports it: how its own update stands, as the device said in its last signed report.",
+           "properties": {
+            "state": {
+             "type": "string",
+             "enum": [
+              "idle",
+              "waiting",
+              "updating",
+              "rolled_back",
+              "failed",
+              "cannot_update"
+             ],
+             "description": "idle: nothing to do; waiting: a session or a task is open; updating: being put in place; rolled_back: the version before is back and the update is tried again; failed: the version before is back and this version is skipped; cannot_update: the device can't install it"
+            },
+            "version": {
+             "type": "string",
+             "description": "The version it is about, empty when the device names none"
+            },
+            "reason": {
+             "type": "string",
+             "description": "The device's own explanation in English, empty when it gives none"
+            },
+            "since": {
+             "type": "string",
+             "format": "date-time",
+             "description": "When the device first reported this"
+            }
+           },
+           "required": [
+            "state",
+            "version",
+            "reason",
+            "since"
+           ]
+          },
+          "headless_update_now": {
+           "type": "object",
+           "description": "Only for NeoDesk Headless that takes \"Update now\", or was asked in the last day: whether it can be asked, and how the last request stands.",
+           "properties": {
+            "available": {
+             "type": "boolean",
+             "description": "The device takes update_now (POST telemetry/command)"
+            },
+            "request": {
+             "type": "object",
+             "description": "The last request, left out once headless_update says how it ended or a day after it ended",
+             "properties": {
+              "state": {
+               "type": "string",
+               "enum": [
+                "queued",
+                "no_answer",
+                "refused",
+                "started",
+                "waiting",
+                "updating",
+                "done",
+                "unchanged"
+               ],
+               "description": "queued: on its way to the device; no_answer: the device didn't fetch it in time; refused: see code; started: looking for a newer version; waiting: for what is open to be closed; updating: being put in place; done: the device runs another version than when it was asked; unchanged: it took the request and still runs the same version"
+              },
+              "waits_for": {
+               "type": "array",
+               "items": {
+                "type": "string",
+                "enum": [
+                 "session",
+                 "terminal",
+                 "task",
+                 "audit_record"
+                ]
+               },
+               "description": "What was open when the device answered, with waiting only"
+              },
+              "code": {
+               "type": "string",
+               "enum": [
+                "",
+                "not_elevated",
+                "no_self_update",
+                "command_not_supported"
+               ],
+               "description": "With refused, why: the device doesn't let this server manage it, the install doesn't update itself, or its version doesn't know the request. Empty for any other reason"
+              },
+              "requested_at": {
+               "type": "string",
+               "format": "date-time"
+              }
+             },
+             "required": [
+              "state",
+              "waits_for",
+              "code",
+              "requested_at"
+             ]
+            }
+           },
+           "required": [
+            "available"
+           ]
+          },
           "reports_stalled": {
            "type": "object",
            "description": "Only there while the computer is online and has sent no report the server could open for 15 minutes.",
@@ -106619,7 +107100,7 @@
    "post": {
     "operationId": "serverPostPeersIdTelemetryCommand",
     "summary": "Queue an allowed command for a device's next heartbeat",
-    "description": "The device picks the command up with its next heartbeat; it expires after 10 minutes. A support agent takes only collect.metrics. files.browse and files.read need agent.files too. An account limited to an organization or to device groups gets 403 for a device outside them.",
+    "description": "The device picks the command up with its next heartbeat; it expires after 10 minutes. A support agent takes only collect.metrics. files.browse and files.read need agent.files too, update_now device.edit; update_now also wakes the device so it checks in at once. An account limited to an organization or to device groups gets 403 for a device outside them.",
     "tags": [
      "server devices"
     ],
@@ -106672,6 +107153,28 @@
      },
      "404": {
       "$ref": "#/components/responses/ServerNotFound"
+     },
+     "409": {
+      "description": "capability_missing: the device doesn't take update_now. sessions_blocked: new sessions to the device are blocked, and so are its files",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "error": {
+           "type": "string"
+          },
+          "capability": {
+           "type": "string",
+           "description": "The ability the device lacks, with capability_missing"
+          }
+         },
+         "required": [
+          "error"
+         ]
+        }
+       }
+      }
      }
     },
     "x-permission": "device.connect",
@@ -106694,7 +107197,8 @@
            "files.browse",
            "files.read",
            "service.control",
-           "process.terminate"
+           "process.terminate",
+           "update_now"
           ]
          },
          "args": {
@@ -121280,6 +121784,10 @@
       ],
       "description": "Whether anyone gets in without someone at the device, as its sealed heartbeat answer tells NeoDesk Desktop: off closes Desktop's permanent password, none leaves the device's own settings (NeoDesk Headless is always none), empty when it can't be read now"
      },
+     "waits_for_administrator": {
+      "type": "boolean",
+      "description": "NeoDesk Companion was installed by an invite, and no administrator of the computer has allowed this server there yet: until then the computer applies none of this policy and asks someone at it. Left out when it does not wait"
+     },
      "unattended_enabled": {
       "type": "boolean",
       "description": "Connections without someone at the device accepting them are allowed"
@@ -122423,6 +122931,27 @@
            "type": "string"
           },
           "description": "The parts found in the archive"
+         },
+         "missing": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "name": {
+             "type": "string",
+             "description": "A table, or a part of the archive"
+            },
+            "reason": {
+             "type": "string",
+             "description": "Why it can't be read"
+            }
+           },
+           "required": [
+            "name",
+            "reason"
+           ]
+          },
+          "description": "What an incomplete backup lacks; absent otherwise"
          }
         }
        },
@@ -122435,7 +122964,8 @@
       "type": [
        "string",
        "null"
-      ]
+      ],
+      "description": "Why the run at last_attempt_at failed or is incomplete, null when it did neither"
      },
      "last_pruned": {
       "type": "integer",
@@ -125325,6 +125855,10 @@
       "type": "string",
       "description": "Why a device's incoming-only client refused a fleet or telemetry command, when the error is support_agent_restricted."
      },
+     "waits_for_administrator": {
+      "type": "boolean",
+      "description": "Every device named waits until an administrator there allows this server; left out otherwise"
+     },
      "error": {
       "type": "string",
       "description": "What went wrong, in English"
@@ -126337,6 +126871,10 @@
      "message": {
       "type": "string",
       "description": "Why a device's incoming-only client refused a fleet or telemetry command, when the error is support_agent_restricted."
+     },
+     "waits_for_administrator": {
+      "type": "boolean",
+      "description": "Every device named waits until an administrator there allows this server; left out otherwise"
      },
      "error": {
       "type": "string",
@@ -128247,9 +128785,17 @@
       "type": "boolean",
       "description": "false: people on the device can't remove the NeoDesk app. Left out allows it"
      },
+     "share_idle_time": {
+      "type": "boolean",
+      "description": "Whether the apps report how long ago the keyboard or mouse was last used, for alert rules on idle time. While it is set, people can't change it on the device. Left out leaves it to the device, where it starts off"
+     },
      "allow_shell": {
       "type": "boolean",
       "description": "false: devices without a desktop turn their shell off. Left out allows it"
+     },
+     "auto_update_headless": {
+      "type": "boolean",
+      "description": "true: NeoDesk Headless installs new versions by itself, on Windows and from the portable package on Linux. Left out leaves it to the device, where it is off. The update group's auto_update never counts for it. On a device of several organizations every one of them has to switch it on"
      },
      "allow_shell_signed_out": {
       "type": "boolean",
@@ -129869,6 +130415,10 @@
      "message": {
       "type": "string",
       "description": "Why a device's incoming-only client refused a fleet or telemetry command, when the error is support_agent_restricted."
+     },
+     "waits_for_administrator": {
+      "type": "boolean",
+      "description": "Every device named waits until an administrator there allows this server; left out otherwise"
      },
      "error": {
       "type": "string",
@@ -132798,6 +133348,10 @@
       "type": "string",
       "format": "date-time",
       "description": "When the server last handed the device the password with its heartbeat"
+     },
+     "waits_for_administrator": {
+      "type": "boolean",
+      "description": "NeoDesk Companion was installed by an invite, and no administrator of the computer has allowed this server there yet: until then the computer gets no password. Left out when it does not wait"
      },
      "client": {
       "type": "string",

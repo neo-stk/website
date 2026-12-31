@@ -63,7 +63,9 @@ The filter field above the groups finds a setting by its name.
 | Security | **Passwords expire after (days)** | 0 to 365, 0 is never |
 | Security | **Staff who may connect without asking** | A list of account usernames, one per row |
 | Security | **People can remove the app** | On or off |
+| Security | **Share idle time with the server** | On or off, see [Idle time](#idle-time) |
 | Security | **Shell on devices without a desktop** | On or off, see [Servers without a desktop](/docs/console/servers-without-a-desktop#policy) |
+| Security | **Update NeoDesk Headless automatically** | On or off, see [Update it](/docs/console/servers-without-a-desktop#update-it) |
 | Security | **Sign-in for shell and files** | **Console account** or **Device password** |
 | Network | **Always connect through a relay server** | On or off |
 | Network | **Allowed relay servers** | A list of host names or addresses, with a port if needed |
@@ -101,12 +103,13 @@ rustdesk.com don't read the policy.
   HTTPS; see
   [Session approval from the policy](/docs/console/unattended-access#session-approval-from-the-policy).
 - NeoDesk Desktop and installed NeoDesk Companions apply **Install updates
-  automatically**, and Desktop also applies **Update channel**. The apps get
-  both with their next heartbeat.
+  automatically**, and Desktop also applies **Update channel**. From
+  version 1.8.0 on both apply **Share idle time with the server**. The apps
+  get these settings with their next heartbeat.
 - [NeoDesk on a server without a desktop](/docs/console/servers-without-a-desktop#policy)
   applies **Shell on devices without a desktop**, **Sign-in for shell and
-  files**, **Allow file transfer** for its file sessions and **Allowed IP
-  ranges**.
+  files**, **Update NeoDesk Headless automatically**, **Allow file transfer** for
+  its file sessions and **Allowed IP ranges**.
 - No app applies the other settings yet. The rest of Security and the rest of
   Connection are saved and wait for a client release that reads
   them.
@@ -147,6 +150,29 @@ when the operator sits behind a router. An empty list is no rule.
 The computers apply both to sessions that start after they read the
 policy, at the latest five minutes after you save. A session that is
 already open keeps what it has.
+
+### Idle time {#idle-time}
+
+[Alert rules](/docs/console/alerts-and-automation#alert-rules) on **Time
+idle** need to know how long nobody used a computer. The apps send that only
+while **Share idle time with the server** is on:
+
+| Value | What happens |
+|---|---|
+| **Not set** | Each computer keeps its own switch, which is off until someone turns it on. |
+| **On** | The computers send the time since the keyboard or mouse was last used. |
+| **Off** | The computers don't send it. |
+
+With **On** and **Off** the switch in the app's settings says **Managed by your
+admin** and can't be changed there. When you take the rule away, each computer
+goes back to its own choice. A computer in several organizations sends nothing
+as soon as one of them says **Off**.
+
+In NeoDesk Companion, which has no settings page, a line under **Get help** says
+that the computer shares this. Tell the people before you turn it on; a works
+council may have a say.
+[Privacy](/docs/project/privacy#idle-time) says what is sent, who sees it and
+how long the server keeps it.
 
 ## Device passwords
 

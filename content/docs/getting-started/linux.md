@@ -68,7 +68,9 @@ SHA-256 alone:
 curl -fsSL https://neode.sk/neodesk.sh | sudo bash -s -- --skip-verify
 ```
 
-Updates don't need the option: the installed server checks their signature.
+Updates don't need the option: where OpenSSL can't check the signature, the
+installed command `neodesk` does. The installer runs the server's program as the
+account `neodesk`, not as root.
 
 | Option | Where the server comes from |
 |--------|-----------------------------|

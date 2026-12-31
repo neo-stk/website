@@ -19,7 +19,10 @@ accounts with **Watch recordings**. The rules and the storage are in
 | Browser viewer on a NeoDesk computer | WebM video | The viewer records its picture and uploads a piece every 3 seconds |
 | Browser viewer on an RDP or VNC target, a MeshAgent | WebM video | The same |
 | NeoDesk app on the computer | WebM or MP4 video | The app records the session and uploads it while it runs |
-| Terminal of a CDAP device or a MeshAgent | Text with timing (asciicast) | The console's terminal |
+| Terminal of NeoDesk Headless, a CDAP device or a MeshAgent, opened in the browser | Text with timing (asciicast) | The console's terminal |
+
+These are never recorded, whatever the rule says: terminals opened from the
+NeoDesk app, file transfers, and the commands and scripts of tasks.
 
 The upload runs while the session runs, so a closed browser tab or a
 computer that goes away loses only the last seconds: the server ends a
@@ -33,7 +36,7 @@ Each device has a rule: **Off**, **On request** or **Always**.
 - **Off**: no session is recorded.
 - **On request**: the person who connects may record with **Record the
   session** in the viewer's Settings menu. This is the default.
-- **Always**: every session is recorded from start to end, and the viewer
+- **Always**: every session of the table above is recorded from start to end, and the viewer
   has no stop button, only **Recorded**. A session doesn't start when its
   recording can't, for example when the storage is full or can't be
   written: the viewer says "<computer> is recorded, and the recording could

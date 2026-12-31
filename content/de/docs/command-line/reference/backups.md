@@ -1,6 +1,6 @@
 ---
 title: neodesk backups
-description: 10 Befehle. Vollständige Sicherungen, der Sicherungsplan und Wiederherstellungen.
+description: 11 Befehle. Vollständige Sicherungen, der Sicherungsplan und Wiederherstellungen.
 order: 8
 quoted: true
 ---
@@ -8,6 +8,24 @@ quoted: true
 Vollständige Sicherungen, der Sicherungsplan und Wiederherstellungen.
 
 Die Befehle stehen hier auf Englisch, so wie die Kommandozeile sie mit `neodesk backups --help` zeigt. Die Flags, die jeder Befehl kennt, stehen in der [Befehlsreferenz](/docs/command-line/reference#flags-for-every-command).
+
+## neodesk backups check
+
+Show which tables a backup file lacks, before a restore. Changes nothing.
+
+```text quoted
+neodesk backups check --file PATH [flags]
+```
+
+| Flag | What it is |
+|---|---|
+| `--file PATH` | the file to upload |
+
+Needs server.config; changes something: needs a token with read and write access. Calls `POST /api/settings/restore/check`.
+
+```bash quoted
+neodesk backups check --file neodesk-backup.tar.gz
+```
 
 ## neodesk backups destination-test
 
@@ -39,7 +57,7 @@ neodesk backups download --output neodesk-backup.tar.gz
 
 ## neodesk backups restore
 
-Restore a backup file. Replaces the current data.
+Restore a backup file. Replaces the current data. Run backups check first: it shows which tables the file lacks.
 
 ```text quoted
 neodesk backups restore --file PATH [flags]
@@ -47,11 +65,13 @@ neodesk backups restore --file PATH [flags]
 
 | Flag | What it is |
 |---|---|
+| `--allow-missing-accounts` | restore the database also when the backup holds no accounts |
 | `--file PATH` | the file to upload |
 
 Needs server.config; changes something: needs a token with read and write access; deletes or ends something for good, so it asks first unless --yes is given. Calls `POST /api/settings/restore`.
 
 ```bash quoted
+neodesk backups check --file neodesk-backup.tar.gz
 neodesk backups restore --file neodesk-backup.tar.gz --yes
 ```
 

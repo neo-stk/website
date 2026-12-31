@@ -78,7 +78,7 @@ The rollout runs as the account that last changed it. That account needs **Manag
 
 The rollout stops by itself when more than a tenth of the last 50 devices' first results failed, once ten devices have a result (or every device in scope, when there are fewer). Each device counts once, by its first finished task since the rollout was switched on, resumed or changed in its devices, version or groups. Retries of a device that was already failing don't count, and neither does a device that went to sleep before it picked its task up: that one gets a new task when it is back online. A stop names how many failed and the commonest reason, raises a NeoDesk alert and sends no task until someone fixes the cause and selects **Resume**.
 
-The `agents_sync_off` reason means the connection's agent sync is off: NeoDesk refuses every install, takeover and upgrade then, by hand and in the rollout, and the **Security** tab links to the switch. `registration_pending` is no failure: NeoDesk was still removing its own earlier registration of the device in Wazuh, and the next run tries again. The same goes for `busy`, another agent task of the device that was still open.
+The `agents_sync_off` reason means the connection's agent sync is off: NeoDesk refuses every install, takeover and upgrade then, by hand and in the rollout, and the **Security** tab links to the switch. `registration_pending` is no failure: NeoDesk's earlier registration of the device in Wazuh wasn't finished or removed yet, and the next run tries again. The same goes for `busy`, another agent task of the device that was still open.
 
 ## Upgrade
 

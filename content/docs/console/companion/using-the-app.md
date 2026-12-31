@@ -82,6 +82,8 @@ Nobody sees your screen or gets what you copy before you click **Allow**. No cod
 Your company can also let its support team connect without asking you. The
 app then says so under **Get help**; see
 [When support connects without asking](#when-support-connects-without-asking).
+If this computer shares how long nobody has used it or which programs are in
+use, **Get help** says so too.
 
 ## Messages
 

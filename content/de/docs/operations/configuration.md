@@ -70,6 +70,14 @@ In PowerShell als Administrator ändert dieser Befehl Einstellungen der Vorlage,
 powershell -NoProfile -ExecutionPolicy Bypass -File C:\NeoDesk\neodesk.ps1 -SetConfig KEY=VALUE
 ```
 
+Baut der Server selbst Clients, nimmt er Werkzeuge aus `C:\tools` und `C:\vcpkg` nur, wenn kein anderes Konto diese Ordner ändern darf. Sonst nenne sie:
+
+| Variable | Was sie nennt |
+| --- | --- |
+| `NEODESK_CLIENT_TOOLCHAIN_ROOT` | Den Ordner mit den Werkzeugen zum Bauen, etwa Flutter |
+| `NEODESK_CLIENT_LLVM_ROOT` | Den Ordner von LLVM |
+| `VCPKG_ROOT` | Den Ordner von vcpkg |
+
 ## Adressen und Ports {#addresses-and-ports}
 
 | Variable | Standard | Flag | Was sie bewirkt |
@@ -154,6 +162,7 @@ Die ersten sechs liefern die Anfangswerte für **Verbindungsstrategie** unter **
 | `STATUS_SYNC_INTERVAL` | `15` | Sekunden zwischen den Prüfungen des Onlinestatus. Außerhalb von 1 bis 86400 gilt der Standardwert. |
 | `HEARTBEAT_STALE_THRESHOLD` | `90` | Liegt der letzte Kontakt länger als diese Anzahl Sekunden zurück, setzt die Prüfung das Gerät auf offline. Außerhalb von 1 bis 2592000 gilt der Standardwert. |
 | `NEODESK_COMPANION_AUTO_IMPORT` | an | `off` hält die Konsole davon ab, alle 6 Stunden neue Releases von NeoDesk Companion zu importieren; siehe [Companion-Updates](/docs/console/companion#updates). |
+| `NEODESK_CLIENT_RELEASE_DIR` | | Lokaler Ordner, aus dem ein Server ohne Zugriff auf GitHub die Release-Dateien der Clients und des Companions liest (der Server bietet jeweils die neueste Version im Ordner an). Nur der eigene Benutzer des Servers oder ein Administrator darf dort schreiben, und die Dateien müssen direkt darin liegen: symbolischen Links folgt der Server nicht. |
 | `DEFAULT_LANGUAGE` | `en` | Sprache für einen Browser, der keine verlangt. |
 | `LOG_LEVEL` | `info` | `error`, `warn`, `info` oder `debug`, für den ganzen Prozess. Die env-Datei der Installer setzt `info`. |
 | `LOG_FORMAT` | `text` | `text` oder `json`. |

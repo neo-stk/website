@@ -18,7 +18,11 @@ aufzeichnet, und Terminalsitzungen als Text. **Aufzeichnungen** unter
 | Browser-Viewer auf einem NeoDesk-Computer | WebM-Video | Der Viewer zeichnet sein Bild auf und lädt alle 3 Sekunden ein Stück hoch |
 | Browser-Viewer auf einem RDP- oder VNC-Ziel, einem MeshAgent | WebM-Video | Genauso |
 | NeoDesk-App auf dem Computer | WebM- oder MP4-Video | Die App zeichnet die Sitzung auf und lädt sie hoch, während sie läuft |
-| Terminal eines CDAP-Geräts oder eines MeshAgents | Text mit Zeitangaben (asciicast) | Das Terminal der Konsole |
+| Terminal von NeoDesk Headless, eines CDAP-Geräts oder eines MeshAgents, im Browser geöffnet | Text mit Zeitangaben (asciicast) | Das Terminal der Konsole |
+
+Nie aufgezeichnet werden, egal was die Regel sagt: Terminals, die aus der
+NeoDesk-App geöffnet werden, Dateiübertragungen sowie die Befehle und Skripte
+von Aufgaben.
 
 Das Hochladen läuft, während die Sitzung läuft. Ein geschlossener
 Browser-Tab oder ein Computer, der verschwindet, verliert also nur die
@@ -33,7 +37,7 @@ Jedes Gerät hat eine Regel: **Aus**, **Auf Wunsch** oder **Immer**.
 - **Aus**: Keine Sitzung wird aufgezeichnet.
 - **Auf Wunsch**: Wer sich verbindet, darf mit **Sitzung aufzeichnen**
   im Einstellungen-Menü des Viewers aufzeichnen. Das ist die Vorgabe.
-- **Immer**: Jede Sitzung wird von Anfang bis Ende aufgezeichnet, und der
+- **Immer**: Jede Sitzung aus der Tabelle oben wird von Anfang bis Ende aufgezeichnet, und der
   Viewer hat keinen Stopp-Knopf, nur **Aufgezeichnet**. Eine Sitzung
   startet nicht, wenn ihre Aufzeichnung nicht starten kann, etwa weil der
   Speicher voll ist oder nicht beschrieben werden kann: Der Viewer sagt

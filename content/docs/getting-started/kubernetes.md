@@ -88,7 +88,7 @@ Every client port answers on every replica, so the load balancer can send a clie
 
 ## Upgrades and restarts
 
-With SQLite, without Valkey or Redis, or with a volume that only one pod can mount, [stop the old pod first](#updating-from-400-rc1-or-older) on **every upgrade**. Otherwise the new pod can wait for the volume or refuse to start while the old pod still runs. This also applies to restarts.
+With SQLite, without Valkey or Redis, or with a volume that only one pod can mount, the server is away for a moment on every upgrade and restart: the chart stops the old pod before it starts the new one. The chart of 4.3.6 or older doesn't, so [stop the old pod yourself](#updating-from-400-rc1-or-older) as long as you use that one.
 
 Set `image.tag` to a different release tag for each upgrade. Reusing the same tag leaves the Deployment unchanged and `IfNotPresent` can reuse a cached image. For a cluster newer than 4.0.0-rc.1, replace `{{VERSION}}` with the release you want:
 
@@ -136,7 +136,7 @@ Plan for downtime on the single-pod installs above and on any upgrade from 4.0.0
 
    You should see `deployment "neodesk" successfully rolled out`, and clients reconnect once the new pods are ready.
 
-   If Helm fails before applying any changes, scale the unchanged deployment back to the saved count (`kubectl -n neodesk scale deployment/neodesk --replicas="${replicas:?}"`). If the new pod already started, check the database migration before reverting with `helm rollback`; restore the matching database and volume backup if the old version cannot read it.
+   If Helm fails before applying any changes, scale the unchanged deployment back to the saved count (`kubectl -n neodesk scale deployment/neodesk --replicas="${replicas:?}"`). If the new pod already started, check the database migration before reverting with `helm rollback`; restore the matching database and volume backup if the old version cannot read it. With one replica, `helm rollback` to a release made with the chart of 4.3.6 or older doesn't work: that chart starts the old version beside the running one, which the server refuses. Run `helm upgrade` with the new chart and the older `image.tag` instead.
 
 A stopping pod first reports not ready, takes no new sessions and gives running relay sessions `shutdownGraceSeconds` (30 by default) to end. Sessions whose connections meet on that pod end after that grace; the clients reconnect through the other pods within seconds. Sessions on other pods keep running.
 

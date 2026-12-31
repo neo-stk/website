@@ -9,6 +9,31 @@ icon: update
 
 How you update depends on how you installed. A Docker install pulls a newer image, and installs set up with `install.sh` or `neodesk-docker.sh` on a systemd Linux host can update and use **Go back** from the browser. The Linux and Windows installers replace the server binary and keep your data and settings, the VM image updates NeoDesk and its appliance scripts and configuration in one click from the console (while Debian OS security packages update separately on a schedule), and the console's **Updates** page can run updates on all of those installs. All of them take their releases from neo-stk/neodesk on GitHub. Each release carries its installers and compose files, and an update takes the new installer from the release it installs.
 
+## Update from 4.3.6 or older
+
+Look at the points that fit your server before you update.
+
+- **Linux:** start this update with:
+
+  ```bash
+  curl -fsSL https://neode.sk/neodesk.sh | sudo bash -s -- --update
+  ```
+
+- **Alert rules on CPU, memory and disk go off now.** They never did for computers with NeoDesk Desktop, Companion or Headless. Look at your [rules](/docs/console/alerts-and-automation#alert-rules) before the update, above all at those that start a workflow or isolate a computer. When a rule goes off for many computers at once, the first ten alerts come one by one and the others in one mail and one message per channel.
+- **Notification channels limited to an organization or a device group** get only what concerns their devices, also from rules and workflows that name them. They get no summary with Wazuh alerts, and no message of a workflow step without devices unless the workflow belongs to that organization. Take a channel without a limit for those.
+- **Free space on Linux and Windows:** the update now checks first whether the new program and the backup fit, and stops before it changes anything when they don't. See how much it wants on [Linux](#linux) and [Windows](#windows).
+- **Linux, a server program of your own:** when the installed program isn't the file of its release, the newest release takes its place, and yours stays beside it as `neodesk-server.replaced`. Programs you build with the installer from now on stay.
+- **Linux with Let's Encrypt:** the first update says which folder it renews the certificate from. Check that it is this server's.
+- **Linux, moving a database in the installer's menu:** put the SQLite file into the server's folder first. The account `neodesk` has to be able to read it.
+- **Linux without OpenSSL 3, on the development channel or with releases from another place:** `neodesk-setup` can stay as it is, with a warning. The server itself is updated.
+- **Windows, a server started without the installer:** look for "is used, but" and "is not used" in the log, see [Folders without a setting](/docs/getting-started/windows#folders-without-a-setting).
+- **Windows with the client builder:** tools in `C:\tools` or `C:\vcpkg` need `NEODESK_CLIENT_TOOLCHAIN_ROOT`, `NEODESK_CLIENT_LLVM_ROOT` or `VCPKG_ROOT` when other accounts may change these folders, see [Configuration](/docs/operations/configuration#windows).
+- **Reverse proxy in front of the apps' ports (21114 or 21121):** its address has to be in `TRUSTED_PROXIES`, and it has to send `X-Forwarded-For` and `X-Forwarded-Proto`. That counts for chat, tickets, recordings and the question about a caller now too, see [Trusting the proxy](/docs/operations/reverse-proxy-tls#trusting-the-proxy).
+- **Backups:** a backup that can't read a table or file keeps the rest and ends in `-incomplete.tar.gz`. It doesn't count for the number of backups to keep, and it stops an update. Before a restore, the console names what the backup lacks and keeps what the server has there. See [Backup and restore](/docs/operations/backup#the-backup-page-in-the-console).
+- **End date:** open browser sessions of an account now end with its end date.
+- **Scripts:** switches in the API (connection mode, client sessions, console sessions, enrollment) take only `true` or `false`. Anything else, such as `"true"` or `0`, answers 400 with `invalid_value`. `PUT /api/config/<key>` writes only the settings the console saves over it and answers 400 for every other key. A field you leave out when saving the connection mode, the client sessions or the enrollment stays as it is. `neodesk-server backup` ends with 1 when the backup lacks something. `neodesk backups check` checks a backup before a restore, and `neodesk backups restore` needs `--allow-missing-accounts` for one without accounts.
+- **Clusters:** update all nodes together.
+
 ## Update from 4.3.5 or older
 
 Look at the points that fit your server before you update.
@@ -346,11 +371,24 @@ sudo neodesk-setup --update
 When the release it installs has a newer installer than the installed `neodesk-setup`, the update goes on in that installer first, so the new release's checks apply: `neodesk-setup` fetches the release's `neodesk.sh`, checks it against the release's signed `SHA256SUMS` and runs it with the same options, before it stops or changes anything. The release is the one of a `--binary` file, else the newest of the install's channel. If the file or its signature doesn't match, the update stops and nothing changes. The update:
 
 1. makes the installer's backup in `/opt/neodesk-backups/neodesk_backup_<time>.tar.gz` and keeps the newest five, see [Backup and restore](/docs/operations/backup#cold-backup-of-a-linux-install). When the release is installed already, it makes no backup, changes nothing and leaves the service running,
-2. gets the new binary and keeps the old one as `neodesk-server.prev`,
+2. gets the new binary and keeps the old one as `neodesk-server.prev`, or as `neodesk-server.replaced` when it wasn't the file of its release,
 3. adds settings that are new in this version to the env file, keeping the values you have,
 4. writes the systemd unit again, restarts the service and checks that the API, the console, the ID server and the relay answer,
 5. puts the old binary back if the new one does not come up,
 6. replaces `neodesk-setup` with the installer of the release it installed, checked against the release's signed `SHA256SUMS`, and the command line `neodesk` with a copy of the new binary.
+
+Before the backup, the update checks the free space. With everything on one disk it wants about 600 MB. Once the database and the uploaded files take more than about 35 MB, it wants about 520 MB plus three times their size: 820 MB for 100 MB, 3.5 GB for 1 GB. If there is less, it says how much is missing and changes nothing. Most databases need much less, because the backup is packed. This leaves the backup out of the count; the 600 MB have to be free all the same, and a backup that doesn't fit still stops the update:
+
+```bash
+sudo SKIP_ROOM_CHECK=1 neodesk-setup --update
+```
+
+If an older installer filled the disk and left the server down, delete its half-written copy and start the server again:
+
+```bash
+sudo rm /opt/neodesk/neodesk-server.prev
+sudo systemctl restart neodesk-server
+```
 
 Without options, the new binary is the newest release of the install's channel, checked by its SHA-256 and the release signature before it replaces the old one. These options change where it comes from:
 
@@ -379,6 +417,12 @@ powershell -NoProfile -ExecutionPolicy Bypass -File C:\NeoDesk\neodesk.ps1 -Upda
 ```
 
 It works like the Linux update: a backup to `C:\NeoDesk-Backups`, the new binary with the old one kept as `.prev`, the env file merged, the Windows service `NeoDeskServer` written again and restarted, the old binary back if the new one fails, and the copy of the script replaced with the `neodesk.ps1` of the release it installed. Before it runs or reads anything there, it makes sure that the server's folders belong to Administrators, see [Files and the service](/docs/getting-started/windows#files-and-the-service). As on Linux, an update hands over to the release's `neodesk.ps1` first when it is newer, once the installed server has checked it against the release's signed `SHA256SUMS`. `-Channel`, `-FromSource` and `-Binary <path>` work as on Linux. Coming from 3.6.0, 3.7.0-rc.1, 4.0.0-rc.1 or 4.0.0-rc.2, check a `-Binary` file yourself first, see [Check a download yourself](/docs/getting-started/windows#check-a-download), or run the new release's `neodesk.ps1` with `-Update -Binary <path>` in place of `C:\NeoDesk\neodesk.ps1`, for the same reason as on Linux.
+
+The update checks the free space first here too. With everything on one drive it wants about 800 MB plus twice the size of the database and the uploaded files; when these take more than about 140 MB, about 530 MB plus four times their size. It doesn't count a PostgreSQL database. If there is less, it changes nothing. To leave the backup out of the count:
+
+```powershell
+$env:SKIP_ROOM_CHECK = '1'; powershell -NoProfile -ExecutionPolicy Bypass -File "C:\NeoDesk\neodesk.ps1" -Update
+```
 
 An install made by an older script ran the server through NSSM or as a scheduled task. This update makes it the Windows service `NeoDeskServer`, keeping its settings, and removes the task. The console's **Updates** page replaces only the binary, so such an install stays as it was until the script's update has run once.
 
@@ -435,7 +479,7 @@ What it cannot do:
   On Linux:
 
   ```bash
-  sudo /opt/neodesk/neodesk-server -version
+  sudo -u neodesk /opt/neodesk/neodesk-server -version
   ```
 
   On Windows:
@@ -465,7 +509,7 @@ What it cannot do:
 On Linux and Windows the update keeps the previous binary as `neodesk-server.prev` (`neodesk-server.exe.prev` on Windows). The `rollback` command puts it back and keeps the replaced one as `.prev`, so a second rollback undoes the first. Check that the `.prev` file exists and restart the service afterwards:
 
 ```bash
-sudo /opt/neodesk/neodesk-server rollback &&
+sudo -u neodesk /opt/neodesk/neodesk-server rollback &&
 sudo systemctl restart neodesk-server &&
 sudo systemctl status neodesk-server --no-pager
 ```
