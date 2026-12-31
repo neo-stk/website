@@ -1297,6 +1297,15 @@
 		"the-audit-log",
 		"on-the-command-line"
 	],
+	"console/device-verification": [
+		"what-it-proves-and-what-it-doesnt",
+		"the-list",
+		"a-chip-that-changed",
+		"two-computers-with-one-chip",
+		"requiring-a-chip",
+		"after-a-restart-or-a-move",
+		"macs"
+	],
 	"console/devices": [
 		"searching",
 		"status-filters",
