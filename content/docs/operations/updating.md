@@ -340,6 +340,14 @@ The script takes the image of a release by the digest in the release's signed li
 
 The script also replaces `docker-compose.yml` with the one of the release the image tag names, and itself with that release's `neodesk-docker.sh`, both checked against the release's signed `SHA256SUMS`. On a machine without OpenSSL 3 the installed image checks the signature. A compose file you changed by hand stays, and the new one is saved next to it as `docker-compose.yml.new`. Keep your own changes in `docker-compose.override.yml` in the same folder, which Docker Compose reads as well.
 
+Up to 4.3.7 the script also said this about an unchanged `docker-compose.yml` once you had gone back to an older version, and kept the old file from then on. If you see the message without having changed the file, put the new one in its place once and run the update again. Later updates replace it by themselves.
+
+```bash
+cd /opt/neodesk/docker
+sudo mv docker-compose.yml.new docker-compose.yml
+sudo bash neodesk-docker.sh update
+```
+
 Since 3.6.0-rc.5 the data volume is mounted at `/opt/neodesk/data` in the container instead of `/opt/rustdesk`. The script's update changes `/opt/rustdesk` to `/opt/neodesk/data` in `.env`, in a compose file you changed and in `docker-compose.override.yml`, and the old files stay in its backup. A compose file of your own that still mounts the volume at `/opt/rustdesk` keeps working, and the container's log says to change it to `/opt/neodesk/data`.
 
 `NEODESK_IMAGE_TAG` in `.env` decides which image you get, `latest` unless you set one. With a version pinned there, `docker compose pull` gets nothing newer: change the tag first, or give the script `--tag latest`.

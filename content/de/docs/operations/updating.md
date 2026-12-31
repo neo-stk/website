@@ -345,6 +345,14 @@ Das Skript nimmt das Image eines Releases über den Digest aus der signierten Li
 
 Das Skript ersetzt außerdem `docker-compose.yml` durch die Fassung des Releases, das der Image-Tag nennt, und sich selbst durch das `neodesk-docker.sh` dieses Releases, beide gegen die signierten `SHA256SUMS` des Releases geprüft. Auf einem Rechner ohne OpenSSL 3 prüft das installierte Image die Signatur. Eine Compose-Datei, die du von Hand geändert hast, bleibt, und die neue wird daneben als `docker-compose.yml.new` gespeichert. Halte deine eigenen Änderungen in `docker-compose.override.yml` im selben Ordner, das Docker Compose ebenfalls liest.
 
+Bis 4.3.7 meldete das Skript das auch bei einer unveränderten `docker-compose.yml`, sobald du einmal zu einer älteren Version zurückgegangen warst, und behielt von da an die alte Datei. Wenn du die Meldung siehst, ohne die Datei geändert zu haben, setze die neue einmal an ihre Stelle und starte das Update noch einmal. Spätere Updates ersetzen sie wieder von selbst.
+
+```bash
+cd /opt/neodesk/docker
+sudo mv docker-compose.yml.new docker-compose.yml
+sudo bash neodesk-docker.sh update
+```
+
 Seit 3.6.0-rc.5 ist das Daten-Volume im Container unter `/opt/neodesk/data` eingebunden statt unter `/opt/rustdesk`. Das Update des Skripts ändert `/opt/rustdesk` in `.env`, in einer Compose-Datei, die du geändert hast, und in `docker-compose.override.yml` zu `/opt/neodesk/data`, und die alten Dateien bleiben in seinem Backup. Eine eigene Compose-Datei, die das Volume noch unter `/opt/rustdesk` einbindet, funktioniert weiter, und das Log des Containers sagt, dass du sie auf `/opt/neodesk/data` ändern sollst.
 
 `NEODESK_IMAGE_TAG` in `.env` entscheidet, welches Image du bekommst, `latest`, solange du keinen Tag setzt. Ist dort eine Version festgelegt, holt `docker compose pull` nichts Neueres. Ändere dann zuerst den Tag, oder gib dem Skript `--tag latest` mit.
