@@ -72,7 +72,7 @@ When the console asks for a restart after an update or a restore, the process en
 | `metrics`, `logging`, `reload` | Prometheus metrics, the log format, reloading the settings. |
 | `protos`, `proto` | The protocol schemas and the Go code generated from them. |
 
-`cmd/` holds tools that are not part of the binary: `embed-webui` (below), `repotool` (version bumps, the translation check and the [repository checks](/docs/development/tests-and-checks#repository-checks)), `release-manifest` (writes a release's manifest and its signature), `devseed` (fills a local console with fake data) and `ws-register-test` (sends a registration over the ID server's WebSocket).
+`cmd/` holds tools that are not part of the binary: `embed-webui` (below), `repotool` (version bumps, the translation check and the [repository checks](/docs/development/tests-and-checks#repository-checks)), `release-manifest` (writes a release's manifest and its signature) and `devseed` (fills a local console with fake data).
 
 ### The commands
 
@@ -102,7 +102,7 @@ The console is the package `console`. It listens on its own port, `CONSOLE_PORT`
 - `console/onboard` and `console/routes/onboard` are [Add a computer](/docs/console/add-a-computer) and [Quick support](/docs/console/quick-support): invites (join codes), quick support sessions (support codes), the data behind the pages `/join/<code>` and `/s/<code>`, and the client package served under the code's file name. The API server keeps the codes and answers their routes only to the console in the same process.
 - `console/clientrelease` is the client release cache. It takes the official client packages from the releases of the client fork (`NEODESK_CLIENT_REPO`; the latest release, the newest pre-release when the repository has no stable release, or the release in `NEODESK_CLIENT_RELEASE_TAG`), uses a release only when its `SHA256SUMS` carries a valid release signature, and downloads each package once, checks it against the sums and keeps it in `client-releases` in the data folder.
 - `console/meshproxy` passes the MeshCentral sockets to the MeshCentral gateway in the same process. `console/cdapproxy` passes the browser's sockets for a CDAP device's terminal, desktop, video, files and audio to the API server, after the console's own checks.
-- The console's texts are in `console/static/files/lang`, one file per language, 26 in all, with English in `en.json`. `go run ./cmd/repotool i18n-check --system console` checks that the files agree; see [Translations](/docs/development/translations).
+- The console's texts are in `console/static/files/lang`, one file per language, 26 in all, with English in `en.json`. `go run ./cmd/repotool i18n-check` checks that the files agree; see [Translations](/docs/development/translations).
 - `console/contract` is a black-box suite with recorded answers for every console route and every role; it checks that the console still gives them. See [The contract suite](/docs/development/tests-and-checks#the-contract-suite).
 
 ### How the web app gets into the binary

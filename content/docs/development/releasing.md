@@ -92,8 +92,6 @@ The signing key is the repository secret `RELEASE_SIGNING_KEY`, an ed25519 priva
 
 The stable channel installs the newest stable release. In a repository without one, such as a fork, it installs the newest pre-release, and the development build only when there is no pre-release either. The manifest's branch field names the update channel, `main` for stable and `dev` for development, as installs store it in `UPDATE_GITHUB_BRANCH`; it is not the git branch.
 
-**Build & Release Go Server** is a separate workflow that builds the server without the web console on pushes to `main` and on tags. It keeps the binaries as files of its run and publishes nothing.
-
 ### Client releases
 
 [neo-stk/neodesk-client](https://github.com/neo-stk/neodesk-client) publishes Desktop and Headless together under `desktop-v<version>`. The server release key signs `SHA256SUMS` without the extra line. Companion releases use `companion-v<version>`, with the version in `Cargo.toml`, and a separate key to sign `manifest.json`. The signature is in `manifest.sig`. See [Check a download yourself](/docs/getting-started/linux#check-a-download).

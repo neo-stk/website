@@ -23,7 +23,7 @@ A pull request runs only the jobs its files need; changed Markdown files need no
 
 | Job | Runs when these change | What it does |
 |-----|------------------------|--------------|
-| repo checks | always | gitleaks over the files, the sensitive path check, the repotool checks `check-port-docs`, `check-pairing-i18n` and `check-js` (see [Repository checks](/docs/development/tests-and-checks#repository-checks)), the security regression check with its own test, `bump-version --verify`, and whether the Go protobuf code matches the `.proto` files. |
+| repo checks | always | gitleaks over the files, the sensitive path check, the repotool check `check-js` (see [Repository checks](/docs/development/tests-and-checks#repository-checks)), the security regression check with its own test, `bump-version --verify`, and whether the Go protobuf code matches the `.proto` files. |
 | kubernetes manifests | always | Lints the Helm chart and checks that the manifests in `deploy/kubernetes` are the rendered chart. |
 | go vet and mesh interop | `neodesk-server/`, the web app's routes | `go vet`, also for macOS and FreeBSD, `govulncheck` and the mesh interop tests. |
 | go test | as above | The Go tests on SQLite and on PostgreSQL, four runners each. |
@@ -41,7 +41,7 @@ A pull request runs only the jobs its files need; changed Markdown files need no
 
 The nightly run does every job, with the race detector in the Go tests and twelve runners per database. When it fails, it opens the issue "Nightly CI failed", or comments on it. To run CI by hand on a branch: `gh workflow run ci.yml --ref <branch>`, with `-f mode=pr` for the quick form.
 
-Started by hand with an image tag, Installer CI runs the two smoke jobs on that published image instead, with the compose files of the commit it was built from. The console's port is 3375 for an image of 3.6.0-rc.5 or later and 5000 for an older one.
+Started by hand with an image tag, Installer CI runs the smoke job on that published image instead, with the compose files of the commit it was built from. The console's port is 3375 for an image of 3.6.0-rc.5 or later and 5000 for an older one.
 
 ## Release workflows
 
@@ -49,7 +49,6 @@ Started by hand with an image tag, Installer CI runs the two smoke jobs on that 
 |----------|------|
 | Version Bump | Every push to `main`, except the bump commits themselves |
 | Release Go server | A `v*` tag, a push to `main` that changes the server or the web app, or by hand. On a tag it also starts VM image and VM release images, which build the VM images. |
-| Build & Release Go Server | Pushes to `main`, `v*` tags, or by hand; keeps its builds as files of the run only |
 | Build & Publish Docker Images | Started by Version Bump after each bump on `main`, a pushed `v*` tag, or by hand |
 
 ## Scheduled workflows
@@ -57,7 +56,7 @@ Started by hand with an image tag, Installer CI runs the two smoke jobs on that 
 | Workflow | When | What it does |
 |----------|------|--------------|
 | CI | Every night | Every job in full, see [the jobs of CI](#jobs-of-ci). |
-| CodeQL | Mondays, or by hand | Code scanning for JavaScript and TypeScript, Go, Python, Rust and the workflows. |
+| CodeQL | Mondays, or by hand | Code scanning for JavaScript and TypeScript, Go, Python and the workflows. |
 | RustDesk Upstream Watch | Monday, Wednesday and Friday, or by hand | Looks for new stable releases of the RustDesk client and server, opens an issue with the label "Next Updates" for each to review, and commits the last seen tags in `config/rustdesk-upstream-watch.json` to `main`. See [The upstream watch](/docs/development/rustdesk-compatibility#the-upstream-watch). |
 | Remote Gateway Supply Chain | Mondays, pull requests that touch `remote-gateway/`, or by hand | Checks the pinned upstream source of the remote gateway, its checksums and licenses, and runs the gateway's Go security tests. |
 | Remote Gateway Dependency Update | Mondays, or by hand | Opens a pull request into `main` when the pinned gateway source has a newer version. |
@@ -67,7 +66,7 @@ Dependabot opens grouped update pull requests every week for the web app's npm p
 
 ## What one push to main starts
 
-A push to `main` starts Version Bump, Build & Release Go Server and, when its paths match, Installer CI and Release Go server. CI does not run again: the pull request was tested. The bump commit is pushed with the workflow's own token, which starts no workflow, so Version Bump starts the Docker image build for `main` itself, with the tag `dev`.
+A push to `main` starts Version Bump and, when its paths match, Installer CI and Release Go server. CI does not run again: the pull request was tested. The bump commit is pushed with the workflow's own token, which starts no workflow, so Version Bump starts the Docker image build for `main` itself, with the tag `dev`.
 
 So one push can show several runs, and when several of them fail, the causes are often unrelated. Look at each run on its own.
 
