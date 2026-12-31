@@ -98,6 +98,21 @@ On Windows, in PowerShell as Administrator, this is the check the installer runs
 - With `HTTPS_ENABLED=true` and a certificate, the console is on port 5443 and the plain port redirects there, or shows a page that asks you to set `PANEL_PUBLIC_HOST`.
 - The firewall. The Linux and Windows installers open the console's ports in the machine's own firewall; a firewall in front of the machine, such as a cloud provider's, is up to you. See [Ports and firewall](/docs/operations/ports).
 
+## A database table is damaged {#a-database-table-is-damaged}
+
+A failing disk or a power cut can damage a table of the database. The server's log then says `the database table tickets is damaged`, with the table's name, and a page that needs it says so too. The rest of NeoDesk works. Without the core tables, such as accounts, permissions and settings, the server or its console doesn't start.
+
+With a damaged audit log nobody can sign in anew, because every sign-in needs its entry there. Somebody who is still signed in can go on working and update.
+
+**Restoring a backup on the same server doesn't repair the table:** everything else comes back, the damaged table stays as it is. Restore into a new database instead:
+
+1. Make a new backup under **Settings**, **Backups & updates**, **Backups**, if the console still opens. It holds every table that can be read. Keep your last complete backup too.
+2. Set up a [new server](/docs/operations/backup#on-a-new-machine), or a new VM from the [VM image](/docs/getting-started/vm-image).
+3. Restore the last complete backup there. For newer data restore the new one instead; it lacks what was in the damaged table.
+4. Check the disk of the old machine before you use it again.
+
+If you have a snapshot of the VM from before the damage, going back to it is quicker. What changed since then is lost.
+
 ## Forgot the admin password
 
 In Docker, `neodesk-show-admin-credentials` prints the first password only until someone changes it; see [Get the admin password](/docs/getting-started/docker#get-the-admin-password). On an install made with the script, this gives `admin` a new random password and prints it once; `--user <name>` picks another account:

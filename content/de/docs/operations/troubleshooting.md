@@ -97,6 +97,21 @@ Unter Windows, in PowerShell als Administrator, ist das die Prüfung, die der In
 - Mit `HTTPS_ENABLED=true` und einem Zertifikat liegt die Konsole auf Port 5443, und der unverschlüsselte Port leitet dorthin weiter oder zeigt eine Seite, die dich bittet, `PANEL_PUBLIC_HOST` zu setzen.
 - Die Firewall. Die Installer für Linux und Windows öffnen die Ports der Konsole in der Firewall des Rechners; eine Firewall vor dem Rechner, etwa die eines Cloud-Anbieters, ist deine Sache. Siehe [Ports und Firewall](/docs/operations/ports).
 
+## Eine Datenbanktabelle ist beschädigt {#a-database-table-is-damaged}
+
+Eine defekte Festplatte oder ein Stromausfall kann eine Tabelle der Datenbank beschädigen. Im Log des Servers steht dann `the database table tickets is damaged` mit dem Namen der Tabelle, und eine Seite, die sie braucht, sagt es ebenfalls. Der Rest von NeoDesk funktioniert. Ohne die Kerntabellen, etwa Konten, Berechtigungen und Einstellungen, startet der Server oder seine Konsole nicht.
+
+Ist das Audit-Protokoll beschädigt, kann sich niemand neu anmelden, weil jede Anmeldung dort ihren Eintrag braucht. Wer noch angemeldet ist, kann weiterarbeiten und das Update starten.
+
+**Eine Sicherung auf demselben Server einzuspielen repariert die Tabelle nicht:** Alles andere kommt zurück, die beschädigte Tabelle bleibt, wie sie ist. Spiele die Sicherung stattdessen in eine neue Datenbank ein:
+
+1. Lege unter **Einstellungen**, **Sicherungen und Updates**, **Sicherungen** eine neue Sicherung an, wenn die Konsole noch öffnet. Sie enthält jede Tabelle, die sich lesen lässt. Behalte auch deine letzte vollständige Sicherung.
+2. Richte einen [neuen Server](/docs/operations/backup#on-a-new-machine) ein oder eine neue VM aus dem [VM-Image](/docs/getting-started/vm-image).
+3. Spiele dort die letzte vollständige Sicherung ein. Brauchst du neuere Daten, nimm stattdessen die neue; ihr fehlt, was in der beschädigten Tabelle stand.
+4. Prüfe die Festplatte des alten Rechners, bevor du ihn wieder verwendest.
+
+Hast du einen Snapshot der VM von vor dem Schaden, geht es schneller, zu ihm zurückzukehren. Was sich seitdem geändert hat, ist verloren.
+
 ## Admin-Passwort vergessen {#forgot-the-admin-password}
 
 Unter Docker gibt `neodesk-show-admin-credentials` das erste Passwort nur so lange aus, bis jemand es ändert; siehe [Das Admin-Passwort holen](/docs/getting-started/docker#get-the-admin-password). Bei einer Installation mit dem Skript gibt dieser Befehl `admin` ein neues zufälliges Passwort und zeigt es einmal an; `--user <name>` wählt ein anderes Konto:
