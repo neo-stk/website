@@ -2288,7 +2288,8 @@
 		"connections-fail-through-the-relay",
 		"behind-a-proxy-signed-out-or-the-wrong-address",
 		"docker-the-container-does-not-stay-up",
-		"lost-the-phone-and-the-recovery-codes-too"
+		"lost-the-phone-and-the-recovery-codes-too",
+		"a-database-table-is-damaged"
 	],
 	"operations/updating": [
 		"before-you-update",
