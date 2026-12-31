@@ -2530,7 +2530,14 @@
 		"report-a-connection-this-page-misses",
 		"this-website",
 		"neodesk-companion-releases",
-		"idle-time"
+		"idle-time",
+		"desktop",
+		"desktop-storage",
+		"desktop-server",
+		"desktop-sessions",
+		"desktop-control",
+		"desktop-hosts",
+		"desktop-delete"
 	],
 	"use-cases/company-it": [
 		"sign-in-with-the-companys-accounts",
