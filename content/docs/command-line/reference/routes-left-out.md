@@ -479,7 +479,6 @@ Used by the person who got a link or the device that joins with it, not by an ad
 - `GET /api/d/{public_id}/page`
 - `GET /api/guest/access-links/peers`
 - `GET /api/guest/access-links/validate`
-- `GET /api/mesh/share/validate`
 - `GET /api/onboard/public/{code}`
 - `GET /api/onboard/public/{code}/download`
 - `GET /api/onboard/public/{code}/state`
