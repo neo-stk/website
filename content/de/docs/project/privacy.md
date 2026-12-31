@@ -1,10 +1,10 @@
 ---
 title: Datenschutz
-description: Was NeoDesk auf deinem Server speichert und welche Hosts der Server, die Konsole und die Installer kontaktieren, und wann.
+description: Was NeoDesk auf deinem Server und NeoDesk Desktop auf deinem Computer speichert, was die App sendet und welche Hosts sie kontaktieren, und wann.
 order: 2
 ---
 
-NeoDesk läuft auf einem Rechner, den du kontrollierst. Das Projekt betreibt keinen Dienst, der deine Geräte, Konten oder Sitzungen empfängt, und der Code schickt keine Analysedaten, Absturzberichte oder Nutzungsdaten an irgendwen. Diese Seite listet, was der Server speichert, und jeden Host, den er kontaktiert. Sie beschreibt den Code von NeoDesk {{VERSION}} aus [neo-stk/neodesk](https://github.com/neo-stk/neodesk); andere Builds können abweichen.
+NeoDesk läuft auf einem Rechner, den du kontrollierst. Das Projekt betreibt keinen Dienst, der deine Geräte, Konten oder Sitzungen empfängt, und der Code schickt keine Analysedaten, Absturzberichte oder Nutzungsdaten an irgendwen. Diese Seite behandelt zuerst den Server und dann [NeoDesk Desktop](#desktop), die App auf deinem Computer: was sie speichern, was sie senden und jeden Host, den sie kontaktieren. Der Teil über den Server beschreibt den Code von NeoDesk {{VERSION}} aus [neo-stk/neodesk](https://github.com/neo-stk/neodesk); andere Builds können abweichen.
 
 ## Was auf deinem Server bleibt {#what-stays-on-your-server}
 
@@ -110,6 +110,87 @@ Auch die Installer fragen nach der öffentlichen IP-Adresse des Servers:
 | `neodesk.sh` unter Linux | ifconfig.me, icanhazip.com |
 | `neodesk.ps1` unter Windows | ipv4.icanhazip.com, ifconfig.me, icanhazip.com |
 | Das Docker-Image, bei jedem Start, solange `RELAY_SERVERS` leer ist | checkip.amazonaws.com, api.ipify.org, ifconfig.me |
+
+## NeoDesk Desktop {#desktop}
+
+Dieser Teil handelt von der App auf deinem Computer. Er beschreibt NeoDesk Desktop 1.8.1 aus [neo-stk/neodesk-client](https://github.com/neo-stk/neodesk-client). Hinter der App steht kein Server von uns: Geräte, Konten und Sitzungen laufen über den NeoDesk-Server, den du oder jemand für dich eingerichtet hat. Wer ihn betreibt, entscheidet, was mit den Daten darauf passiert. Frag dort nach der Datenschutzerklärung. Solange kein Server eingestellt ist, meldet sich die App nirgends an.
+
+### Was die App auf deinem Computer speichert {#desktop-storage}
+
+- **Identität:** die ID des Computers und sein Schlüsselpaar.
+- **Passwörter für diesen Computer:** das permanente Passwort als Hash mit Salt, die PIN zum Entsperren und das Zwei-Faktor-Geheimnis verschlüsselt. Das Einmalpasswort wird nie auf die Festplatte geschrieben.
+- **Computer, mit denen du verbunden warst:** ID, Name, System, Ansichtseinstellungen und Tunnel. Ein Passwort bleibt nur gespeichert, wenn du **Passwort merken** ankreuzt, und dann verschlüsselt.
+- **Anmeldung an deinem Server:** das Anmelde-Token, dein Name und Bild, das eigene Token des Geräts und eine verschlüsselte Kopie deines Adressbuchs.
+- **Im Netzwerk gefundene Computer:** ID, Name, angemeldete Person, System, IP- und MAC-Adresse.
+- **Logs:** eine Datei pro Tag, bis zu 90 Dateien je Teil der App. Darin stehen IDs und IP-Adressen von Computern, die sich verbunden haben, und es können Pfade übertragener Dateien darin stehen.
+- **Aufzeichnungen,** wenn du eine Sitzung aufzeichnest oder eine Regel es verlangt. Automatisch wird nur aufgezeichnet, wenn du oder die Regel deines Servers das einschaltet.
+- **Berichte, die dein Server noch nicht bekommen hat:** verschlüsselt, bis zu 7 Tage.
+
+Was hier verschlüsselt ist, ist an diesen Computer gebunden. Das schützt eine kopierte Datei, aber nicht vor jemandem, der diesen Computer mit deinem Konto benutzen kann. Das Anmelde-Token und das Token des Geräts sind nicht verschlüsselt.
+
+| System | Einstellungen | Logs |
+|---|---|---|
+| Windows, dein Konto | `%APPDATA%\NeoDesk Desktop\config` | `%APPDATA%\NeoDesk Desktop\log` |
+| Windows, der Hintergrunddienst | `%ProgramData%\NeoDesk Desktop\config` | `%ProgramData%\NeoDesk Desktop\log` |
+| Linux | `~/.config/neodeskdesktop` | `~/.local/share/logs/NeoDesk Desktop` |
+| macOS | `~/Library/Preferences` | `~/Library/Logs/NeoDesk Desktop` |
+
+Aufzeichnungen deiner eigenen Sitzungen liegen im Ordner `NeoDesk Desktop` bei deinen Videos. Aufzeichnungen von Sitzungen auf diesem Computer liegen unter Windows in `C:\ProgramData\NeoDesk Desktop\recording`. Die Einstellungen zeigen beide Ordner.
+
+### Was die App an deinen Server sendet {#desktop-server}
+
+- **Um gefunden zu werden:** ID, Maschinen-ID, öffentlicher Schlüssel, Hostname, System und App-Version. Der Server sieht die IP-Adresse des Computers.
+- **Über den Computer:** Prozessor, Arbeitsspeicher, Architektur, Betriebssystem, Hostname, Domäne und angemeldete Person, dazu alle ein bis zwei Minuten die Auslastung von Prozessor, Arbeitsspeicher, Festplatte und Netzwerk.
+- **Über Sitzungen auf diesem Computer:** wer verbunden war, mit ID, Name, IP-Adresse und Art der Anmeldung, wann die Sitzung anfing und endete, und Pausen darin. Bei einer Dateiübertragung der Ordner, die Zahl der Dateien sowie Namen und Größen der zehn größten. Nicht, was in den Dateien steht. Auch fehlgeschlagene und blockierte Versuche werden gemeldet.
+- **Wenn du dich anmeldest:** Benutzername und Passwort oder die Anmeldung deines Anbieters, danach dein Adressbuch.
+- **Support-Chat:** die Nachrichten und Dateien, die du dort schickst.
+- **App-Aktivität:** die Namen der benutzten Programme und wie lange, nie die Fenstertitel. Aus, bis **App-Aktivität mit dem Server teilen** eingeschaltet wird. Die [Leerlaufzeit](#idle-time) hat einen eigenen Schalter und ist ebenfalls aus.
+- **Aufzeichnungen** von Sitzungen auf diesem Computer, nur wenn die Aufzeichnungsregel des Servers sie verlangt.
+
+Erlaubt ein Administrator dieses Computers dem Server, ihn zu verwalten, können die Betreiber des Servers darauf auch Skripte ausführen, seine Dateien öffnen, sein Systemprotokoll lesen, seine Einstellungen ändern und ein Passwort für den unbeaufsichtigten Zugriff setzen. Die Listen der laufenden Programme und Dienste bekommen sie auch ohne das.
+
+Nimm einen Server mit HTTPS. Über einfaches HTTP lassen sich Anmeldungen und die Daten über den Computer unterwegs mitlesen.
+
+Wie lange der Server diese Daten aufbewahrt, steht unter [Monitoring](/docs/operations/monitoring#how-long-records-are-kept).
+
+### Was mit den Daten einer Sitzung passiert {#desktop-sessions}
+
+Bei einer Sitzung zwischen zwei Apps gehen Bildschirm, Ton, Tastatur und Maus, Zwischenablage, Dateien und der Chat der Sitzung direkt von einem Computer zum anderen. Gibt es keinen direkten Weg, laufen sie über das Relay. Das gehört zu deinem Server oder ist eines, das sein Betreiber eingetragen hat.
+
+Die Sitzung ist zwischen den beiden Computern verschlüsselt. Server und Relay reichen sie weiter, ohne sie lesen zu können. Sie sehen, welche Computer verbunden sind, ihre Adressen, wann, und wie viele Daten fließen. Dein Server bürgt für den Schlüssel des anderen Computers; darin vertraust du seinem Betreiber. Vom Bildschirm, den Eingaben, der Zwischenablage und den Dateien behält der Server nichts, außer den Berichten oben und Aufzeichnungen, die seine Regel verlangt.
+
+Eine installierte App lehnt unverschlüsselte Sitzungen auf diesem Computer ab. Kann eine Verbindung zu einem anderen Computer nicht verschlüsselt werden, etwa über dessen IP-Adresse, fragt dich die App vorher.
+
+Der Computer, mit dem du dich verbindest, bekommt deine ID, deinen Namen, dein System und dein Bild.
+
+### Wer sich verbinden kann und was du abschalten kannst {#desktop-control}
+
+- Jemand kommt herein, wenn du es am Bildschirm erlaubst, oder mit dem Einmalpasswort oder einem permanenten Passwort. Eine neue Installation hat kein permanentes Passwort. Die Richtlinie einer Organisation kann jedes Mal deine Zustimmung verlangen oder die eigenen Leute ohne sie hereinlassen.
+- Während einer Sitzung steht in einer Leiste am Bildschirm, wer verbunden ist und ob aufgezeichnet wird. **Sitzung beenden** beendet sie sofort.
+- Unter **Einstellungen**, **Sicherheit** kannst du Tastatur und Maus, Zwischenablage, Dateiübertragung, Ton, Kamera, Terminal, Tunnel, Neustart und Aufzeichnung einzeln abschalten. Sie sind anfangs an.
+- Ist **Verbindungen zu diesem Computer erlauben** aus, kann sich niemand verbinden.
+- Im lokalen Netzwerk antwortet eine installierte App anderen NeoDesk-Apps, die nach Computern suchen, mit ID, Name, angemeldeter Person, System und MAC-Adresse. **Im lokalen Netzwerk verbergen** schaltet das ab.
+
+### Andere Hosts, die die App kontaktiert {#desktop-hosts}
+
+| Host | Wann | Was er bekommt |
+|---|---|---|
+| github.com, api.github.com und die Datei-Hosts von GitHub | Um nach Updates zu suchen und sie zu laden, beim Start der App und bei einer installierten App auch im Hintergrund | Deine IP-Adresse und den Namen der App, keine ID |
+| stun.l.google.com, stun.cloudflare.com, stun.nextcloud.com | Um die öffentliche IPv6-Adresse des Computers zu erfahren, beim Start des Dienstes der App und vor manchen Verbindungen; für IPv4 nur, wenn **Direkte Verbindungen** an ist | Deine IP-Adresse |
+| api.telegram.org | Nur, wenn du Telegram für Zwei-Faktor-Codes einrichtest | Den Code und das Token deines Bots |
+| Adressen, die dein Server für sein Logo oder das Bild einer Person nennt | Wenn die App sie anzeigt | Deine IP-Adresse |
+
+Damit die App GitHub nicht mehr fragt, schalte **Beim Start nach Updates suchen** und **Updates automatisch installieren** aus. Ist ein Proxy oder WebSocket eingestellt, fragt die App die STUN-Server nicht. Links zu unserer Website, zur Doku und zu GitHub öffnen sich im Browser, wenn du sie anklickst.
+
+Die App hat keine Werbung, keine Analyse und keine Absturzberichte.
+
+### Die Daten löschen {#desktop-delete}
+
+- **Löschen** im Menü eines Computers entfernt ihn mit seinem gemerkten Passwort. **Gespeichertes Passwort löschen** entfernt nur das Passwort.
+- Abmelden entfernt das Anmelde-Token und deinen Namen.
+- Aufzeichnungen und Logs bleiben, bis du die Dateien in den Ordnern oben löschst. Bei den Logs fällt die älteste Datei weg, wenn es mehr als 90 sind.
+- Deinstallieren entfernt das Programm und seinen Dienst, lässt aber Einstellungen, Schlüssel, Logs und Aufzeichnungen liegen, damit eine neue Installation ihre ID behält. Lösche danach die Ordner oben, um sie zu entfernen. Unter Debian und Ubuntu entfernt `apt purge` die Einstellungen des Dienstes.
+- Was der Server über den Computer hat, löscht sein Betreiber in der Konsole.
 
 ## Eine Verbindung melden, die hier fehlt {#report-a-connection-this-page-misses}
 
