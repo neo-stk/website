@@ -288,7 +288,13 @@ Arbeite im Compose-Ordner mit dem Konto, das diese Docker-Installation verwaltet
 
    Der Dienst zeigt `active (running)`, und `gzip -t` meldet keinen Fehler.
 
-Der Menüpunkt **Backup** des Installers, den jedes Update als Erstes ausführt, funktioniert bei laufendem Server. Er schreibt `/opt/neodesk-backups/neodesk_backup_<time>.tar.gz` mit demselben Archiv wie **Sicherung herunterladen** auf der Seite **Sicherungen** der Konsole (unter SQLite wie unter PostgreSQL) und dazu eine Kopie des Schlüsselpaars, des API-Schlüssels und von `.admin_credentials`. Die systemd-Unit, `.device_vault_key` und `.integrations_key` lässt er weg. Nur root kann die Backups lesen: Der Ordner hat 0700 und jedes Archiv 0600. Die neuesten fünf bleiben, ältere werden entfernt; `BACKUP_KEEP=<number>` in der Umgebung des Installers behält eine andere Zahl, `BACKUP_KEEP=0` alle. Ein Update, das das Release schon installiert vorfindet, macht kein Backup. Bis 3.6.0-rc.4 landeten die Backups in `/opt/rustdesk-backups`; der erste Lauf des neuen Installers als root verschiebt sie nach `/opt/neodesk-backups`. Unter Windows schreibt derselbe Menüpunkt eine ZIP-Datei nach `C:\NeoDesk-Backups`, die nur Administratoren und SYSTEM öffnen können.
+Der Menüpunkt **Backup** des Installers, den jedes Update als Erstes ausführt, funktioniert bei laufendem Server. Er schreibt `/opt/neodesk-backups/neodesk_backup_<time>.tar.gz` mit demselben Archiv wie **Sicherung herunterladen** auf der Seite **Sicherungen** der Konsole (unter SQLite wie unter PostgreSQL) und dazu eine Kopie des Schlüsselpaars, des API-Schlüssels und von `.admin_credentials`. Die systemd-Unit, `.device_vault_key` und `.integrations_key` lässt er weg. Nur root kann die Backups lesen: Der Ordner hat 0700 und jedes Archiv 0600. Die neuesten fünf bleiben, ältere werden entfernt; `BACKUP_KEEP=<number>` in der Umgebung des Installers behält eine andere Zahl, `BACKUP_KEEP=0` alle. Ein Backup ohne die ganze Datenbank hat `-incomplete` im Namen, bricht das Update ab und zählt für diese Zahl nicht. Ein Update, das das Release schon installiert vorfindet, macht kein Backup. Bis 3.6.0-rc.4 landeten die Backups in `/opt/rustdesk-backups`; der erste Lauf des neuen Installers als root verschiebt sie nach `/opt/neodesk-backups`. Unter Windows schreibt derselbe Menüpunkt eine ZIP-Datei nach `C:\NeoDesk-Backups`, die nur Administratoren und SYSTEM öffnen können.
+
+Um unter Linux zu aktualisieren, obwohl das Backup fehlschlägt, öffne den Installer und wähle **Repair installation**, **Repair binaries**. Das setzt das neueste Release ein und fragt, wenn das Backup wieder fehlschlägt, ob es ohne weitergehen soll:
+
+```bash
+sudo neodesk-setup
+```
 
 ## Wiederherstellen {#restore}
 
