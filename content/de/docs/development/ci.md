@@ -22,7 +22,7 @@ Ein Pull Request startet nur die Jobs, die seine Dateien brauchen; geänderte Ma
 
 | Job | Läuft, wenn sich das ändert | Was er macht |
 |-----|-----------------------------|--------------|
-| repo checks | immer | gitleaks über die Dateien, die Prüfung auf sensible Pfade, die Prüfungen `check-port-docs`, `check-pairing-i18n` und `check-js` von repotool (siehe [Prüfungen des Repositorys](/docs/development/tests-and-checks#repository-checks)), die Prüfung auf Sicherheitsregressionen mit eigenem Test, `bump-version --verify` und ob der Go-Protobuf-Code zu den `.proto`-Dateien passt. |
+| repo checks | immer | gitleaks über die Dateien, die Prüfung auf sensible Pfade, die Prüfung `check-js` von repotool (siehe [Prüfungen des Repositorys](/docs/development/tests-and-checks#repository-checks)), die Prüfung auf Sicherheitsregressionen mit eigenem Test, `bump-version --verify` und ob der Go-Protobuf-Code zu den `.proto`-Dateien passt. |
 | kubernetes manifests | immer | Prüft das Helm-Chart mit `helm lint` und ob die Manifeste in `deploy/kubernetes` dem gerenderten Chart entsprechen. |
 | go vet and mesh interop | `neodesk-server/`, die Routen der Web-App | `go vet`, auch für macOS und FreeBSD, `govulncheck` und die Mesh-Interop-Tests. |
 | go test | wie oben | Die Go-Tests auf SQLite und auf PostgreSQL, je vier Runner. |
@@ -40,7 +40,7 @@ Ein Pull Request startet nur die Jobs, die seine Dateien brauchen; geänderte Ma
 
 Der nächtliche Lauf führt jeden Job aus, die Go-Tests mit dem Race-Detector und zwölf Runnern pro Datenbank. Schlägt er fehl, öffnet er das Issue „Nightly CI failed“ oder kommentiert es. So startest du CI von Hand auf einem Branch: `gh workflow run ci.yml --ref <branch>`, mit `-f mode=pr` in der schnellen Form.
 
-Startest du Installer CI von Hand mit einem Image-Tag, laufen die beiden Smoke-Jobs stattdessen mit diesem veröffentlichten Image und den Compose-Dateien des Commits, aus dem es gebaut wurde. Der Port der Konsole ist 3375 bei einem Image ab 3.6.0-rc.5 und 5000 bei einem älteren.
+Startest du Installer CI von Hand mit einem Image-Tag, läuft der Smoke-Job stattdessen mit diesem veröffentlichten Image und den Compose-Dateien des Commits, aus dem es gebaut wurde. Der Port der Konsole ist 3375 bei einem Image ab 3.6.0-rc.5 und 5000 bei einem älteren.
 
 ## Release-Workflows {#release-workflows}
 
@@ -48,7 +48,6 @@ Startest du Installer CI von Hand mit einem Image-Tag, laufen die beiden Smoke-J
 |----------|------|
 | Version Bump | Bei jedem Push auf `main`, außer bei den Bump-Commits selbst |
 | Release Go server | Ein `v*`-Tag, ein Push auf `main`, der den Server oder die Web-App ändert, oder von Hand. Bei einem Tag startet er auch VM image und VM release images, die die VM-Images bauen. |
-| Build & Release Go Server | Pushes auf `main`, `v*`-Tags oder von Hand; behält seine Builds nur als Dateien des Laufs |
 | Build & Publish Docker Images | Von Version Bump nach jedem Bump auf `main` gestartet, ein gepushter `v*`-Tag oder von Hand |
 
 ## Geplante Workflows {#scheduled-workflows}
@@ -56,7 +55,7 @@ Startest du Installer CI von Hand mit einem Image-Tag, laufen die beiden Smoke-J
 | Workflow | Wann | Was er macht |
 |----------|------|--------------|
 | CI | Jede Nacht | Jeder Job in voller Form, siehe [die Jobs von CI](#jobs-of-ci). |
-| CodeQL | Montags oder von Hand | Code-Scanning für JavaScript und TypeScript, Go, Python, Rust und die Workflows. |
+| CodeQL | Montags oder von Hand | Code-Scanning für JavaScript und TypeScript, Go, Python und die Workflows. |
 | RustDesk Upstream Watch | Montag, Mittwoch und Freitag oder von Hand | Sucht nach neuen stabilen Releases des RustDesk-Clients und -Servers, öffnet für jedes ein Issue mit dem Label „Next Updates“ zur Prüfung und committet die zuletzt gesehenen Tags in `config/rustdesk-upstream-watch.json` auf `main`. Siehe [Die Upstream-Überwachung](/docs/development/rustdesk-compatibility#the-upstream-watch). |
 | Remote Gateway Supply Chain | Montags, bei Pull Requests, die `remote-gateway/` ändern, oder von Hand | Prüft den gepinnten Upstream-Quellcode des Remote-Gateways, seine Prüfsummen und Lizenzen und führt die Go-Sicherheitstests des Gateways aus. |
 | Remote Gateway Dependency Update | Montags oder von Hand | Öffnet einen Pull Request auf `main`, wenn es vom gepinnten Gateway-Quellcode eine neuere Version gibt. |
@@ -66,7 +65,7 @@ Dependabot öffnet jede Woche gruppierte Update-Pull-Requests für die npm-Paket
 
 ## Was ein Push auf main startet {#what-one-push-to-main-starts}
 
-Ein Push auf `main` startet Version Bump, Build & Release Go Server und, wenn seine Pfade passen, Installer CI und Release Go server. CI läuft nicht noch einmal: Der Pull Request wurde getestet. Der Bump-Commit wird mit dem eigenen Token des Workflows gepusht, und ein solcher Push startet keinen Workflow. Deshalb startet Version Bump den Build der Docker-Images für `main` selbst, mit dem Tag `dev`.
+Ein Push auf `main` startet Version Bump und, wenn seine Pfade passen, Installer CI und Release Go server. CI läuft nicht noch einmal: Der Pull Request wurde getestet. Der Bump-Commit wird mit dem eigenen Token des Workflows gepusht, und ein solcher Push startet keinen Workflow. Deshalb startet Version Bump den Build der Docker-Images für `main` selbst, mit dem Tag `dev`.
 
 Ein Push kann also mehrere Läufe zeigen, und wenn mehrere davon fehlschlagen, haben die Ursachen oft nichts miteinander zu tun. Sieh dir jeden Lauf einzeln an.
 

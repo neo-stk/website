@@ -91,8 +91,6 @@ Der Signaturschlüssel ist das Repository-Secret `RELEASE_SIGNING_KEY`, ein priv
 
 Der stabile Kanal installiert das neueste stabile Release. In einem Repository ohne stabiles Release, etwa einem Fork, installiert er das neueste Pre-Release, und den Entwicklungs-Build nur dann, wenn es auch kein Pre-Release gibt. Das Feld branch im Manifest nennt den Update-Kanal, `main` für stabil und `dev` für Entwicklung, so wie Installationen ihn in `UPDATE_GITHUB_BRANCH` speichern; es ist nicht der git-Branch.
 
-**Build & Release Go Server** ist ein eigener Workflow, der bei Pushes auf `main` und bei Tags den Server ohne die Web-Konsole baut. Er behält die Binaries als Dateien seines Laufs und veröffentlicht nichts.
-
 ### Client-Releases {#client-releases}
 
 In [neo-stk/neodesk-client](https://github.com/neo-stk/neodesk-client) erscheinen Desktop und Headless zusammen unter `desktop-v<version>`. Der Server-Schlüssel signiert hier `SHA256SUMS` ohne zusätzliche Zeile. Companion erscheint unter `companion-v<version>` mit der Version aus `Cargo.toml`. `manifest.sig` ist die Signatur von `manifest.json` mit dem eigenen Companion-Schlüssel. So [prüfst du einen Download](/docs/getting-started/linux#check-a-download).

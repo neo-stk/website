@@ -71,7 +71,7 @@ Verlangt die Konsole nach einem Update oder einer Wiederherstellung einen Neusta
 | `metrics`, `logging`, `reload` | Prometheus-Metriken, das Log-Format, das Neuladen der Einstellungen. |
 | `protos`, `proto` | Die Protokollschemas und der daraus erzeugte Go-Code. |
 
-`cmd/` enthält Werkzeuge, die nicht zum Binary gehören: `embed-webui` (siehe unten), `repotool` (Versionsanhebungen, die Prüfung der Übersetzungen und die [Prüfungen des Repositorys](/docs/development/tests-and-checks#repository-checks)), `release-manifest` (schreibt das Manifest eines Release und seine Signatur), `devseed` (füllt eine lokale Konsole mit erfundenen Daten) und `ws-register-test` (schickt eine Registrierung über den WebSocket des ID-Servers).
+`cmd/` enthält Werkzeuge, die nicht zum Binary gehören: `embed-webui` (siehe unten), `repotool` (Versionsanhebungen, die Prüfung der Übersetzungen und die [Prüfungen des Repositorys](/docs/development/tests-and-checks#repository-checks)), `release-manifest` (schreibt das Manifest eines Release und seine Signatur) und `devseed` (füllt eine lokale Konsole mit erfundenen Daten).
 
 ### Die Befehle {#the-commands}
 
@@ -101,7 +101,7 @@ Die Konsole ist das Paket `console`. Sie lauscht auf ihrem eigenen Port, `CONSOL
 - `console/onboard` und `console/routes/onboard` stehen hinter [Computer hinzufügen](/docs/console/add-a-computer) und [Schnellhilfe](/docs/console/quick-support): Einladungen (Beitrittscodes), Schnellhilfe-Sitzungen (Support-Codes), die Daten hinter den Seiten `/join/<code>` und `/s/<code>` und das Client-Paket, das unter dem Dateinamen des Codes ausgeliefert wird. Der API-Server verwaltet die Codes und beantwortet ihre Routen nur für die Konsole im selben Prozess.
 - `console/clientrelease` ist der Cache für Client-Releases. Er holt die offiziellen Client-Pakete aus den Releases des Client-Forks (`NEODESK_CLIENT_REPO`; das neueste Release, das neueste Pre-Release, wenn das Repository kein stabiles Release hat, oder das Release in `NEODESK_CLIENT_RELEASE_TAG`). Er nutzt ein Release nur, wenn seine `SHA256SUMS` eine gültige Release-Signatur tragen. Jedes Paket lädt er einmal herunter, prüft es gegen die Prüfsummen und legt es in `client-releases` im Datenordner ab.
 - `console/meshproxy` reicht die MeshCentral-Sockets an das MeshCentral-Gateway im selben Prozess weiter. `console/cdapproxy` reicht die Sockets des Browsers für Terminal, Desktop, Video, Dateien und Audio eines CDAP-Geräts an den API-Server weiter, nachdem die Konsole ihre eigenen Prüfungen gemacht hat.
-- Die Texte der Konsole liegen in `console/static/files/lang`, eine Datei pro Sprache, 26 insgesamt, Englisch in `en.json`. `go run ./cmd/repotool i18n-check --system console` prüft, ob die Dateien zueinander passen; siehe [Übersetzungen](/docs/development/translations).
+- Die Texte der Konsole liegen in `console/static/files/lang`, eine Datei pro Sprache, 26 insgesamt, Englisch in `en.json`. `go run ./cmd/repotool i18n-check` prüft, ob die Dateien zueinander passen; siehe [Übersetzungen](/docs/development/translations).
 - `console/contract` ist eine Black-Box-Suite mit aufgezeichneten Antworten für jede Route der Konsole und jede Rolle. Sie prüft, ob die Konsole diese Antworten weiterhin gibt. Siehe [Die Contract-Suite](/docs/development/tests-and-checks#the-contract-suite).
 
 ### Wie die Web-App in das Binary kommt {#how-the-web-app-gets-into-the-binary}
