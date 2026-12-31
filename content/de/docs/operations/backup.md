@@ -314,7 +314,9 @@ Die Teile:
 - **Umgebungsdatei (.env)**: die Ports der Konsole, die Datenbankverbindung und Geheimnisse.
 - **Gerätedatenbank des Servers**: die SQLite-Datei des Servers, nur unter SQLite. Sie wird geprüft, neben die Datenbank geschrieben und beim nächsten Start an ihren Platz gesetzt.
 
-Die letzten drei brauchen einen Neustart des Dienstes. Eine ältere `.json`-Einstellungsdatei stellt Konsoleneinstellungen, Erscheinungsbild, Geräteordner, Gruppen und Adressbücher wieder her; die Teile oben gelten für sie nicht. Eine Wiederherstellung ersetzt Daten auf diesem Server und lässt sich nicht rückgängig machen. Lade deshalb vorher ein Backup des aktuellen Stands herunter.
+Nach einer [Reparatur einer beschädigten Datenbank](/docs/operations/troubleshooting#a-database-table-is-damaged) gibt es außerdem **Nur die Tabellen, die die Reparatur geleert hat**. Das füllt diese Tabellen und lässt den Rest der Datenbank, wie er ist, deshalb kannst du **Konsolendaten** und **Gerätedatenbank des Servers** nicht dazu anhaken. Auf der Kommandozeile ist es `neodesk backups restore --only-emptied`.
+
+Die letzten drei der Liste brauchen einen Neustart des Dienstes. Eine ältere `.json`-Einstellungsdatei stellt Konsoleneinstellungen, Erscheinungsbild, Geräteordner, Gruppen und Adressbücher wieder her; die Teile oben gelten für sie nicht. Eine Wiederherstellung ersetzt Daten auf diesem Server und lässt sich nicht rückgängig machen. Lade deshalb vorher ein Backup des aktuellen Stands herunter.
 
 ![Die Frage vor dem Wiederherstellen: was ersetzt wird, dass alle abgemeldet werden und was widerrufen bleibt](shot:restore-dialog)
 

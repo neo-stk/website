@@ -132,7 +132,7 @@ setup code.
 
 Pressing Enter on the VM console opens a menu (without a shell) for **Network**
 (DHCP or static IP address, gateway and DNS), **Time zone**, **New password for
-an account**, **Switch SSH off**, **Restart** and **Shut down**. There is no
+an account**, **Check the database**, **Switch SSH off**, **Restart** and **Shut down**. There is no
 default password and no local shell login.
 
 Open the HTTPS address shown on the VM console in a browser. The web console

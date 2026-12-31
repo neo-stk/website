@@ -100,18 +100,57 @@ On Windows, in PowerShell as Administrator, this is the check the installer runs
 
 ## A database table is damaged {#a-database-table-is-damaged}
 
-A failing disk or a power cut can damage a table of the database. The server's log then says `the database table tickets is damaged`, with the table's name, and a page that needs it says so too. The rest of NeoDesk works. Without the core tables, such as accounts, permissions and settings, the server or its console doesn't start.
+A failing disk or a power cut can damage a table of the database. The server's log then says `the database table tickets is damaged`, with the table's name, and a page that needs it says so too. The rest of NeoDesk works.
 
-With a damaged audit log nobody can sign in anew, because every sign-in needs its entry there. Somebody who is still signed in can go on working and update.
+A super admin repairs a SQLite database under **Settings**, **Backups & updates**, **Backups**. **Damaged database** names the tables there. Take a snapshot of the machine first if you can, then click **Repair…** and confirm with your password. The server restarts with a new database file: the damaged tables are empty, everything else is there. If only an index of a table is damaged, nothing gets lost. When the repair fails, the server goes on with the old file and the page says why.
 
-**Restoring a backup on the same server doesn't repair the table:** everything else comes back, the damaged table stays as it is. Restore into a new database instead:
+The repair needs free space for two copies of the database. If there isn't enough, it says how much is missing.
+
+**Fill the tables again:** under **Restore from a backup** on the same page choose your last complete backup and leave **Only the tables the repair emptied** ticked. Rows written since the repair stay. If the backup has another row under the same number, the newer one stays, and the page says how many rows it left out. Sessions don't come back: after a repair of theirs everyone signs in again.
+
+**Delete the damaged file** on the same page once nothing is missing any more. It stays next to the database until then and is in no backup.
+
+### When nobody can sign in {#repair-the-database-on-the-server}
+
+While the audit log is damaged nobody can sign in, because every sign-in needs its entry there. Repair the database on the server then. The command names the damaged tables and asks before it does anything; the restart after it does the repair.
+
+Linux:
+
+```bash
+sudo -u neodesk env NEODESK_ENV_FILE=/opt/NeoDeskConsole/.env /opt/neodesk/neodesk-server repair-database
+sudo systemctl restart neodesk-server
+```
+
+Docker, in the folder with the compose file:
+
+```bash
+docker compose exec -e DB_TYPE= -u neodesk neodesk neodesk-server repair-database
+docker compose restart neodesk
+```
+
+Windows, in PowerShell as Administrator:
+
+```powershell
+$env:NEODESK_ENV_FILE = 'C:\NeoDeskConsole\.env'
+C:\NeoDesk\neodesk-server.exe repair-database
+Restart-Service NeoDeskServer
+```
+
+On the [VM image](/docs/getting-started/vm-image), press Enter on the VM's screen and choose **Check the database**.
+
+The repaired audit log starts with an entry about the repair. The check of its hash chain names the gap.
+
+### What a repair doesn't empty {#what-a-repair-does-not-empty}
+
+The server needs what is in some tables, such as accounts, permissions, settings, blocks, approvals, API tokens and device rules. Empty, they would let somebody in or end a protection, so a repair refuses them, and without the most important ones the server or its console doesn't start. Restore into a new database instead. A restore on the same server doesn't repair the table.
 
 1. Make a new backup under **Settings**, **Backups & updates**, **Backups**, if the console still opens. It holds every table that can be read. Keep your last complete backup too.
 2. Set up a [new server](/docs/operations/backup#on-a-new-machine), or a new VM from the [VM image](/docs/getting-started/vm-image).
 3. Restore the last complete backup there. For newer data restore the new one instead; it lacks what was in the damaged table.
-4. Check the disk of the old machine before you use it again.
 
 If you have a snapshot of the VM from before the damage, going back to it is quicker. What changed since then is lost.
+
+With PostgreSQL, repair the tables with PostgreSQL's own tools. In every case, check the disk of the machine: it may damage the next table.
 
 ## Forgot the admin password
 

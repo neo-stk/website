@@ -99,18 +99,57 @@ Unter Windows, in PowerShell als Administrator, ist das die Prüfung, die der In
 
 ## Eine Datenbanktabelle ist beschädigt {#a-database-table-is-damaged}
 
-Eine defekte Festplatte oder ein Stromausfall kann eine Tabelle der Datenbank beschädigen. Im Log des Servers steht dann `the database table tickets is damaged` mit dem Namen der Tabelle, und eine Seite, die sie braucht, sagt es ebenfalls. Der Rest von NeoDesk funktioniert. Ohne die Kerntabellen, etwa Konten, Berechtigungen und Einstellungen, startet der Server oder seine Konsole nicht.
+Eine defekte Festplatte oder ein Stromausfall kann eine Tabelle der Datenbank beschädigen. Im Log des Servers steht dann `the database table tickets is damaged` mit dem Namen der Tabelle, und eine Seite, die sie braucht, sagt es ebenfalls. Der Rest von NeoDesk funktioniert.
 
-Ist das Audit-Protokoll beschädigt, kann sich niemand neu anmelden, weil jede Anmeldung dort ihren Eintrag braucht. Wer noch angemeldet ist, kann weiterarbeiten und das Update starten.
+Eine SQLite-Datenbank repariert ein Super-Admin unter **Einstellungen**, **Sicherungen und Updates**, **Sicherungen**. Dort nennt **Beschädigte Datenbank** die Tabellen. Mach vorher einen Snapshot des Rechners, wenn du kannst, klicke dann auf **Reparieren…** und bestätige mit deinem Passwort. Der Server startet mit einer neuen Datenbankdatei: Die beschädigten Tabellen sind leer, alles andere ist da. Ist nur ein Index einer Tabelle beschädigt, geht nichts verloren. Klappt die Reparatur nicht, läuft der Server mit der alten Datei weiter, und die Seite sagt, warum.
 
-**Eine Sicherung auf demselben Server einzuspielen repariert die Tabelle nicht:** Alles andere kommt zurück, die beschädigte Tabelle bleibt, wie sie ist. Spiele die Sicherung stattdessen in eine neue Datenbank ein:
+Die Reparatur braucht freien Platz für zwei Kopien der Datenbank. Reicht er nicht, sagt sie, wie viel fehlt.
+
+**Tabellen wieder füllen:** Wähle auf derselben Seite unter **Aus einer Sicherung wiederherstellen** deine letzte vollständige Sicherung und lass **Nur die Tabellen, die die Reparatur geleert hat** angehakt. Zeilen, die seit der Reparatur dazugekommen sind, bleiben. Hat die Sicherung unter derselben Nummer eine andere Zeile, bleibt die neuere, und die Seite sagt, wie viele Zeilen sie ausgelassen hat. Sitzungen kommen nicht zurück: Waren sie beschädigt, melden sich danach alle neu an.
+
+**Lösche die beschädigte Datei** auf derselben Seite, wenn nichts mehr fehlt. Bis dahin bleibt sie neben der Datenbank liegen und ist in keiner Sicherung.
+
+### Wenn sich niemand anmelden kann {#repair-the-database-on-the-server}
+
+Solange das Audit-Protokoll beschädigt ist, kann sich niemand anmelden, weil jede Anmeldung dort ihren Eintrag braucht. Repariere die Datenbank dann auf dem Server. Der Befehl nennt die beschädigten Tabellen und fragt, bevor er etwas tut; repariert wird beim Neustart danach.
+
+Linux:
+
+```bash
+sudo -u neodesk env NEODESK_ENV_FILE=/opt/NeoDeskConsole/.env /opt/neodesk/neodesk-server repair-database
+sudo systemctl restart neodesk-server
+```
+
+Docker, im Ordner mit der Compose-Datei:
+
+```bash
+docker compose exec -e DB_TYPE= -u neodesk neodesk neodesk-server repair-database
+docker compose restart neodesk
+```
+
+Windows, in PowerShell als Administrator:
+
+```powershell
+$env:NEODESK_ENV_FILE = 'C:\NeoDeskConsole\.env'
+C:\NeoDesk\neodesk-server.exe repair-database
+Restart-Service NeoDeskServer
+```
+
+Beim [VM-Image](/docs/getting-started/vm-image) drückst du auf dem Bildschirm der VM Enter und wählst **Datenbank prüfen**.
+
+Das reparierte Audit-Protokoll beginnt mit einem Eintrag über die Reparatur. Die Prüfung seiner Hash-Kette nennt die Lücke.
+
+### Was eine Reparatur nicht leert {#what-a-repair-does-not-empty}
+
+Bei manchen Tabellen braucht der Server den Inhalt, etwa bei Konten, Berechtigungen, Einstellungen, Sperren, Freigaben, API-Tokens und Geräteregeln. Leer würden sie jemanden hereinlassen oder einen Schutz beenden. Deshalb lehnt eine Reparatur sie ab, und ohne die wichtigsten startet der Server oder seine Konsole nicht. Spiele dann eine Sicherung in eine neue Datenbank ein. Auf demselben Server repariert das Einspielen die Tabelle nicht.
 
 1. Lege unter **Einstellungen**, **Sicherungen und Updates**, **Sicherungen** eine neue Sicherung an, wenn die Konsole noch öffnet. Sie enthält jede Tabelle, die sich lesen lässt. Behalte auch deine letzte vollständige Sicherung.
 2. Richte einen [neuen Server](/docs/operations/backup#on-a-new-machine) ein oder eine neue VM aus dem [VM-Image](/docs/getting-started/vm-image).
 3. Spiele dort die letzte vollständige Sicherung ein. Brauchst du neuere Daten, nimm stattdessen die neue; ihr fehlt, was in der beschädigten Tabelle stand.
-4. Prüfe die Festplatte des alten Rechners, bevor du ihn wieder verwendest.
 
 Hast du einen Snapshot der VM von vor dem Schaden, geht es schneller, zu ihm zurückzukehren. Was sich seitdem geändert hat, ist verloren.
+
+Mit PostgreSQL reparierst du die Tabellen mit den Werkzeugen von PostgreSQL. Prüfe in jedem Fall die Festplatte des Rechners: Sie kann die nächste Tabelle beschädigen.
 
 ## Admin-Passwort vergessen {#forgot-the-admin-password}
 

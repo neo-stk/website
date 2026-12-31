@@ -134,7 +134,7 @@ einen einmaligen Einrichtungscode.
 
 Mit Enter öffnest du auf der VM-Konsole ein Menü (ohne Shell) für **Netzwerk**
 (DHCP oder feste IP-Adresse, Gateway und DNS), **Zeitzone**, **Neues Passwort
-für ein Konto**, **SSH ausschalten**, **Neu starten** und **Herunterfahren**.
+für ein Konto**, **Datenbank prüfen**, **SSH ausschalten**, **Neu starten** und **Herunterfahren**.
 Es gibt kein Standardpasswort und keine lokale Shell-Anmeldung.
 
 Öffne die HTTPS-Adresse von der VM-Konsole im Browser. Die Web-Konsole lauscht

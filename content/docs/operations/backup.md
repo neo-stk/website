@@ -316,7 +316,9 @@ The parts:
 - **Environment file (.env)**: the console's ports, database connection and secrets.
 - **Server device database**: the SQLite file of the server, on SQLite only. It is checked, written next to the database, and put in place at the next start.
 
-The last three need a restart of the service. An older `.json` settings file restores console settings, appearance, device folders, groups and address books; the parts above don't apply to it. Restoring replaces data on this server and cannot be undone, so download a backup of the current state first.
+After a [repair of a damaged database](/docs/operations/troubleshooting#a-database-table-is-damaged) there is also **Only the tables the repair emptied**. It fills these tables and leaves the rest of the database as it is, so you can't tick **Console data** or **Server device database** with it. On the command line it is `neodesk backups restore --only-emptied`.
+
+The last three of the list need a restart of the service. An older `.json` settings file restores console settings, appearance, device folders, groups and address books; the parts above don't apply to it. Restoring replaces data on this server and cannot be undone, so download a backup of the current state first.
 
 ![The question before a restore: what is replaced, that everyone is signed out and what stays revoked](shot:restore-dialog)
 
