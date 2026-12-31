@@ -102,7 +102,7 @@ Solange eine Sitzung ihren Bildschirm zeigt, steht die Sitzungssteuerung am Ende
 - **Bildqualität**: **Beste (volle Qualität, 60 fps)**, **Ausgewogen** oder **Leistung**.
 - **Skalierung**: **An Fenster anpassen**, **Fenster füllen**, **Originalgröße (1:1)** oder **Strecken**.
 - **Optionen**: **Entfernten Mauszeiger zeigen** und **Ton aus**.
-- **Diese Sitzung**: **Nur ansehen**, **Eingabe sperren**, **Privatsphäre-Modus**, **Sitzung aufzeichnen**, **Zwischenablage abschalten** und **Nach der Sitzung sperren**.
+- **Diese Sitzung**: **Nur ansehen**, **Eingabe sperren**, **Privatsphäre-Modus**, **Sitzung aufzeichnen**, **Zwischenablage abschalten** und **Nach der Sitzung sperren**. **Eingabe sperren** und **Privatsphäre-Modus** sind ausgegraut, wenn der Computer sie nicht zulässt.
 - **Erweiterte Einstellungen anzeigen** zeigt dazu **Bildrate** (30, 60 oder **Automatisch anpassen**), **Tastaturmodus** und **Videocodec** und bleibt in diesem Browser offen, wenn du es einmal wählst.
 
 ![Das Menü Einstellungen einer Sitzung mit Bildqualität, Skalierung, Optionen und den Schaltern dieser Sitzung](shot:remote-viewer-settings)

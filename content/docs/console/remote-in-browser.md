@@ -103,7 +103,7 @@ While a session shows its screen, the session controls sit at the end of the Vie
 - **Image quality**: **Best (full quality, 60 fps)**, **Balanced** or **Performance**.
 - **Scaling**: **Fit to window**, **Fill window**, **Original size (1:1)** or **Stretch to fill**.
 - **Options**: **Show remote cursor** and **Mute sound**.
-- **This session**: **View only**, **Block input**, **Privacy mode**, **Record the session**, **Disable clipboard** and **Lock after session**.
+- **This session**: **View only**, **Block input**, **Privacy mode**, **Record the session**, **Disable clipboard** and **Lock after session**. **Block input** and **Privacy mode** are greyed out when the computer doesn't allow them.
 - **Show advanced settings** adds **Frame rate** (30, 60 or **Adaptive**), **Keyboard mode** and **Video codec**, and stays open in this browser once you choose it.
 
 ![The Settings menu of a session, with image quality, scaling, options and the switches of this session](shot:remote-viewer-settings)
