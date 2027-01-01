@@ -23,11 +23,13 @@ Click **Create policy** and choose:
   **Clipboard** and **Screen sharing** yet, and the page says so. To block USB
   drives, use [USB and drives](/docs/console/usb-and-drive-access).
 - **Applies to**: **All devices**, or **Only these devices** with their IDs.
-- **Action**: **Block**, **Log only** or **Allow**.
+- **Action**: **Block** or **Log only**.
 - **Put file names in events**: off unless you turn it on. Without it, events
   only count the files. With it, they also name up to 20 files of a transfer,
   for everyone who can read the events.
 - **Enabled**: computers only get enabled policies.
+
+![A policy that blocks programs and scripts on their way out of the computer: its type, the rules under Advanced options and the action Block](shot:data-protection-sheet)
 
 Without rules, a policy covers every file in both directions. To narrow it,
 open **Advanced options** and give a list under **Rules**. This one covers
@@ -45,9 +47,10 @@ programs and scripts that leave the computer:
 - `direction`: `outgoing` for files that leave the computer the policy covers,
   `incoming` for files that arrive on it. Leave it out for both.
 
-When several policies fit a file, the strictest wins: **Block** before **Log
-only** before **Allow**. An **Allow** policy is therefore no exception to one
-that blocks.
+When several policies fit a file, **Block** wins over **Log only**. For an
+exception, narrow the policy that blocks: with **Only these devices**, or with the
+endings in its rules. Older policies can still show **Allow (no effect)** in the
+list. They never did anything; delete them or choose another action.
 
 ## What happens in a transfer
 

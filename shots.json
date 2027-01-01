@@ -1026,6 +1026,50 @@
 			]
 		},
 		{
+			"name": "data-protection-sheet",
+			"path": "/dataguard",
+			"viewport": {
+				"width": 1280,
+				"height": 1340
+			},
+			"clip": "role=dialog",
+			"steps": [
+				{
+					"click": "role=button[name=\"Create policy\"]"
+				},
+				{
+					"waitFor": "role=dialog >> text=What it covers"
+				},
+				{
+					"fill": [
+						"role=dialog >> role=textbox[name=/^Name/]",
+						"No programs to other computers"
+					]
+				},
+				{
+					"select": [
+						"role=dialog >> role=combobox[name=\"Transfer type\"]",
+						"File types"
+					]
+				},
+				{
+					"click": "role=dialog >> text=Advanced options"
+				},
+				{
+					"fill": [
+						"role=dialog >> role=textbox[name=\"Rules\"]",
+						"[\n  { \"key\": \"file_ext\", \"value\": \".exe, .bat, .ps1\" },\n  { \"key\": \"direction\", \"value\": \"outgoing\" }\n]"
+					]
+				},
+				{
+					"click": "role=dialog >> role=radio[name=/^Block/]"
+				},
+				{
+					"wait": 800
+				}
+			]
+		},
+		{
 			"name": "policies",
 			"path": "/policies",
 			"steps": [

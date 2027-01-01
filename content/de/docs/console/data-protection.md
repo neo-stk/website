@@ -23,11 +23,13 @@ Klicke auf **Richtlinie anlegen** und wähle:
   auch die Seite. USB-Laufwerke sperrst du unter
   [USB und Laufwerke](/docs/console/usb-and-drive-access).
 - **Gilt für**: **Alle Geräte** oder **Nur diese Geräte** mit ihren IDs.
-- **Aktion**: **Blockieren**, **Nur protokollieren** oder **Erlauben**.
+- **Aktion**: **Blockieren** oder **Nur protokollieren**.
 - **Dateinamen in Ereignisse aufnehmen**: aus, bis du es einschaltest. Ohne das
   zählen die Ereignisse die Dateien nur. Mit ihm nennen sie auch bis zu 20
   Dateien einer Übertragung, für alle, die die Ereignisse lesen dürfen.
 - **Aktiv**: Computer bekommen nur aktive Richtlinien.
+
+![Eine Richtlinie, die Programme und Skripte auf dem Weg vom Computer weg blockiert: ihre Art, die Regeln unter Erweiterte Optionen und die Aktion Blockieren](shot:data-protection-sheet)
 
 Ohne Regeln gilt eine Richtlinie für jede Datei in beide Richtungen. Um sie
 einzugrenzen, öffne **Erweiterte Optionen** und gib unter **Regeln** eine Liste
@@ -45,9 +47,11 @@ an. Diese hier erfasst Programme und Skripte, die den Computer verlassen:
 - `direction`: `outgoing` für Dateien, die den Computer der Richtlinie verlassen,
   `incoming` für Dateien, die auf ihm ankommen. Für beides lässt du es weg.
 
-Passen mehrere Richtlinien auf eine Datei, gewinnt die strengste: **Blockieren**
-vor **Nur protokollieren** vor **Erlauben**. Eine Richtlinie mit **Erlauben** ist
-also keine Ausnahme von einer, die blockiert.
+Passen mehrere Richtlinien auf eine Datei, gewinnt **Blockieren** vor **Nur
+protokollieren**. Für eine Ausnahme grenzt du die Richtlinie ein, die blockiert:
+mit **Nur diese Geräte** oder mit den Endungen in ihren Regeln. Ältere Richtlinien
+können in der Liste noch **Erlauben (ohne Wirkung)** zeigen. Sie haben nie etwas
+bewirkt; lösche sie oder wähle eine andere Aktion.
 
 ## Was bei einer Übertragung passiert {#what-happens-in-a-transfer}
 
