@@ -59,7 +59,7 @@ list. They never did anything; delete them or choose another action.
 - **A single blocked file** doesn't go through. The person reads "This file is
   blocked by your organization's data protection policy."
 - **In a folder**, only the blocked files stay behind and the rest goes through.
-  The browser viewer names the files it left out.
+  The browser viewer and NeoDesk Desktop name the files they left out.
 - **Renaming** a file in the session counts too, so a blocked ending can't be
   renamed away.
 - **An archive** is judged by its own ending. Nobody looks inside.

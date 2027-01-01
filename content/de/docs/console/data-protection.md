@@ -61,7 +61,8 @@ bewirkt; lösche sie oder wähle eine andere Aktion.
 - **Eine einzelne blockierte Datei** geht nicht durch. Die Person liest, dass die
   Datenschutzrichtlinie der Organisation die Datei blockiert.
 - **In einem Ordner** bleiben nur die blockierten Dateien zurück, der Rest geht
-  durch. Die Ansicht im Browser nennt die ausgelassenen Dateien.
+  durch. Die Ansicht im Browser und NeoDesk Desktop nennen die ausgelassenen
+  Dateien.
 - **Umbenennen** in der Sitzung zählt auch, eine blockierte Endung lässt sich also
   nicht wegbenennen.
 - **Ein Archiv** wird nach seiner eigenen Endung beurteilt. Hineingeschaut wird
