@@ -13,6 +13,9 @@ kurze Aufgabe, damit der Server den echten Computer von einer Kopie
 unterscheiden kann. Öffne die Seite unter **Verwalten**, **Richtlinien und
 Sicherheit**, **Geräteprüfung**. Nur die vier Admin-Rollen sehen sie.
 
+NeoDesk-Apps ab Version 27.1 melden ihren Chip. Solange ein Computer noch keine
+hat, steht er nicht in der Liste.
+
 ## Was das nachweist und was nicht
 
 Ein verifizierter Computer hat nachgewiesen, dass er noch denselben nicht

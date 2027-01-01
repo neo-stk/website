@@ -12,6 +12,9 @@ the chip and signs a short challenge with it, so the server can tell the real
 computer from a copy of it. Open the page under **Manage**, **Policies &
 security**, **Device verification**. Only the four admin roles see it.
 
+NeoDesk apps from version 27.1 on report their chip. Until a computer has one,
+it isn't in the list.
+
 ## What it proves, and what it doesn't
 
 A verified computer proved it still holds the same non-exportable chip key it
