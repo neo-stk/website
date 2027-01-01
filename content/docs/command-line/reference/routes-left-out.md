@@ -8,6 +8,11 @@ icon: alt_route
 
 Every route of the console has a command, or is here with the reason. `neodesk api` still sends any request.
 
+A decision about one device on the Device verification page, made next to its status.
+
+- `POST /api/panel/attestation/{device_id}/recheck`
+- `PUT /api/panel/attestation/{device_id}`
+
 A page or file of the web console: open it in a browser.
 
 - `GET /_ui/immutable/{rest...}`
@@ -33,6 +38,8 @@ An upload for the web console's editor (pictures, fonts, chat files); use the co
 
 Called by NeoDesk agents and clients with a device token, not by people.
 
+- `GET /api/nd/attestation-challenge`
+- `POST /api/nd/attestation-challenge`
 - `DELETE /api/nd/help-requests/{id}`
 - `GET /api/dataguard/dlp-policies`
 - `GET /api/files/file-transfer/{id}`
@@ -69,6 +76,7 @@ Called by NeoDesk agents and clients with a device token, not by people.
 - `POST /api/nd/attestation`
 - `POST /api/nd/chat/send`
 - `POST /api/nd/dlp-events`
+- `POST /api/nd/dlp-policies/report`
 - `POST /api/nd/enroll`
 - `POST /api/nd/file-transfer`
 - `POST /api/nd/fleet/software`
@@ -358,8 +366,16 @@ The public page a confirmation mail links to, without a session.
 - `POST /api/auth/email-change/lookup`
 - `POST /api/auth/email-change/confirm`
 
+The repair restarts the server and asks for the password or second factor of the person. On the server, neodesk-server repair-database does the same.
+
+- `POST /api/settings/database/repair`
+
 The same route at the /api/nd address the old console also served; the command line uses the main address.
 
+- `GET /api/nd/api/nd/attestation-challenge`
+- `POST /api/nd/api/nd/attestation-challenge`
+- `POST /api/nd/api/panel/attestation/{device_id}/recheck`
+- `PUT /api/nd/api/panel/attestation/{device_id}`
 - `DELETE /api/nd/api/panel/fleet/resources/{org_id}/{resource_id}`
 - `DELETE /api/nd/api/panel/fleet/tasks/{task_id}`
 - `DELETE /api/nd/api/panel/fleet/workflows/{workflow_id}`

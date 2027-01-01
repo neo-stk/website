@@ -1,6 +1,6 @@
 ---
 title: neodesk dataguard
-description: 7 Befehle. Data-Guard-Richtlinien und die Ereignisse, die Geräte melden.
+description: 8 Befehle. Data-Guard-Richtlinien und die Ereignisse, die Geräte melden.
 order: 18
 quoted: true
 ---
@@ -76,6 +76,16 @@ neodesk dataguard list [flags]
 ```
 
 Needs device.view; only reads. Calls `GET /api/dataguard/policies`.
+
+## neodesk dataguard reports
+
+List which data guard policies the devices apply, and since when.
+
+```text quoted
+neodesk dataguard reports [flags]
+```
+
+Needs device.view; only reads. Calls `GET /api/dataguard/reports`.
 
 ## neodesk dataguard stats
 

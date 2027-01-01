@@ -1,6 +1,6 @@
 ---
 title: neodesk backups
-description: 11 Befehle. Vollständige Sicherungen, der Sicherungsplan und Wiederherstellungen.
+description: 13 Befehle. Vollständige Sicherungen, der Sicherungsplan und Wiederherstellungen.
 order: 8
 quoted: true
 ---
@@ -26,6 +26,26 @@ Needs server.config; changes something: needs a token with read and write access
 ```bash quoted
 neodesk backups check --file neodesk-backup.tar.gz
 ```
+
+## neodesk backups damage
+
+Show damaged tables of the database and what the last repair left.
+
+```text quoted
+neodesk backups damage [flags]
+```
+
+Needs server.config; only reads. Calls `GET /api/settings/database/repair`.
+
+## neodesk backups damaged-file-delete
+
+Delete the damaged database file a repair kept.
+
+```text quoted
+neodesk backups damaged-file-delete [flags]
+```
+
+Needs server.config; changes something: needs a token with read and write access; deletes or ends something for good, so it asks first unless --yes is given. Calls `DELETE /api/settings/database/repair/file`.
 
 ## neodesk backups destination-test
 
@@ -66,6 +86,7 @@ neodesk backups restore --file PATH [flags]
 | Flag | What it is |
 |---|---|
 | `--allow-missing-accounts` | restore the database also when the backup holds no accounts |
+| `--only-emptied` | bring back only the tables a repair of the database emptied |
 | `--file PATH` | the file to upload |
 
 Needs server.config; changes something: needs a token with read and write access; deletes or ends something for good, so it asks first unless --yes is given. Calls `POST /api/settings/restore`.

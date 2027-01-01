@@ -111,6 +111,8 @@
 	],
 	"command-line/reference/backups": [
 		"neodesk-backups-check",
+		"neodesk-backups-damage",
+		"neodesk-backups-damaged-file-delete",
 		"neodesk-backups-destination-test",
 		"neodesk-backups-download",
 		"neodesk-backups-restore",
@@ -266,6 +268,7 @@
 		"neodesk-dataguard-events",
 		"neodesk-dataguard-get",
 		"neodesk-dataguard-list",
+		"neodesk-dataguard-reports",
 		"neodesk-dataguard-stats",
 		"neodesk-dataguard-update"
 	],
@@ -1254,6 +1257,13 @@
 		"if-the-app-asks-for-an-invite",
 		"if-the-app-isnt-installed"
 	],
+	"console/data-protection": [
+		"make-a-policy",
+		"what-happens-in-a-transfer",
+		"what-a-policy-doesnt-cover",
+		"which-computers-apply-the-policies",
+		"events"
+	],
 	"console/device-details": [
 		"tabs",
 		"overview",
@@ -1345,7 +1355,8 @@
 		"compliance",
 		"send-alert-and-send-message",
 		"let-a-server-manage-a-windows-computer",
-		"manage-a-linux-desktop"
+		"manage-a-linux-desktop",
+		"who-allowed-the-server"
 	],
 	"console/help-requests": [
 		"where-help-requests-come-from",

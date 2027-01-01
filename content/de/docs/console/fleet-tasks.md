@@ -92,6 +92,25 @@ sudo neodesk --allow-server
   der Computer weiter zu deinem Server, aber ein Administrator muss den Server
   noch einmal erlauben. Bei einem Update ist das nicht nötig.
 
+### Wer den Server erlaubt hat {#who-allowed-the-server}
+
+Ab Version 27.1 der Apps meldet der Computer dem Server, wenn ein Administrator
+ihn erlaubt oder das zurücknimmt. Der Eintrag steht unter **Verwalten**,
+**Berichte und Protokoll**, **Server-Ereignisse** als „Server darf volle Rechte
+auf dem Computer nutzen“ oder „Server darf keine vollen Rechte mehr auf dem
+Computer nutzen“. Seine Details nennen:
+
+- wie es geschah: auf der Seite „Server“, über die Befehlszeile oder durch das
+  Installationsprogramm
+- die Uhrzeit auf dem Computer
+- das Konto des Administrators auf dem Computer, wenn die App es kennt
+- die Konten, die in dem Moment mit dem Computer verbunden waren
+
+Der Eintrag ist eine Meldung des Computers, und die Details sagen das auch. Der
+Server kann sie nicht prüfen. Erreicht der Computer den Server nicht, wartet die
+Meldung bis zu sieben Tage. Ein Server, der schon vor einem Update eingetragen
+war, wird nicht gemeldet, weil dabei niemand etwas entschieden hat.
+
 ### Einen Linux-Desktop verwalten {#manage-a-linux-desktop}
 
 Ab NeoDesk Desktop 1.8.0 kann dein Server einen Linux-Desktop verwalten, so wie

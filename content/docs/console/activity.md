@@ -60,6 +60,8 @@ Events the server records itself, 25 per page. **Show** narrows them to one kind
 
 **Actor** names who acted: the account, for an action taken in the console, else the account or API key that called the server, else the address the request came from, as for a sign-in or a device.
 
+When an administrator of a computer [allows your server full rights there](/docs/console/fleet-tasks#who-allowed-the-server) or takes that back, the computer reports it and it is listed here too.
+
 The server keeps these events in its database, so they stay across restarts, and deletes them after the same [retention](#retention) as the audit log. Above the table, a chart shows events per day for the last 14 days once the events reach back that far; until then one sentence says which range they cover.
 
 Your own sign-ins to the console are on [Your account](/docs/people/your-account), under **Signed-in devices**.

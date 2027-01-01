@@ -142,6 +142,8 @@ Aufzeichnungen deiner eigenen Sitzungen liegen im Ordner `NeoDesk Desktop` bei d
 - **Um gefunden zu werden:** ID, Maschinen-ID, öffentlicher Schlüssel, Hostname, System und App-Version. Der Server sieht die IP-Adresse des Computers.
 - **Über den Computer:** Prozessor, Arbeitsspeicher, Architektur, Betriebssystem, Hostname, Domäne und angemeldete Person, dazu alle ein bis zwei Minuten die Auslastung von Prozessor, Arbeitsspeicher, Festplatte und Netzwerk.
 - **Über Sitzungen auf diesem Computer:** wer verbunden war, mit ID, Name, IP-Adresse und Art der Anmeldung, wann die Sitzung anfing und endete, und Pausen darin. Bei einer Dateiübertragung der Ordner, die Zahl der Dateien sowie Namen und Größen der zehn größten. Nicht, was in den Dateien steht. Auch fehlgeschlagene und blockierte Versuche werden gemeldet.
+- **Blockierte und protokollierte Dateien**, nur wenn eine [Datenschutzrichtlinie](/docs/console/data-protection) für den Computer gilt: die Richtlinie, die Richtung und die Zahl der Dateien. Die Namen von bis zu 20 Dateien nur, wenn die Richtlinie das verlangt.
+- **Wenn ein Administrator dem Server erlaubt, diesen Computer zu verwalten,** oder das zurücknimmt: die Zeit, wie es geschah, das Konto des Administrators auf dem Computer, wenn die App es kennt, und die Sitzungen, die gerade offen sind.
 - **Wenn du dich anmeldest:** Benutzername und Passwort oder die Anmeldung deines Anbieters, danach dein Adressbuch.
 - **Support-Chat:** die Nachrichten und Dateien, die du dort schickst.
 - **App-Aktivität:** die Namen der benutzten Programme und wie lange, nie die Fenstertitel. Aus, bis **App-Aktivität mit dem Server teilen** eingeschaltet wird. Die [Leerlaufzeit](#idle-time) hat einen eigenen Schalter und ist ebenfalls aus.

@@ -1,6 +1,6 @@
 ---
 title: neodesk dataguard
-description: 7 commands. Data guard policies and the events devices report.
+description: 8 commands. Data guard policies and the events devices report.
 order: 18
 quoted: true
 icon: encrypted
@@ -77,6 +77,16 @@ neodesk dataguard list [flags]
 ```
 
 Needs device.view; only reads. Calls `GET /api/dataguard/policies`.
+
+## neodesk dataguard reports
+
+List which data guard policies the devices apply, and since when.
+
+```text quoted
+neodesk dataguard reports [flags]
+```
+
+Needs device.view; only reads. Calls `GET /api/dataguard/reports`.
 
 ## neodesk dataguard stats
 

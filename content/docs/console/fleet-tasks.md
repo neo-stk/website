@@ -85,6 +85,24 @@ sudo neodesk --allow-server
   computer is still joined, and an administrator has to allow the server again.
   An update doesn't need that.
 
+### Who allowed the server {#who-allowed-the-server}
+
+From version 27.1 of the apps on, the computer tells the server when an
+administrator allows it or takes that back. The entry is under **Manage**,
+**Reports and log**, **Server events**, as "Server allowed full rights on the
+computer" or "Server no longer allowed full rights on the computer". Its details
+give:
+
+- how it was done: on the Server page, on the command line or by the installer
+- the time on the computer
+- the administrator's account on the computer, when the app knows it
+- the accounts that were connected to the computer at that moment
+
+The entry is the computer's own report, and the details say so. The server can't
+check it. While the computer can't reach the server, the report waits for up to
+seven days. A server that was set before an update isn't reported, because nobody
+decided anything then.
+
 ### Manage a Linux desktop
 
 From NeoDesk Desktop 1.8.0 on, your server can manage a Linux desktop as it

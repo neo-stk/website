@@ -59,6 +59,8 @@ Ereignisse, die der Server selbst aufzeichnet, 25 pro Seite. **Anzeigen** grenzt
 
 **Auslöser** nennt, wer gehandelt hat: bei einer Aktion in der Konsole das Konto, sonst das Konto oder den API-Schlüssel, mit dem der Server aufgerufen wurde, sonst die Adresse, von der die Anfrage kam, etwa bei einer Anmeldung oder einem Gerät.
 
+Erlaubt ein Administrator eines Computers [deinem Server dort volle Rechte](/docs/console/fleet-tasks#who-allowed-the-server) oder nimmt er das zurück, meldet der Computer das, und es steht ebenfalls hier.
+
 Der Server speichert diese Ereignisse in seiner Datenbank, sie bleiben also über Neustarts erhalten, und löscht sie nach derselben [Aufbewahrung](#retention) wie das Audit-Protokoll. Über der Tabelle zeigt ein Diagramm die Ereignisse pro Tag für die letzten 14 Tage, sobald die Ereignisse so weit zurückreichen; bis dahin sagt ein Satz, welchen Zeitraum sie abdecken.
 
 Deine eigenen Anmeldungen an der Konsole stehen auf [Ihr Konto](/docs/people/your-account) unter **Angemeldete Geräte**.

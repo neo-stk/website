@@ -3,7 +3,7 @@ title: USB and drives
 description: Block or log USB storage and disc drives, limit screens, make disks read-only, limit what each user may use, and see which system follows which rule.
 order: 14.5
 icon: usb
-related: /docs/console/policies, /docs/console/fleet-tasks, /docs/command-line/reference/resource-control
+related: /docs/console/data-protection, /docs/console/policies, /docs/console/fleet-tasks
 ---
 
 **USB and drives**, under **Manage**, **Policies & security**, keeps the rules for
