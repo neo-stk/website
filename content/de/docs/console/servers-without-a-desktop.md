@@ -349,6 +349,8 @@ Admin sie unter **Verwalten**, **Personen**, **Rollen** ankreuzt. Sie ist von
 haben. Ein Konto mit nur **Shell auf Geräten öffnen** öffnet in der
 Konsole Terminals und keine Bildschirmsitzungen, auch über einen Link, der nicht
 sagt, was von beidem gemeint ist.
+Dateien öffnet es nur auf Geräten ohne Desktop. Auf einem verwalteten Mac öffnet
+es ein Terminal, solange niemand angemeldet ist, und keine Dateien.
 
 Die [Client-Funktionen](/docs/people/permissions#client-features) des
 Kontos gelten: **Terminal** aus schließt das Terminal, **Dateiübertragung**
