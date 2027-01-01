@@ -33,11 +33,23 @@ Jeder neue Agent wartet auf eine Genehmigung, unabhängig vom Beitrittsmodus. So
 
 ## Mesh-Gruppen {#mesh-groups}
 
-**Mesh-Gruppen** listet die Gruppen mit **Name**, **Gruppen-ID** und **MeshID**. Jede Gruppe hat ihre eigene .msh-Datei, und ein Gerät, das mit der Datei einer Gruppe installiert wird, tritt dieser Gruppe bei. **Gruppe hinzufügen** fragt nach einer Gruppen-ID, also einem kurzen Namen ohne Leerzeichen, der sich später nicht ändern lässt, und nach einem Anzeigenamen. Das Zeilenmenü enthält **.msh-Datei herunterladen**, **Umbenennen** und **Entfernen**.
+**Mesh-Gruppen** listet die Gruppen mit **Name**, **Gruppen-ID** und **MeshID**. Jede Gruppe hat ihre eigene .msh-Datei, und ein Gerät, das mit der Datei einer Gruppe installiert wird, tritt dieser Gruppe bei. **Gruppe hinzufügen** fragt nach einer Gruppen-ID, also einem kurzen Namen ohne Leerzeichen, der sich später nicht ändern lässt, und nach einem Anzeigenamen. Das Zeilenmenü enthält **.msh-Datei herunterladen**, **Bearbeiten** und **Entfernen**.
 
 ::: warning
 Der Server lässt einen Agenten nur herein, solange die Gruppe seiner .msh-Datei existiert. Entfernst du eine Gruppe, sperrst du damit auch die Agenten aus, die mit der Datei dieser Gruppe installiert wurden, und zwar bei ihrer nächsten Verbindung.
 :::
+
+### Die Person am Computer fragen {#ask-the-person-at-the-computer}
+
+Die Computer einer Gruppe können die Person dort fragen, bevor sich eine Sitzung öffnet. Klicke im Zeilenmenü der Gruppe auf **Bearbeiten** und schalte **Person am Computer fragen** ein. Der Schalter ist zunächst aus und gilt für jede Sitzung: Desktop, Terminal, Dateien und die TCP- und UDP-Port-Relays.
+
+Die Frage nennt das Konto, das die Sitzung öffnet, oder sagt, dass es jemand mit einem Gastlink ist, und was geöffnet werden soll. Sie erscheint in der Standardsprache der Konsole. Nur ein Ja innerhalb von 30 Sekunden öffnet die Sitzung. Sonst öffnet sich nichts, und die Konsole sagt, warum: Die Person hat abgelehnt, niemand hat rechtzeitig geantwortet, am Computer ist niemand angemeldet, oder der Computer konnte die Frage nicht anzeigen. Linux zeigt sie mit `zenity`, `kdialog` oder `xmessage`, eines davon muss also installiert sein.
+
+- Ein Ja zum Desktop gibt die Maus ab und damit auch die Antwort auf spätere Fragen.
+- **Befehl ausführen** und die Energiebefehle fragen nicht. Wer das Terminal eines Geräts benutzen darf, kann dort auch ohne Frage Befehle ausführen.
+- Der Agent braucht für die Frage den Teil von NeoDesk, den ihm der Server beim Verbinden schickt. Zu einem Agenten, der ihn nicht ausführt, öffnet der Server keine Sitzung, solange der Schalter an ist. Starte den MeshAgent auf diesem Computer neu. Hilft das nicht, installiere ihn mit der .msh-Datei seiner Gruppe noch einmal.
+
+Das [Audit-Protokoll](/docs/console/activity) sagt für jede Sitzung, ob die Person gefragt wurde und was sie geantwortet hat. Es hat auch einen Eintrag, wenn jemand den Schalter ein- oder ausschaltet oder ein Gerät zwischen einer Gruppe, die fragt, und einer, die nicht fragt, verschiebt.
 
 ## Zertifikate {#certificates}
 

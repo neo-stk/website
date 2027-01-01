@@ -1387,7 +1387,8 @@
 		"certificates",
 		"using-a-meshagent-device",
 		"what-works-today",
-		"what-works-and-from-which-version"
+		"what-works-and-from-which-version",
+		"ask-the-person-at-the-computer"
 	],
 	"console/network-monitoring": [
 		"add-a-target",
