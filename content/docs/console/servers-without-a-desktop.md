@@ -339,6 +339,8 @@ admin ticks it under **Manage**, **People**, **Roles**. It is separate from
 **Connect to devices**: an account can have one without the other. An
 account with only **Open a shell on devices** opens terminals in the console
 and no screen sessions, also from a link that doesn't say which of the two.
+It opens files only on devices without a desktop. On a managed Mac it opens a
+terminal while nobody is signed in, and no files.
 
 The account's [client features](/docs/people/permissions#client-features)
 apply: **Terminal** off closes the terminal, **File transfer** off the files.
