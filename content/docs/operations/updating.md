@@ -9,6 +9,14 @@ icon: update
 
 How you update depends on how you installed. A Docker install pulls a newer image, and installs set up with `install.sh` or `neodesk-docker.sh` on a systemd Linux host can update and use **Go back** from the browser. The Linux and Windows installers replace the server binary and keep your data and settings, the VM image updates NeoDesk and its appliance scripts and configuration in one click from the console (while Debian OS security packages update separately on a schedule), and the console's **Updates** page can run updates on all of those installs. All of them take their releases from neo-stk/neodesk on GitHub. Each release carries its installers and compose files, and an update takes the new installer from the release it installs.
 
+## Update from 4.3.7 or older
+
+Version 27.1 follows 4.3.7: from 2027 on, versions are year, release and fix. You update as always.
+
+- **The first start clears up old data.** Earlier versions left folders, groups, grants and sign-ins under the IDs of devices that were deleted for good or got another ID. The server removes these once, and its log says how many rows it took. The audit log, tickets, chat and recordings stay.
+- **NeoDesk Companion releases:** the server now keeps the newest 3 imported ones and a few more, see [old releases](/docs/console/companion). Set the number before the next import if you want to keep more.
+- **Docker, when `docker-compose.yml.new` lies next to a `docker-compose.yml` you never changed:** put the new file in its place once, see [Docker](#docker).
+
 ## Update from 4.3.6 or older
 
 Look at the points that fit your server before you update.
