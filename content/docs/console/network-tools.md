@@ -35,7 +35,7 @@ has no such limit.
 | Network | **Ping** | Whether the server reaches a host, and how fast it answers | Connect to devices |
 | Network | **TCP port check** | Whether a port on a host accepts connections from the server | Connect to devices |
 | Network | **Certificate check** | Who issued a site's TLS certificate, which names it covers and when it expires | |
-| Network | **HTTP check** | Whether a web address answers, with the status code and response time | Connect to devices |
+| Network | **HTTP check** | Whether a web address answers, with the status code and response time. Names with letters such as ü work here; for the other tools enter the `xn--` form | Connect to devices |
 | Network | **DNS lookup** | The IP address a name resolves to on the server | Connect to devices |
 | Network | **DNS records** | The A, AAAA, MX, TXT and NS records of a domain | |
 | Network | **Speed test** | How fast your browser downloads 1 MB from the server | View metrics |

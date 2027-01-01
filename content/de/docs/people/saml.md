@@ -57,7 +57,7 @@ Eine Anmeldung beginnt immer in der Konsole. Eine Anmeldung, die der Anbieter vo
 | **Gruppen zu Rollen** | Gruppen und die Rolle, die jede gibt, wie bei OIDC. |
 | **Bei der ersten Anmeldung ein Konto anlegen** | Standardmäßig aus: Nur wer hier schon ein SAML-Konto hat, kann sich anmelden. An: Die erste Anmeldung legt das Konto an. |
 
-Die Adresse der Metadaten darf in einem privaten Netz liegen, wo Anbieter oft stehen. Vom Server selbst oder von einer Cloud-Metadatenadresse lädt die Konsole nie, folgt keinen Weiterleitungen und liest höchstens 1 MB.
+Die Adresse der Metadaten darf in einem privaten Netz liegen, wo Anbieter oft stehen, und ihr Name darf Buchstaben wie ü enthalten. Vom Server selbst oder von einer Cloud-Metadatenadresse lädt die Konsole nie, folgt keinen Weiterleitungen und liest höchstens 1 MB.
 
 Rollen aus Gruppen folgen denselben Regeln wie bei OIDC: Die Rolle einer passenden Gruppe zählt, auch wenn die **Standardrolle** mehr Rechte hat, und mit ausgefüllter Zuordnung wird die Rolle bei jeder Anmeldung neu gesetzt. Siehe [Rollen aus Gruppen](/docs/people/oidc#roles-from-groups). Gruppennamen müssen Zeichen für Zeichen passen. Entra ID schickt Objekt-IDs der Gruppen, solange du es nicht auf Namen umstellst.
 

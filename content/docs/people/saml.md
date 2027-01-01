@@ -57,7 +57,7 @@ A sign-in always starts at the console. A sign-in the provider starts by itself 
 | **Groups to roles** | Groups and the role each gives, as for OIDC. |
 | **Make an account at the first sign-in** | Off by default: only people who already have a SAML account here can sign in. On: the first sign-in makes the account. |
 
-The metadata address may be on a private network, where providers often are. The console never fetches it from the server itself or from a cloud metadata address, follows no redirects, and reads at most 1 MB.
+The metadata address may be on a private network, where providers often are, and its name can have letters such as ü. The console never fetches it from the server itself or from a cloud metadata address, follows no redirects, and reads at most 1 MB.
 
 Roles from groups follow the same rules as OIDC: the role of a matching group counts, even when the **Default role** has more rights, and with a map filled in the role is set again at every sign-in. See [Roles from groups](/docs/people/oidc#roles-from-groups). Group names must match letter for letter. Entra ID sends group object IDs unless you set it to send names.
 

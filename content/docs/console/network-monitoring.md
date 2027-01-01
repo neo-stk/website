@@ -40,6 +40,10 @@ Click **Add target** and fill in:
   target and its history without checking it. The list then shows it as
   **Paused**.
 
+For an HTTP or HTTPS check the name can have letters such as ü, for example
+`bücher.example`. For ping and TCP checks enter its `xn--` form, here
+`xn--bcher-kva.example`.
+
 An HTTPS check fails on a certificate the server doesn't trust, such as a
 self-signed one, unless the server runs with the setting
 `ALLOW_SELF_SIGNED_CERTS=true`.
