@@ -31,7 +31,7 @@ The device panel's **Actions** tab has a **Response** section. Each action asks 
 | **Send message** | A window with your IT's name in its title shows your title and text and stays on top on the device until its user confirms it. |
 | **Isolate from the network** | The device reaches only the addresses the confirmation lists, then **Release isolation** opens it again. It can end by itself after 4, 8 or 24 hours. |
 
-Where the device can, it enforces the block itself as well. Where it can't, only the server refuses sessions, and direct connections inside the device's own network still work; the section says so.
+Where the device can, it enforces the block itself as well. Where it can't, only the server refuses sessions, and the section says so. A connection by IP address doesn't go through the server. An installed NeoDesk app refuses it anyway, blocked or not, because it [can't be encrypted](/docs/development/security-model#sessions-between-devices). RustDesk, and a NeoDesk app that isn't installed, still take one.
 
 ### What isolation keeps open
 
