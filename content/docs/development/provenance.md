@@ -17,7 +17,7 @@ NeoDesk Companion is a NeoDesk product. Its compatibility surface with the stock
 
 ### What the review covers
 
-- The protocol schemas in `neodesk-server/protos/`, the copy the console serves (`neodesk-server/console/static/files/protos/`), and the code generated from them (`neodesk-server/proto/` and `web-ui/src/lib/remote/client/generated/`).
+- The protocol schemas in `neodesk-server/protos/` and the code generated from them (`neodesk-server/proto/` and `web-ui/src/lib/remote/client/generated/`).
 - Compatibility framing, cryptography, generated client configuration and test fixtures.
 - Branded Companion binaries and their third-party notices.
 
@@ -60,8 +60,8 @@ The server's half of this is `neodesk-server/sessiongrant`: it signs a grant wit
 
 ## Schema rules
 
-- `neodesk-server/protos/` is the canonical schema source, owned by NeoDesk. `neodesk-server/console/static/files/protos/` is a committed copy that the console serves at `/protos`, never a second source.
-- The generated Go code in `neodesk-server/proto/` is committed. No CI job regenerates it or the served copy, so compare both with the canonical schema by hand when it changes. The browser's messages are generated from the canonical schema by every build, dev server and test run of `web-ui` (`web-ui/vite-plugins/protos.ts`) and are not committed.
+- `neodesk-server/protos/` is the canonical schema source, owned by NeoDesk.
+- The generated Go code in `neodesk-server/proto/` is committed. No CI job regenerates it, so compare it with the canonical schema by hand when that changes. The browser's messages are generated from the canonical schema by every build, dev server and test run of `web-ui` (`web-ui/vite-plugins/protos.ts`) and are not committed.
 - The legacy `hbb` names stay at the edge of the protocol. New packages, APIs and documentation use NeoDesk's names.
 - A schema change needs a compatibility test and a provenance entry.
 
