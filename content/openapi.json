@@ -129335,12 +129335,6 @@
        "OFFLINE"
       ]
      },
-     "version": {
-      "type": "string"
-     },
-     "local_addr": {
-      "type": "string"
-     },
      "banned": {
       "type": "boolean"
      },
