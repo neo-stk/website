@@ -62,7 +62,7 @@ Ein neuer Schlüssel gehört in jede Sprachdatei, nicht nur in `en.json`: Die Pr
 In `neodesk-server`:
 
 ```bash
-go run ./cmd/repotool i18n-check --system console
+go run ./cmd/repotool i18n-check
 ```
 
 Die Prüfung schlägt fehl, wenn:
@@ -74,7 +74,7 @@ Die Prüfung schlägt fehl, wenn:
 
 Ohne fehlzuschlagen meldet sie Schlüssel, die eine Datei hat, die Basis aber nicht, und Werte in einer anderen Sprache, die noch den englischen Text enthalten. `--verbose` listet diese auf, und `--json` gibt das ganze Ergebnis als JSON aus. Die Prüfung ändert nie eine Datei; es gibt keine Option, die Lücken mit Englisch füllt.
 
-CI und das [lokale Gate](/docs/development/tests-and-checks#the-local-gate) führen sie aus, und die repo checks von CI prüfen die Kopplungstexte separat mit `check-pairing-i18n`.
+CI und das [lokale Gate](/docs/development/tests-and-checks#the-local-gate) führen sie aus.
 
 ## In der Konsole ansehen {#see-it-in-the-console}
 
