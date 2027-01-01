@@ -539,7 +539,7 @@ Geh diese Punkte der Reihe nach durch:
   durchlassen. Siehe [Ports und Firewall](/docs/operations/ports).
 - **Adresse.** ID- und Relay-Server müssen eine Adresse sein, die das Gerät von
   seinem Standort aus erreicht. Eine LAN-Adresse funktioniert nur innerhalb
-  dieses Netzwerks. Prüfe bei Docker die Zeile `Relay IP:` im Log des
+  dieses Netzwerks. Prüfe bei Docker die Zeile mit `Relay IP:` oder `Detected public IP` im Log des
   Containers, siehe [Die Relay-Adresse](/docs/getting-started/docker#the-relay-address).
 - **Schlüssel.** Füge den Schlüssel noch einmal mit **Kopieren** ein. Wurde das
   Schlüsselpaar des Servers gelöscht, hat der Server ein neues erzeugt, und

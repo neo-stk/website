@@ -34,11 +34,23 @@ Every new agent waits for approval, whatever the join mode. While 500 requests w
 
 ## Mesh groups
 
-**Mesh groups** lists the groups with their **Name**, **Group ID** and **MeshID**. Each group has its own .msh file, and a device installed with a group's file joins that group. **Add group** asks for a group ID, a short name without spaces that can't be changed later, and a display name. The row menu has **Download .msh file**, **Rename** and **Remove**.
+**Mesh groups** lists the groups with their **Name**, **Group ID** and **MeshID**. Each group has its own .msh file, and a device installed with a group's file joins that group. **Add group** asks for a group ID, a short name without spaces that can't be changed later, and a display name. The row menu has **Download .msh file**, **Edit** and **Remove**.
 
 ::: warning
 The server lets an agent in only while its .msh file's group exists. Removing a group also locks out the agents installed with that group's file, at their next connection.
 :::
+
+### Ask the person at the computer
+
+The computers of a group can ask the person there before a session opens. Click **Edit** in the group's row menu and turn on **Ask the person at the computer**. It is off by default, and it counts for every session: desktop, terminal, files and the TCP and UDP port relays.
+
+The question names the account that opens the session, or says that it is somebody with a guest link, and what they want to open. It is in the console's default language. Only a yes within 30 seconds opens the session. Otherwise nothing opens, and the console says why: the person refused, nobody answered in time, nobody is signed in at the computer, or the computer couldn't show the question. Linux shows it with `zenity`, `kdialog` or `xmessage`, so one of them has to be installed.
+
+- A yes to the desktop hands over the mouse, and with it the answer to later questions.
+- **Run command** and the power commands don't ask. Whoever may use the terminal of a device can also run commands on it without a question.
+- The agent needs NeoDesk's part for the question, which the server sends it when it connects. To an agent that doesn't run it, the server opens no session while the switch is on. Restart MeshAgent on that computer. If that doesn't help, install it again with the .msh file of its group.
+
+The [audit log](/docs/console/activity) says for each session whether the person was asked and what they answered. It also has an entry when somebody turns the switch on or off, or moves a device between a group that asks and one that doesn't.
 
 ## Certificates
 

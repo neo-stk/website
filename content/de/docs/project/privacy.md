@@ -40,7 +40,7 @@ Diese Verbindungen entstehen, ohne dass jemand etwas tut.
 
 ### Die öffentliche IP-Adresse {#the-public-ip-address}
 
-Bei jedem Start fragt der Server `https://checkip.amazonaws.com`, dann `https://api.ipify.org`, dann `https://ifconfig.me/ip` nach seiner öffentlichen IPv4-Adresse. Scheitert HTTPS, versucht er dieselben Hosts über einfaches HTTP. Clients bekommen diese Adresse als Relay-Adresse, außer `RELAY_SERVERS` oder die Einstellungen der Konsole nennen einen Relay-Server. Die Abfrage beim Start läuft auch dann, wenn einer genannt ist. Findet der Server keine öffentliche Adresse und ist kein Relay-Server genannt, fragt er alle 60 Sekunden erneut, bis er eine findet.
+Bei jedem Start fragt der Server `https://checkip.amazonaws.com`, dann `https://api.ipify.org`, dann `https://ifconfig.me/ip` nach seiner öffentlichen IPv4-Adresse. Scheitert HTTPS, versucht er dieselben Hosts über einfaches HTTP. Clients bekommen diese Adresse als Relay-Adresse, außer `RELAY_SERVERS` oder die Einstellungen der Konsole nennen einen Relay-Server. Die Abfrage beim Start läuft auch dann, wenn einer genannt ist. Findet der Server keine öffentliche Adresse und ist kein Relay-Server genannt, fragt er alle 60 Sekunden erneut, bis er eine findet. Die letzte Antwort behält er in seiner eigenen Datenbank und nutzt sie beim nächsten Start, bis eine neue da ist.
 
 Um seine Adresse im lokalen Netz zu erfahren, fragt der Server das Betriebssystem, welche Adresse es nutzen würde, um 8.8.8.8 zu erreichen. Dabei wird kein Paket verschickt.
 
@@ -109,7 +109,7 @@ Auch die Installer fragen nach der öffentlichen IP-Adresse des Servers:
 |---|---|
 | `neodesk.sh` unter Linux | ifconfig.me, icanhazip.com |
 | `neodesk.ps1` unter Windows | ipv4.icanhazip.com, ifconfig.me, icanhazip.com |
-| Das Docker-Image, bei jedem Start, solange `RELAY_SERVERS` leer ist | checkip.amazonaws.com, api.ipify.org, ifconfig.me |
+| `neodesk-docker.sh` | checkip.amazonaws.com, api.ipify.org; mit `--domain` auch api64.ipify.org für die IPv6-Adresse |
 
 ## NeoDesk Desktop {#desktop}
 
@@ -142,6 +142,8 @@ Aufzeichnungen deiner eigenen Sitzungen liegen im Ordner `NeoDesk Desktop` bei d
 - **Um gefunden zu werden:** ID, Maschinen-ID, öffentlicher Schlüssel, Hostname, System und App-Version. Der Server sieht die IP-Adresse des Computers.
 - **Über den Computer:** Prozessor, Arbeitsspeicher, Architektur, Betriebssystem, Hostname, Domäne und angemeldete Person, dazu alle ein bis zwei Minuten die Auslastung von Prozessor, Arbeitsspeicher, Festplatte und Netzwerk.
 - **Über Sitzungen auf diesem Computer:** wer verbunden war, mit ID, Name, IP-Adresse und Art der Anmeldung, wann die Sitzung anfing und endete, und Pausen darin. Bei einer Dateiübertragung der Ordner, die Zahl der Dateien sowie Namen und Größen der zehn größten. Nicht, was in den Dateien steht. Auch fehlgeschlagene und blockierte Versuche werden gemeldet.
+- **Blockierte und protokollierte Dateien**, nur wenn eine [Datenschutzrichtlinie](/docs/console/data-protection) für den Computer gilt: die Richtlinie, die Richtung und die Zahl der Dateien. Die Namen von bis zu 20 Dateien nur, wenn die Richtlinie das verlangt.
+- **Wenn ein Administrator dem Server erlaubt, diesen Computer zu verwalten,** oder das zurücknimmt: die Zeit, wie es geschah, das Konto des Administrators auf dem Computer, wenn die App es kennt, und die Sitzungen, die gerade offen sind.
 - **Wenn du dich anmeldest:** Benutzername und Passwort oder die Anmeldung deines Anbieters, danach dein Adressbuch.
 - **Support-Chat:** die Nachrichten und Dateien, die du dort schickst.
 - **App-Aktivität:** die Namen der benutzten Programme und wie lange, nie die Fenstertitel. Aus, bis **App-Aktivität mit dem Server teilen** eingeschaltet wird. Die [Leerlaufzeit](#idle-time) hat einen eigenen Schalter und ist ebenfalls aus.

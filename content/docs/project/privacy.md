@@ -41,7 +41,7 @@ These connections happen without anyone doing anything.
 
 ### The public IP address
 
-At every start the server asks `https://checkip.amazonaws.com`, then `https://api.ipify.org`, then `https://ifconfig.me/ip` for its public IPv4 address, and tries the same hosts over plain HTTP when HTTPS fails. Clients get that address as the relay address unless `RELAY_SERVERS` or the console's settings name a relay. The lookup runs at start even when one is named. When the server finds no public address and no relay is named, it asks again every 60 seconds until it finds one.
+At every start the server asks `https://checkip.amazonaws.com`, then `https://api.ipify.org`, then `https://ifconfig.me/ip` for its public IPv4 address, and tries the same hosts over plain HTTP when HTTPS fails. Clients get that address as the relay address unless `RELAY_SERVERS` or the console's settings name a relay. The lookup runs at start even when one is named. When the server finds no public address and no relay is named, it asks again every 60 seconds until it finds one. It keeps the last answer in its own database and uses it at the next start until a new one comes.
 
 To learn its address on the local network, the server asks the operating system which address it would use to reach 8.8.8.8. That sends no packet.
 
@@ -110,7 +110,7 @@ The installers look up the server's public IP address too:
 |---|---|
 | `neodesk.sh` on Linux | ifconfig.me, icanhazip.com |
 | `neodesk.ps1` on Windows | ipv4.icanhazip.com, ifconfig.me, icanhazip.com |
-| The Docker image, at each start while `RELAY_SERVERS` is empty | checkip.amazonaws.com, api.ipify.org, ifconfig.me |
+| `neodesk-docker.sh` | checkip.amazonaws.com, api.ipify.org; with `--domain` also api64.ipify.org for the IPv6 address |
 
 ## NeoDesk Desktop {#desktop}
 
@@ -143,6 +143,8 @@ Recordings of your own sessions are in the folder `NeoDesk Desktop` under your v
 - **To be found:** ID, machine ID, public key, host name, system and app version. The server sees the computer's IP address.
 - **About the computer:** processor, memory, architecture, operating system, host name, domain and signed-in user, and every one to two minutes the use of processor, memory, disk and network.
 - **About sessions to this computer:** who connected, with ID, name, IP address and way of signing in, when the session began and ended, and pauses in it. For a file transfer the folder, the number of files, and names and sizes of the ten largest. Not what is in the files. Failed and blocked attempts are reported too.
+- **Blocked and logged files**, only where a [data protection policy](/docs/console/data-protection) covers the computer: the policy, the direction and the number of files. The names of up to 20 files only when the policy asks for them.
+- **When an administrator allows the server to manage this computer** or takes that back: the time, how it was done, the administrator's account on the computer if the app knows it, and the sessions open at that moment.
 - **When you sign in:** your user name and password or the sign-in of your provider, then your address book.
 - **Support chat:** the messages and files you send there.
 - **App activity:** the names of programs in use and for how long, never window titles. Off until **Share app activity with the server** is turned on. [Idle time](#idle-time) has its own switch and is off too.

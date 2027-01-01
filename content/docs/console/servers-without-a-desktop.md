@@ -165,7 +165,8 @@ administrator of the computer allowed your server:
   on.
 - **For one computer:** click **Update now** on the device's **Hardware** or
   **Actions** tab. You need **Edit devices**. The update waits for open sessions
-  and tasks and ends none of them.
+  and tasks and ends none of them. When the computer already runs the newest
+  version, the tab says so.
 
 The **Hardware** tab shows how the update stands and why one failed. When the
 computer can't reach GitHub, it gets the release from your server. It installs
@@ -336,8 +337,11 @@ neodesk devices shell-user <id> --shell-user deploy
 Admins and global admins have it; operators and viewers don't, until an
 admin ticks it under **Manage**, **People**, **Roles**. It is separate from
 **Connect to devices**: an account can have one without the other. An
-account with only **Open a shell on devices** opens terminals in the viewer
-and no screen sessions.
+account with only **Open a shell on devices** opens terminals in the console
+and no screen sessions, also from a link that doesn't say which of the two.
+It opens files only on devices without a desktop, and on a managed Mac while
+nobody is signed in there. An older Companion on the Mac doesn't tell the
+server who is signed in; there such an account opens a terminal and no files.
 
 The account's [client features](/docs/people/permissions#client-features)
 apply: **Terminal** off closes the terminal, **File transfer** off the files.

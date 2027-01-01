@@ -34,7 +34,7 @@ schaut, in dem er steht. Für Wake-on-LAN gilt diese Grenze nicht.
 | Netzwerk | **Ping** | Ob der Server einen Host erreicht und wie schnell er antwortet | Mit Geräten verbinden |
 | Netzwerk | **TCP-Portprüfung** | Ob ein Port auf einem Host Verbindungen vom Server annimmt | Mit Geräten verbinden |
 | Netzwerk | **Zertifikatsprüfung** | Wer das TLS-Zertifikat einer Website ausgestellt hat, welche Namen es abdeckt und wann es abläuft | |
-| Netzwerk | **HTTP-Prüfung** | Ob eine Webadresse antwortet, mit Statuscode und Antwortzeit | Mit Geräten verbinden |
+| Netzwerk | **HTTP-Prüfung** | Ob eine Webadresse antwortet, mit Statuscode und Antwortzeit. Namen mit Buchstaben wie ü gehen hier; für die anderen Werkzeuge gib die Form mit `xn--` ein | Mit Geräten verbinden |
 | Netzwerk | **DNS-Abfrage** | Die IP-Adresse, zu der ein Name auf dem Server aufgelöst wird | Mit Geräten verbinden |
 | Netzwerk | **DNS-Einträge** | Die A-, AAAA-, MX-, TXT- und NS-Einträge einer Domain | |
 | Netzwerk | **Geschwindigkeitstest** | Wie schnell dein Browser 1 MB vom Server lädt | Metriken anzeigen |

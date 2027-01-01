@@ -56,6 +56,8 @@ The check happens just before guacd connects, so it doesn't stop somebody who ca
 
 With **TLS encryption** on **Required**, the server refuses an RDP computer that offers no TLS. **Off** connects without TLS and checks no certificate. A VNC session has no such certificate, so neither field changes it.
 
+When the server refuses a session for one of these reasons, the viewer says why and which setting to change. **Open device** leads to the target, where **Edit** is.
+
 ## In the Viewer
 
 An RDP or VNC session shows the screen and passes the mouse and the keyboard. An RDP screen takes the size of the browser window, a VNC screen keeps its own size and is scaled to fit. An RDP session uses the keyboard layout of the browser's language. Windows keeps the layout a session started with, so after a change of the browser's language sign out of the Windows session and connect again.

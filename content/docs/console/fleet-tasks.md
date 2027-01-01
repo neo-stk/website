@@ -85,6 +85,24 @@ sudo neodesk --allow-server
   computer is still joined, and an administrator has to allow the server again.
   An update doesn't need that.
 
+### Who allowed the server {#who-allowed-the-server}
+
+From version 27.1 of the apps on, the computer tells the server when an
+administrator allows it or takes that back. The entry is under **Manage**,
+**Reports and log**, **Server events**, as "Server allowed full rights on the
+computer" or "Server no longer allowed full rights on the computer". Its details
+give:
+
+- how it was done: on the Server page, on the command line or by the installer
+- the time on the computer
+- the administrator's account on the computer, when the app knows it
+- the accounts that were connected to the computer at that moment
+
+The entry is the computer's own report, and the details say so. The server can't
+check it. While the computer can't reach the server, the report waits for up to
+seven days. A server that was set before an update isn't reported, because nobody
+decided anything then.
+
 ### Manage a Linux desktop
 
 From NeoDesk Desktop 1.8.0 on, your server can manage a Linux desktop as it
@@ -148,8 +166,20 @@ the computers of one organization get. Pick the **Organization**, then click
 The list is the whole state the computers should have. Each computer checks
 it every five minutes with its heartbeat and sets up what is new. What a
 later list no longer has, the app takes away again. **Status** in the table
-says on how many devices a resource is applied. Deleting a resource removes it
-from the computers.
+says on how many devices a resource is applied, and with **Not supported** on
+how many it can't be. A resource that waits for somebody to sign in on the
+computer is sent again every 15 minutes. After a reinstall the computer gets its
+resources again. Deleting a resource removes it from the computers.
+What a computer can't remove is listed on its
+[device page](/docs/console/device-details#overview), under **Still on the
+computer**.
+
+From version 27.1 of the apps, on a [managed Linux desktop](#manage-a-linux-desktop)
+and a [managed Mac](/docs/console/companion#manage-a-mac) the background service
+sets up the DNS servers and the proxy itself, so they apply even when nobody is
+signed in. Approve the service's key first under **Background service** on the
+device. On a Mac, switching the service off also removes the DNS servers and the
+proxy, because that ends the server's management.
 
 ## Tasks
 
@@ -192,7 +222,7 @@ Click **Create task**:
 | **Install** | The package from winget on Windows, Homebrew on macOS, or apt-get, dnf, zypper or yum on Linux; or an installer downloaded over https | A package name, or an https address with the installer's arguments after it |
 | **Update** | The system's updates | Nothing |
 | **Restart** | A restart of the computer one minute later, with a notice | Nothing |
-| **Copy file** | A download to a path on the computer | `{"url": "https://...", "path": "C:\\Tools\\file.exe"}`, with `"sha256"` to check the file |
+| **Copy file** | A download to a path on the computer | **Source path or address** (an https address), **Destination path** (such as `C:\Tools\file.exe`) and, to check the file, **SHA-256 (optional)** |
 | **Change registry** | An import of the text as a .reg file, on Windows only | The registry entries |
 
 Install, update, restart, copy file and registry tasks need administrator

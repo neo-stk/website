@@ -19,7 +19,8 @@ Each row is a device that sent an inventory report: its name and ID, the
 use, the number of **Disks** and the **Last update**. Under the device's name
 are the first three [device fields](/docs/console/device-fields) you can see,
 and how many more the device page has. The search finds devices by name, ID,
-system or processor. **Refresh** loads the list again.
+system or processor. When there are more devices than the page shows, **Load
+more** gets the next ones. **Refresh** loads the list again.
 
 Click a row to open the device panel on its **Hardware** tab, with the full
 report: disks, network adapters and the installed programs, which you can

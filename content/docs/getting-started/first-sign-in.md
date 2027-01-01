@@ -105,7 +105,8 @@ taking the first of these that has a value:
 1. `PANEL_PUBLIC_HOST` in the server's environment.
 2. The first address in `RELAY_SERVERS`. The Docker installer writes the
    address it found there, so on Docker the console shows the address the
-   installer printed.
+   installer printed. In Docker without this value, the console takes the
+   public address the server found.
 3. The host of the console's own API address.
 4. The address you opened the console with.
 

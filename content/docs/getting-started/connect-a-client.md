@@ -509,7 +509,7 @@ Go through these in order:
   the server needs them open too. See [Ports](/docs/operations/ports).
 - **Address.** The ID and relay server must be an address the device can reach
   from where it is. A LAN address only works inside that network. With Docker,
-  check the `Relay IP:` line in the container's log, see
+  check the line with `Relay IP:` or `Detected public IP` in the container's log, see
   [The relay address](/docs/getting-started/docker#the-relay-address).
 - **Key.** Paste the key again with **Copy**. If the server's key pair was
   deleted, the server made a new one and every client needs the new key.

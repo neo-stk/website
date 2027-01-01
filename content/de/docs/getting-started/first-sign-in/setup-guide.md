@@ -35,7 +35,7 @@ eventuell weniger als acht.
 |---|---|---|
 | **Erstes Passwort ändern** | **Dein Konto**, **Passwort** | Das Passwort des ersten Admins nicht mehr das ist, das die Installation erzeugt hat |
 | **Zwei-Faktor-Anmeldung einschalten** | **Dein Konto**, **Zwei-Faktor-Anmeldung** | Dein Konto die Zwei-Faktor-Anmeldung eingeschaltet hat |
-| **Adresse für Clients festlegen** | **Einstellungen**, **Server**, **Allgemein**, **Öffentliche Client-Endpunkte** | Die Adresse, die Clients bekommen, für andere Computer erreichbar ist |
+| **Adresse für Clients festlegen** | **Einstellungen**, **Server**, **Allgemein**, **Öffentliche Client-Endpunkte** | Jemand die Adresse festgelegt hat, die Clients bekommen, und andere Computer sie erreichen |
 | **HTTPS vor die Konsole setzen** | Unter Docker [HTTPS mit Let's Encrypt unter Docker](/docs/operations/reverse-proxy-tls#https-with-lets-encrypt-on-docker), unter Linux und Windows [HTTPS ohne Proxy](/docs/operations/reverse-proxy-tls#https-without-a-proxy), in einem neuen Tab | Du die Konsole über HTTPS geöffnet hast oder die Konsole selbst HTTPS anbietet |
 | **Ersten Computer hinzufügen** | **Computer hinzufügen**, direkt auf der Startseite | Der Server ein Gerät hat |
 | **Eine Fernsitzung öffnen** | **Alle Geräte** | Der Server eine Fernsitzung gesehen hat |
@@ -67,7 +67,9 @@ gibt, wenn niemand eine nennt, und die nimmt `PANEL_PUBLIC_HOST` und dann die
 erste Adresse in `RELAY_SERVERS`. Unter Docker schreibt der Installer die
 Adresse, die er ermittelt hat, in `RELAY_SERVERS`, der Schritt ist also gleich
 nach der Installation erledigt, wenn andere Computer diese Adresse erreichen.
-Er bleibt offen, solange die Adresse `localhost` ist, eine Loopback-Adresse oder `0.0.0.0`, ein Name ohne Punkt
+Eine Adresse, die der Server selbst gefunden hat (Docker ohne `RELAY_SERVERS`),
+reicht nicht: Clients bekommen sie, aber hinter einem Router ist sie oft nicht
+die richtige. Der Schritt bleibt auch offen, solange die Adresse `localhost` ist, eine Loopback-Adresse oder `0.0.0.0`, ein Name ohne Punkt
 (etwa der eines Containers) oder ein Name, der auf `.local` endet. Leg die
 Adresse unter **Öffentliche Client-Endpunkte** fest, wie
 [Die Adresse für die Clients festlegen](/docs/getting-started/first-sign-in#set-the-address-clients-use)

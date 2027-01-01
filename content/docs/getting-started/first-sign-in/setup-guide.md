@@ -32,7 +32,7 @@ do itself, so another admin can see fewer than eight.
 |---|---|---|
 | **Change the first password** | **Your account**, **Password** | The first admin's password is no longer the one the install made |
 | **Turn on two-factor sign-in** | **Your account**, **Two-factor sign-in** | Your account has two-factor sign-in on |
-| **Set the address clients use** | **Settings**, **Server**, **General**, **Public client endpoints** | The address clients get is one other computers can reach |
+| **Set the address clients use** | **Settings**, **Server**, **General**, **Public client endpoints** | Somebody has set the address clients get, and other computers can reach it |
 | **Put HTTPS in front of the console** | On Docker [HTTPS with Let's Encrypt on Docker](/docs/operations/reverse-proxy-tls#https-with-lets-encrypt-on-docker), on Linux and Windows [HTTPS without a proxy](/docs/operations/reverse-proxy-tls#https-without-a-proxy), in a new tab | You opened the console over HTTPS, or the console serves HTTPS itself |
 | **Add your first computer** | **Add a computer**, right on **Home** | The server has a device |
 | **Open a remote session** | **All devices** | The server has seen a remote session |
@@ -61,7 +61,10 @@ says "All steps are done. You can hide the guide now."
 when nobody names one, which takes `PANEL_PUBLIC_HOST` and then the first
 address in `RELAY_SERVERS`. On Docker the installer writes the address it found
 into `RELAY_SERVERS`, so the step is done right after the install when that
-address is one other computers reach. It stays open while the address is
+address is one other computers reach. An address the server found itself, in
+Docker without `RELAY_SERVERS`, is not enough: clients get it, but behind a
+router it is often not the one they should use. The step also stays open while
+the address is
 `localhost`, a loopback address or `0.0.0.0`, a name without a dot (such as a
 container's name), or a name that ends in `.local`. Set the address under
 **Public client endpoints**, as

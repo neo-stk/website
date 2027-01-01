@@ -97,6 +97,62 @@ Unter Windows, in PowerShell als Administrator, ist das die Prüfung, die der In
 - Mit `HTTPS_ENABLED=true` und einem Zertifikat liegt die Konsole auf Port 5443, und der unverschlüsselte Port leitet dorthin weiter oder zeigt eine Seite, die dich bittet, `PANEL_PUBLIC_HOST` zu setzen.
 - Die Firewall. Die Installer für Linux und Windows öffnen die Ports der Konsole in der Firewall des Rechners; eine Firewall vor dem Rechner, etwa die eines Cloud-Anbieters, ist deine Sache. Siehe [Ports und Firewall](/docs/operations/ports).
 
+## Eine Datenbanktabelle ist beschädigt {#a-database-table-is-damaged}
+
+Eine defekte Festplatte oder ein Stromausfall kann eine Tabelle der Datenbank beschädigen. Im Log des Servers steht dann `the database table tickets is damaged` mit dem Namen der Tabelle, und eine Seite, die sie braucht, sagt es ebenfalls. Der Rest von NeoDesk funktioniert.
+
+Eine SQLite-Datenbank repariert ein Super-Admin unter **Einstellungen**, **Sicherungen und Updates**, **Sicherungen**. Dort nennt **Beschädigte Datenbank** die Tabellen. Mach vorher einen Snapshot des Rechners, wenn du kannst, klicke dann auf **Reparieren…** und bestätige mit deinem Passwort. Der Server startet mit einer neuen Datenbankdatei: Die beschädigten Tabellen sind leer, alles andere ist da. Ist nur ein Index einer Tabelle beschädigt, geht nichts verloren. Klappt die Reparatur nicht, läuft der Server mit der alten Datei weiter, und die Seite sagt, warum.
+
+Die Reparatur braucht freien Platz für zwei Kopien der Datenbank. Reicht er nicht, sagt sie, wie viel fehlt.
+
+**Tabellen wieder füllen:** Wähle auf derselben Seite unter **Aus einer Sicherung wiederherstellen** deine letzte vollständige Sicherung und lass **Nur die Tabellen, die die Reparatur geleert hat** angehakt. Zeilen, die seit der Reparatur dazugekommen sind, bleiben. Hat die Sicherung unter derselben Nummer eine andere Zeile, bleibt die neuere, und die Seite sagt, wie viele Zeilen sie ausgelassen hat. Sitzungen kommen nicht zurück: Waren sie beschädigt, melden sich danach alle neu an.
+
+Die neueste Sicherung, die die verlorenen Zeilen noch hat, bleibt, bis sie zurück sind, egal wie viele Sicherungen behalten werden. Die Seite nennt sie. Das gilt für geplante Sicherungen, für die vor einem Update und für die der Installer. Nimm diese oder eine ältere: In einer Sicherung von nach der Reparatur sind die Tabellen ebenfalls leer, und die Wiederherstellung lehnt sie ab.
+
+**Lösche die beschädigte Datei** auf derselben Seite, wenn nichts mehr fehlt. Bis dahin bleibt sie neben der Datenbank liegen und ist in keiner Sicherung.
+
+### Wenn sich niemand anmelden kann {#repair-the-database-on-the-server}
+
+Solange das Audit-Protokoll beschädigt ist, kann sich niemand anmelden, weil jede Anmeldung dort ihren Eintrag braucht. Repariere die Datenbank dann auf dem Server. Der Befehl nennt die beschädigten Tabellen und fragt, bevor er etwas tut; repariert wird beim Neustart danach.
+
+Linux:
+
+```bash
+sudo -u neodesk env NEODESK_ENV_FILE=/opt/NeoDeskConsole/.env /opt/neodesk/neodesk-server repair-database
+sudo systemctl restart neodesk-server
+```
+
+Docker, im Ordner mit der Compose-Datei:
+
+```bash
+docker compose exec -e DB_TYPE= -u neodesk neodesk neodesk-server repair-database
+docker compose restart neodesk
+```
+
+Windows, in PowerShell als Administrator:
+
+```powershell
+$env:NEODESK_ENV_FILE = 'C:\NeoDeskConsole\.env'
+C:\NeoDesk\neodesk-server.exe repair-database
+Restart-Service NeoDeskServer
+```
+
+Beim [VM-Image](/docs/getting-started/vm-image) drückst du auf dem Bildschirm der VM Enter und wählst **Datenbank prüfen**.
+
+Das reparierte Audit-Protokoll beginnt mit einem Eintrag über die Reparatur. Die Prüfung seiner Hash-Kette nennt die Lücke.
+
+### Was eine Reparatur nicht leert {#what-a-repair-does-not-empty}
+
+Bei manchen Tabellen braucht der Server den Inhalt, etwa bei Konten, Berechtigungen, Einstellungen, Sperren, Freigaben, API-Tokens und Geräteregeln. Leer würden sie jemanden hereinlassen oder einen Schutz beenden. Deshalb lehnt eine Reparatur sie ab, und ohne die wichtigsten startet der Server oder seine Konsole nicht. Spiele dann eine Sicherung in eine neue Datenbank ein. Auf demselben Server repariert das Einspielen die Tabelle nicht.
+
+1. Lege unter **Einstellungen**, **Sicherungen und Updates**, **Sicherungen** eine neue Sicherung an, wenn die Konsole noch öffnet. Sie enthält jede Tabelle, die sich lesen lässt. Behalte auch deine letzte vollständige Sicherung.
+2. Richte einen [neuen Server](/docs/operations/backup#on-a-new-machine) ein oder eine neue VM aus dem [VM-Image](/docs/getting-started/vm-image).
+3. Spiele dort die letzte vollständige Sicherung ein. Brauchst du neuere Daten, nimm stattdessen die neue; ihr fehlt, was in der beschädigten Tabelle stand.
+
+Hast du einen Snapshot der VM von vor dem Schaden, geht es schneller, zu ihm zurückzukehren. Was sich seitdem geändert hat, ist verloren.
+
+Mit PostgreSQL reparierst du die Tabellen mit den Werkzeugen von PostgreSQL. Prüfe in jedem Fall die Festplatte des Rechners: Sie kann die nächste Tabelle beschädigen.
+
 ## Admin-Passwort vergessen {#forgot-the-admin-password}
 
 Unter Docker gibt `neodesk-show-admin-credentials` das erste Passwort nur so lange aus, bis jemand es ändert; siehe [Das Admin-Passwort holen](/docs/getting-started/docker#get-the-admin-password). Bei einer Installation mit dem Skript gibt dieser Befehl `admin` ein neues zufälliges Passwort und zeigt es einmal an; `--user <name>` wählt ein anderes Konto:
@@ -218,7 +274,7 @@ Können sich zwei Geräte nicht direkt verbinden, schickt der Server beide zu se
 
 Steht in **Öffentlicher Relay-Server** also eine falsche Adresse, korrigiere sie dort; `RELAY_SERVERS` zählt nicht, solange das Feld gesetzt ist.
 
-- Unter Docker ohne `RELAY_SERVERS` in `.env` ermittelt der Container die öffentliche Adresse bei jedem Start und loggt `Relay IP: ... (auto-detected)`. `Auto-detected IP ... is private` oder `Could not auto-detect public IP for relay` heißen, dass das nicht geklappt hat. Setze dann `RELAY_SERVERS=<public-address>` in der Datei `.env` neben der Compose-Datei, mit der Adresse, unter der die Clients den Server erreichen, und erstelle den Container neu. Siehe [Die Relay-Adresse](/docs/getting-started/docker#the-relay-address).
+- Unter Docker ohne `RELAY_SERVERS` in `.env` ermittelt der Server die öffentliche Adresse bei jedem Start und loggt `Detected public IP: ...`. `No public IP detected yet` heißt, dass das noch nicht geklappt hat. Nennt die Zeile die eigene Adresse des Containers, setze `RELAY_SERVERS=<public-address>` in der Datei `.env` neben der Compose-Datei, mit der Adresse, unter der die Clients den Server erreichen, und erstelle den Container neu. Siehe [Die Relay-Adresse](/docs/getting-started/docker#the-relay-address).
 
   ```bash
   docker compose up -d

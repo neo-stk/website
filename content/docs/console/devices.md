@@ -49,7 +49,7 @@ When a filter is on, a line above the table says how many devices it shows, for 
 | **Status** | **Online**, **Offline**, **Banned**, **No signal**, **Deleted**, or **Disabled** for an RDP/VNC target that is switched off |
 | **Tags** | The device's tags |
 
-**No signal** means the client contacted the server's API recently but is not registered on the signal server. The hint on the status says to restart the client after moving to a new server.
+**No signal** means the client contacted the server's API recently but is not registered on the signal server. The hint on the status says to restart the client after moving to a new server. A computer that has just joined shows it too, until its app connects.
 
 **Columns** hides or shows **Type**, **Platform**, **Last seen**, **Status** and **Tags**, and lists the device fields you can see as further columns. **ID** and **Hostname** always stay. This browser remembers your choice. On narrow screens some columns fold away by themselves.
 
@@ -99,7 +99,7 @@ A group with **Devices whose fields match** takes in the devices whose [device f
 
 Making or changing a field group needs a device access without limits, as for a tag group. Only an account that sees every field a group names can change its conditions. Someone else may rename the group and change who can see it, and is told how many conditions they can't see. Everyone on the group's lists sees the devices it takes in. A condition on a field that was deleted takes in no device. Fleet tasks can name a field group like any other group.
 
-To put a device into a group by hand, drag its row onto the group, or use **Manage groups** in the row menu. A device can be in only one group you fill by hand. Dropping it on another group moves it there, and ticking two groups in **Manage groups** fails with "A device can belong to only one group". Tag and field groups don't take dropped devices: change the device's tags or field values instead.
+To put a device into a group by hand, drag its row onto the group, or use **Manage groups** in the row menu. A device can be in only one group you fill by hand. Dropping it on another group moves it there, and **Manage groups** lets you choose one group or none. Tag and field groups don't take dropped devices: change the device's tags or field values instead.
 
 The group menu has **Edit** and **Delete**, and **Billing** for accounts that manage billing, to give the group a support package (see [Billing](/docs/console/billing#assign-a-package)).
 
@@ -132,7 +132,7 @@ Each row has a menu at its end (the three dots); a right-click on the row opens 
 - **Details** opens the panel, **Edit** opens it ready to edit.
 - **Manage tags**, **Manage groups** and **Move to folder**.
 - **Saved sign-in** keeps a Windows account's name and password for the device, see [Saved sign-in](/docs/console/saved-sign-in).
-- **Change ID** gives the device a new ID of 6 to 16 letters, digits, dashes and underscores on the server. The server sends the new ID to the device when it is online at that moment, and NeoDesk Desktop takes it on. A Desktop that is offline then, and a stock RustDesk client, keep their old ID until you set the new one in the client by hand. Where you can, change the ID in the client on the device instead. For a device that is online the console warns first.
+- **Change ID** gives the device a new ID of 6 to 16 letters, digits, dashes and underscores on the server. The server sends the new ID to the device when it is online at that moment, and NeoDesk Desktop takes it on. A Desktop that is offline then, and a stock RustDesk client, keep their old ID until you set the new one in the client by hand. Where you can, change the ID in the client on the device instead. For a device that is online the console warns first. What the server keeps for the device moves to the new ID with it, such as its groups, folder, [device fields](/docs/console/device-fields), inventory, tickets, chat and recordings. Entries of the audit log and billed sessions keep the old ID.
 - **Issue a new token** ends the device's current device token. The device gets a new one the next time it checks in, by proving its key with a signature that carries the time. A device whose clock is more than 5 minutes off the server's gets no new token. Stock RustDesk clients don't use device tokens.
 - **Ban** or **Unban**, and **Delete**, described below.
 
@@ -146,7 +146,7 @@ A device that connects through a MeshAgent also gets the MeshAgent tools while i
 
 **Delete** opens a dialog whose **Delete** button unlocks after three seconds. Every delete disconnects the device. By default the device is hidden and its ID stays reserved: the server refuses a registration under that ID until you restore the device or delete it for good. Two options change this:
 
-- **Permanently delete (release ID)** removes the device record and frees the ID, so the client can register again. Everything the server kept for the ID goes with it: its key and key requests, stored device passwords and saved sign-in, grants, groups, folders, access rules and settings. A new install under the same ID inherits none of it. The audit log and the connection history stay.
+- **Permanently delete (release ID)** removes the device record and frees the ID, so the client can register again. Everything the server kept for the ID goes with it: its key and key requests, stored device passwords and saved sign-in, grants, groups, folders, access rules, settings, device fields, inventory and app usage. A new install under the same ID inherits none of it. The audit log, the connection history, tickets, chats, recordings and alerts stay for people to read. Once another device has the ID, the old tickets, recordings and alerts show `old:` and the ID in place of the device, and the old chat moves to [Old messages](/docs/console/chat#old-messages). If the same computer registers again while its user is still signed in there, the device belongs to that user again.
 - **Revoke device** also blocks the device ID, so the device can't connect again under it. The block is stored and stays after a restart, also together with **Permanently delete (release ID)**.
 
 Tick **Show deleted** to see hidden devices. They show greyed out with **Deleted** next to the name, and their menu offers **Restore** and **Permanently delete device**. This browser remembers whether **Show deleted** is on.

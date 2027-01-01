@@ -111,6 +111,8 @@
 	],
 	"command-line/reference/backups": [
 		"neodesk-backups-check",
+		"neodesk-backups-damage",
+		"neodesk-backups-damaged-file-delete",
 		"neodesk-backups-destination-test",
 		"neodesk-backups-download",
 		"neodesk-backups-restore",
@@ -266,6 +268,7 @@
 		"neodesk-dataguard-events",
 		"neodesk-dataguard-get",
 		"neodesk-dataguard-list",
+		"neodesk-dataguard-reports",
 		"neodesk-dataguard-stats",
 		"neodesk-dataguard-update"
 	],
@@ -1254,6 +1257,13 @@
 		"if-the-app-asks-for-an-invite",
 		"if-the-app-isnt-installed"
 	],
+	"console/data-protection": [
+		"make-a-policy",
+		"what-happens-in-a-transfer",
+		"what-a-policy-doesnt-cover",
+		"which-computers-apply-the-policies",
+		"events"
+	],
 	"console/device-details": [
 		"tabs",
 		"overview",
@@ -1297,6 +1307,15 @@
 		"the-audit-log",
 		"on-the-command-line"
 	],
+	"console/device-verification": [
+		"what-it-proves-and-what-it-doesnt",
+		"the-list",
+		"a-chip-that-changed",
+		"two-computers-with-one-chip",
+		"requiring-a-chip",
+		"after-a-restart-or-a-move",
+		"macs"
+	],
 	"console/devices": [
 		"searching",
 		"status-filters",
@@ -1336,7 +1355,8 @@
 		"compliance",
 		"send-alert-and-send-message",
 		"let-a-server-manage-a-windows-computer",
-		"manage-a-linux-desktop"
+		"manage-a-linux-desktop",
+		"who-allowed-the-server"
 	],
 	"console/help-requests": [
 		"where-help-requests-come-from",
@@ -1367,7 +1387,8 @@
 		"certificates",
 		"using-a-meshagent-device",
 		"what-works-today",
-		"what-works-and-from-which-version"
+		"what-works-and-from-which-version",
+		"ask-the-person-at-the-computer"
 	],
 	"console/network-monitoring": [
 		"add-a-target",
@@ -2279,7 +2300,10 @@
 		"connections-fail-through-the-relay",
 		"behind-a-proxy-signed-out-or-the-wrong-address",
 		"docker-the-container-does-not-stay-up",
-		"lost-the-phone-and-the-recovery-codes-too"
+		"lost-the-phone-and-the-recovery-codes-too",
+		"a-database-table-is-damaged",
+		"repair-the-database-on-the-server",
+		"what-a-repair-does-not-empty"
 	],
 	"operations/updating": [
 		"before-you-update",
@@ -2302,7 +2326,8 @@
 		"update-from-433-or-older",
 		"update-from-434-or-older",
 		"update-from-435-or-older",
-		"update-from-436-or-older"
+		"update-from-436-or-older",
+		"update-from-437-or-older"
 	],
 	"operations/wazuh": [
 		"what-you-need",

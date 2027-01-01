@@ -16,7 +16,7 @@ NeoDesk Companion ist ein NeoDesk-Produkt. Seine Kompatibilitätsschnittstelle z
 
 ### Was die Prüfung umfasst {#what-the-review-covers}
 
-- Die Protokollschemas in `neodesk-server/protos/`, die Kopie, die die Konsole ausliefert (`neodesk-server/console/static/files/protos/`), und den daraus erzeugten Code (`neodesk-server/proto/` und `web-ui/src/lib/remote/client/generated/`).
+- Die Protokollschemas in `neodesk-server/protos/` und den daraus erzeugten Code (`neodesk-server/proto/` und `web-ui/src/lib/remote/client/generated/`).
 - Kompatibilitäts-Framing, Kryptografie, erzeugte Client-Konfiguration und Test-Fixtures.
 - Binaries des Companions mit eigenem Branding und ihre Hinweise zu Drittkomponenten.
 
@@ -59,8 +59,8 @@ Die Seite des Servers dafür ist `neodesk-server/sessiongrant`: Es signiert eine
 
 ## Regeln für Schemas {#schema-rules}
 
-- `neodesk-server/protos/` ist die maßgebliche Quelle der Schemas und gehört NeoDesk. `neodesk-server/console/static/files/protos/` ist eine eingecheckte Kopie, die die Konsole unter `/protos` ausliefert, und nie eine zweite Quelle.
-- Der erzeugte Go-Code in `neodesk-server/proto/` ist eingecheckt. Kein CI-Job erzeugt ihn oder die ausgelieferte Kopie neu. Vergleiche deshalb beide von Hand mit dem maßgeblichen Schema, wenn es sich ändert. Die Nachrichten des Browsers erzeugt jeder Build, jeder Dev-Server und jeder Testlauf von `web-ui` aus dem maßgeblichen Schema (`web-ui/vite-plugins/protos.ts`); sie sind nicht eingecheckt.
+- `neodesk-server/protos/` ist die maßgebliche Quelle der Schemas und gehört NeoDesk.
+- Der erzeugte Go-Code in `neodesk-server/proto/` ist eingecheckt. Kein CI-Job erzeugt ihn neu. Vergleiche ihn deshalb von Hand mit dem maßgeblichen Schema, wenn es sich ändert. Die Nachrichten des Browsers erzeugt jeder Build, jeder Dev-Server und jeder Testlauf von `web-ui` aus dem maßgeblichen Schema (`web-ui/vite-plugins/protos.ts`); sie sind nicht eingecheckt.
 - Die alten `hbb`-Namen bleiben am Rand des Protokolls. Neue Pakete, APIs und Dokumentation verwenden die Namen von NeoDesk.
 - Eine Schemaänderung braucht einen Kompatibilitätstest und einen Eintrag zur Herkunft.
 

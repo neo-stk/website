@@ -86,7 +86,7 @@ If the server builds clients itself, it takes tools from `C:\tools` and `C:\vcpk
 | `SIGNAL_PORT` | `21116` | `-port` | ID server port, TCP and UDP. The fallback client API is two below it, the NAT test one below and the WebSocket ID server two above. The server does not read `PORT`. |
 | `RELAY_PORT` | `21117` | `-relay-port` | Relay port. The WebSocket relay is two above it. |
 | `GO_API_PORT` | `21114` | `-api-port` | Port of the server's API. Without it the server takes `API_PORT`, which the console's client API uses as well, so the start stops while that client API is on. Docker starts the server with `-api-port 21121`. |
-| `RELAY_SERVERS` | detected | `-relay-servers` | Relay address the server gives devices, as host or host:port, when no **Public relay server** is saved in the console. Without either, the server uses its detected public address, then its LAN address. In Docker the entrypoint looks up the public address at every start. |
+| `RELAY_SERVERS` | detected | `-relay-servers` | Relay address the server gives devices, as host or host:port, when no **Public relay server** is saved in the console. Without either, the server uses its detected public address, then its LAN address. |
 | `NODE_CONTROL_PORT` | `21123` | | The port relay nodes connect to, see [Sites and relay nodes](/docs/operations/sites-and-relay-nodes). `0` turns relay nodes off. |
 | `CONSOLE_PORT` | `3375` | | Port of the web console (5000 up to 3.6.0-rc.4; installs made before keep it, see [Ports and firewall](/docs/operations/ports#the-consoles-port-before-360-rc5)). `0` turns the console off. Set it on a server that runs without its console: otherwise the API on 21114 answers other computers in full only once the console has started. |
 | `HOST` | `127.0.0.1` | | Address the console listens on. Docker and the installers set `0.0.0.0`. |
@@ -164,7 +164,7 @@ The first six are the first defaults of **Connection strategy** under **Settings
 | `STATUS_SYNC_INTERVAL` | `15` | Seconds between checks for stale devices. Values outside 1 to 86400 use the default. |
 | `HEARTBEAT_STALE_THRESHOLD` | `90` | A check marks a device offline if it was last seen more than this many seconds ago. Values outside 1 to 2592000 use the default. |
 | `NEODESK_COMPANION_AUTO_IMPORT` | on | `off` keeps the console from importing new NeoDesk Companion releases every 6 hours; see [Companion updates](/docs/console/companion#updates). |
-| `NEODESK_CLIENT_RELEASE_DIR` | | Local folder a server without access to GitHub reads client and Companion release files from (the newest version in the folder is offered). Only the server's own user or an administrator may be able to write to it, and files must lie directly in the folder: symbolic links are not followed. |
+| `NEODESK_CLIENT_RELEASE_DIR` | | Local folder a server without access to GitHub reads client and Companion release files from (the newest version in the folder is offered). For NeoDesk Headless the folder needs the signed list of the release and only the packages your devices use. Only the server's own user or an administrator may be able to write to it, and files must lie directly in the folder: symbolic links are not followed. |
 | `LOG_LEVEL` | `info` | `error`, `warn`, `info` or `debug`, for the whole process. The installers' env file sets `info`. |
 | `LOG_FORMAT` | `text` | `text` or `json`. |
 
@@ -209,7 +209,6 @@ These counters use one minute even if you change `RATE_LIMIT_WINDOW_MS`. They co
 
 | Variable | Default | What it counts |
 |---|---|---|
-| `PANEL_PREFERENCE_RATE_LIMIT_MAX` | `30` | Layout saves per signed-in user, otherwise per address. |
 | `WIDGET_RATE_LIMIT_MAX` | `600` | Widget requests except reads by signed-in users. |
 | `VIEWER_PAGE_RATE_LIMIT_MAX` | `120` | Viewer page requests. Falls back to `RDCLIENT_PAGE_RATE_LIMIT_MAX`. |
 | `UPLOAD_RATE_LIMIT_MAX` | `30` | Upload requests. |

@@ -213,7 +213,7 @@ Diese Routen wirken auf Geräte, auf denen der MeshCentral-Agent läuft; siehe [
 
 `wake` schickt für einen Agenten, der nicht verbunden ist, stattdessen Wake-on-LAN. Die MAC-Adresse kommt aus `{"mac": "..."}` im Body, sonst aus der letzten Meldung des Agenten, sonst vom Gerät, das mit ihm verknüpft ist. Die Antwort nennt den Weg wie bei `POST /api/peers/<id>/wol`: `via`, dann `node` und `site` oder einen `reason`.
 
-`share` nimmt `{"ttl_minutes": 60, "view_only": true}` und antwortet mit einem `token` und einem `path` auf der Konsole, `/remote/<id>?transport=mesh&mesh_share=<token>`, der die Sitzung öffnet.
+`share` nimmt `{"ttl_minutes": 60, "view_only": true}` und antwortet mit einem `token` und einem `path` auf der Konsole, `/remote/<id>?transport=mesh&guest=<token>`, der die Sitzung öffnet.
 
 Der Server legt Aufzeichnungen im Ordner `mesh-recordings` neben seiner Datenbank ab.
 

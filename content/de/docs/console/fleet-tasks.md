@@ -92,6 +92,25 @@ sudo neodesk --allow-server
   der Computer weiter zu deinem Server, aber ein Administrator muss den Server
   noch einmal erlauben. Bei einem Update ist das nicht nötig.
 
+### Wer den Server erlaubt hat {#who-allowed-the-server}
+
+Ab Version 27.1 der Apps meldet der Computer dem Server, wenn ein Administrator
+ihn erlaubt oder das zurücknimmt. Der Eintrag steht unter **Verwalten**,
+**Berichte und Protokoll**, **Server-Ereignisse** als „Server darf volle Rechte
+auf dem Computer nutzen“ oder „Server darf keine vollen Rechte mehr auf dem
+Computer nutzen“. Seine Details nennen:
+
+- wie es geschah: auf der Seite „Server“, über die Befehlszeile oder durch das
+  Installationsprogramm
+- die Uhrzeit auf dem Computer
+- das Konto des Administrators auf dem Computer, wenn die App es kennt
+- die Konten, die in dem Moment mit dem Computer verbunden waren
+
+Der Eintrag ist eine Meldung des Computers, und die Details sagen das auch. Der
+Server kann sie nicht prüfen. Erreicht der Computer den Server nicht, wartet die
+Meldung bis zu sieben Tage. Ein Server, der schon vor einem Update eingetragen
+war, wird nicht gemeldet, weil dabei niemand etwas entschieden hat.
+
 ### Einen Linux-Desktop verwalten {#manage-a-linux-desktop}
 
 Ab NeoDesk Desktop 1.8.0 kann dein Server einen Linux-Desktop verwalten, so wie
@@ -159,8 +178,23 @@ Proxy, den die Computer einer Organisation bekommen. Wähle die
 Die Liste ist der ganze Stand, den die Computer haben sollen. Jeder Computer
 prüft sie alle fünf Minuten mit seinem Heartbeat und richtet ein, was neu ist.
 Was eine spätere Liste nicht mehr enthält, nimmt die App wieder weg. **Status**
-in der Tabelle sagt, auf wie vielen Geräten eine Ressource übernommen ist. Eine
-gelöschte Ressource verschwindet von den Computern.
+in der Tabelle sagt, auf wie vielen Geräten eine Ressource übernommen ist, und
+mit **Nicht unterstützt**, auf wie vielen sie nicht möglich ist. Wartet eine
+Ressource darauf, dass sich jemand am Computer anmeldet, schickt der Server sie
+alle 15 Minuten wieder. Nach einer Neuinstallation bekommt der Computer seine
+Ressourcen noch einmal. Eine gelöschte Ressource verschwindet von den
+Computern. Was ein Computer nicht entfernen kann, steht auf seiner
+[Geräteseite](/docs/console/device-details#overview) unter **Noch auf dem
+Computer**.
+
+Ab Version 27.1 der Apps richtet auf einem
+[verwalteten Linux-Desktop](#manage-a-linux-desktop) und einem
+[verwalteten Mac](/docs/console/companion#manage-a-mac) der Hintergrunddienst die
+DNS-Server und den Proxy selbst ein, sodass sie auch dann gelten, wenn niemand
+angemeldet ist. Genehmige zuvor den Schlüssel des Dienstes unter
+**Hintergrunddienst** auf dem Gerät. Auf einem Mac entfernt das Abschalten des
+Dienstes auch die DNS-Server und den Proxy, weil damit die Verwaltung durch den
+Server endet.
 
 ## Aufgaben {#tasks}
 
@@ -208,7 +242,7 @@ Klicke auf **Aufgabe erstellen**:
 | **Installation** | Das Paket aus winget unter Windows, Homebrew unter macOS oder apt-get, dnf, zypper oder yum unter Linux; oder ein Installer, der über https geladen wird | Ein Paketname, oder eine https-Adresse mit den Argumenten des Installers dahinter |
 | **Aktualisierung** | Die Updates des Systems | Nichts |
 | **Neustart** | Ein Neustart des Computers eine Minute später, mit einem Hinweis | Nichts |
-| **Datei kopieren** | Ein Download an einen Pfad auf dem Computer | `{"url": "https://...", "path": "C:\\Tools\\file.exe"}`, mit `"sha256"`, um die Datei zu prüfen |
+| **Datei kopieren** | Ein Download an einen Pfad auf dem Computer | **Quellpfad oder Adresse** (eine https-Adresse), **Zielpfad** (etwa `C:\Tools\file.exe`) und, um die Datei zu prüfen, **SHA-256 (optional)** |
 | **Registry ändern** | Ein Import des Texts als .reg-Datei, nur unter Windows | Die Registry-Einträge |
 
 Installationen, Aktualisierungen, Neustarts, das Kopieren von Dateien und

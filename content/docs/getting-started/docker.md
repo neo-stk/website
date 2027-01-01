@@ -240,7 +240,7 @@ docker compose up -d
 
 | Setting | What it does |
 |---------|--------------|
-| `RELAY_SERVERS` | The address clients reach this server at. Empty, the container looks it up at every start; see [The relay address](#the-relay-address). |
+| `RELAY_SERVERS` | The address clients reach this server at. Empty, the server finds it itself; see [The relay address](#the-relay-address). |
 | `NEODESK_IMAGE_TAG` | The image tag. `latest`, the default, is the newest stable release; a version number pins one. |
 | `NEODESK_CONSOLE_PORT` | The host port of the console, 3375 by default. Up to 3.6.0-rc.4 it was 5000. |
 | `NEODESK_CONSOLE_HTTPS_PORT` | The host port of the console's HTTPS, 5443 by default. The install checks that it is free, also while HTTPS is off. |
@@ -495,18 +495,16 @@ The console's **Client setup** and invite links use the same address while
 **Public ID server** in the settings is empty, also when you open the console
 over an SSH tunnel as `localhost`.
 
-Without a value there, the container looks it up at every start: it asks
-checkip.amazonaws.com for its public IPv4 address, then api.ipify.org or
-ifconfig.me if that fails, and uses the answer. The log shows the result on a line
-that starts with `Relay IP:`.
+Without a value there, the server finds the address itself: at every start it
+asks checkip.amazonaws.com for its public IPv4 address, then api.ipify.org or
+ifconfig.me if that fails, and logs the answer as `Detected public IP`.
+[Privacy](/docs/project/privacy#the-public-ip-address) lists the hosts. The
+server remembers the answer: when a later start gets none, clients keep
+getting the address it found last. It also asks with a value in
+`RELAY_SERVERS`, but clients still get that value.
 
-The server itself also asks these services for its address once at every start,
-whether `RELAY_SERVERS` has a value or not, and logs the answer as
-`Detected public IP`. With a value in `RELAY_SERVERS`, clients still get that
-value. [Privacy](/docs/project/privacy#the-public-ip-address) lists the hosts.
-
-If the lookup fails or returns a private address, the log shows a warning and
-clients outside your network can't use the relay. Set the address yourself in
+If no lookup has ever worked, the log shows a warning with `No public IP
+detected yet` and clients outside your network can't use the relay. Set the address yourself in
 `.env`, with the public IP address or DNS name clients reach the server at in
 place of `<public-address>`:
 

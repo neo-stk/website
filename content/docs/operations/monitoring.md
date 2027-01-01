@@ -145,7 +145,7 @@ On the server only.
 | Metric | Type | What it shows |
 |---|---|---|
 | `neodesk_rendezvous_requests_total{type, transport}` | counter | Punch-hole and relay requests the ID server received. `type` is `punch_hole` or `relay`, `transport` is `udp`, `tcp` or `ws`. |
-| `neodesk_rendezvous_failures_total{type, reason}` | counter | Requests answered with a failure. For punch-hole requests `reason` is `offline`, `id_not_exist`, `license_mismatch`, `license_overuse` or `refused`. For relay requests it is `offline`, `not_authorized`, `protocol_mismatch`, `billing`, `ticket_rejected`, `relay_unavailable` or `refused`. |
+| `neodesk_rendezvous_failures_total{type, reason}` | counter | Requests answered with a failure. For punch-hole requests `reason` is `offline`, `id_not_exist`, `license_mismatch`, `license_overuse` or `refused`. For relay requests it is `offline`, `not_authorized`, `billing`, `ticket_rejected`, `relay_unavailable` or `refused`. |
 | `neodesk_rendezvous_request_duration_seconds{type}` | histogram | Time the ID server spends on a request until it answers or forwards it, from 0.5 ms to 2.5 s |
 
 #### Relay (`METRICS_RELAY`) {#relay}

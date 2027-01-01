@@ -311,12 +311,19 @@ When updating from those versions on Windows:
 
 - **Your server imports new releases by itself.** It looks for a new
   Companion release on GitHub every six hours, checks its signature and keeps
-  it, as **Import latest release** on the **Companion** tab does. To
+  it, as **Import latest release** on the **Companion** tab does. When a look
+  fails, for example because the download was cut off, it tries again after 5,
+  15 and 60 minutes. To
   hold updates back, turn off **Import new releases automatically** on that
   tab; importing by hand still works then. `NEODESK_COMPANION_AUTO_IMPORT=off`
   in the server's configuration keeps the import off, and the tab says so. The tab shows the last check and its
   result, the release the Companions update to, and how many Companions run
   each version.
+- **Old releases go by themselves.** **Keep the newest releases** on the same
+  tab says how many stay: 1, 2, 3, 5, 10 or **All**; 3 unless you change it.
+  A release a group is set to stays too, as do the newest signed one and those
+  imported in the last 7 days. While the automatic import is turned off on that
+  tab, nothing is removed. The audit log names what was removed.
 - **The Companion checks what it gets.** It takes an update only when the
   release's signature checks out with the key built into the app and the
   version is newer than its own. A server can't hand it other files, and an

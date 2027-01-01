@@ -214,7 +214,7 @@ These routes act on devices that run the MeshCentral agent; see [MeshAgent devic
 
 `wake` for an agent that is not connected sends Wake-on-LAN instead, with the MAC from `{"mac": "..."}` in the body, else the one the agent last reported, else the one of the device linked to it. The answer names the route as `POST /api/peers/<id>/wol` does: `via`, then `node` and `site` or a `reason`.
 
-`share` takes `{"ttl_minutes": 60, "view_only": true}` and answers a `token` and a `path` on the console, `/remote/<id>?transport=mesh&mesh_share=<token>`, that opens the session.
+`share` takes `{"ttl_minutes": 60, "view_only": true}` and answers a `token` and a `path` on the console, `/remote/<id>?transport=mesh&guest=<token>`, that opens the session.
 
 The server keeps recordings in the folder `mesh-recordings` next to its database.
 

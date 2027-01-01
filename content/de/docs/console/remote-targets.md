@@ -55,6 +55,8 @@ Die Prüfung läuft unmittelbar, bevor guacd sich verbindet. Sie hält also niem
 
 Steht **TLS-Verschlüsselung** auf **Erforderlich**, lehnt der Server einen RDP-Computer ohne TLS ab. **Aus** verbindet ohne TLS und prüft kein Zertifikat. Eine VNC-Sitzung hat kein solches Zertifikat, dort ändern beide Felder nichts.
 
+Lehnt der Server eine Sitzung aus einem dieser Gründe ab, sagt der Viewer, warum, und welche Einstellung du ändern musst. **Gerät öffnen** führt zum Ziel, dort findest du **Bearbeiten**.
+
 ## Im Viewer {#in-the-viewer}
 
 Eine RDP- oder VNC-Sitzung zeigt den Bildschirm und gibt Maus und Tastatur weiter. Ein RDP-Bildschirm nimmt die Größe des Browserfensters an, ein VNC-Bildschirm behält seine eigene und wird eingepasst. Eine RDP-Sitzung benutzt das Tastaturlayout der Browsersprache. Windows behält das Layout, mit dem eine Sitzung begonnen hat. Melde dich nach einem Wechsel der Browsersprache deshalb in Windows ab und verbinde dich neu.

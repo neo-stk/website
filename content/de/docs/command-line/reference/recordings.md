@@ -127,7 +127,7 @@ neodesk recordings rule --device-id DEVICE_ID [flags]
 |---|---|
 | `--device-id DEVICE_ID` | the device (required) |
 
-Needs device.connect or remote_target.connect or agent.terminal or cdap.terminal or mesh.terminal; only reads. Calls `GET /api/recordings/rule`.
+Needs device.connect or remote_target.connect or agent.terminal or cdap.terminal or cdap.command or mesh.terminal or device.shell; only reads. Calls `GET /api/recordings/rule`.
 
 ## neodesk recordings rule-delete
 

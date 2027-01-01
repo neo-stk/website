@@ -169,7 +169,8 @@ Computers deinen Server erlaubt hat:
   selbst, wenn es in allen an ist.
 - **Für einen Computer:** Klicke im Tab **Hardware** oder **Aktionen** des Geräts
   auf **Jetzt aktualisieren**. Du brauchst **Geräte bearbeiten**. Das Update wartet
-  auf offene Sitzungen und Aufgaben und beendet keine davon.
+  auf offene Sitzungen und Aufgaben und beendet keine davon. Läuft auf dem
+  Computer schon die neueste Version, sagt der Tab das.
 
 Der Tab **Hardware** zeigt, wie das Update steht und warum eines fehlgeschlagen
 ist. Erreicht der Computer GitHub nicht, bekommt er das Release von deinem Server.
@@ -345,8 +346,13 @@ neodesk devices shell-user <id> --shell-user deploy
 Admins und globale Admins haben sie; Operatoren und Betrachter nicht, bis ein
 Admin sie unter **Verwalten**, **Personen**, **Rollen** ankreuzt. Sie ist von
 **Mit Geräten verbinden** getrennt: Ein Konto kann das eine ohne das andere
-haben. Ein Konto mit nur **Shell auf Geräten öffnen** öffnet im Viewer
-Terminals und keine Bildschirmsitzungen.
+haben. Ein Konto mit nur **Shell auf Geräten öffnen** öffnet in der
+Konsole Terminals und keine Bildschirmsitzungen, auch über einen Link, der nicht
+sagt, was von beidem gemeint ist.
+Dateien öffnet es nur auf Geräten ohne Desktop und auf einem verwalteten Mac,
+solange dort niemand angemeldet ist. Ein älterer Companion auf dem Mac sagt dem
+Server nicht, ob jemand angemeldet ist; dort öffnet so ein Konto ein Terminal
+und keine Dateien.
 
 Die [Client-Funktionen](/docs/people/permissions#client-features) des
 Kontos gelten: **Terminal** aus schließt das Terminal, **Dateiübertragung**

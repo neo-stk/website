@@ -111,7 +111,9 @@ Adresse des Servers selbst und nimmt das Erste davon, das einen Wert hat:
 1. `PANEL_PUBLIC_HOST` in der Umgebung des Servers.
 2. Die erste Adresse in `RELAY_SERVERS`. Der Docker-Installer schreibt die
    Adresse, die er ermittelt hat, dort hinein, unter Docker zeigt die Konsole
-   also die Adresse, die der Installer ausgegeben hat.
+   also die Adresse, die der Installer ausgegeben hat. Fehlt der Wert unter
+   Docker, nimmt die Konsole die öffentliche Adresse, die der Server gefunden
+   hat.
 3. Den Host der eigenen API-Adresse der Konsole.
 4. Die Adresse, über die du die Konsole geöffnet hast.
 

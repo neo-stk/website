@@ -85,7 +85,7 @@ Baut der Server selbst Clients, nimmt er Werkzeuge aus `C:\tools` und `C:\vcpkg`
 | `SIGNAL_PORT` | `21116` | `-port` | Port des ID-Servers, TCP und UDP. Die Ausweich-API liegt zwei Ports darunter, der NAT-Test einen darunter und der WebSocket-ID-Server zwei darüber. Der Server liest `PORT` nicht. |
 | `RELAY_PORT` | `21117` | `-relay-port` | Port des Relays. Das WebSocket-Relay liegt zwei darüber. |
 | `GO_API_PORT` | `21114` | `-api-port` | Port der API des Servers. Ohne diese Variable nimmt der Server `API_PORT`, den auch die Client-API der Konsole nutzt, und bricht deshalb beim Start ab, solange diese Client-API eingeschaltet ist. Docker startet den Server mit `-api-port 21121`. |
-| `RELAY_SERVERS` | erkannt | `-relay-servers` | Relay-Adresse, die der Server den Geräten gibt, als Host oder Host:Port, wenn in der Konsole kein **Öffentlicher Relay-Server** gespeichert ist. Ohne beides nutzt der Server seine erkannte öffentliche Adresse, danach seine LAN-Adresse. Unter Docker ermittelt der Entrypoint die öffentliche Adresse bei jedem Start. |
+| `RELAY_SERVERS` | erkannt | `-relay-servers` | Relay-Adresse, die der Server den Geräten gibt, als Host oder Host:Port, wenn in der Konsole kein **Öffentlicher Relay-Server** gespeichert ist. Ohne beides nutzt der Server seine erkannte öffentliche Adresse, danach seine LAN-Adresse. |
 | `NODE_CONTROL_PORT` | `21123` | | Der Port, mit dem sich Relay-Knoten verbinden, siehe [Standorte und Relay-Knoten](/docs/operations/sites-and-relay-nodes). `0` schaltet Relay-Knoten aus. |
 | `CONSOLE_PORT` | `3375` | | Port der Web-Konsole (bis 3.6.0-rc.4 5000; ältere Installationen behalten ihn, siehe [Ports und Firewall](/docs/operations/ports#the-consoles-port-before-360-rc5)). `0` schaltet die Konsole aus. Setze das bei einem Server ohne Konsole: Sonst antwortet die API auf 21114 anderen Rechnern erst vollständig, wenn die Konsole gestartet ist. |
 | `HOST` | `127.0.0.1` | | Adresse, auf der die Konsole lauscht. Docker und die Installer setzen `0.0.0.0`. |
@@ -162,7 +162,7 @@ Die ersten sechs liefern die Anfangswerte für **Verbindungsstrategie** unter **
 | `STATUS_SYNC_INTERVAL` | `15` | Sekunden zwischen den Prüfungen des Onlinestatus. Außerhalb von 1 bis 86400 gilt der Standardwert. |
 | `HEARTBEAT_STALE_THRESHOLD` | `90` | Liegt der letzte Kontakt länger als diese Anzahl Sekunden zurück, setzt die Prüfung das Gerät auf offline. Außerhalb von 1 bis 2592000 gilt der Standardwert. |
 | `NEODESK_COMPANION_AUTO_IMPORT` | an | `off` hält die Konsole davon ab, alle 6 Stunden neue Releases von NeoDesk Companion zu importieren; siehe [Companion-Updates](/docs/console/companion#updates). |
-| `NEODESK_CLIENT_RELEASE_DIR` | | Lokaler Ordner, aus dem ein Server ohne Zugriff auf GitHub die Release-Dateien der Clients und des Companions liest (der Server bietet jeweils die neueste Version im Ordner an). Nur der eigene Benutzer des Servers oder ein Administrator darf dort schreiben, und die Dateien müssen direkt darin liegen: symbolischen Links folgt der Server nicht. |
+| `NEODESK_CLIENT_RELEASE_DIR` | | Lokaler Ordner, aus dem ein Server ohne Zugriff auf GitHub die Release-Dateien der Clients und des Companions liest (der Server bietet jeweils die neueste Version im Ordner an). Für NeoDesk Headless braucht der Ordner die signierte Liste des Releases und nur die Pakete, die deine Geräte brauchen. Nur der eigene Benutzer des Servers oder ein Administrator darf dort schreiben, und die Dateien müssen direkt darin liegen: symbolischen Links folgt der Server nicht. |
 | `DEFAULT_LANGUAGE` | `en` | Sprache für einen Browser, der keine verlangt. |
 | `LOG_LEVEL` | `info` | `error`, `warn`, `info` oder `debug`, für den ganzen Prozess. Die env-Datei der Installer setzt `info`. |
 | `LOG_FORMAT` | `text` | `text` oder `json`. |
@@ -208,7 +208,6 @@ Diese Zähler nutzen auch bei geändertem `RATE_LIMIT_WINDOW_MS` eine Minute. Si
 
 | Variable | Standard | Was sie zählt |
 |---|---|---|
-| `PANEL_PREFERENCE_RATE_LIMIT_MAX` | `30` | Speichervorgänge für das Layout pro angemeldetem Benutzer, sonst pro Adresse. |
 | `WIDGET_RATE_LIMIT_MAX` | `600` | Widget-Anfragen außer lesenden Anfragen angemeldeter Benutzer. |
 | `VIEWER_PAGE_RATE_LIMIT_MAX` | `120` | Aufrufe von Viewer-Seiten. Ohne Vorgabe gilt `RDCLIENT_PAGE_RATE_LIMIT_MAX`. |
 | `UPLOAD_RATE_LIMIT_MAX` | `30` | Upload-Anfragen. |

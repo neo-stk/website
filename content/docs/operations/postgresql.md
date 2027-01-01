@@ -30,7 +30,7 @@ postgres://neodesk:<password>@<database-host>:5432/neodesk?sslmode=require
 - The parameters after `?` go to the PostgreSQL driver: `sslmode=disable` for a database on the same machine or network without TLS, `require` or `verify-full` for one elsewhere, and `pool_max_conns=30` to change the size of the connection pool. Without it a server opens 10 to 20 connections, one per CPU in between. A cluster needs them for each server, and once more while it updates, below `max_connections` of PostgreSQL.
 - The server runs every database session in UTC, whatever the URL or the database says.
 
-Older env files name the database with `DB_URL` and `DB_TYPE`. The server still reads them while `DATABASE_URL` is empty. On Linux and Windows, `DB_TYPE=sqlite` keeps an install on SQLite even when `DATABASE_URL` names a PostgreSQL database, and the log says so; remove `DB_TYPE` when you switch.
+Older env files name the database with `DB_URL` and `DB_TYPE`. The server still reads them while `DATABASE_URL` is empty. On Linux and Windows, `DB_TYPE=sqlite` keeps an install on SQLite even when `DATABASE_URL` names a PostgreSQL database, and the log and the server's commands say so; remove `DB_TYPE` when you switch.
 
 ## Start a Docker install on PostgreSQL
 
@@ -71,7 +71,7 @@ With `install/docker-compose.single.yml`, the file that builds the image from th
 sudo bash neodesk.sh --auto --postgresql
 ```
 
-The Linux installer installs PostgreSQL on the same machine if it is missing, creates the role and the database `neodesk` with a generated password, and writes the connection into the env file as `DATABASE_URL`. For a database on this machine it also adds rules to `pg_hba.conf` that let the role sign in from `127.0.0.1` and `::1` with a password (`scram-sha-256`), and keeps a copy of the file it changed. In an interactive run, choose **PostgreSQL (production)** when it asks for the database type, then give the port, database, user and password, or leave the password empty to have one generated. Keep the host it offers: whatever host you type, the installer sets PostgreSQL up on this machine, so a database on another machine works only with `--pg-uri`, below.
+The Linux installer installs PostgreSQL on the same machine if it is missing, creates the role and the database `neodesk` with a generated password (on a system without `sudo`, run the script as root), and writes the connection into the env file as `DATABASE_URL`. For a database on this machine it also adds rules to `pg_hba.conf` that let the role sign in from `127.0.0.1` and `::1` with a password (`scram-sha-256`), and keeps a copy of the file it changed. In an interactive run, choose **PostgreSQL (production)** when it asks for the database type, then give the port, database, user and password, or leave the password empty to have one generated. Keep the host it offers: whatever host you type, the installer sets PostgreSQL up on this machine, so a database on another machine works only with `--pg-uri`, below.
 
 To use a database that exists already, here or on another machine, give its address instead, with the role's password in place of `<password>` and the database server in place of `<database-host>`. The installer then sets up no PostgreSQL and asks nothing about the database:
 

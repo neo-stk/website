@@ -251,7 +251,7 @@ neodesk settings enrollment-set [flags]
 | Flag | What it is |
 |---|---|
 | `--mode open\|managed\|locked` | open, managed or locked |
-| `--require-approval` | true sets managed, false open |
+| `--require-approval` | true sets managed, false open; --mode locked stays locked |
 | `--rich-approve` | full approval form with name, folder, groups and tags |
 | `--tag-picker` | pick tags from the list when a device is approved |
 

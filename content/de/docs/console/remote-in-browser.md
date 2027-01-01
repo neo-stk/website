@@ -102,7 +102,7 @@ Solange eine Sitzung ihren Bildschirm zeigt, steht die Sitzungssteuerung am Ende
 - **Bildqualität**: **Beste (volle Qualität, 60 fps)**, **Ausgewogen** oder **Leistung**.
 - **Skalierung**: **An Fenster anpassen**, **Fenster füllen**, **Originalgröße (1:1)** oder **Strecken**.
 - **Optionen**: **Entfernten Mauszeiger zeigen** und **Ton aus**.
-- **Diese Sitzung**: **Nur ansehen**, **Eingabe sperren**, **Privatsphäre-Modus**, **Sitzung aufzeichnen**, **Zwischenablage abschalten** und **Nach der Sitzung sperren**.
+- **Diese Sitzung**: **Nur ansehen**, **Eingabe sperren**, **Privatsphäre-Modus**, **Sitzung aufzeichnen**, **Zwischenablage abschalten** und **Nach der Sitzung sperren**. **Eingabe sperren** und **Privatsphäre-Modus** sind ausgegraut, wenn der Computer sie nicht zulässt.
 - **Erweiterte Einstellungen anzeigen** zeigt dazu **Bildrate** (30, 60 oder **Automatisch anpassen**), **Tastaturmodus** und **Videocodec** und bleibt in diesem Browser offen, wenn du es einmal wählst.
 
 ![Das Menü Einstellungen einer Sitzung mit Bildqualität, Skalierung, Optionen und den Schaltern dieser Sitzung](shot:remote-viewer-settings)
@@ -111,7 +111,7 @@ Solange eine Sitzung ihren Bildschirm zeigt, steht die Sitzungssteuerung am Ende
 
 **Entferntes Gerät neu starten** fragt nach, bevor es das Gerät neu startet. Danach meldet dir die Konsole, wenn das Gerät wieder online ist: mit einem Eintrag unter der Glocke in der oberen Leiste, mit einer Meldung im Viewer, wenn er noch offen ist, und mit einer Mail an die Adresse deines Kontos, wenn du in der Nachfrage **Mir auch eine Mail schicken** ankreuzt. Das Gerät gilt als zurück, sobald der Server gesehen hat, dass es offline ging und sich wieder verbunden hat; ein Gerät, das in etwa einer halben Minute neu startet, löst deshalb keine Meldung aus. Eine Sitzung über einen Gastlink bekommt auch keine. NeoDesk Desktop macht dasselbe bei einem Neustart aus einer seiner Sitzungen: Es zeigt die Benachrichtigung selbst und bietet die Mail an, solange es am Server angemeldet ist.
 
-Solange eine Einstellung an ist, steht sie auch am Anfang der Steuerungen: **Aufnahme läuft**, **Nur ansehen**, **Eingabe gesperrt**, **Privatsphäre-Modus** oder **Ton aus**. Ein Klick darauf schaltet sie wieder aus.
+Solange eine Einstellung an ist, steht sie auch am Anfang der Steuerungen: **Aufnahme läuft**, **Nur ansehen**, **Eingabe gesperrt**, **Privatsphäre-Modus** oder **Ton aus**. Ein Klick darauf schaltet sie wieder aus. **Eingabe sperren** zeigt, was der Computer getan hat: Kann er seine Eingabe nicht sperren oder freigeben, springt der Schalter zurück, und eine Meldung nennt den Grund.
 
 Wird die Leiste zu schmal, weichen die Steuerungen Schritt für Schritt: Zuerst wandern das Supportpaket des Geräts und seine Restzeit in **Mehr**, dann gehen die Namen unter den Symbolen in die Tooltips (**Trennen** behält seinen Namen), dann wandern **Chat** und **Dateiübertragung** in **Mehr** und zuletzt **Vollbild**. Der Tab des Geräts und **Trennen** bleiben immer in der Leiste.
 

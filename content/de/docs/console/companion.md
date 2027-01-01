@@ -336,12 +336,21 @@ Beim Update von diesen Versionen unter Windows:
 - **Dein Server importiert neue Releases selbst.** Er sucht alle sechs
   Stunden auf GitHub nach einem neuen Companion-Release, prüft seine Signatur
   und legt es ab, so wie **Neueste Version importieren** auf dem Tab
-  **Companion**. Willst du Updates zurückhalten, schaltest du
+  **Companion**. Klappt das nicht, etwa weil der Download abbricht, versucht er
+  es nach 5, 15 und 60 Minuten noch einmal. Willst du Updates zurückhalten,
+  schaltest du
   **Neue Versionen automatisch importieren** auf diesem Tab aus; von Hand
   importieren geht dann weiterhin. `NEODESK_COMPANION_AUTO_IMPORT=off` in der
   Konfiguration des Servers hält den Import aus, und der Tab sagt das. Der Tab zeigt die letzte Prüfung und ihr Ergebnis, das
   Release, auf das die Companions aktualisieren, und wie viele Companions
   welche Version haben.
+- **Alte Versionen verschwinden von selbst.** **Die neuesten Versionen
+  behalten** auf demselben Tab legt fest, wie viele bleiben: 1, 2, 3, 5, 10
+  oder **Alle**; ohne Änderung sind es 3. Eine Version, auf die eine Gruppe
+  festgelegt ist, bleibt ebenfalls, genauso die neueste signierte und alle,
+  die in den letzten 7 Tagen importiert wurden. Solange der automatische Import
+  auf dem Tab ausgeschaltet ist, wird nichts entfernt. Das Audit-Log nennt, was
+  entfernt wurde.
 - **Der Companion prüft, was er bekommt.** Er nimmt ein Update nur, wenn die
   Signatur des Releases zu dem Schlüssel passt, der in die App eingebaut ist,
   und die Version neuer ist als seine eigene. Ein Server kann ihm keine

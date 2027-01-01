@@ -147,7 +147,7 @@ Klicke bei einer wartenden Anfrage auf **Genehmigen**. Ein Seitenbereich öffnet
 - **Gerätename**: vorbelegt mit dem Namen, den das Gerät gesendet hat. Er erscheint in der Geräteliste.
 - **Ordner**: wohin das Gerät kommt, oder **Kein Ordner**.
 - **Tags**: Hake Tags an, die andere Geräte nutzen, oder tippe einen neuen ein und klicke auf **Hinzufügen**. Ist **Tags aus vorhandenen Geräte-Tags auswählen** unter **Einstellungen**, **Gerätestandards**, **Beitrittsregeln** ausgeschaltet, ist das ein einzelnes Textfeld mit den Tags, durch Kommas getrennt.
-- **Gerätegruppen**: Hake die Gruppen an, in denen das Gerät sein soll. Eine Gruppe legt fest, wer das Gerät sehen kann und welche Zugriffsregeln für es gelten. Hier stehen nur Gruppen, die du von Hand füllst; dynamische Gruppen folgen den Tags des Geräts.
+- **Gerätegruppen**: Hake die Gruppe an, in der das Gerät sein soll, oder keine. Ein Gerät kann nur in einer Gruppe sein, die du von Hand füllst. Die Gruppe legt fest, wer das Gerät sehen kann und welche Zugriffsregeln für es gelten. Hier stehen nur Gruppen, die du von Hand füllst; dynamische Gruppen folgen den Tags und Feldern des Geräts.
 - **Statusmeldungen**: wie oft das Gerät Auslastung, Laufwerke und installierte Software meldet: **Standard**, **Sparsam** oder **Häufig**. Bei Anfragen aus **Lokales Netzwerk** fehlt dieses Feld, und es spielt nur bei Clients eine Rolle, die diese Meldungen senden.
 
 Klicke unten im Seitenbereich auf **Genehmigen**. Das Gerät bekommt die Servereinstellungen, wenn es sich das nächste Mal beim Server meldet. Name, Ordner, Tags und Gruppen kannst du später im [Seitenbereich des Geräts](/docs/console/device-details#editing-a-device) ändern.

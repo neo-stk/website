@@ -9,7 +9,7 @@ icon: menu_book
 
 The command line of NeoDesk: every action of the web console, on top of API tokens.
 
-This reference is made from the server's command table: 864 commands in 70 groups. Each group has a page with its commands, their arguments and flags, the permission each needs and the console route it calls.
+This reference is made from the server's command table: 867 commands in 70 groups. Each group has a page with its commands, their arguments and flags, the permission each needs and the console route it calls.
 
 ```bash quoted
 neodesk <group> <action> [arguments] [flags]
@@ -45,7 +45,7 @@ For an AI agent, `neodesk mcp` serves the commands as MCP tools: read only, with
 | [attestation](/docs/command-line/reference/attestation) | The server's performance test and its badge | 6 |
 | [audit](/docs/command-line/reference/audit) | The audit log and the security overview | 11 |
 | [automation](/docs/command-line/reference/automation) | Alert rules, alerts, queued device commands and alert mail | 23 |
-| [backups](/docs/command-line/reference/backups) | Full backups, the backup schedule and restores | 11 |
+| [backups](/docs/command-line/reference/backups) | Full backups, the backup schedule and restores | 13 |
 | [billing](/docs/command-line/reference/billing) | Billing: packages, contracts, sessions, reports and the clock | 28 |
 | [branding](/docs/command-line/reference/branding) | The console's look: logo, colors, profiles and fonts | 18 |
 | [cdap](/docs/command-line/reference/cdap) | CDAP devices, their widgets and commands | 10 |
@@ -55,7 +55,7 @@ For an AI agent, `neodesk mcp` serves the commands as MCP tools: read only, with
 | [companion](/docs/command-line/reference/companion) | NeoDesk Companion: releases, templates, installer files and the silent install | 16 |
 | [cross-platform](/docs/command-line/reference/cross-platform) | What each device platform supports | 3 |
 | [dashboard](/docs/command-line/reference/dashboard) | The numbers on the dashboard and the server status | 6 |
-| [dataguard](/docs/command-line/reference/dataguard) | Data guard policies and the events devices report | 7 |
+| [dataguard](/docs/command-line/reference/dataguard) | Data guard policies and the events devices report | 8 |
 | [device-control](/docs/command-line/reference/device-control) | Screen, keyboard, mouse, clipboard and terminal of a NeoDesk agent | 7 |
 | [device-fields](/docs/command-line/reference/device-fields) | Fields admins define for devices (customer, contract, warranty date) and their values | 14 |
 | [device-files](/docs/command-line/reference/device-files) | Files on a device with a NeoDesk agent | 6 |

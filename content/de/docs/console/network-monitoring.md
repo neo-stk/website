@@ -40,6 +40,10 @@ Klicke auf **Ziel hinzufügen** und fülle aus:
   und seinen Verlauf zu behalten, ohne es zu prüfen. Die Liste zeigt es dann
   als **Pausiert**.
 
+Für eine HTTP- oder HTTPS-Prüfung darf der Name Buchstaben wie ü enthalten, zum
+Beispiel `bücher.example`. Für Ping und TCP gib die Form mit `xn--` ein, hier
+`xn--bcher-kva.example`.
+
 Eine HTTPS-Prüfung schlägt bei einem Zertifikat fehl, dem der Server nicht
 vertraut, etwa einem selbstsignierten, außer der Server läuft mit der
 Einstellung `ALLOW_SELF_SIGNED_CERTS=true`.

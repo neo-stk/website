@@ -9,6 +9,14 @@ icon: update
 
 How you update depends on how you installed. A Docker install pulls a newer image, and installs set up with `install.sh` or `neodesk-docker.sh` on a systemd Linux host can update and use **Go back** from the browser. The Linux and Windows installers replace the server binary and keep your data and settings, the VM image updates NeoDesk and its appliance scripts and configuration in one click from the console (while Debian OS security packages update separately on a schedule), and the console's **Updates** page can run updates on all of those installs. All of them take their releases from neo-stk/neodesk on GitHub. Each release carries its installers and compose files, and an update takes the new installer from the release it installs.
 
+## Update from 4.3.7 or older
+
+Version 27.1 follows 4.3.7: from 2027 on, versions are year, release and fix. You update as always.
+
+- **The first start clears up old data.** Earlier versions left folders, groups, grants and sign-ins under the IDs of devices that were deleted for good or got another ID. The server removes these once, and its log says how many rows it took. The audit log, tickets, chat and recordings stay.
+- **NeoDesk Companion releases:** the server now keeps the newest 3 imported ones and a few more, see [old releases](/docs/console/companion). Set the number before the next import if you want to keep more.
+- **Docker, when `docker-compose.yml.new` lies next to a `docker-compose.yml` you never changed:** put the new file in its place once, see [Docker](#docker).
+
 ## Update from 4.3.6 or older
 
 Look at the points that fit your server before you update.
@@ -336,9 +344,17 @@ docker compose logs -f neodesk
 docker compose ps
 ```
 
-The script takes the image of a release by the digest in the release's signed list. `docker compose pull` takes it by its tag, without that check. The script then stops the container, saves the data volumes in a `.tar.gz` and starts the new image. The copies of `.env` and the Compose files sit next to the archive in `backups` in the install folder. Keep [all files with the same timestamp](/docs/operations/backup#a-docker-cold-backup) together. If the new container is not healthy within three minutes, the script puts the old settings back and goes back to the previous image. If the previous image also fails, the script tries to restore the backup. Without a complete PostgreSQL dump it skips restoring both files and database. Restore an external database and its matching files yourself. When the image and the settings have not changed, it changes nothing. Settings changes, such as `--domain` or `--no-traefik`, can recreate containers without a backup.
+The script takes the image of a release by the digest in the release's signed list. `docker compose pull` takes it by its tag, without that check. The script then stops the container, saves the data volumes in a `.tar.gz` and starts the new image. The imported NeoDesk Companion releases stay out of that archive, and going back keeps the ones on the server. The copies of `.env` and the Compose files sit next to the archive in `backups` in the install folder. Keep [all files with the same timestamp](/docs/operations/backup#a-docker-cold-backup) together. If the new container is not healthy within three minutes, the script puts the old settings back and goes back to the previous image. If the previous image also fails, the script tries to restore the backup. Without a complete PostgreSQL dump it skips restoring both files and database. Restore an external database and its matching files yourself. When the image and the settings have not changed, it changes nothing. Settings changes, such as `--domain` or `--no-traefik`, can recreate containers without a backup.
 
 The script also replaces `docker-compose.yml` with the one of the release the image tag names, and itself with that release's `neodesk-docker.sh`, both checked against the release's signed `SHA256SUMS`. On a machine without OpenSSL 3 the installed image checks the signature. A compose file you changed by hand stays, and the new one is saved next to it as `docker-compose.yml.new`. Keep your own changes in `docker-compose.override.yml` in the same folder, which Docker Compose reads as well.
+
+Up to 4.3.7 the script also said this about an unchanged `docker-compose.yml` once you had gone back to an older version, and kept the old file from then on. If you see the message without having changed the file, put the new one in its place once and run the update again. Later updates replace it by themselves.
+
+```bash
+cd /opt/neodesk/docker
+sudo mv docker-compose.yml.new docker-compose.yml
+sudo bash neodesk-docker.sh update
+```
 
 Since 3.6.0-rc.5 the data volume is mounted at `/opt/neodesk/data` in the container instead of `/opt/rustdesk`. The script's update changes `/opt/rustdesk` to `/opt/neodesk/data` in `.env`, in a compose file you changed and in `docker-compose.override.yml`, and the old files stay in its backup. A compose file of your own that still mounts the volume at `/opt/rustdesk` keeps working, and the container's log says to change it to `/opt/neodesk/data`.
 
@@ -431,6 +447,7 @@ An install made by an older script ran the server through NSSM or as a scheduled
 Open **Settings**, **Backups & updates**, **Updates** in the web console to update the VM image in one click. The update applies NeoDesk and its appliance scripts and configuration from the signed update bundle (`neodesk-appliance-{{VERSION}}-linux-amd64.tar`), without needing shell access to the host. Debian OS security packages are handled separately under **System updates** (`unattended-upgrades`).
 
 - **Checks and automatic backup.** Before changing anything, the VM checks that enough free disk space is available, verifies the bundle's signature and checksums and creates an automatic backup.
+- **When the backup can't read everything.** If a table of the database is damaged, the update stops before it changes anything, and the page names the table. **Update once without a complete backup** then lets one update go on without it. If that update fails, the old version comes back with the database as it was. If you have to restore the backup after that, the table's content is lost, so take a snapshot of the VM first if you can. The switch counts for one update, asks for your password like every update, and leaves an entry in the audit log. If the backup lacks anything else by then, the update stops again. To repair the table, see [A database table is damaged](/docs/operations/troubleshooting#a-database-table-is-damaged).
 - **Automatic rollback and Go back.** If the updated server does not become healthy after restarting, the VM automatically rolls back to the previous version. To revert a completed update manually, a super admin clicks **Go back** on the **Updates** page.
 - **Offline update bundles.** On networks without direct access to GitHub, upload the signed offline update bundle (`neodesk-appliance-{{VERSION}}-linux-amd64.tar`) on the same page. The VM checks the bundle's signature before installing it.
 - **System updates.** On the **Updates** page, open **System updates**. Under **Update window**, set the nightly start hour (`0` to `23`) and duration (`1` to `8` hours). You can allow automatic restarts during this window or choose **Restart now**.
@@ -448,12 +465,13 @@ What it does:
 - **Check for updates** looks up the newest release of the update channel in neo-stk/neodesk, or in the repository that `UPDATE_GITHUB_OWNER` and `UPDATE_GITHUB_REPO` name. The side column shows the channel and the repository it asks.
 - **Install**, on a Linux or Windows install, downloads that release's binary for this machine into the data folder and checks its size, its SHA-256 and the release signature. It runs the binary to compare its version and commit with the release. With **Create backup before updating** ticked, it saves the running binary and a full backup of the data. Then it puts the new binary in place, keeps the old one as `neodesk-server.prev`, and the service starts the new one. If the new binary does not get ready within three starts, the fourth start puts the old one back and the page shows the failed update.
 - **One-click updates and Go back on the VM image and systemd Docker hosts.** On the VM image, the page updates NeoDesk and its appliance scripts and configuration from the signed update bundle (`neodesk-appliance-{{VERSION}}-linux-amd64.tar`), runs disk-space checks and automatic backups, supports uploading the same `.tar` bundle offline, and lets you set the **Update window** under **System updates**. On Docker Compose installs created with `install.sh` or `neodesk-docker.sh` on a systemd Linux host, it hands update and **Go back** requests through `${NEODESK_UPDATER_DIR:-./updater}:/app/data/host-updater` to the host systemd units `neodesk-docker-update.path` and `neodesk-docker-update.service`, with no `/var/run/docker.sock` inside the container.
+- **The free space is checked first.** The new program and a copy of the running one always have to fit, with at least 512 MB free. With **Create backup before updating** ticked, the page also counts twice the size of the database and the uploaded files. When that may not fit, it says how much the backup needs and how much is free, and **Install** waits until you tick **Try it anyway**. Most databases need much less, because the backup is packed. A backup that doesn't fit stops the update. In the API, `skip_room_check` is the same choice.
 - **Update channel** picks **Stable** or **Development**. The choice is saved as `UPDATE_GITHUB_BRANCH` in the env file.
 - **Before updates**, under **Settings**, **Backups & updates**, **Backups**, lists the backups each install made, with **Restore these files** for a super admin to put that binary back (see [Backups before updates](/docs/operations/backup#backups-before-updates)). **Keep update backups** on the same page sets how many it keeps.
 
 The updater reads these environment variables:
 
-- `UPDATE_MIN_FREE_MB` sets the free space it requires in decimal MB. The default is 512, also for zero. The minimum is 64.
+- `UPDATE_MIN_FREE_MB` sets the least free space it requires in decimal MB; an update that needs more asks for more. The default is 512, also for zero. The minimum is 64.
 - `UPDATE_GITHUB_CACHE_MS` sets how long it caches GitHub results in milliseconds. Zero uses the default of 120000. A negative value turns caching off.
 - In Docker, `NEODESK_UPDATE_MODE` selects `image` or `source`. Otherwise the updater detects the install type.
 
