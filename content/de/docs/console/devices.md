@@ -48,7 +48,7 @@ Ist ein Filter aktiv, sagt eine Zeile über der Tabelle, wie viele Geräte er ze
 | **Status** | **Online**, **Offline**, **Gesperrt**, **Kein Signal**, **Gelöscht** oder **Deaktiviert** für ein ausgeschaltetes RDP/VNC-Ziel |
 | **Tags** | Die Tags des Geräts |
 
-**Kein Signal** heißt, dass der Client vor Kurzem die API des Servers erreicht hat, aber nicht beim Signalserver registriert ist. Der Hinweis am Status rät, den Client nach dem Umzug auf einen neuen Server neu zu starten.
+**Kein Signal** heißt, dass der Client vor Kurzem die API des Servers erreicht hat, aber nicht beim Signalserver registriert ist. Der Hinweis am Status rät, den Client nach dem Umzug auf einen neuen Server neu zu starten. Auch ein Computer, der gerade beigetreten ist, steht so da, bis sich seine App verbindet.
 
 **Spalten** blendet **Gerätetyp**, **Plattform**, **Zuletzt gesehen**, **Status** und **Tags** aus oder ein und listet die Gerätefelder, die du sehen kannst, als weitere Spalten. **ID** und **Hostname** bleiben immer. Dieser Browser merkt sich deine Wahl. Auf schmalen Bildschirmen klappen manche Spalten von selbst weg.
 

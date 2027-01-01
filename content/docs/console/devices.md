@@ -49,7 +49,7 @@ When a filter is on, a line above the table says how many devices it shows, for 
 | **Status** | **Online**, **Offline**, **Banned**, **No signal**, **Deleted**, or **Disabled** for an RDP/VNC target that is switched off |
 | **Tags** | The device's tags |
 
-**No signal** means the client contacted the server's API recently but is not registered on the signal server. The hint on the status says to restart the client after moving to a new server.
+**No signal** means the client contacted the server's API recently but is not registered on the signal server. The hint on the status says to restart the client after moving to a new server. A computer that has just joined shows it too, until its app connects.
 
 **Columns** hides or shows **Type**, **Platform**, **Last seen**, **Status** and **Tags**, and lists the device fields you can see as further columns. **ID** and **Hostname** always stay. This browser remembers your choice. On narrow screens some columns fold away by themselves.
 
