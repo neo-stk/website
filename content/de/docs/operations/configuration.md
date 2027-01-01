@@ -208,7 +208,6 @@ Diese Zähler nutzen auch bei geändertem `RATE_LIMIT_WINDOW_MS` eine Minute. Si
 
 | Variable | Standard | Was sie zählt |
 |---|---|---|
-| `PANEL_PREFERENCE_RATE_LIMIT_MAX` | `30` | Speichervorgänge für das Layout pro angemeldetem Benutzer, sonst pro Adresse. |
 | `WIDGET_RATE_LIMIT_MAX` | `600` | Widget-Anfragen außer lesenden Anfragen angemeldeter Benutzer. |
 | `VIEWER_PAGE_RATE_LIMIT_MAX` | `120` | Aufrufe von Viewer-Seiten. Ohne Vorgabe gilt `RDCLIENT_PAGE_RATE_LIMIT_MAX`. |
 | `UPLOAD_RATE_LIMIT_MAX` | `30` | Upload-Anfragen. |

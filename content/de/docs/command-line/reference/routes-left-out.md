@@ -544,12 +544,9 @@ What the web console loads for its own pages and layout.
 
 - `GET /api/console/bootstrap`
 - `GET /api/console/strings/{code}`
-- `GET /api/desktop/layout`
-- `GET /api/desktop/wallpapers`
 - `GET /api/settings/appearance`
 - `GET /api/settings/themes`
 - `GET /api/ui-shell`
-- `POST /api/desktop/layout`
 - `POST /api/ui-shell`
 
 Where the identity provider posts its answer from the browser.

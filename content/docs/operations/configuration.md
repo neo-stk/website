@@ -209,7 +209,6 @@ These counters use one minute even if you change `RATE_LIMIT_WINDOW_MS`. They co
 
 | Variable | Default | What it counts |
 |---|---|---|
-| `PANEL_PREFERENCE_RATE_LIMIT_MAX` | `30` | Layout saves per signed-in user, otherwise per address. |
 | `WIDGET_RATE_LIMIT_MAX` | `600` | Widget requests except reads by signed-in users. |
 | `VIEWER_PAGE_RATE_LIMIT_MAX` | `120` | Viewer page requests. Falls back to `RDCLIENT_PAGE_RATE_LIMIT_MAX`. |
 | `UPLOAD_RATE_LIMIT_MAX` | `30` | Upload requests. |
