@@ -274,7 +274,7 @@ Können sich zwei Geräte nicht direkt verbinden, schickt der Server beide zu se
 
 Steht in **Öffentlicher Relay-Server** also eine falsche Adresse, korrigiere sie dort; `RELAY_SERVERS` zählt nicht, solange das Feld gesetzt ist.
 
-- Unter Docker ohne `RELAY_SERVERS` in `.env` ermittelt der Container die öffentliche Adresse bei jedem Start und loggt `Relay IP: ... (auto-detected)`. `Auto-detected IP ... is private` oder `Could not auto-detect public IP for relay` heißen, dass das nicht geklappt hat. Setze dann `RELAY_SERVERS=<public-address>` in der Datei `.env` neben der Compose-Datei, mit der Adresse, unter der die Clients den Server erreichen, und erstelle den Container neu. Siehe [Die Relay-Adresse](/docs/getting-started/docker#the-relay-address).
+- Unter Docker ohne `RELAY_SERVERS` in `.env` ermittelt der Server die öffentliche Adresse bei jedem Start und loggt `Detected public IP: ...`. `No public IP detected yet` heißt, dass das noch nicht geklappt hat. Nennt die Zeile die eigene Adresse des Containers, setze `RELAY_SERVERS=<public-address>` in der Datei `.env` neben der Compose-Datei, mit der Adresse, unter der die Clients den Server erreichen, und erstelle den Container neu. Siehe [Die Relay-Adresse](/docs/getting-started/docker#the-relay-address).
 
   ```bash
   docker compose up -d

@@ -38,7 +38,7 @@ names the files and settings NeoDesk needs, not every click. Read
    Put the address RustDesk clients reach the NAS at in place of `<nas-address>`:
    its LAN address when only devices in your network connect, or your public
    address or DNS name when devices connect over the internet. Without
-   `RELAY_SERVERS`, the container looks up its public address at every start.
+   `RELAY_SERVERS`, the server finds its public address itself.
 4. In Container Manager, create a project from that folder's
    `docker-compose.yml` and start it. Over SSH, the same in the folder is:
 

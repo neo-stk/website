@@ -109,7 +109,7 @@ Auch die Installer fragen nach der öffentlichen IP-Adresse des Servers:
 |---|---|
 | `neodesk.sh` unter Linux | ifconfig.me, icanhazip.com |
 | `neodesk.ps1` unter Windows | ipv4.icanhazip.com, ifconfig.me, icanhazip.com |
-| Das Docker-Image, bei jedem Start, solange `RELAY_SERVERS` leer ist | checkip.amazonaws.com, api.ipify.org, ifconfig.me |
+| `neodesk-docker.sh` | checkip.amazonaws.com, api.ipify.org; mit `--domain` auch api64.ipify.org für die IPv6-Adresse |
 
 ## NeoDesk Desktop {#desktop}
 

@@ -252,7 +252,7 @@ docker compose up -d
 
 | Einstellung | Was sie macht |
 |-------------|---------------|
-| `RELAY_SERVERS` | Die Adresse, unter der Clients diesen Server erreichen. Ist sie leer, ermittelt der Container sie bei jedem Start; siehe [Die Relay-Adresse](#the-relay-address). |
+| `RELAY_SERVERS` | Die Adresse, unter der Clients diesen Server erreichen. Ist sie leer, ermittelt der Server sie selbst; siehe [Die Relay-Adresse](#the-relay-address). |
 | `NEODESK_IMAGE_TAG` | Der Image-Tag. `latest`, der Standardwert, ist das neueste stabile Release; eine Versionsnummer legt eine Version fest. |
 | `NEODESK_CONSOLE_PORT` | Der Host-Port der Konsole, standardmäßig 3375. Bis 3.6.0-rc.4 war es 5000. |
 | `NEODESK_CONSOLE_HTTPS_PORT` | Der Host-Port für HTTPS der Konsole, standardmäßig 5443. Die Installation prüft, ob er frei ist, auch solange HTTPS ausgeschaltet ist. |
@@ -516,20 +516,17 @@ Konsole und Einladungslinks nehmen dieselbe Adresse, solange
 **Öffentlicher ID-Server** in den Einstellungen leer ist, auch wenn du die
 Konsole über einen SSH-Tunnel als `localhost` öffnest.
 
-Steht dort kein Wert, ermittelt der Container sie bei jedem Start: Er fragt
-checkip.amazonaws.com nach seiner öffentlichen IPv4-Adresse, bei einem Fehler
-dann api.ipify.org oder ifconfig.me, und nimmt die Antwort. Das Log zeigt das
-Ergebnis in einer Zeile, die mit `Relay IP:` beginnt.
-
-Der Server selbst fragt diese Dienste außerdem bei jedem Start einmal nach
-seiner Adresse, ob `RELAY_SERVERS` einen Wert hat oder nicht, und loggt die
-Antwort als `Detected public IP`. Steht ein Wert in `RELAY_SERVERS`, bekommen
-Clients trotzdem diesen Wert. [Datenschutz](/docs/project/privacy#the-public-ip-address)
+Steht dort kein Wert, ermittelt der Server die Adresse selbst: Bei jedem Start
+fragt er checkip.amazonaws.com nach seiner öffentlichen IPv4-Adresse, bei
+einem Fehler dann api.ipify.org oder ifconfig.me, und loggt die Antwort als
+`Detected public IP`. [Datenschutz](/docs/project/privacy#the-public-ip-address)
 listet die Hosts. Der Server merkt sich die Antwort: Bekommt er bei einem
 späteren Start keine, erhalten Clients weiter die zuletzt gefundene Adresse.
+Auch mit einem Wert in `RELAY_SERVERS` fragt er, Clients bekommen dann aber
+diesen Wert.
 
-Hat noch keine Abfrage geklappt oder liefert sie eine private Adresse, zeigt das Log
-eine Warnung, und Clients außerhalb deines Netzwerks können das Relay nicht
+Hat noch keine Abfrage geklappt, zeigt das Log eine Warnung mit `No public IP
+detected yet`, und Clients außerhalb deines Netzwerks können das Relay nicht
 nutzen. Setze die Adresse dann selbst in `.env`. Setze für `<public-address>`
 die öffentliche IP-Adresse oder den DNS-Namen ein, unter dem Clients den
 Server erreichen:

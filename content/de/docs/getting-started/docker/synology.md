@@ -41,7 +41,7 @@ NeoDesk braucht, und nicht jeden Klick. Lies zuerst
    NAS erreichen: seine LAN-Adresse, wenn sich nur Geräte aus deinem Netzwerk
    verbinden, oder deine öffentliche Adresse oder deinen DNS-Namen, wenn sich
    Geräte über das Internet verbinden. Ohne `RELAY_SERVERS` ermittelt der
-   Container bei jedem Start seine öffentliche Adresse.
+   Server seine öffentliche Adresse selbst.
 4. Erstelle im Container Manager ein Projekt aus der `docker-compose.yml`
    dieses Ordners und starte es. Über SSH geht dasselbe im Ordner so:
 

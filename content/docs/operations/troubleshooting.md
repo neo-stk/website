@@ -275,7 +275,7 @@ When two devices cannot connect directly, the server tells both to meet at its r
 
 So when **Public relay server** holds a wrong address, correct it there; `RELAY_SERVERS` doesn't count while it is set.
 
-- In Docker without `RELAY_SERVERS` in `.env`, the container looks the public address up at every start and logs `Relay IP: ... (auto-detected)`. `Auto-detected IP ... is private` or `Could not auto-detect public IP for relay` mean the lookup failed: set `RELAY_SERVERS=<public-address>` in the `.env` file next to the compose file, with the address clients reach the server at, and recreate the container. See [The relay address](/docs/getting-started/docker#the-relay-address).
+- In Docker without `RELAY_SERVERS` in `.env`, the server looks the public address up at every start and logs `Detected public IP: ...`. `No public IP detected yet` means that no lookup has worked so far. When the line names the container's own address, set `RELAY_SERVERS=<public-address>` in the `.env` file next to the compose file, with the address clients reach the server at, and recreate the container. See [The relay address](/docs/getting-started/docker#the-relay-address).
 
   ```bash
   docker compose up -d
