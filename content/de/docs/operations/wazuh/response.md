@@ -31,7 +31,7 @@ Der Tab **Aktionen** im Seitenbereich eines Geräts hat einen Abschnitt **Reakti
 | **Nachricht senden** | Ein Fenster mit dem Namen deiner IT im Titel zeigt deinen Titel und Text und bleibt auf dem Gerät im Vordergrund, bis sein Benutzer es bestätigt. |
 | **Vom Netzwerk isolieren** | Das Gerät erreicht nur noch die Adressen, die die Rückfrage aufzählt, bis **Isolierung aufheben** es wieder öffnet. Sie kann nach 4, 8 oder 24 Stunden von selbst enden. |
 
-Wo das Gerät es kann, setzt es die Sperre zusätzlich selbst durch. Wo nicht, lehnt nur der Server Sitzungen ab, und der Abschnitt sagt das. Eine Verbindung über die IP-Adresse läuft nicht über den Server. Eine installierte NeoDesk-App lehnt sie ohnehin ab, gesperrt oder nicht, weil sie sich [nicht verschlüsseln lässt](/docs/development/security-model#sessions-between-devices). RustDesk und eine nicht installierte NeoDesk-App nehmen sie weiter an.
+Wo das Gerät es kann, setzt es die Sperre zusätzlich selbst durch. Wo nicht, lehnt nur der Server Sitzungen ab, und der Abschnitt sagt das. Eine Verbindung über die IP-Adresse läuft nicht über den Server. Eine installierte NeoDesk-App lehnt sie ohnehin ab, gesperrt oder nicht, weil sie sich [nicht verschlüsseln lässt](/docs/development/security-model#sessions-between-devices). RustDesk und ein nicht installiertes NeoDesk Desktop nehmen sie weiter an.
 
 ### Was die Isolierung offen lässt {#what-isolation-keeps-open}
 
