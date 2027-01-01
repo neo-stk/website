@@ -112,7 +112,7 @@ Die Konsole ist das Paket `console`. Sie lauscht auf ihrem eigenen Port, `CONSOL
 
 Die Befehle stehen unter [Aus dem Quellcode bauen](/docs/development/building).
 
-Die eigenen Dateien der Konsole in `console/static/files` (Sprachen, Bilder, Themes und die Protokollschemas, die sie unter `/protos` ausliefert) werden dort eingebettet, wo sie liegen. Mit `CONSOLE_STATIC_DIR` liest die Konsole sie stattdessen von der Festplatte.
+Die eigenen Dateien der Konsole in `console/static/files` (Sprachen, Bilder und Themes) werden dort eingebettet, wo sie liegen. Mit `CONSOLE_STATIC_DIR` liest die Konsole sie stattdessen von der Festplatte.
 
 Die Konsole liefert die App unter der Wurzel aus. Dateien mit Hash im Namen unter `/_ui/immutable/` werden ein Jahr lang gecacht und vorkomprimiert gesendet, andere Dateien des Builds eine Stunde lang, und jedes andere GET bekommt die Seite der App. Eine Adresse, zu der die App keine Seite hat, bekommt die Seite mit Status 404, und `/api` und `/ws` bekommen sie nie. Seiten der Konsole brauchen eine Sitzung. Ohne Sitzung öffnen sich die Anmeldeseiten, das Portal, Gerätelinks, die Einladungsseite, die Seiten für Einladungen und Schnellhilfe (`/join/<code>`, `/s/<code>`) und NeoDesk Viewer, der Remote Desktop im Browser. Die Content-Security-Policy der Seite kommt aus dem Build.
 

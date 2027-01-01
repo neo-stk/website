@@ -113,7 +113,7 @@ The console is the package `console`. It listens on its own port, `CONSOLE_PORT`
 
 [Building from source](/docs/development/building) has the commands.
 
-The console's own files in `console/static/files` (languages, images, themes and the protocol schemas it serves at `/protos`) are embedded where they are. `CONSOLE_STATIC_DIR` reads them from disk instead.
+The console's own files in `console/static/files` (languages, images and themes) are embedded where they are. `CONSOLE_STATIC_DIR` reads them from disk instead.
 
 The console serves the app at the root. Hashed files under `/_ui/immutable/` are cached for a year and sent precompressed, other files of the build for an hour, and every other GET gets the app's page. An address that no page of the app has gets the page with status 404, and `/api` and `/ws` never get it. Console pages need a session; the sign-in pages, the portal, device links, the invitation page, the invite and quick support pages (`/join/<code>`, `/s/<code>`) and NeoDesk Viewer, the remote desktop in the browser, open without one. The page's Content-Security-Policy comes from the build.
 
