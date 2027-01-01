@@ -41,7 +41,7 @@ These connections happen without anyone doing anything.
 
 ### The public IP address
 
-At every start the server asks `https://checkip.amazonaws.com`, then `https://api.ipify.org`, then `https://ifconfig.me/ip` for its public IPv4 address, and tries the same hosts over plain HTTP when HTTPS fails. Clients get that address as the relay address unless `RELAY_SERVERS` or the console's settings name a relay. The lookup runs at start even when one is named. When the server finds no public address and no relay is named, it asks again every 60 seconds until it finds one.
+At every start the server asks `https://checkip.amazonaws.com`, then `https://api.ipify.org`, then `https://ifconfig.me/ip` for its public IPv4 address, and tries the same hosts over plain HTTP when HTTPS fails. Clients get that address as the relay address unless `RELAY_SERVERS` or the console's settings name a relay. The lookup runs at start even when one is named. When the server finds no public address and no relay is named, it asks again every 60 seconds until it finds one. It keeps the last answer in its own database and uses it at the next start until a new one comes.
 
 To learn its address on the local network, the server asks the operating system which address it would use to reach 8.8.8.8. That sends no packet.
 

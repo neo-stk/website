@@ -525,9 +525,10 @@ Der Server selbst fragt diese Dienste außerdem bei jedem Start einmal nach
 seiner Adresse, ob `RELAY_SERVERS` einen Wert hat oder nicht, und loggt die
 Antwort als `Detected public IP`. Steht ein Wert in `RELAY_SERVERS`, bekommen
 Clients trotzdem diesen Wert. [Datenschutz](/docs/project/privacy#the-public-ip-address)
-listet die Hosts.
+listet die Hosts. Der Server merkt sich die Antwort: Bekommt er bei einem
+späteren Start keine, erhalten Clients weiter die zuletzt gefundene Adresse.
 
-Schlägt die Abfrage fehl oder liefert sie eine private Adresse, zeigt das Log
+Hat noch keine Abfrage geklappt oder liefert sie eine private Adresse, zeigt das Log
 eine Warnung, und Clients außerhalb deines Netzwerks können das Relay nicht
 nutzen. Setze die Adresse dann selbst in `.env`. Setze für `<public-address>`
 die öffentliche IP-Adresse oder den DNS-Namen ein, unter dem Clients den

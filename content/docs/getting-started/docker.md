@@ -504,9 +504,11 @@ The server itself also asks these services for its address once at every start,
 whether `RELAY_SERVERS` has a value or not, and logs the answer as
 `Detected public IP`. With a value in `RELAY_SERVERS`, clients still get that
 value. [Privacy](/docs/project/privacy#the-public-ip-address) lists the hosts.
+The server remembers the answer: when a later start gets none, clients keep
+getting the address it found last.
 
-If the lookup fails or returns a private address, the log shows a warning and
-clients outside your network can't use the relay. Set the address yourself in
+If no lookup has ever worked or it returns a private address, the log shows a
+warning and clients outside your network can't use the relay. Set the address yourself in
 `.env`, with the public IP address or DNS name clients reach the server at in
 place of `<public-address>`:
 

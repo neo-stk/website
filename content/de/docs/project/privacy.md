@@ -40,7 +40,7 @@ Diese Verbindungen entstehen, ohne dass jemand etwas tut.
 
 ### Die öffentliche IP-Adresse {#the-public-ip-address}
 
-Bei jedem Start fragt der Server `https://checkip.amazonaws.com`, dann `https://api.ipify.org`, dann `https://ifconfig.me/ip` nach seiner öffentlichen IPv4-Adresse. Scheitert HTTPS, versucht er dieselben Hosts über einfaches HTTP. Clients bekommen diese Adresse als Relay-Adresse, außer `RELAY_SERVERS` oder die Einstellungen der Konsole nennen einen Relay-Server. Die Abfrage beim Start läuft auch dann, wenn einer genannt ist. Findet der Server keine öffentliche Adresse und ist kein Relay-Server genannt, fragt er alle 60 Sekunden erneut, bis er eine findet.
+Bei jedem Start fragt der Server `https://checkip.amazonaws.com`, dann `https://api.ipify.org`, dann `https://ifconfig.me/ip` nach seiner öffentlichen IPv4-Adresse. Scheitert HTTPS, versucht er dieselben Hosts über einfaches HTTP. Clients bekommen diese Adresse als Relay-Adresse, außer `RELAY_SERVERS` oder die Einstellungen der Konsole nennen einen Relay-Server. Die Abfrage beim Start läuft auch dann, wenn einer genannt ist. Findet der Server keine öffentliche Adresse und ist kein Relay-Server genannt, fragt er alle 60 Sekunden erneut, bis er eine findet. Die letzte Antwort behält er in seiner eigenen Datenbank und nutzt sie beim nächsten Start, bis eine neue da ist.
 
 Um seine Adresse im lokalen Netz zu erfahren, fragt der Server das Betriebssystem, welche Adresse es nutzen würde, um 8.8.8.8 zu erreichen. Dabei wird kein Paket verschickt.
 
