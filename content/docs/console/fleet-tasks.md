@@ -174,6 +174,13 @@ What a computer can't remove is listed on its
 [device page](/docs/console/device-details#overview), under **Still on the
 computer**.
 
+From version 27.1 of the apps, on a [managed Linux desktop](#manage-a-linux-desktop)
+and a [managed Mac](/docs/console/companion#manage-a-mac) the background service
+sets up the DNS servers and the proxy itself, so they apply even when nobody is
+signed in. Approve the service's key first under **Background service** on the
+device. On a Mac, switching the service off also removes the DNS servers and the
+proxy, because that ends the server's management.
+
 ## Tasks
 
 A task runs one job on the computers you name, right away or on a schedule.

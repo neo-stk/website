@@ -187,6 +187,15 @@ Computern. Was ein Computer nicht entfernen kann, steht auf seiner
 [Geräteseite](/docs/console/device-details#overview) unter **Noch auf dem
 Computer**.
 
+Ab Version 27.1 der Apps richtet auf einem
+[verwalteten Linux-Desktop](#manage-a-linux-desktop) und einem
+[verwalteten Mac](/docs/console/companion#manage-a-mac) der Hintergrunddienst die
+DNS-Server und den Proxy selbst ein, sodass sie auch dann gelten, wenn niemand
+angemeldet ist. Genehmige zuvor den Schlüssel des Dienstes unter
+**Hintergrunddienst** auf dem Gerät. Auf einem Mac entfernt das Abschalten des
+Dienstes auch die DNS-Server und den Proxy, weil damit die Verwaltung durch den
+Server endet.
+
 ## Aufgaben {#tasks}
 
 Eine Aufgabe führt einen Auftrag auf den Computern aus, die du nennst, sofort
