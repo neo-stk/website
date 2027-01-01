@@ -385,7 +385,7 @@
   },
   {
    "name": "server meshcentral",
-   "description": "MeshCentral support: devices that run a MeshAgent, their groups, relays for desktop, terminal, files and ports, power actions, commands, share links and recordings."
+   "description": "MeshCentral support: devices that run a MeshAgent, their groups, relays for desktop, terminal, files and ports, power actions, commands, guest links and recordings."
   },
   {
    "name": "server remote targets",
@@ -7822,6 +7822,10 @@
           "last_error": {
            "type": "string"
           },
+          "keep_releases": {
+           "type": "integer",
+           "description": "How many of the newest imported releases stay, 0 for all. Older ones are removed after a look of the automatic import, except those a group is set to, the newest one Companions can update to, and those imported in the last 7 days"
+          },
           "interval_hours": {
            "type": "integer",
            "description": "How often the automatic import looks for a new release"
@@ -7872,6 +7876,7 @@
          "required": [
           "success",
           "paused",
+          "keep_releases",
           "interval_hours",
           "offered",
           "versions"
@@ -7892,7 +7897,8 @@
    },
    "put": {
     "operationId": "companionAutoImportSet",
-    "summary": "Pause or resume the automatic import of NeoDesk Companion releases",
+    "summary": "Pause or resume the automatic import of NeoDesk Companion releases, and choose how many stay",
+    "description": "At least one of the two. Nothing is removed while the automatic import is paused.",
     "tags": [
      "companion"
     ],
@@ -7905,11 +7911,14 @@
         "properties": {
          "paused": {
           "type": "boolean"
+         },
+         "keep_releases": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "How many of the newest imported releases stay; 0 keeps all"
          }
-        },
-        "required": [
-         "paused"
-        ]
+        }
        }
       }
      }
@@ -7960,6 +7969,10 @@
           "last_error": {
            "type": "string"
           },
+          "keep_releases": {
+           "type": "integer",
+           "description": "How many of the newest imported releases stay, 0 for all. Older ones are removed after a look of the automatic import, except those a group is set to, the newest one Companions can update to, and those imported in the last 7 days"
+          },
           "interval_hours": {
            "type": "integer",
            "description": "How often the automatic import looks for a new release"
@@ -8010,6 +8023,7 @@
          "required": [
           "success",
           "paused",
+          "keep_releases",
           "interval_hours",
           "offered",
           "versions"
@@ -9123,7 +9137,7 @@
            "string",
            "null"
           ],
-          "description": "log or block (default log)"
+          "description": "log or block (default log). allow is refused: it never had an effect"
          },
          "scope": {
           "type": [
@@ -9144,6 +9158,19 @@
            0
           ],
           "description": "Without it a new policy is on"
+         },
+         "show_file_names": {
+          "type": [
+           "boolean",
+           "integer"
+          ],
+          "enum": [
+           true,
+           false,
+           1,
+           0
+          ],
+          "description": "Whether a file policy's block or log events carry the first file names; off without it (#1464)"
          },
          "rules": {
           "type": "array",
@@ -9365,7 +9392,7 @@
          },
          "action": {
           "type": "string",
-          "description": "log or block"
+          "description": "log or block. allow is refused; a policy stored with it keeps it until you give another"
          },
          "scope": {
           "type": [
@@ -9385,6 +9412,19 @@
            1,
            0
           ]
+         },
+         "show_file_names": {
+          "type": [
+           "boolean",
+           "integer"
+          ],
+          "enum": [
+           true,
+           false,
+           1,
+           0
+          ],
+          "description": "Whether a file policy's block or log events carry the first file names (#1464)"
          },
          "rules": {
           "type": "array",
@@ -9457,6 +9497,120 @@
     ],
     "x-permission": "server.config",
     "x-command": "neodesk dataguard update"
+   }
+  },
+  "/api/dataguard/reports": {
+   "get": {
+    "operationId": "dataguardReports",
+    "summary": "List which types of rule the devices apply, and since when",
+    "description": "The last report of each device the account may see. A device reports when what it applies changes. One without rules, or with an app that doesn't report, is not in the list.",
+    "tags": [
+     "dataguard"
+    ],
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "devices": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "device_id": {
+              "type": "string"
+             },
+             "hostname": {
+              "type": "string"
+             },
+             "device_type": {
+              "type": "string",
+              "description": "Tells a MeshAgent computer (never applies) from a NeoDesk one whose app is too old or hasn't reported"
+             },
+             "types": {
+              "type": "array",
+              "description": "Per type of rule, by name; empty when the device never reported",
+              "items": {
+               "type": "object",
+               "properties": {
+                "policy_type": {
+                 "type": "string",
+                 "description": "Such as usb or file_transfer"
+                },
+                "supported": {
+                 "type": "boolean",
+                 "description": "Whether the device applies the rules of this type"
+                },
+                "partial": {
+                 "type": "boolean",
+                 "description": "Applied, but from a place the person could change (an app not installed as a service)"
+                },
+                "reason_code": {
+                 "type": "string",
+                 "description": "A short code the console says in the reader's language; empty when it applies the type fully"
+                },
+                "reason": {
+                 "type": "string",
+                 "description": "The device's English word on why it doesn't apply or only in part, a fallback for the code"
+                },
+                "since": {
+                 "type": "string",
+                 "format": "date-time",
+                 "description": "Since when the device says the same about supported and partial"
+                }
+               },
+               "required": [
+                "policy_type",
+                "supported",
+                "reason",
+                "since"
+               ]
+              }
+             },
+             "updated_at": {
+              "type": "string",
+              "format": "date-time",
+              "description": "When the device last reported, empty if it never did"
+             }
+            },
+            "required": [
+             "device_id",
+             "hostname",
+             "types",
+             "updated_at"
+            ]
+           }
+          }
+         },
+         "required": [
+          "devices"
+         ]
+        }
+       }
+      }
+     },
+     "401": {
+      "$ref": "#/components/responses/ConsoleUnauthorized"
+     },
+     "403": {
+      "$ref": "#/components/responses/ConsoleForbidden"
+     },
+     "500": {
+      "description": "The server API gave no answer",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ConsolePlainError"
+        }
+       }
+      }
+     }
+    },
+    "x-permission": "device.view",
+    "x-command": "neodesk dataguard reports"
    }
   },
   "/api/dataguard/stats": {
@@ -10793,9 +10947,10 @@
                         "waiting",
                         "updating",
                         "done",
-                        "unchanged"
+                        "unchanged",
+                        "newest"
                        ],
-                       "description": "queued: on its way to the device; no_answer: the device didn't fetch it in time; refused: see code; started: looking for a newer version; waiting: for what is open to be closed; updating: being put in place; done: the device runs another version than when it was asked; unchanged: it took the request and still runs the same version"
+                       "description": "queued: on its way to the device; no_answer: the device didn't fetch it in time; refused: see code; started: looking for a newer version; waiting: for what is open to be closed; updating: being put in place; done: the device runs another version than when it was asked; unchanged: it took the request and still runs the same version; newest: the device has the newest version already"
                       },
                       "waits_for": {
                        "type": "array",
@@ -10808,7 +10963,7 @@
                          "audit_record"
                         ]
                        },
-                       "description": "What was open when the device answered, with waiting only"
+                       "description": "What was open when the device answered, with waiting only. An open terminal is named terminal, not session"
                       },
                       "code": {
                        "type": "string",
@@ -14881,6 +15036,10 @@
            "type": "boolean",
            "description": "The device was joined to take root from the console"
           },
+          "nobody_signed_in": {
+           "type": "boolean",
+           "description": "The Mac is online and its service said in the last seven minutes that nobody is signed in. Left out when it did not"
+          },
           "managed_mac": {
            "type": "boolean",
            "description": "A managed Mac whose approved background service opens terminal and file sessions while nobody is signed in. Left out for every other device"
@@ -15042,6 +15201,10 @@
           },
           "root_allowed": {
            "type": "boolean"
+          },
+          "nobody_signed_in": {
+           "type": "boolean",
+           "description": "The Mac is online and its service said in the last seven minutes that nobody is signed in. Left out when it did not"
           },
           "managed_mac": {
            "type": "boolean",
@@ -16300,7 +16463,7 @@
           "items": {
            "type": "string"
           },
-          "description": "Make the device a member of these manual device groups and of no other manual group the account sees; at most 100"
+          "description": "The manual device group the device goes into, as a list of one; it leaves the other manual groups the account sees. More than one answers 400"
          },
          "service_key": {
           "type": "string",
@@ -35146,7 +35309,7 @@
    "delete": {
     "operationId": "apiTokensRevoke",
     "summary": "Revoke an API token at once. Scripts that use it stop working",
-    "description": "Your own token, or any for a super admin (a token of a super admin only when it is full); another account's answers 404. What was made with the token ends with it: guest links, device tokens, support sessions, invites, pairing codes, share links and organization invitations, counted under ended. The computers it let in stay. A token revoked before answers as it is.",
+    "description": "Your own token, or any for a super admin (a token of a super admin only when it is full); another account's answers 404. What was made with the token ends with it: guest links, device tokens, support sessions, invites, pairing codes and organization invitations, counted under ended. The computers it let in stay. A token revoked before answers as it is.",
     "tags": [
      "api-tokens"
     ],
@@ -35247,7 +35410,7 @@
    "get": {
     "operationId": "policiesAttestations",
     "summary": "List what devices reported about their state",
-    "description": "The console asks the server API's /api/attestation and answers an empty list when it has no such route, which is the case for this server: the list is always empty.",
+    "description": "The devices that reported their security chip, newest first, each with its status (verified, stale, pending, failed, chip_changed, two_computers, reported_no_chip, none or revoked). chip_required marks a device without a proven chip whose organization requires one, checking a verified one that hasn't answered an administrator's Check now yet. For two_computers and chip_changed both chips are named: chip_hash, known_since, chip_answered and chip_address for the known one, other_chip_hash, other_since, other_answered and other_address for the other, and first_chip_hash for the one seen first. On a server without HTTPS the Linux and macOS devices that never answered follow, with status unknown and needs_https.",
     "tags": [
      "policies"
     ],
@@ -35324,7 +35487,7 @@
    "get": {
     "operationId": "policiesAttestation",
     "summary": "Show what one device reported about its state",
-    "description": "The console asks the server API's /api/attestation/{id} and answers status unknown when it has no record or no such route, which is always the case for this server.",
+    "description": "One device's security chip record; status unknown when the device never reported, with needs_https when it can't because the server has no HTTPS.",
     "tags": [
      "policies"
     ],
@@ -38654,7 +38817,15 @@
                },
                "applied": {
                 "type": "integer",
-                "description": "Of those, the devices that applied their current list"
+                "description": "Of those, the devices that applied this resource from their current list"
+               },
+               "unsupported": {
+                "type": "integer",
+                "description": "Of those, the devices that reported this resource as unsupported on their system"
+               },
+               "waiting": {
+                "type": "integer",
+                "description": "Of those, the devices whose background service gets the list once its key is approved"
                },
                "can_edit": {
                 "type": "boolean",
@@ -40540,7 +40711,7 @@
            "items": {
             "type": "string"
            },
-           "description": "What is wrong with the workflow; a dry run lists them here"
+           "description": "What is wrong with the workflow; a dry run lists them here, and so does a run that started some of its tasks"
           }
          },
          "required": [
@@ -40555,7 +40726,7 @@
       }
      },
      "400": {
-      "description": "The body is no JSON object, the steps can't be read, or a run that is not dry found problems (then with output and problems)",
+      "description": "The body is no JSON object, the steps can't be read, or a run that is not dry found problems and started nothing (then with output and problems)",
       "content": {
        "application/json": {
         "schema": {
@@ -44137,7 +44308,7 @@
    "get": {
     "operationId": "policiesResolved",
     "summary": "Show which policy settings an organization sets and what applies where it sets none",
-    "description": "For each policy group: whether the organization stored anything, who applies it (the server applies the network group within a minute, the device apps the others at their next check), which settings NeoDesk Desktop and NeoDesk Companion apply, and for each setting the stored value and where the value in force comes from. Only block_direct_p2p falls back to a server-wide setting, the connection strategy.",
+    "description": "For each policy group: whether the organization stored anything, who applies it (the server applies the network group within a minute, the device apps the others at their next check; the security chip settings of the security group are the server's too), which settings NeoDesk Desktop and NeoDesk Companion apply, and for each setting the stored value and where the value in force comes from. Only block_direct_p2p falls back to a server-wide setting, the connection strategy.",
     "tags": [
      "policies"
     ],
@@ -44174,7 +44345,7 @@
               "device",
               "server_and_device"
              ],
-             "description": "Who applies the group: the server, the devices, or each some of its settings (the network group)"
+             "description": "Who applies the group: the server, the devices, or each some of its settings (the network and security groups)"
             },
             "device_app_applies": {
              "type": "boolean",
@@ -44285,7 +44456,7 @@
               "device",
               "server_and_device"
              ],
-             "description": "Who applies the group: the server, the devices, or each some of its settings (the network group)"
+             "description": "Who applies the group: the server, the devices, or each some of its settings (the network and security groups)"
             },
             "device_app_applies": {
              "type": "boolean",
@@ -44396,7 +44567,7 @@
               "device",
               "server_and_device"
              ],
-             "description": "Who applies the group: the server, the devices, or each some of its settings (the network group)"
+             "description": "Who applies the group: the server, the devices, or each some of its settings (the network and security groups)"
             },
             "device_app_applies": {
              "type": "boolean",
@@ -44462,6 +44633,13 @@
                 ],
                 "description": "block_direct_p2p only: whether the server's connection strategy is \"Always through the relay\"; null when it can't be read"
                },
+               "devices": {
+                "type": [
+                 "integer",
+                 "null"
+                ],
+                "description": "require_security_chip and refuse_unverified_sessions only: how many devices of the organization fall short of the setting now, whether it is on or not; null when that can't be read"
+               },
                "server_setting": {
                 "type": "object",
                 "description": "block_direct_p2p only: where the server-wide setting is in the console",
@@ -44507,7 +44685,7 @@
               "device",
               "server_and_device"
              ],
-             "description": "Who applies the group: the server, the devices, or each some of its settings (the network group)"
+             "description": "Who applies the group: the server, the devices, or each some of its settings (the network and security groups)"
             },
             "device_app_applies": {
              "type": "boolean",
@@ -44618,7 +44796,7 @@
               "device",
               "server_and_device"
              ],
-             "description": "Who applies the group: the server, the devices, or each some of its settings (the network group)"
+             "description": "Who applies the group: the server, the devices, or each some of its settings (the network and security groups)"
             },
             "device_app_applies": {
              "type": "boolean",
@@ -50573,9 +50751,19 @@
         }
        }
       }
+     },
+     "503": {
+      "description": "The server can't read the device, its organizations, its groups, its policy or the rules now (code recording_rule_unread); ask again after Retry-After seconds",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ConsoleError"
+        }
+       }
+      }
      }
     },
-    "x-permission": "device.connect or remote_target.connect or agent.terminal or cdap.terminal or mesh.terminal or device.shell",
+    "x-permission": "device.connect or remote_target.connect or agent.terminal or cdap.terminal or cdap.command or mesh.terminal or device.shell",
     "x-command": "neodesk recordings rule"
    }
   },
@@ -52032,7 +52220,7 @@
           "items": {
            "type": "string"
           },
-          "description": "Make the device a member of these manual device groups and of no other manual group the account sees; at most 100"
+          "description": "The manual device group the device goes into, as a list of one; it leaves the other manual groups the account sees. More than one answers 400"
          },
          "display_name": {
           "type": "string"
@@ -58911,6 +59099,775 @@
     "x-command": "neodesk backups stats"
    }
   },
+  "/api/settings/database/repair": {
+   "get": {
+    "operationId": "backupsDamage",
+    "summary": "Show damaged tables of the database and the last repair",
+    "description": "Only for super admins. The first call after a table was found damaged reads the whole database. The tables of PostgreSQL are only named: repair them with PostgreSQL's own tools.",
+    "tags": [
+     "backups"
+    ],
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "success": {
+           "const": true
+          },
+          "data": {
+           "type": "object",
+           "properties": {
+            "damaged": {
+             "type": "array",
+             "description": "Tables that can't be read. A repair empties them",
+             "items": {
+              "type": "object",
+              "properties": {
+               "name": {
+                "type": "string"
+               },
+               "label": {
+                "type": "string",
+                "description": "The console's word for the table, when it has one"
+               },
+               "loss": {
+                "type": "string",
+                "description": "What it means that the rows are gone, for the tables where that matters most"
+               }
+              },
+              "required": [
+               "name"
+              ]
+             }
+            },
+            "index": {
+             "type": "array",
+             "description": "Tables of which only an index is damaged. A repair makes the index new and the table keeps its rows",
+             "items": {
+              "type": "object",
+              "properties": {
+               "name": {
+                "type": "string"
+               },
+               "label": {
+                "type": "string",
+                "description": "The console's word for the table, when it has one"
+               },
+               "loss": {
+                "type": "string",
+                "description": "What it means that the rows are gone, for the tables where that matters most"
+               }
+              },
+              "required": [
+               "name"
+              ]
+             }
+            },
+            "refused": {
+             "type": "string",
+             "description": "Why the console can't repair this database, empty when it can"
+            },
+            "emptied": {
+             "type": "array",
+             "description": "Tables the last repair emptied and no restore has filled since",
+             "items": {
+              "type": "object",
+              "properties": {
+               "name": {
+                "type": "string"
+               },
+               "label": {
+                "type": "string",
+                "description": "The console's word for the table, when it has one"
+               },
+               "loss": {
+                "type": "string",
+                "description": "What it means that the rows are gone, for the tables where that matters most"
+               }
+              },
+              "required": [
+               "name"
+              ]
+             }
+            },
+            "at": {
+             "type": [
+              "string",
+              "null"
+             ],
+             "format": "date-time",
+             "description": "When the last repair ran"
+            },
+            "error": {
+             "type": "string",
+             "description": "Why the last repair changed nothing, empty when it worked"
+            },
+            "holding_backups": {
+             "type": "array",
+             "description": "Backups that stay whatever the number to keep says: the newest ones with the rows of the damaged and the emptied tables",
+             "items": {
+              "type": "object",
+              "properties": {
+               "file": {
+                "type": "string"
+               },
+               "tables": {
+                "type": "array",
+                "description": "The tables whose rows it has",
+                "items": {
+                 "type": "object",
+                 "properties": {
+                  "name": {
+                   "type": "string"
+                  },
+                  "label": {
+                   "type": "string",
+                   "description": "The console's word for the table, when it has one"
+                  },
+                  "loss": {
+                   "type": "string",
+                   "description": "What it means that the rows are gone, for the tables where that matters most"
+                  }
+                 },
+                 "required": [
+                  "name"
+                 ]
+                }
+               }
+              },
+              "required": [
+               "file",
+               "tables"
+              ]
+             }
+            },
+            "kept_file": {
+             "type": [
+              "object",
+              "null"
+             ],
+             "description": "The damaged database file the last repair kept",
+             "properties": {
+              "path": {
+               "type": "string"
+              },
+              "size_bytes": {
+               "type": "integer"
+              }
+             },
+             "required": [
+              "path",
+              "size_bytes"
+             ]
+            },
+            "restarts": {
+             "type": "boolean",
+             "description": "Whether the server comes back by itself after it stops for the repair. If not, start it by hand"
+            },
+            "step_up": {
+             "type": [
+              "object",
+              "null"
+             ],
+             "description": "What the repair asks of the caller",
+             "properties": {
+              "password": {
+               "type": "boolean"
+              },
+              "code": {
+               "type": "boolean"
+              },
+              "passkey": {
+               "type": "boolean"
+              },
+              "app": {
+               "type": "boolean"
+              }
+             },
+             "required": [
+              "password",
+              "code",
+              "passkey",
+              "app"
+             ]
+            }
+           },
+           "required": [
+            "damaged",
+            "index",
+            "refused",
+            "emptied",
+            "at",
+            "error",
+            "holding_backups",
+            "kept_file",
+            "restarts",
+            "step_up"
+           ]
+          }
+         },
+         "required": [
+          "success",
+          "data"
+         ]
+        }
+       }
+      }
+     },
+     "401": {
+      "$ref": "#/components/responses/ConsoleUnauthorized"
+     },
+     "403": {
+      "$ref": "#/components/responses/ConsoleForbidden"
+     }
+    },
+    "x-permission": "server.config",
+    "x-command": "neodesk backups damage"
+   },
+   "post": {
+    "operationId": "backupsRepair",
+    "summary": "Repair a damaged SQLite database",
+    "description": "Only for super admins, who confirm with their password or second factor. The server restarts, writes a new database file with the damaged tables empty and everything else kept, checks it and puts it in place of the old one, which stays next to it. When anything fails, the old file stays in use. Tables that hold accounts, permissions, blocks or approvals are never emptied. neodesk-server repair-database does the same on the server.",
+    "tags": [
+     "backups"
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "tables": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          },
+          "description": "The names under damaged: the tables that may be emptied"
+         },
+         "password": {
+          "type": "string",
+          "description": "The caller's password, when step_up asks for it"
+         },
+         "code": {
+          "type": "string",
+          "description": "The caller's second factor, when step_up asks for it"
+         }
+        },
+        "required": [
+         "tables"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "202": {
+      "description": "The server restarts and repairs the database",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "success": {
+           "const": true
+          },
+          "data": {
+           "type": "object",
+           "properties": {
+            "damaged": {
+             "type": "array",
+             "description": "Tables that can't be read. A repair empties them",
+             "items": {
+              "type": "object",
+              "properties": {
+               "name": {
+                "type": "string"
+               },
+               "label": {
+                "type": "string",
+                "description": "The console's word for the table, when it has one"
+               },
+               "loss": {
+                "type": "string",
+                "description": "What it means that the rows are gone, for the tables where that matters most"
+               }
+              },
+              "required": [
+               "name"
+              ]
+             }
+            },
+            "index": {
+             "type": "array",
+             "description": "Tables of which only an index is damaged. A repair makes the index new and the table keeps its rows",
+             "items": {
+              "type": "object",
+              "properties": {
+               "name": {
+                "type": "string"
+               },
+               "label": {
+                "type": "string",
+                "description": "The console's word for the table, when it has one"
+               },
+               "loss": {
+                "type": "string",
+                "description": "What it means that the rows are gone, for the tables where that matters most"
+               }
+              },
+              "required": [
+               "name"
+              ]
+             }
+            },
+            "refused": {
+             "type": "string",
+             "description": "Why the console can't repair this database, empty when it can"
+            },
+            "emptied": {
+             "type": "array",
+             "description": "Tables the last repair emptied and no restore has filled since",
+             "items": {
+              "type": "object",
+              "properties": {
+               "name": {
+                "type": "string"
+               },
+               "label": {
+                "type": "string",
+                "description": "The console's word for the table, when it has one"
+               },
+               "loss": {
+                "type": "string",
+                "description": "What it means that the rows are gone, for the tables where that matters most"
+               }
+              },
+              "required": [
+               "name"
+              ]
+             }
+            },
+            "at": {
+             "type": [
+              "string",
+              "null"
+             ],
+             "format": "date-time",
+             "description": "When the last repair ran"
+            },
+            "error": {
+             "type": "string",
+             "description": "Why the last repair changed nothing, empty when it worked"
+            },
+            "holding_backups": {
+             "type": "array",
+             "description": "Backups that stay whatever the number to keep says: the newest ones with the rows of the damaged and the emptied tables",
+             "items": {
+              "type": "object",
+              "properties": {
+               "file": {
+                "type": "string"
+               },
+               "tables": {
+                "type": "array",
+                "description": "The tables whose rows it has",
+                "items": {
+                 "type": "object",
+                 "properties": {
+                  "name": {
+                   "type": "string"
+                  },
+                  "label": {
+                   "type": "string",
+                   "description": "The console's word for the table, when it has one"
+                  },
+                  "loss": {
+                   "type": "string",
+                   "description": "What it means that the rows are gone, for the tables where that matters most"
+                  }
+                 },
+                 "required": [
+                  "name"
+                 ]
+                }
+               }
+              },
+              "required": [
+               "file",
+               "tables"
+              ]
+             }
+            },
+            "kept_file": {
+             "type": [
+              "object",
+              "null"
+             ],
+             "description": "The damaged database file the last repair kept",
+             "properties": {
+              "path": {
+               "type": "string"
+              },
+              "size_bytes": {
+               "type": "integer"
+              }
+             },
+             "required": [
+              "path",
+              "size_bytes"
+             ]
+            },
+            "restarts": {
+             "type": "boolean",
+             "description": "Whether the server comes back by itself after it stops for the repair. If not, start it by hand"
+            },
+            "step_up": {
+             "type": [
+              "object",
+              "null"
+             ],
+             "description": "What the repair asks of the caller",
+             "properties": {
+              "password": {
+               "type": "boolean"
+              },
+              "code": {
+               "type": "boolean"
+              },
+              "passkey": {
+               "type": "boolean"
+              },
+              "app": {
+               "type": "boolean"
+              }
+             },
+             "required": [
+              "password",
+              "code",
+              "passkey",
+              "app"
+             ]
+            }
+           },
+           "required": [
+            "damaged",
+            "index",
+            "refused",
+            "emptied",
+            "at",
+            "error",
+            "holding_backups",
+            "kept_file",
+            "restarts",
+            "step_up"
+           ]
+          }
+         },
+         "required": [
+          "success",
+          "data"
+         ]
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "The password or the code is missing",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ConsoleError"
+        }
+       }
+      }
+     },
+     "401": {
+      "$ref": "#/components/responses/ConsoleUnauthorized"
+     },
+     "403": {
+      "$ref": "#/components/responses/ConsoleForbidden"
+     },
+     "409": {
+      "description": "Nothing is damaged (nothing_damaged), a repair can't help or would empty a table it must not (repair_refused), or another table is damaged by now (tables_changed)",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ConsoleError"
+        }
+       }
+      }
+     },
+     "429": {
+      "$ref": "#/components/responses/ConsoleTooManyRequests"
+     },
+     "507": {
+      "description": "Not enough free space for the copy and the new file. The message says how much is missing",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ConsoleError"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "consoleSession": [],
+      "csrfToken": []
+     }
+    ],
+    "x-permission": "server.config"
+   }
+  },
+  "/api/settings/database/repair/file": {
+   "delete": {
+    "operationId": "backupsDamagedFileDelete",
+    "summary": "Delete the damaged database file a repair kept",
+    "description": "Only for super admins. The answer is the state afterwards.",
+    "tags": [
+     "backups"
+    ],
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "success": {
+           "const": true
+          },
+          "data": {
+           "type": "object",
+           "properties": {
+            "damaged": {
+             "type": "array",
+             "description": "Tables that can't be read. A repair empties them",
+             "items": {
+              "type": "object",
+              "properties": {
+               "name": {
+                "type": "string"
+               },
+               "label": {
+                "type": "string",
+                "description": "The console's word for the table, when it has one"
+               },
+               "loss": {
+                "type": "string",
+                "description": "What it means that the rows are gone, for the tables where that matters most"
+               }
+              },
+              "required": [
+               "name"
+              ]
+             }
+            },
+            "index": {
+             "type": "array",
+             "description": "Tables of which only an index is damaged. A repair makes the index new and the table keeps its rows",
+             "items": {
+              "type": "object",
+              "properties": {
+               "name": {
+                "type": "string"
+               },
+               "label": {
+                "type": "string",
+                "description": "The console's word for the table, when it has one"
+               },
+               "loss": {
+                "type": "string",
+                "description": "What it means that the rows are gone, for the tables where that matters most"
+               }
+              },
+              "required": [
+               "name"
+              ]
+             }
+            },
+            "refused": {
+             "type": "string",
+             "description": "Why the console can't repair this database, empty when it can"
+            },
+            "emptied": {
+             "type": "array",
+             "description": "Tables the last repair emptied and no restore has filled since",
+             "items": {
+              "type": "object",
+              "properties": {
+               "name": {
+                "type": "string"
+               },
+               "label": {
+                "type": "string",
+                "description": "The console's word for the table, when it has one"
+               },
+               "loss": {
+                "type": "string",
+                "description": "What it means that the rows are gone, for the tables where that matters most"
+               }
+              },
+              "required": [
+               "name"
+              ]
+             }
+            },
+            "at": {
+             "type": [
+              "string",
+              "null"
+             ],
+             "format": "date-time",
+             "description": "When the last repair ran"
+            },
+            "error": {
+             "type": "string",
+             "description": "Why the last repair changed nothing, empty when it worked"
+            },
+            "holding_backups": {
+             "type": "array",
+             "description": "Backups that stay whatever the number to keep says: the newest ones with the rows of the damaged and the emptied tables",
+             "items": {
+              "type": "object",
+              "properties": {
+               "file": {
+                "type": "string"
+               },
+               "tables": {
+                "type": "array",
+                "description": "The tables whose rows it has",
+                "items": {
+                 "type": "object",
+                 "properties": {
+                  "name": {
+                   "type": "string"
+                  },
+                  "label": {
+                   "type": "string",
+                   "description": "The console's word for the table, when it has one"
+                  },
+                  "loss": {
+                   "type": "string",
+                   "description": "What it means that the rows are gone, for the tables where that matters most"
+                  }
+                 },
+                 "required": [
+                  "name"
+                 ]
+                }
+               }
+              },
+              "required": [
+               "file",
+               "tables"
+              ]
+             }
+            },
+            "kept_file": {
+             "type": [
+              "object",
+              "null"
+             ],
+             "description": "The damaged database file the last repair kept",
+             "properties": {
+              "path": {
+               "type": "string"
+              },
+              "size_bytes": {
+               "type": "integer"
+              }
+             },
+             "required": [
+              "path",
+              "size_bytes"
+             ]
+            },
+            "restarts": {
+             "type": "boolean",
+             "description": "Whether the server comes back by itself after it stops for the repair. If not, start it by hand"
+            },
+            "step_up": {
+             "type": [
+              "object",
+              "null"
+             ],
+             "description": "What the repair asks of the caller",
+             "properties": {
+              "password": {
+               "type": "boolean"
+              },
+              "code": {
+               "type": "boolean"
+              },
+              "passkey": {
+               "type": "boolean"
+              },
+              "app": {
+               "type": "boolean"
+              }
+             },
+             "required": [
+              "password",
+              "code",
+              "passkey",
+              "app"
+             ]
+            }
+           },
+           "required": [
+            "damaged",
+            "index",
+            "refused",
+            "emptied",
+            "at",
+            "error",
+            "holding_backups",
+            "kept_file",
+            "restarts",
+            "step_up"
+           ]
+          }
+         },
+         "required": [
+          "success",
+          "data"
+         ]
+        }
+       }
+      }
+     },
+     "401": {
+      "$ref": "#/components/responses/ConsoleUnauthorized"
+     },
+     "403": {
+      "$ref": "#/components/responses/ConsoleForbidden"
+     },
+     "404": {
+      "$ref": "#/components/responses/ConsoleNotFound"
+     }
+    },
+    "security": [
+     {
+      "apiToken": []
+     },
+     {
+      "consoleSession": [],
+      "csrfToken": []
+     }
+    ],
+    "x-permission": "server.config",
+    "x-command": "neodesk backups damaged-file-delete",
+    "x-destructive": true
+   }
+  },
   "/api/settings/branding": {
    "get": {
     "operationId": "brandingShow",
@@ -65526,6 +66483,14 @@
            "false"
           ]
          },
+         "restore_emptied": {
+          "type": "string",
+          "enum": [
+           "true",
+           "false"
+          ],
+          "description": "Full backups only: of the database, bring back only the tables a repair emptied. Rows written since the repair stay. restore_database and restore_go_db don't count then, and restore_uploads is off unless \"true\""
+         },
          "allow_missing_accounts": {
           "type": "string",
           "enum": [
@@ -65560,8 +66525,38 @@
              "type": "string",
              "enum": [
               "full",
-              "config"
+              "config",
+              "emptied"
              ]
+            },
+            "filled": {
+             "type": "array",
+             "description": "With restore_emptied: the tables that were filled",
+             "items": {
+              "type": "object",
+              "properties": {
+               "table": {
+                "type": "string"
+               },
+               "label": {
+                "type": "string",
+                "description": "The console's word for the table, when it has one"
+               },
+               "added_count": {
+                "type": "integer",
+                "description": "Rows that came back"
+               },
+               "kept_count": {
+                "type": "integer",
+                "description": "Rows of the backup left out, as the table has a newer row in their place"
+               }
+              },
+              "required": [
+               "table",
+               "added_count",
+               "kept_count"
+              ]
+             }
             },
             "restored": {
              "type": "array",
@@ -65679,7 +66674,7 @@
       }
      },
      "409": {
-      "description": "The backup holds no accounts and allow_missing_accounts is not true. Nothing was restored",
+      "description": "The backup holds no accounts and allow_missing_accounts is not true, or with restore_emptied: no repair left empty tables (nothing_emptied), the backup was made after the repair (made_after_repair) or on another server (other_server). Nothing was restored",
       "content": {
        "application/json": {
         "schema": {
@@ -66759,7 +67754,7 @@
    "post": {
     "operationId": "updatesApplianceInstall",
     "summary": "Install an online update on the VM appliance",
-    "description": "Queues a signed appliance bundle update for the host update service. Requires password or second-factor confirmation in a browser session.",
+    "description": "Queues a signed appliance bundle update for the host update service. Requires password or second-factor confirmation in a browser session. When the backup before the last update could not read everything, last_result.missing of the appliance view names it; accept_missing with those names lets this one update go on without them in its backup.",
     "tags": [
      "updates"
     ],
@@ -66910,7 +67905,7 @@
    "post": {
     "operationId": "updatesApplianceUpload",
     "summary": "Upload a signed offline VM appliance update bundle",
-    "description": "Verifies and stages an uploaded neodesk-appliance-VERSION-linux-amd64.tar bundle for installation by the host update service. Requires password or second-factor confirmation headers in a browser session.",
+    "description": "Verifies and stages an uploaded neodesk-appliance-VERSION-linux-amd64.tar bundle for installation by the host update service. Requires password or second-factor confirmation headers in a browser session. The X-Accept-Missing header takes the same names as accept_missing of the online update, separated by commas.",
     "tags": [
      "updates"
     ],
@@ -66989,6 +67984,10 @@
                "integer",
                "null"
               ]
+             },
+             "holds_lost_rows": {
+              "type": "boolean",
+              "description": "It has the last rows of a damaged or an emptied table, so it stays whatever the number to keep says"
              },
              "size_bytes": {
               "type": "integer"
@@ -67912,6 +68911,11 @@
          "create_backup": {
           "type": "boolean",
           "default": true
+         },
+         "skip_room_check": {
+          "type": "boolean",
+          "default": false,
+          "description": "Try the backup also when it may not fit on the disk (backup_disk of the preflight). A backup that doesn't fit stops the update"
          }
         },
         "required": [
@@ -68370,6 +69374,33 @@
             },
             "binary_disk": {
              "type": "object"
+            },
+            "backup_disk": {
+             "type": "object",
+             "description": "The free space with the backup counted too, by its full size. Too little here is no issue and leaves ready true: an install then needs skip_room_check or create_backup false",
+             "properties": {
+              "available_bytes": {
+               "type": [
+                "integer",
+                "null"
+               ]
+              },
+              "minimum_free_bytes": {
+               "type": "integer"
+              },
+              "path": {
+               "type": "string"
+              },
+              "supported": {
+               "type": "boolean"
+              },
+              "sufficient": {
+               "type": [
+                "boolean",
+                "null"
+               ]
+              }
+             }
             },
             "remote_sha": {
              "type": [
@@ -89509,6 +90540,308 @@
     ]
    }
   },
+  "/devices/{id}/dlp-report": {
+   "servers": [
+    {
+     "url": "{scheme}://{host}:21114/api",
+     "description": "The server API",
+     "variables": {
+      "scheme": {
+       "default": "http",
+       "enum": [
+        "http",
+        "https"
+       ]
+      },
+      "host": {
+       "default": "localhost",
+       "description": "The server's address; 21121 in place of 21114 in Docker"
+      }
+     }
+    }
+   ],
+   "post": {
+    "operationId": "serverPostDeviceDlpReport",
+    "summary": "Keep a device's report on the Data protection rules it applies",
+    "description": "Per type of rule whether the device applies it. Replaces the device's last report. A type may come more than once, an entry per rule, and counts as applied when all of them are. A device sends it through the console's POST /api/nd/dlp-policies/report.",
+    "tags": [
+     "server resource control"
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The device's ID"
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "types": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "policy_type": {
+             "type": "string",
+             "maxLength": 100,
+             "description": "Such as usb or file_transfer"
+            },
+            "supported": {
+             "type": "boolean"
+            },
+            "partial": {
+             "type": "boolean",
+             "description": "Applied, but from a place the person could change (an app not installed as a service)"
+            },
+            "reason_code": {
+             "type": "string",
+             "maxLength": 100,
+             "description": "A short code for why, which the console says in the reader's language"
+            },
+            "reason": {
+             "type": "string",
+             "maxLength": 200,
+             "description": "The English wording of reason_code, a fallback"
+            }
+           },
+           "required": [
+            "policy_type",
+            "supported"
+           ]
+          }
+         }
+        },
+        "required": [
+         "types"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "success": {
+           "const": true
+          },
+          "device_id": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "success",
+          "device_id"
+         ]
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "The body is no report, or a type or reason is too long",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ServerError"
+        }
+       }
+      }
+     },
+     "401": {
+      "$ref": "#/components/responses/ServerUnauthorized"
+     },
+     "403": {
+      "description": "The account may not do this, or the device is not in the caller's organization or scope",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ServerError"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "There is no such device",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ServerError"
+        }
+       }
+      }
+     },
+     "413": {
+      "description": "The body is larger than 65,536 bytes",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ServerError"
+        }
+       }
+      }
+     }
+    },
+    "x-permission": "server.config",
+    "security": [
+     {
+      "serverApiKey": []
+     },
+     {
+      "serverSignIn": []
+     }
+    ]
+   }
+  },
+  "/dlp-reports": {
+   "servers": [
+    {
+     "url": "{scheme}://{host}:21114/api",
+     "description": "The server API",
+     "variables": {
+      "scheme": {
+       "default": "http",
+       "enum": [
+        "http",
+        "https"
+       ]
+      },
+      "host": {
+       "default": "localhost",
+       "description": "The server's address; 21121 in place of 21114 in Docker"
+      }
+     }
+    }
+   ],
+   "get": {
+    "operationId": "serverGetDlpReports",
+    "summary": "List which Data protection rules the devices apply, and since when",
+    "description": "The last report of each device the caller sees. A device reports when what it applies changes. One without rules, or with an app that doesn't report, is not in the list.",
+    "tags": [
+     "server resource control"
+    ],
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "devices": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "device_id": {
+              "type": "string"
+             },
+             "hostname": {
+              "type": "string"
+             },
+             "device_type": {
+              "type": "string",
+              "description": "Tells a MeshAgent computer (never applies) from a NeoDesk one whose app is too old or hasn't reported"
+             },
+             "types": {
+              "type": "array",
+              "description": "Per type of rule, by name; empty when the device never reported",
+              "items": {
+               "type": "object",
+               "properties": {
+                "policy_type": {
+                 "type": "string",
+                 "description": "Such as usb or file_transfer"
+                },
+                "supported": {
+                 "type": "boolean",
+                 "description": "Whether the device applies the rules of this type"
+                },
+                "partial": {
+                 "type": "boolean",
+                 "description": "Applied, but from a place the person could change (an app not installed as a service)"
+                },
+                "reason_code": {
+                 "type": "string",
+                 "description": "A short code the console says in the reader's language; empty when it applies the type fully"
+                },
+                "reason": {
+                 "type": "string",
+                 "description": "The device's English word on why it doesn't apply or only in part, a fallback for the code"
+                },
+                "since": {
+                 "type": "string",
+                 "format": "date-time",
+                 "description": "Since when the device says the same about supported and partial"
+                }
+               },
+               "required": [
+                "policy_type",
+                "supported",
+                "reason",
+                "since"
+               ]
+              }
+             },
+             "updated_at": {
+              "type": "string",
+              "format": "date-time",
+              "description": "When the device last reported, empty if it never did"
+             }
+            },
+            "required": [
+             "device_id",
+             "hostname",
+             "types",
+             "updated_at"
+            ]
+           }
+          }
+         },
+         "required": [
+          "devices"
+         ]
+        }
+       }
+      }
+     },
+     "401": {
+      "$ref": "#/components/responses/ServerUnauthorized"
+     },
+     "403": {
+      "description": "The account may not see devices",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ServerError"
+        }
+       }
+      }
+     }
+    },
+    "x-permission": "device.view",
+    "security": [
+     {
+      "serverApiKey": []
+     },
+     {
+      "serverSignIn": []
+     }
+    ]
+   }
+  },
   "/devices/{id}/resources": {
    "servers": [
     {
@@ -91511,7 +92844,15 @@
                },
                "applied": {
                 "type": "integer",
-                "description": "Of those, the devices that applied their current list"
+                "description": "Of those, the devices that applied this resource from their current list"
+               },
+               "unsupported": {
+                "type": "integer",
+                "description": "Of those, the devices that reported this resource as unsupported on their system"
+               },
+               "waiting": {
+                "type": "integer",
+                "description": "Of those, the devices whose background service gets the list once its key is approved"
                },
                "can_edit": {
                 "type": "boolean",
@@ -93601,7 +94942,7 @@
            "items": {
             "type": "string"
            },
-           "description": "What is wrong with the workflow; a dry run lists them here"
+           "description": "What is wrong with the workflow; a dry run lists them here, and so does a run that started some of its tasks"
           }
          },
          "required": [
@@ -93616,7 +94957,7 @@
       }
      },
      "400": {
-      "description": "The body is no JSON object, the steps can't be read, or a run that is not dry found problems (then with output and problems)",
+      "description": "The body is no JSON object, the steps can't be read, or a run that is not dry found problems and started nothing (then with output and problems)",
       "content": {
        "application/json": {
         "schema": {
@@ -95833,14 +97174,6 @@
       }
      },
      {
-      "name": "mesh_share",
-      "in": "query",
-      "description": "A share link token: the relay opens as the link's maker, view only when the link is",
-      "schema": {
-       "type": "string"
-      }
-     },
-     {
       "name": "guest",
       "in": "query",
       "description": "A guest access link token: the relay opens as the link's maker, view only when the link is",
@@ -97351,133 +98684,6 @@
      }
     },
     "x-permission": "server.config",
-    "security": [
-     {
-      "serverApiKey": []
-     },
-     {
-      "serverSignIn": []
-     }
-    ]
-   }
-  },
-  "/mesh/share/validate": {
-   "servers": [
-    {
-     "url": "{scheme}://{host}:21114/api",
-     "description": "The server API",
-     "variables": {
-      "scheme": {
-       "default": "http",
-       "enum": [
-        "http",
-        "https"
-       ]
-      },
-      "host": {
-       "default": "localhost",
-       "description": "The server's address; 21121 in place of 21114 in Docker"
-      }
-     }
-    }
-   ],
-   "get": {
-    "operationId": "serverGetMeshShareValidate",
-    "summary": "Check a MeshCentral share link",
-    "description": "Asks no permission, only a valid API key or sign-in token; the console calls it for visitors who open a share link.",
-    "tags": [
-     "server meshcentral"
-    ],
-    "parameters": [
-     {
-      "name": "token",
-      "in": "query",
-      "description": "The link's token",
-      "schema": {
-       "type": "string"
-      },
-      "required": true
-     },
-     {
-      "name": "peer_id",
-      "in": "query",
-      "description": "The device the link is for",
-      "schema": {
-       "type": "string"
-      },
-      "required": true
-     }
-    ],
-    "responses": {
-     "200": {
-      "description": "The link works",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object",
-         "properties": {
-          "valid": {
-           "type": "boolean",
-           "const": true
-          },
-          "peer_id": {
-           "type": "string"
-          },
-          "view_only": {
-           "type": "boolean"
-          },
-          "expires_at": {
-           "type": "string",
-           "format": "date-time"
-          }
-         }
-        }
-       }
-      }
-     },
-     "400": {
-      "description": "token or peer_id is missing",
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/ServerError"
-        }
-       }
-      }
-     },
-     "403": {
-      "description": "The link is not valid for the device or has expired",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object",
-         "properties": {
-          "error": {
-           "type": "string"
-          },
-          "valid": {
-           "type": "boolean",
-           "const": false
-          }
-         },
-         "required": [
-          "error"
-         ]
-        }
-       }
-      }
-     },
-     "404": {
-      "description": "MeshCentral support is off",
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/ServerError"
-        }
-       }
-      }
-     }
-    },
     "security": [
      {
       "serverApiKey": []
@@ -100277,6 +101483,98 @@
     ]
    }
   },
+  "/org/{id}/policy/lockout": {
+   "servers": [
+    {
+     "url": "{scheme}://{host}:21114/api",
+     "description": "The server API",
+     "variables": {
+      "scheme": {
+       "default": "http",
+       "enum": [
+        "http",
+        "https"
+       ]
+      },
+      "host": {
+       "default": "localhost",
+       "description": "The server's address; 21121 in place of 21114 in Docker"
+      }
+     }
+    }
+   ],
+   "get": {
+    "operationId": "serverGetOrgIdPolicyLockout",
+    "summary": "Count the devices the security chip switches are about",
+    "description": "Super admins and global admins reach every organization; anyone else only one they are a member of, or the organization of their organization sign-in (403 \"Not a member of this organization\"). An organization sign-in is refused.",
+    "tags": [
+     "server organizations"
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "description": "The organization's id (a UUID)",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "devices": {
+           "type": "integer",
+           "description": "The organization's devices, without deleted ones"
+          },
+          "chipless_devices": {
+           "type": "integer",
+           "description": "Devices without a proven security chip: they reported none, never reported, or stopped reporting it. What require_security_chip is about"
+          },
+          "unverified_devices": {
+           "type": "integer",
+           "description": "Devices that aren't verified, which get no session while refuse_unverified_sessions is on"
+          }
+         },
+         "required": [
+          "devices",
+          "chipless_devices",
+          "unverified_devices"
+         ]
+        }
+       }
+      }
+     },
+     "401": {
+      "$ref": "#/components/responses/ServerUnauthorized"
+     },
+     "403": {
+      "description": "The role lacks the permission, or the caller is not a member of the organization",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ServerError"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "serverApiKey": []
+     },
+     {
+      "serverSignIn": []
+     }
+    ]
+   }
+  },
   "/org/{id}/policy/effective/{device_id}": {
    "servers": [
     {
@@ -102036,7 +103334,7 @@
    "put": {
     "operationId": "serverPutPanelDeviceGroupsGuidPeers",
     "summary": "Replace the devices of a device group",
-    "description": "Only devices you see may go in.",
+    "description": "Only devices you see may go in. A device that joins leaves the other manual groups open to you.",
     "tags": [
      "server device groups and folders"
     ],
@@ -106356,6 +107654,10 @@
            "type": "boolean",
            "description": "The device was joined to take root from the console"
           },
+          "nobody_signed_in": {
+           "type": "boolean",
+           "description": "The Mac is online and its service said in the last seven minutes that nobody is signed in. Left out when it did not"
+          },
           "managed_mac": {
            "type": "boolean",
            "description": "A managed Mac whose approved background service opens terminal and file sessions while nobody is signed in. Left out for every other device"
@@ -106507,6 +107809,10 @@
           },
           "root_allowed": {
            "type": "boolean"
+          },
+          "nobody_signed_in": {
+           "type": "boolean",
+           "description": "The Mac is online and its service said in the last seven minutes that nobody is signed in. Left out when it did not"
           },
           "managed_mac": {
            "type": "boolean",
@@ -106947,9 +108253,10 @@
                 "waiting",
                 "updating",
                 "done",
-                "unchanged"
+                "unchanged",
+                "newest"
                ],
-               "description": "queued: on its way to the device; no_answer: the device didn't fetch it in time; refused: see code; started: looking for a newer version; waiting: for what is open to be closed; updating: being put in place; done: the device runs another version than when it was asked; unchanged: it took the request and still runs the same version"
+               "description": "queued: on its way to the device; no_answer: the device didn't fetch it in time; refused: see code; started: looking for a newer version; waiting: for what is open to be closed; updating: being put in place; done: the device runs another version than when it was asked; unchanged: it took the request and still runs the same version; newest: the device has the newest version already"
               },
               "waits_for": {
                "type": "array",
@@ -106962,7 +108269,7 @@
                  "audit_record"
                 ]
                },
-               "description": "What was open when the device answered, with waiting only"
+               "description": "What was open when the device answered, with waiting only. An open terminal is named terminal, not session"
               },
               "code": {
                "type": "string",
@@ -122384,9 +123691,6 @@
      "pairing_codes": {
       "type": "integer"
      },
-     "share_links": {
-      "type": "integer"
-     },
      "organization_invitations": {
       "type": "integer"
      }
@@ -126012,7 +127316,7 @@
      },
      "action": {
       "type": "string",
-      "description": "What a device does on a match: log (the default) or block"
+      "description": "What a device does on a match: log (the default) or block. Older policies may have allow, which has no effect"
      },
      "scope": {
       "type": [
@@ -126027,6 +127331,13 @@
        "boolean"
       ],
       "description": "1 or 0 on SQLite, true or false on PostgreSQL"
+     },
+     "show_file_names": {
+      "type": [
+       "integer",
+       "boolean"
+      ],
+      "description": "Whether a file policy's block or log events carry the first file names: 1 or 0 on SQLite, true or false on PostgreSQL (#1464)"
      },
      "rules": {
       "type": "array",
@@ -126209,6 +127520,10 @@
       "type": "boolean",
       "description": "Only when true: the server couldn't read the block and isolation (of this device, or of every device in a list), so the device may be blocked or isolated, and the console refuses its tools"
      },
+     "unverified_refused": {
+      "type": "boolean",
+      "description": "Only when true, and only in one device's answer, not in a list: its organization refuses sessions until the device has proven its security chip (refuse_unverified_sessions)"
+     },
      "headless_outdated": {
       "type": "boolean",
       "description": "Only when true: a NeoDesk Headless install whose version is older than the newest client release"
@@ -126225,6 +127540,31 @@
       "type": "string",
       "format": "date-time",
       "description": "When app_missing was first seen"
+     },
+     "resources_left": {
+      "type": "array",
+      "description": "Only when there are any, and only for one device: the printers, drives, DNS servers, VPNs and proxies that were taken away and that the computer could not remove yet",
+      "items": {
+       "type": "object",
+       "properties": {
+        "id": {
+         "type": "integer",
+         "description": "The ID the resource had, 0 for DNS servers from before the server kept the names"
+        },
+        "type": {
+         "type": "string",
+         "description": "printer, network_drive, dns, vpn or proxy; empty when it isn't known"
+        },
+        "name": {
+         "type": "string",
+         "description": "The name it had in the console; empty when it isn't known"
+        },
+        "message": {
+         "type": "string",
+         "description": "The reason the computer gave"
+        }
+       }
+      }
      },
      "blocked": {
       "type": "string",
@@ -128286,6 +129626,10 @@
      "mesh_id": {
       "type": "string",
       "description": "The MeshCentral group ID, 96 hexadecimal characters; made by the server when missing"
+     },
+     "ask_person": {
+      "type": "boolean",
+      "description": "Ask the person at the computer before every session: desktop, terminal, files and port relays. Left out when saving, the group keeps what it has; off in a new group"
      }
     },
     "required": [
@@ -128336,6 +129680,10 @@
      "browser_url": {
       "type": "string",
       "description": "The relay address the browser connects to"
+     },
+     "asks_person": {
+      "type": "boolean",
+      "description": "The person at the computer is asked first. Nothing of the computer comes through the relay until they allow it; a message {\"ctrlChannel\": \"102938\", \"type\": \"ask\", \"state\": ...} says what came of it: waiting, allowed, refused, timeout, nobody or failed"
      }
     },
     "description": "A relay the mesh agent of the device was asked to open."
@@ -128795,6 +130143,14 @@
      "allow_shell": {
       "type": "boolean",
       "description": "false: devices without a desktop turn their shell off. Left out allows it"
+     },
+     "require_security_chip": {
+      "type": "boolean",
+      "description": "true: the Device verification page marks devices without a proven security chip. It refuses no session by itself. Left out keeps it off. On a device of several organizations one is enough"
+     },
+     "refuse_unverified_sessions": {
+      "type": "boolean",
+      "description": "true: the server opens no session to a device whose security chip isn't verified, devices without a chip included (reason device_not_verified). Left out keeps it off. On a device of several organizations one is enough"
      },
      "auto_update_headless": {
       "type": "boolean",
@@ -130420,6 +131776,10 @@
      "error": {
       "type": "string",
       "description": "What went wrong, in English"
+     },
+     "code": {
+      "type": "string",
+      "description": "agent_cannot_ask when a mesh session needs a question to the person at the computer and the agent there can't ask it; left out otherwise"
      }
     },
     "required": [
@@ -130564,6 +131924,10 @@
       "type": "boolean",
       "description": "Only when true: the server couldn't read the block and isolation (of this device, or of every device in a list), so the device may be blocked or isolated, and the console refuses its tools"
      },
+     "unverified_refused": {
+      "type": "boolean",
+      "description": "Only when true, and only in one device's answer, not in a list: its organization refuses sessions until the device has proven its security chip (refuse_unverified_sessions)"
+     },
      "app_missing": {
       "type": "boolean",
       "description": "Only when true: the NeoDesk app was deleted from the computer while its background service keeps running (a Mac)"
@@ -130572,6 +131936,31 @@
       "type": "string",
       "format": "date-time",
       "description": "When app_missing was first seen"
+     },
+     "resources_left": {
+      "type": "array",
+      "description": "Only when there are any, and only for one device: the printers, drives, DNS servers, VPNs and proxies that were taken away and that the computer could not remove yet",
+      "items": {
+       "type": "object",
+       "properties": {
+        "id": {
+         "type": "integer",
+         "description": "The ID the resource had, 0 for DNS servers from before the server kept the names"
+        },
+        "type": {
+         "type": "string",
+         "description": "printer, network_drive, dns, vpn or proxy; empty when it isn't known"
+        },
+        "name": {
+         "type": "string",
+         "description": "The name it had in the console; empty when it isn't known"
+        },
+        "message": {
+         "type": "string",
+         "description": "The reason the computer gave"
+        }
+       }
+      }
      },
      "blocked": {
       "type": "string",
@@ -133605,6 +134994,30 @@
      "last_seq": {
       "type": "integer",
       "description": "The chain number of the last entry checked, 0 when there is none"
+     },
+     "gaps": {
+      "type": "array",
+      "description": "Where a repair of the database emptied the log. Entries up to seq are missing, unless a backup brought them back",
+      "items": {
+       "type": "object",
+       "properties": {
+        "seq": {
+         "type": "integer"
+        },
+        "hash": {
+         "type": "string"
+        },
+        "repaired_ms": {
+         "type": "integer",
+         "description": "When, in Unix milliseconds"
+        }
+       },
+       "required": [
+        "seq",
+        "hash",
+        "repaired_ms"
+       ]
+      }
      },
      "redacted": {
       "type": "integer",
@@ -141418,6 +142831,10 @@
           "type": "string",
           "format": "date-time"
          },
+         "nobody_signed_in": {
+          "type": "boolean",
+          "description": "The service said in the last seven minutes that nobody is signed in, and the Mac is online. Left out otherwise"
+         },
          "signed_out_shell": {
           "type": "boolean",
           "description": "The service opens terminal and file sessions while nobody is signed in. Left out when it doesn't"
@@ -141550,6 +142967,34 @@
   }
  },
  "x-left-out": [
+  {
+   "route": "GET /api/attestation",
+   "reason": "The console's Device verification page and its /api/panel/attestation routes stand in front of it."
+  },
+  {
+   "route": "GET /api/attestation/{id}",
+   "reason": "The console's Device verification page and its /api/panel/attestation routes stand in front of it."
+  },
+  {
+   "route": "GET /api/peers/{id}/attestation/challenge",
+   "reason": "Devices call it through the console's /api/nd/attestation routes with their device token."
+  },
+  {
+   "route": "POST /api/attestation/{id}/recheck",
+   "reason": "The console's Device verification page and its /api/panel/attestation routes stand in front of it."
+  },
+  {
+   "route": "POST /api/peers/{id}/attestation",
+   "reason": "Devices call it through the console's /api/nd/attestation routes with their device token."
+  },
+  {
+   "route": "POST /api/peers/{id}/attestation/challenge",
+   "reason": "Devices call it through the console's /api/nd/attestation routes with their device token."
+  },
+  {
+   "route": "PUT /api/attestation/{id}",
+   "reason": "The console's Device verification page and its /api/panel/attestation routes stand in front of it."
+  },
   {
    "route": "DELETE /api/onboard/codes/{id}",
    "reason": "Only the console calls it, inside the server process; from outside it answers 404."
@@ -141804,6 +143249,10 @@
   },
   {
    "route": "POST /api/peers/{id}/signin/use",
+   "reason": "Only the console calls it, inside the server process; from outside it answers 404."
+  },
+  {
+   "route": "POST /api/shell/device",
    "reason": "Only the console calls it, inside the server process; from outside it answers 404."
   },
   {
