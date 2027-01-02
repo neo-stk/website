@@ -1,159 +1,157 @@
-// Retakes the console pictures of the home page in public/img from the shots
-// console, in light and dark:
+// Retakes the console's pictures of the home page in content/home, in light and dark:
 //
-//   ND_ADMIN_PASSWORD_FILE=<file> node shots/home.ts [name ...]
+//   node shots/home.ts [name ...]
 //
-// - hero-console: /devices in a window of 1280 by 730, cut to the page
-//   beside the menu (rail and entry list), at 2x, scaled to 1600 px wide
-// - devices: the device list beside the menu, 1200 by 680 CSS pixels at a
-//   device scale of 2.5
-// - detail: a device's side panel, at 2
-// - overview: the values in Home's Manual & RustDesk setup, in the one-column
-//   layout with the page margin, 640 by 496 CSS pixels beside the menu, at 2
+// They come from the public demo (https://demo.neode.sk, or ND_DEMO_URL), which has the
+// sample company's data and needs no account. The demo says where it runs in a bar at the
+// top and in its links; the script takes the bar away and puts the sample company's
+// address, desk.fernhill-it.de, into the link, the same as in the app's pictures.
 //
-// The devices and overview windows are as wide as the menu plus the page's
-// width in the picture, so each picture keeps the size the home page lays it
-// out at.
+// - link: the quick support window with a new link, 3 by 4
+// - session: a remote session with the file transfer open, a window of 1440 by 740
+// - tickets: the ticket list, as tall in proportion as the app's form next to it
+// - device: a computer's side panel, square
 //
-// Playwright comes from PLAYWRIGHT_MODULE, or the playwright package next to
-// the website. sharp scales the hero.
+// All at a device scale of 2. src/home-shots.ts says where the page shows them.
+//
+// Playwright comes from PLAYWRIGHT_MODULE, or the playwright package next to the website;
+// PLAYWRIGHT_CHROMIUM names a browser to use instead of Playwright's own.
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
-import { signIn, callApi } from './session.ts';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const sharp = require('sharp');
-const config = JSON.parse(fs.readFileSync(path.join(root, 'shots.json'), 'utf8'));
-const BASE = (process.env.ND_URL || config.base).replace(/\/$/, '');
-const OUT = path.join(root, 'public/img');
+const BASE = (process.env.ND_DEMO_URL || 'https://demo.neode.sk').replace(/\/$/, '');
+const OUT = path.join(root, 'content/home');
+const ADDRESS = 'https://desk.fernhill-it.de';
+
+interface Box {
+	x: number;
+	y: number;
+	width: number;
+	height: number;
+}
 
 interface Pic {
-	viewport: { width: number; height: number };
-	scale: number;
 	path: string;
-	api?: [string, string][];
+	height: number;
 	steps: (page: any) => Promise<void>;
-	/** The part of the page in the picture: a selector, or a box in CSS pixels */
-	clip: string | ((page: any) => Promise<{ x: number; y: number; width: number; height: number }>);
-	/** Scales the picture to this width afterwards */
-	width?: number;
-	/** The window gets as wide as the menu plus this many CSS pixels */
-	beside?: number;
+	/** The part of the window in the picture; all of it without one */
+	clip?: (page: any) => Promise<Box>;
+	/** Height divided by width: the picture gets its own background below until it is that tall */
+	ratio?: number;
 }
 
-// Where the page beside the menu (the rail and the entry list) starts
-async function menuEdge(page: any): Promise<number> {
-	const main = await page.locator('main').first().boundingBox();
-	return Math.round(main ? main.x : 0);
-}
-
-// The page beside the menu: from the menu's right edge to the window's
-async function besideMenu(page: any, top: number) {
-	const vp = page.viewportSize();
-	const x = await menuEdge(page);
-	return { x, y: top, width: vp.width - x, height: vp.height - top };
-}
-
-// The device list sorted by ID, so it starts at the same device every time
-async function sortedById(page: any) {
-	await page.locator('tbody tr').first().waitFor();
-	await page.locator('thead >> role=button[name=/^ID/]').click();
+/** What the server answers to a new quick support link, with the sample company's address */
+async function answerLink(page: any) {
+	await page.evaluate((address: string) => {
+		const at = (ms: number) => new Date(Date.now() + ms).toISOString();
+		const session = { id: '1', status: 'waiting', name: '', email: '', folder_id: null, created_by: 'admin', created_at: at(0), expires_at: at(3_600_000), redeemed_at: '', consent_at: '', ended_at: '', ended_by: '', device_id: '', hostname: '', platform: '', password_ready: false };
+		const made = { session, code: '7JZKBW6H', display_code: '7JZK-BW6H', link: `${address}/s/7JZKBW6H`, deep_link: '', mailed: false, mail_error: '' };
+		const answers: [RegExp, string, object][] = [
+			[/\/api\/support\/sessions$/, 'POST', made],
+			[/\/api\/support\/sessions\/1$/, 'GET', { session }],
+			[/\/api\/onboard\/status$/, 'GET', { console: { base: address, https: true }, mail: true }]
+		];
+		const real = window.fetch;
+		window.fetch = (input: any, init?: RequestInit) => {
+			const url = String(input?.url ?? input).split('?')[0];
+			const method = (init?.method ?? input?.method ?? 'GET').toUpperCase();
+			const own = answers.find(([p, m]) => p.test(url) && m === method);
+			return own ? Promise.resolve(new Response(JSON.stringify({ success: true, ...own[2] }), { headers: { 'content-type': 'application/json' } })) : real(input, init);
+		};
+	}, ADDRESS);
 }
 
 const PICS: Record<string, Pic> = {
-	'hero-console': {
-		viewport: { width: 1280, height: 730 },
-		scale: 2,
+	link: {
 		path: '/devices',
+		height: 900,
 		steps: async (page) => {
-			await sortedById(page);
-			await page.waitForTimeout(1500);
+			await answerLink(page);
+			await page.getByRole('button', { name: 'Quick support' }).first().click();
+			await page.getByText('Make a new link').click();
+			await page.getByText('Waiting for the person').waitFor();
+			await page.waitForTimeout(700);
 		},
-		clip: (page) => besideMenu(page, 0),
-		width: 1600
-	},
-	devices: {
-		viewport: { width: 1432, height: 760 },
-		scale: 2.5,
-		path: '/devices',
-		steps: async (page) => {
-			await sortedById(page);
-			await page.waitForTimeout(1500);
-		},
+		// Inside its border: the page cuts the corners round
 		clip: async (page) => {
-			const box = await besideMenu(page, 0);
-			const title = await page.locator('h1').first().boundingBox();
-			const y = Math.round(title.y - 24);
-			return { x: box.x, y, width: 1200, height: 680 };
+			const b = await page.getByRole('dialog').last().boundingBox();
+			return { x: b.x + 1, y: b.y + 1, width: b.width - 2, height: b.height - 2 };
 		},
-		beside: 1200
+		ratio: 4 / 3
 	},
-	detail: {
-		viewport: { width: 1280, height: 900 },
-		scale: 2,
-		path: '/devices',
+	session: {
+		path: '/remote/900100001',
+		height: 740,
 		steps: async (page) => {
-			await sortedById(page);
-			await page.locator('tbody tr').first().click();
-			await page.locator('role=dialog').first().waitFor();
-			await page.waitForTimeout(1500);
-		},
-		clip: 'role=dialog'
-	},
-	overview: {
-		viewport: { width: 912, height: 1400 },
-		scale: 2,
-		path: '/',
-		api: [['POST', '/api/setup-guide/hide']],
-		steps: async (page) => {
-			await page.locator('section.client-setup summary').click();
-			await page.locator('section.client-setup .manual-setup').waitFor();
+			await page.getByText('Disconnect').first().waitFor({ timeout: 30_000 });
 			await page.waitForTimeout(3000);
-		},
+			await page.getByText('Files', { exact: true }).first().click();
+			await page.waitForTimeout(3000);
+		}
+	},
+	tickets: {
+		path: '/tickets',
+		height: 1060,
+		steps: (page) => page.waitForTimeout(1500),
 		clip: async (page) => {
-			const b = await page.locator('section.client-setup .host-form').boundingBox();
-			return { x: await menuEdge(page), y: b.y - 16, width: 640, height: 496 };
-		},
-		beside: 640
+			const title = await page.locator('main h1').first().boundingBox();
+			return { x: title.x - 15, y: title.y - 15, width: 722, height: 953 };
+		}
+	},
+	device: {
+		path: '/devices?open=900100001',
+		height: 560,
+		steps: (page) => page.waitForTimeout(2500),
+		clip: async (page) => {
+			const b = await page.getByRole('dialog').last().boundingBox();
+			return { x: b.x + 1, y: 0, width: 559, height: 559 };
+		}
 	}
 };
 
 const only = process.argv.slice(2);
-const rules = Object.entries(config.resolve ?? {}).map(([from, to]) => `MAP ${from} ${to}`).join(', ');
-const browser = await chromium.launch(rules ? { args: [`--host-resolver-rules=${rules}`] } : {});
+const executablePath = process.env.PLAYWRIGHT_CHROMIUM;
+const browser = await chromium.launch(executablePath ? { executablePath } : {});
+fs.mkdirSync(OUT, { recursive: true });
 try {
-	for (const theme of ['light', 'dark']) {
-		for (const [name, pic] of Object.entries(PICS)) {
-			if (only.length && !only.includes(name)) continue;
-			const context = await browser.newContext({ viewport: pic.viewport, deviceScaleFactor: pic.scale, colorScheme: theme, locale: 'en-US', timezoneId: 'Europe/Berlin', ignoreHTTPSErrors: !!rules });
+	const jobs = Object.entries(PICS)
+		.filter(([name]) => !only.length || only.includes(name))
+		.flatMap(([name, pic]) => ['light', 'dark'].map((theme) => ({ name, pic, theme })));
+	await Promise.all(
+		jobs.map(async ({ name, pic, theme }) => {
+			const context = await browser.newContext({ viewport: { width: 1440, height: pic.height }, deviceScaleFactor: 2, colorScheme: theme, locale: 'en-GB', timezoneId: 'Europe/Berlin' });
 			const page = await context.newPage();
-			await signIn(page, BASE);
-			if (pic.api) await callApi(page, pic.api);
+			await page.goto(`${BASE}/login`);
+			await page.getByRole('button', { name: 'Sign in', exact: true }).click();
+			await page.waitForURL((u: URL) => !u.pathname.includes('login'));
 			await page.goto(BASE + pic.path);
-			await page.waitForLoadState('load');
+			await page.waitForSelector('main h1', { state: 'attached' });
+			await page.waitForTimeout(1200);
+			await page.evaluate(() => {
+				document.querySelector('.demo-banner')?.remove();
+				document.documentElement.style.setProperty('--viewing-banner-h', '0px');
+			});
 			await pic.steps(page);
-			if (pic.beside) {
-				const width = (await menuEdge(page)) + pic.beside;
-				if (width !== pic.viewport.width) {
-					await page.setViewportSize({ width, height: pic.viewport.height });
-					await page.waitForTimeout(1000);
-				}
+			await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+			const shot = sharp(await page.screenshot(pic.clip ? { clip: await pic.clip(page) } : {}));
+			const { width, height } = await shot.metadata();
+			const more = pic.ratio ? Math.round(width * pic.ratio) - height : 0;
+			if (more > 0) {
+				const [r, g, b] = await shot.clone().extract({ left: 30, top: height - 8, width: 1, height: 1 }).removeAlpha().raw().toBuffer();
+				shot.extend({ bottom: more, background: { r, g, b } });
 			}
-			await page.mouse.move(0, pic.viewport.height - 1);
-			const box = typeof pic.clip === 'string' ? await page.locator(pic.clip).first().boundingBox() : await pic.clip(page);
 			const file = path.join(OUT, `${name}-${theme}.png`);
-			const buf = await page.screenshot({ clip: box });
-			if (pic.width) await sharp(buf).resize({ width: pic.width }).png().toFile(file);
-			else fs.writeFileSync(file, buf);
-			const m = await sharp(file).metadata();
-			console.log('wrote', path.relative(root, file), `${m.width}x${m.height}`);
+			const made = await shot.removeAlpha().png({ compressionLevel: 9 }).toFile(file);
+			console.log('wrote', path.relative(root, file), `${made.width}x${made.height}`);
 			await context.close();
-		}
-	}
+		})
+	);
 } finally {
 	await browser.close();
 }
