@@ -49,6 +49,7 @@ import { INSTALLS, blocksOf, clientPorts, protocolsOf, PORTS_PAGE } from './src/
 import { missingHomeStrings, homeStringsOf } from './src/home.ts';
 import { sponsorsMarkup, SPONSOR_URL } from './src/sponsors.ts';
 import type { HomeStrings } from './src/home.ts';
+import { HOME_SHOTS, type HomeShot, type HomeShotName } from './src/home-shots.ts';
 import { hasIcon } from './src/icons.ts';
 import { designPreview, glyph, hasPreview, PREVIEW_GLYPHS } from './src/design-previews.ts';
 import { swatch } from './src/brand-shared.ts';
@@ -122,9 +123,36 @@ async function webpOf(file: string, width?: number): Promise<Buffer> {
 	return out;
 }
 
-/** The home page's screenshots as <picture> with a WebP source in front of the PNG. */
-function withWebp(html: string) {
-	return html.replace(/<img class="shot ([^"]*)" src="\/img\/([\w-]+)\.png"([^>]*)>/g, (_, cls, name, rest) => `<picture class="${cls}"><source type="image/webp" srcset="/img/${name}.webp"><img class="shot ${cls}" src="/img/${name}.png"${rest}></picture>`);
+/**
+ * A picture of the home page (src/home-shots.ts): the part of its screenshot as WebP of good
+ * quality, at its full width and at half of it for narrow screens. Both themes have to be
+ * the same size. Cached by the screenshot's content and the part.
+ */
+async function homeShot(name: string, { file, box, sizes }: HomeShot) {
+	const made = [];
+	for (const theme of ['light', 'dark']) {
+		const png = fs.readFileSync(at(`${file}-${theme}.png`));
+		const width = box ? box[2] : png.readUInt32BE(16);
+		const height = box ? box[3] : png.readUInt32BE(20);
+		const srcset = [];
+		for (const w of [Math.round(width / 2), width]) {
+			const cached = path.join(CACHE, 'webp', `${hashOf(png)}-home-${(box ?? []).join('x')}-${w}.webp`);
+			if (!fs.existsSync(cached)) {
+				const image = sharp(png);
+				if (box) image.extract({ left: box[0], top: box[1], width: box[2], height: box[3] });
+				fs.mkdirSync(path.dirname(cached), { recursive: true });
+				fs.writeFileSync(cached, await image.resize({ width: w }).webp({ quality: 88, effort: 5 }).toBuffer());
+			}
+			const data = fs.readFileSync(cached);
+			const to = `img/home/${name}-${theme}${w === width ? '' : '-half'}.webp`;
+			write(to, data);
+			srcset.push(`/${to}?v=${hashOf(data)} ${w}w`);
+		}
+		made.push({ srcset: srcset.join(', '), src: srcset[1].split(' ')[0], width, height });
+	}
+	const [light, dark] = made;
+	if (light.width !== dark.width || light.height !== dark.height) problems.push(`${file}: the light and the dark picture differ in size`);
+	return { light, dark, sizes: sizes ?? '(min-width: 1512px) 636px, (min-width: 900px) 44vw, 92vw' };
 }
 
 /** A PNG's width and height, from its IHDR chunk. */
@@ -742,23 +770,23 @@ const pageList = (items: Page[], prefix = '') =>
 
 /* ---------- the home page's install tabs ---------- */
 
-/** The tabs, notes and terminal panels of the home page's install section, from src/install.ts. */
+/** The home page's install section, from src/install.ts: a tab per system, and its commands, copy button and note. */
 function installMarkup(locale: Locale, h: HomeStrings, t: Strings) {
-	const tabs = `        <div class="tabs" role="tablist" aria-label="${esc(h.installOn)}" hidden>\n${INSTALLS.map(
+	const tabs = INSTALLS.map(
 		(m, i) =>
 			`          <button type="button" role="tab" id="tab-${m.id}" aria-controls="install-${m.id}" aria-selected="${i === 0}"${i ? ' tabindex="-1"' : ''} data-os="${m.id}">${esc(m.tab)}</button>`
-	).join('\n')}\n        </div>`;
-	const notes = INSTALLS.map(
-		(m) =>
-			`        <p class="body install-note" data-os="${m.id}"><b class="os-label">${esc(m.tab)}: </b>${esc(m.note[locale.code])} ${fill(h.docsPageHas, { href: url(`${locale.prefix}${m.docs}/`) })}</p>`
 	).join('\n');
 	const panels = INSTALLS.map(
 		(m) => `        <div class="term" role="tabpanel" id="install-${m.id}" aria-labelledby="tab-${m.id}" data-os="${m.id}">
-          <div class="term-bar"><span class="term-os">${esc(m.tab)}</span><button type="button" class="term-copy" aria-label="${esc(fill(h.copyCommands, { os: m.tab }))}">${esc(t.copy)}</button></div>
+          <p class="term-os">${esc(m.tab)}</p>
           <pre class="term-lines">${m.lines.map((l) => `<code>${esc(l)}</code>`).join('\n')}</pre>
+          <div class="act">
+            <button type="button" class="btn term-copy" aria-label="${esc(fill(h.copyCommands, { os: m.tab }))}">${esc(t.copy)}</button>
+            <p>${esc(m.note[locale.code])} ${fill(h.docsPageHas, { href: url(`${locale.prefix}${m.docs}/`) })}</p>
+          </div>
         </div>`
 	).join('\n');
-	return { tabs: `${tabs}\n${notes}`, panels };
+	return `        <div class="tabs" role="tablist" aria-label="${esc(h.installOn)}" hidden>\n${tabs}\n        </div>\n${panels}`;
 }
 
 /* ---------- llms.txt ---------- */
@@ -1166,20 +1194,13 @@ async function build() {
 		}
 	}
 	for (const f of fs.readdirSync(at('public/img')).filter((f) => f.endsWith('.png'))) write(`img/${f.replace(/\.png$/, '.webp')}`, await webpOf(at('public/img', f)));
-	// The home page's first screen: its screenshots as WebP of good quality rather than
-	// lossless, and at half their width for narrow screens, so the first screen loads fast
-	for (const f of fs.readdirSync(at('public/img')).filter((f) => /^hero-.+\.png$/.test(f))) {
-		const name = f.replace(/\.png$/, '');
-		const { width } = pngSize(at('public/img', f));
-		write(`img/${name}.webp`, await webpOf(at('public/img', f), width));
-		write(`img/${name}-half.webp`, await webpOf(at('public/img', f), Math.round(width / 2)));
-	}
 
 	// The home page of every language: the layout from src/home.html, the words from src/home.ts
 	// The ports clients need, from the table on the ports page
 	const ports = clientPorts(main.pages.find((p) => p.slug === PORTS_PAGE)?.body ?? '');
 	if (!ports.length) problems.push(`src/home.html: no client ports found in the table of content/docs/${PORTS_PAGE}.md`);
-	const homeTemplate = withWebp(read(at('src/home.html')));
+	const homeTemplate = read(at('src/home.html'));
+	const homeShots = Object.fromEntries(await Promise.all(Object.entries(HOME_SHOTS).map(async ([name, shot]) => [name, await homeShot(name, shot)] as const)));
 	let llmsAnswers: Answer[] = [];
 	for (const site of sites) {
 		const { locale } = site;
@@ -1193,7 +1214,6 @@ async function build() {
 			.map((p) => `${p.port}${/UDP/.test(p.protocol) ? ` (${protocols.get(p.port) ?? p.protocol})` : ''}`)
 			.join(', ')
 			.replace(/, ([^,]*)$/, ` ${h.and} $1`);
-		const portList = esc(portsText).replace(/\d+/g, '<span class="mono lime">$&</span>');
 		// Short answers to what people ask, shown under "Questions" and as FAQPage data
 		const answers = answersOf(locale.code, portsText, version);
 		if (locale.default) llmsAnswers = answers;
@@ -1234,18 +1254,23 @@ async function build() {
 			inLanguage: locale.code,
 			mainEntity: answers.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: answerText(x.a) } }))
 		};
-		const { tabs, panels } = installMarkup(locale, h, site.t);
 		// Links to the www host's own pages; those into the docs get the docs' address below
 		const chrome = chromeOf({ config, t: site.t, locale, versions }, '/', (p) => p);
 		const page = homeTemplate
 			.replace('{{CHROME_CSS}}', chromeCss.trim())
 			.replace('{{CHROME_JS}}', chromeJs.trim())
-			.replace('{{HEADER}}', siteHeader(chrome))
+			// The header stands on the two sides' colours in both themes, so its logo is the one in one colour
+			.replace('{{HEADER}}', siteHeader(chrome).replace(/\/img\/logo-on-(?:dark|light)\.svg/g, '/img/logo-mono-on-blue.svg'))
 			.replace('{{FOOTER}}', siteFooter(chrome))
 			.replace(/\{\{t:(\w+)\}\}/g, (m, key: string) => words[key] ?? m)
-			.replace('{{CLIENT_PORTS}}', portList)
-			.replace('{{INSTALL_TABS}}', tabs)
-			.replace('{{INSTALL_PANELS}}', panels)
+			.replace(/\{\{shot:(\w+)\}\}/g, (m, name: HomeShotName) => {
+				const s = homeShots[name];
+				if (!s) return m;
+				// The first step can show in the first window; the others load when they come near
+				const lazy = name === 'link' || name === 'consent' ? '' : ' loading="lazy" decoding="async"';
+				return `<picture><source media="(prefers-color-scheme: dark)" srcset="${s.dark.srcset}" sizes="${s.sizes}"><img src="${s.light.src}" srcset="${s.light.srcset}" sizes="${s.sizes}" width="${s.light.width}" height="${s.light.height}" alt="${esc(h.alt[name])}"${lazy}></picture>`;
+			})
+			.replace('{{INSTALL}}', installMarkup(locale, h, site.t))
 			.replace('{{SPONSORS}}', sponsorsMarkup(h.sponsoredBy, h.becomeSponsor))
 			.replace(
 				'{{SOCIAL}}',

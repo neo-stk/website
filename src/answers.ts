@@ -39,6 +39,10 @@ export const ANSWERS: Record<string, Answer[]> = {
 			a: 'Yes. Computers with NeoDesk Companion need no password when the organization\'s policies allow unattended access, because the server confirms who connects. For NeoDesk Desktop you can set a permanent password in the app or from the console; for stock RustDesk, set it on the device. See [Unattended access](/docs/console/unattended-access) and [Device passwords](/docs/console/device-passwords).'
 		},
 		{
+			q: 'What can it do besides remote sessions?',
+			a: 'New clients can wait until someone [approves them](/docs/console/enrollment), and the [audit log](/docs/console/activity) shows what people did in the console. People can sign in with LDAP, Active Directory or OIDC. NeoDesk can send its events to [Wazuh](/docs/operations/wazuh) and show a device\'s Wazuh alerts, and its apps can carry your name, logo and colour. See [Using the console](/docs/console/overview).'
+		},
+		{
 			q: 'Is NeoDesk free?',
 			a: 'Yes. It is open source under the AGPL-3.0, there is no paid version, and every feature is in the release everyone gets. See [Price and support](/docs/project/license#price-and-support).'
 		},
@@ -91,6 +95,10 @@ export const ANSWERS: Record<string, Answer[]> = {
 		{
 			q: 'Kann ich mich verbinden, wenn niemand am Computer sitzt?',
 			a: 'Ja. Computer mit NeoDesk Companion brauchen kein Passwort, wenn die Richtlinien der Organisation den unbeaufsichtigten Zugriff erlauben, weil der Server bestätigt, wer sich verbindet. Für NeoDesk Desktop legst du ein dauerhaftes Passwort in der App oder in der Konsole fest, beim normalen RustDesk auf dem Gerät. Mehr unter [Unbeaufsichtigter Zugriff](/docs/console/unattended-access) und [Gerätepasswörter](/docs/console/device-passwords).'
+		},
+		{
+			q: 'Was kann NeoDesk außer Remote-Sitzungen?',
+			a: 'Neue Clients können warten, bis jemand sie [genehmigt](/docs/console/enrollment), und das [Audit-Protokoll](/docs/console/activity) zeigt, was in der Konsole passiert ist. Anmelden kann man sich über LDAP, Active Directory oder OIDC. NeoDesk kann seine Ereignisse an [Wazuh](/docs/operations/wazuh) senden und zeigt die Wazuh-Alerts eines Geräts, und die Apps können deinen Namen, dein Logo und deine Farbe tragen. Mehr dazu unter [Übersicht](/docs/console/overview).'
 		},
 		{
 			q: 'Ist NeoDesk kostenlos?',

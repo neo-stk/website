@@ -25,7 +25,8 @@ content/docs/<section>/<page>/<child>.md   a page under another page
 content/screenshots/<name>-dark.png, <name>-light.png
 src/home.html        the landing page; its install tabs come from src/install.ts
 src/install.ts       the install commands of the landing page and llms.txt
-src/sponsors.ts      the sponsors in the bar under the landing page's hero; their logos are in public/img/sponsors/
+src/home-shots.ts    the landing page's pictures: parts of the docs' screenshots, and the console's in content/home
+src/sponsors.ts      the sponsors in the bar on the landing page, under the shared session; their logos are in public/img/sponsors/
 src/og.ts            the link preview images
 src/layout.ts        the frame around every docs page, and the docs index
 src/chrome.ts        the header and footer of every page, home page included
@@ -190,24 +191,14 @@ show it with the PNG as fallback. A lossless AVIF came out larger than the PNG,
 so there is none. Converted files are kept in `.cache/`, so a build converts
 only new or changed images.
 
-The home page's first screen shows `public/img/hero-console-*.png` and
-`hero-client-*.png`, the console's device list and NeoDesk Desktop's window
-over the mark, at least twice their largest shown size. Their WebP is lossy at quality 88,
-plus a copy at half the width (`-half.webp`) for narrow screens, and the page
-preloads the console's on wide screens, where it is the largest thing on the
-first screen. The console is the shots console (`shots/README.md`), taken by
-`shots/home.ts`: /devices at 1280 by 760 at 2x, cut to the page beside
-the sidebar and scaled to 1600 px. The client is a rendered test screen of the client
-repository at 2x (`client-home-default` in `flutter/test/nd/home_screens_test.dart`),
-scaled to 1100 px. Take both again when either looks different.
-
-The other console pictures of the home page (`devices-*`, `detail-*`,
-`overview-*`) come from the same console and script, filled with the server
-repository's `devseed demo` and renamed to the sample company Fernhill IT. They
-are taken at a device scale of 2.5 (the device list, shown up to 1400 px wide)
-or 2, so every picture has at least two pixels per CSS pixel at its largest
-size. Take them at the scale itself rather than scaling a larger picture down:
-a scaled picture is several times larger as lossless WebP.
+The home page is two sides: blue is the person who helps, lime the person who
+gets help, teal the session both share. Every step shows both sides at the
+same moment, and the large cursors point at what each side clicks. Its
+pictures are listed in `src/home-shots.ts`: the app's are parts of the docs'
+screenshots, the console's are in `content/home`, taken by `shots/home.ts` from
+the public demo. All of them show the sample company Fernhill IT at
+desk.fernhill-it.de. The build writes each as WebP at quality 88, at its full
+width and at half of it, and both themes have to be the same size.
 
 ## Link previews
 

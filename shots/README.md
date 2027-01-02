@@ -1,10 +1,9 @@
 # The shots console
 
 The console screenshots of the docs (`content/screenshots/`, described in
-`../shots.json`) and of the home page (`public/img/hero-console-*`,
-`devices-*`, `detail-*`, `overview-*`) come from a NeoDesk server built from
-a checkout of neo-stk/neodesk, filled with made-up data of the sample
-company Fernhill IT. To take them all again:
+`../shots.json`) come from a NeoDesk server built from a checkout of
+neo-stk/neodesk, filled with made-up data of the sample company Fernhill IT.
+To take them all again:
 
 ```sh
 shots/console.sh up ../neodesk            # build and start the console
@@ -12,7 +11,6 @@ export ND_ADMIN_PASSWORD_FILE=~/.cache/neodesk-shots/admin_password
 ND_DEVICE_TOKENS=~/.cache/neodesk-shots/devices node shots/data.ts
 late="settings-email-tickets mailbox mailbox-log ticket-by-mail ticket-comment-menu cdap-devices cdap-device sites sites-node-session sites-connection-sessions sites-site-to-site sites-forwarded sites-connects-through saml-test-result"
 node shots.ts $(node -e 'const m=process.argv[1].split(" ");console.log(require("./shots.json").shots.map(s=>s.name).filter(n=>!m.includes(n)).join(" "))' "$late")
-node shots/home.ts
 # After the others: the mail's ticket would show in their lists, the IoT devices in Home's count and the device list
 node shots/data.ts 'tickets by mail'
 docker exec -d ndshots sh -c 'node /nd/cdap.cjs /stack/secrets/admin_password >/stack/logs/cdap.log 2>&1'
@@ -71,10 +69,11 @@ list, and some pictures of the docs are not in it (see below).
   `console.sh down` removes all of it.
 - `cdap.cjs` runs in the console's container and keeps two IoT devices of
   Kestrel Freight on its IoT gateway, for the IoT device shots.
-- `home.ts` takes the console pictures of the home page.
+- `home.ts` takes the console pictures of the home page (`content/home`). It
+  needs no shots console: they come from the public demo.
 
 On a machine where other Docker networks come and go, Chromium drops its
-connections (`ERR_NETWORK_CHANGED`). Run `shots.ts` and `home.ts` in
+connections (`ERR_NETWORK_CHANGED`). Run `shots.ts` in
 Playwright's image with `--network container:ndshots` then, and with a
 `resolve` in `shots.json` that maps the console to `127.0.0.1:443`.
 
@@ -84,11 +83,9 @@ each new picture before you commit it.
 ## Not taken here
 
 - App screens (`client-*`, `companion-*`, `quick-support-*-app`) and the
-  home page's `hero-client-*`, `hero-companion-*` and `companion-*` are the
-  screens neo-stk/neodesk-client's widget tests render: run
+  download page's `public/img/companion-*` are the screens neo-stk/neodesk-client's widget tests render: run
   `ND_SHOTS_DIR=<folder> flutter test test/nd/` there and copy them
-  (`client-home-default` scaled to 1100 px for `hero-client`,
-  `client-cm-bar` for `client-bar`, `client-quick-support-keep` for
+  (`client-cm-bar` for `client-bar`, `client-quick-support-keep` for
   `companion-offer`, the top 880 px of `companion-home-unattended` for
   `companion-unattended`).
 - `companion-notification` is the Windows notification of an unattended
