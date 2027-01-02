@@ -258,7 +258,7 @@ node release-card.ts ../neodesk-client desktop-v1.6.0-rc.1 "The apps have new na
 It compares with the tag before by default; name the release with
 `--previous` when the tag before it was never published. The notes link the
 images by commit, as
-`https://raw.githubusercontent.com/neo-stk/website/<commit>/public/img/releases/<tag>/card.png`.
+`https://raw.githubusercontent.com/neo-stk/neodesk-website/<commit>/public/img/releases/<tag>/card.png`.
 
 ## The command reference
 
