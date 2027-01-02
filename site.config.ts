@@ -24,8 +24,8 @@ const config: SiteConfig = {
 	clientReleasesUrl: 'https://api.github.com/repos/neo-stk/neodesk-client/releases?per_page=30',
 	// "Edit on GitHub" appears on docs pages once this points at the folder that holds
 	// content/docs in a repository, for example
-	// https://github.com/neo-stk/website/edit/main/content/docs
-	editBase: 'https://github.com/neo-stk/website/edit/main/content/docs',
+	// https://github.com/neo-stk/neodesk-website/edit/main/content/docs
+	editBase: 'https://github.com/neo-stk/neodesk-website/edit/main/content/docs',
 	// AI crawlers that robots.txt on neode.sk names as allowed, next to the allow-all,
 	// as each vendor's own crawler page spells them. Other hosts, such as the beta,
 	// get the allow-all only, and every page there says noindex.
